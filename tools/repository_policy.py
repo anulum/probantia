@@ -122,6 +122,7 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "tools/workflow_yaml.py",
         "workflow-provenance.json",
         "workflow-provenance.json.license",
+        "docs/ecosystem.md",
     )
 )
 
