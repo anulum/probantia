@@ -1,0 +1,19 @@
+{
+  "creators": [
+    {
+      "affiliation": "ANULUM",
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "description": "Architecture-only repository validation tooling and design for running the scientific discovery cycle with an agent fleet under explicit authority: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. No cycle command or record schema is released.",
+  "keywords": [
+    "scientific discovery",
+    "autonomous experimentation",
+    "research provenance",
+    "evidence provenance"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "title": "Probantia",
+  "upload_type": "software"
+}

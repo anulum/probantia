@@ -1,0 +1,115 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — repository foundation
+-->
+
+# Probantia
+
+Probantia is being built to run the scientific discovery cycle with a multi-vendor agent fleet, asking for human authority exactly where the rules require it and never stalling silently. It covers:
+
+- the cycle state machine, from hypothesis to frozen protocol, domain request, execution, first opening, domain verdict, replay, admission, withdrawal and report;
+- the autonomy ladder that states, for every step, who may act and what evidence the step leaves;
+- experiment requests to domain projects and the record of their sovereign decisions;
+- spend accounting, replication bundles and replay capsules that keep an experiment replayable years later.
+
+Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The group's seven repositories and their dependencies are described in the group map, `docs/ecosystem.md` in Probantia, which is written once the foundations are complete.
+
+**What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
+
+There is no cycle, launch or bundle command, no registered record format, and no discovery cycle, experiment request or replication bundle.
+
+**What does not exist yet:**
+- a cycle state machine or stage launcher;
+- an experiment request or blocker route;
+- a replication bundle or replay capsule;
+- a registered record schema;
+- any discovery cycle.
+
+## Boundary
+
+**What this project owns:**
+
+| Record | Scope |
+|---|---|
+| Cycle state | The step of one cycle, the frame digest it binds and the actor that may act next |
+| Experiment request | A request to a domain project naming the frozen frame, applicability, limits and resource envelope |
+| Stage transition | One permitted transition with the evidence it requires |
+| Blocker | A routed blocker raised when a step's window passes without an event; silence is never a state |
+| Spend entry | Compute and resource use per cycle, bound to the request it served |
+| Replication bundle | Everything an independent party needs to replay a cycle |
+| Replay capsule | The pinned environment of a frozen protocol: distributions, container digests, build epoch and schema versions |
+
+**Static imports:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+
+**Records read without importing their code:**
+
+| Source | Records consumed |
+|---|---|
+| Domain projects | sovereign decisions on experiment requests and domain verdicts, as data |
+| Probantia Registry | records by digest, never by import |
+| The run journal | content-addressed lifecycle events, operated outside this group |
+
+**Downstream:** experiment adapters register through an entry point and are never imported.
+
+**Explicit non-claims and operating boundaries:**
+- A Discovery agent executes only digital or simulated runs; a run on a domain system is that domain's act.
+- Physical actuation is never performed by this repository or its agents.
+- Compute, freeze, publication and every outward act need the owner's word, each separately.
+- No step may produce a claim ceiling; only admission does.
+
+## Current tooling
+
+Repository controls inspect:
+- metadata and source attribution;
+- workflows and dependency alignment;
+- native documentation and repository inventory;
+- preflight orchestration.
+
+Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+
+- Use the exact environment in [Contributing](CONTRIBUTING.md).
+- Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
+- See [Validation](VALIDATION.md) for the maintained validation scope.
+
+## Intended evidence
+
+Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
+
+None of the planned record schemas is registered or qualified by this foundation.
+
+## Documentation and support
+
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+
+**Not claimed:**
+- a hosted service, released package or DOI;
+- a public CI status;
+- a completed discovery cycle, an autonomous experiment or a replication.
+
+## Licence
+
+Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is available through the contact in [NOTICE](NOTICE.md).
+
+![ANULUM](docs/assets/anulum_logo_company.jpg)
+
+![Fortis Studio](docs/assets/fortis_studio_logo.jpg)
+
+## Text and data mining reservation
+The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
+works in this repository for text and data mining, including the collection of
+this content for, and its use in, training, fine-tuning or evaluating machine
+learning and artificial intelligence models, in accordance with Article 4(3) of
+Directive (EU) 2019/790 and the national provisions transposing it.
+
+No permission for such use has been granted beyond what the licence in
+`LICENSE` grants. This reservation does not change that licence: uses the
+licence permits remain permitted on its terms, including its attribution and
+share-alike conditions.
+
+Reservation made on 2026-12-03. Requests for permission: contact the
+rightsholder through the contact listed in this repository.
