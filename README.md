@@ -10,6 +10,11 @@ PROBANTIA — repository foundation
 
 # Probantia
 
+[![Repository correctness](https://github.com/anulum/probantia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/probantia/actions/workflows/ci.yml)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+
 Probantia is being built to run the scientific discovery cycle with a multi-vendor agent fleet, asking for human authority exactly where the rules require it and never stalling silently. It covers:
 
 - the cycle state machine, from hypothesis to frozen protocol, domain request, execution, first opening, domain verdict, replay, admission, withdrawal and report;
@@ -17,7 +22,7 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 - experiment requests to domain projects and the record of their sovereign decisions;
 - spend accounting, replication bundles and replay capsules that keep an experiment replayable years later.
 
-Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The group's seven repositories and their dependencies are described in the group map, `docs/ecosystem.md` in Probantia, which is written once the foundations are complete.
+Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
 **What this checkout holds:** repository validation tooling and documentation only. Full foundation qualification is in progress.
 

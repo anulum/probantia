@@ -3,7 +3,7 @@
   "claims": [],
   "domain_runtime_dependencies": [],
   "evidence_maturity": "architecture_only",
-  "lifecycle": "local_scaffold",
+  "lifecycle": "public_repository",
   "owner_group": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION",
   "planned_owned_schema_ids": [
     "probantia.cycle_state.v1",
@@ -14,6 +14,7 @@
     "probantia.replication_bundle.v1",
     "probantia.replay_capsule.v1"
   ],
+  "public_remote": "https://github.com/anulum/probantia",
   "qualified_owned_schema_ids": [],
   "repository_name": "PROBANTIA",
   "tooling_python": {

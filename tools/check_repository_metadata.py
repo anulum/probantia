@@ -18,6 +18,10 @@ from pathlib import Path
 from typing import NoReturn, TextIO
 
 REPOSITORY_NAME = "PROBANTIA"
+#: The Tier-0 lifecycle phase: the repository is published at its canonical public remote.
+LIFECYCLE = "public_repository"
+#: The canonical public remote: the lower-case repository name under the owner account.
+PUBLIC_REMOTE = "https://github.com/anulum/probantia"
 PROFILE_SHA256 = "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c"
 STANDARD_SHA256 = "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
 LOCK_SHA256 = "1c9098342487a17064487e6c64542596295d6423612cbf5d338139623511398f"
@@ -116,7 +120,8 @@ def repository_schema() -> dict[str, object]:
     properties = {
         "repository_name": {"const": REPOSITORY_NAME},
         "owner_group": {"const": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION"},
-        "lifecycle": {"const": "local_scaffold"},
+        "lifecycle": {"const": LIFECYCLE},
+        "public_remote": {"const": PUBLIC_REMOTE},
         "evidence_maturity": {"const": "architecture_only"},
         "capabilities": empty,
         "claims": empty,
@@ -151,7 +156,8 @@ def _selected_metadata() -> dict[str, object]:
     return {
         "repository_name": REPOSITORY_NAME,
         "owner_group": "SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION",
-        "lifecycle": "local_scaffold",
+        "lifecycle": LIFECYCLE,
+        "public_remote": PUBLIC_REMOTE,
         "evidence_maturity": "architecture_only",
         "capabilities": [],
         "claims": [],
