@@ -8,12 +8,18 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
 -->
 
+<p align="center">
+  <img src="docs/assets/probantia_header.png" width="1280" alt="Probantia — the scientific discovery cycle under explicit authority">
+</p>
+
 # Probantia
 
 [![Repository correctness](https://github.com/anulum/probantia/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/probantia/actions/workflows/ci.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia)](https://api.reuse.software/info/github.com/anulum/probantia)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17489/badge)](https://www.bestpractices.dev/projects/17489)
 
 Probantia is being built to run the scientific discovery cycle with a multi-vendor agent fleet, asking for human authority exactly where the rules require it and never stalling silently. It covers:
 
@@ -100,9 +106,21 @@ Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting
 
 Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is available through the contact in [NOTICE](NOTICE.md).
 
-![ANULUM](docs/assets/anulum_logo_company.jpg)
-
-![Fortis Studio](docs/assets/fortis_studio_logo.jpg)
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
