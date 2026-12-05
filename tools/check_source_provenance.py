@@ -73,7 +73,7 @@ SELECTED_ORIGINALS = {
     "docs/assets/brand/anulum_aaa.svg": "350b0de8ade43bc49fcc36a3970f9fc6bbcc0e4f263f379d660f88e31cb30115",
     "docs/assets/brand/anulum_aaa_transparent.png": "ff8aed2b25fc66a5f8092df7d7580a9e298c82d0f65716b81c852a1eed3a4e5e",
     "docs/assets/fortis_studio_logo.jpg": "844c5d764c8ad0a030e8f7b83c7e878bb4ebec42ea6e40223f65f344769568c0",
-    "docs/assets/probantia_header.png": "f6250e9cf7dc04948f74e010e4244d215b2fc6894aa1a5d20c4079e75c0ddad3",
+    "docs/assets/probantia_header.png": "9a185bfc3f39488d30794646c6241a43296e9fa164e5b01a0cb44b71b4f54a35",
     "docs/assets/protoscience_logo.png": "2d6a47a48250952212f9502d1f74801f3911547650b0091826b9ae24b97b5550",
     "docs/assets/sdae_delivery_status_2026.svg": "2b10aa24c819272dc05cc1a473bc76fd0adcff7a1ecc6b0fab12aac163674ce0",
     "docs/assets/sdae_differentiators.svg": "b8a4fb7bf66ff8751effea15119f09c9cee704d0d2f7715bb8fa877e4d9d901d",
