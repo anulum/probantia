@@ -75,6 +75,20 @@ SELECTED_ORIGINALS = {
     "docs/assets/fortis_studio_logo.jpg": "844c5d764c8ad0a030e8f7b83c7e878bb4ebec42ea6e40223f65f344769568c0",
     "docs/assets/probantia_header.png": "f6250e9cf7dc04948f74e010e4244d215b2fc6894aa1a5d20c4079e75c0ddad3",
     "docs/assets/protoscience_logo.png": "2d6a47a48250952212f9502d1f74801f3911547650b0091826b9ae24b97b5550",
+    "docs/assets/sdae_delivery_status_2026.svg": "2b10aa24c819272dc05cc1a473bc76fd0adcff7a1ecc6b0fab12aac163674ce0",
+    "docs/assets/sdae_differentiators.svg": "b8a4fb7bf66ff8751effea15119f09c9cee704d0d2f7715bb8fa877e4d9d901d",
+    "docs/assets/sdae_group_map.png": "ac11653bafa9e46664c30e56847ba6194756cc113d96f752ad36a5935107d6b7",
+    "docs/assets/sdae_group_map.svg": "65f5bba6c6fd71fcaff76dbbce5c6f9649c2cdd62a55e66ae7fd5c8d4b5781bd",
+    "docs/assets/sdae_partner_entry_map.png": "6487de0a9e71ef63ae1b389dddb79d07a4da68cabef5f0f3ecc9925329dede91",
+    "docs/assets/sdae_partner_entry_map.svg": "ad319dcc3f45de833fb415e2e19ee532f8926ceb6bf2cdd0701d8aa8b6e9bbca",
+    "docs/assets/sdae_partner_slide.png": "606ff5014a696e1f3ff30af19f0a00d0940f5273732a0a1f5a72ecf460e2bff6",
+    "docs/assets/sdae_partner_slide.svg": "b6c6770f9f35f57348006af05041043ff327c7000a2a4f58a9b8ef56b49f2936",
+    "docs/assets/sdae_process_map.png": "9212307d33e38ca41bbb3fc0805a35d87ef435081c2736a2b26d457eabbae114",
+    "docs/assets/sdae_process_map.svg": "a8bb4b9ccf71f1a89d7ccf72ea2e4e47357f244520e2e13eddb3a311c86b9edb",
+    "docs/assets/sdae_process_slide.png": "2d9e12b8f095cc262d63178dfbe411b42c04ae51f1952ef657f6855637116eaa",
+    "docs/assets/sdae_process_slide.svg": "848084695998587641647fdeb1cae556f1448d381032d09e899fcc3220ca94e5",
+    "docs/assets/sdae_programme_trajectory.svg": "01d7526efaee70bada599f78c3b73f3d7b4a8c945131d01b66ec12172300d3ad",
+    "docs/assets/sdae_repository_standard.svg": "308ba7203350af676874dfa69deea889f72f3b859b658e9b5cee8e921ec70f7d",
 }
 COMMENT_SUFFIXES = frozenset({".py", ".md", ".yml", ".yaml", ".toml", ".cff", ".in", ".txt"})
 COMMENT_NAMES = frozenset(

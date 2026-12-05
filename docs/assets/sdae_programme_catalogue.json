@@ -1,0 +1,268 @@
+{
+  "boundaries": [
+    {
+      "delivers": "Domain verdicts, projections and replay receipts; reconciled measurement cases; scored forecasts",
+      "group": "SCPN Quantum Computing Systems",
+      "receives": "Admission receipts with computed ceilings; benchmark reports; independent replays"
+    },
+    {
+      "delivers": "Model-selection exchange submissions, with rights per use; decisions on experiment requests",
+      "group": "SCPN Reactor Systems",
+      "receives": "Receipts, including refusals and linked repairs; a joint withdrawal test"
+    },
+    {
+      "delivers": "Benchmark results through its own adapter; hardware autonomy envelopes, as data",
+      "group": "SC Neuromorphic Computing Systems",
+      "receives": "Admission and benchmark records; the laboratory bridge's action boundary honouring those envelopes"
+    },
+    {
+      "delivers": "Benchmark databank v2 packages; the transparency log's signed checkpoints; oracle parameters by digest",
+      "group": "SCPN Systems Integration and Control",
+      "receives": "Conformance vectors as data; a sealed public projection that the Studio Hub reads and never writes"
+    },
+    {
+      "delivers": "The run journal; the custody envelope and its verifier; independent reviews and scaffold audits",
+      "group": "Agentic Coordination, Assurance and Continuity Systems",
+      "receives": "Calibration reports by digest; lifecycle events"
+    }
+  ],
+  "cycle": [
+    {
+      "actor": "agent",
+      "evidence": "hypothesis record",
+      "step": "Hypothesis"
+    },
+    {
+      "actor": "domain",
+      "evidence": "frame reviewed by the domain and a second vendor",
+      "step": "Frame"
+    },
+    {
+      "actor": "owner",
+      "evidence": "frozen protocol, roles fixed",
+      "step": "Freeze"
+    },
+    {
+      "actor": "agent",
+      "evidence": "forecasts registered and anchored",
+      "step": "Forecast"
+    },
+    {
+      "actor": "domain",
+      "evidence": "experiment request and its sovereign decision",
+      "step": "Request"
+    },
+    {
+      "actor": "domain",
+      "evidence": "execution record (digital by the cycle, on a domain system by the domain)",
+      "step": "Execute"
+    },
+    {
+      "actor": "machine",
+      "evidence": "first opening by the custodian after the anchor",
+      "step": "Open"
+    },
+    {
+      "actor": "domain",
+      "evidence": "domain verdict, verbatim",
+      "step": "Verdict"
+    },
+    {
+      "actor": "machine",
+      "evidence": "independent replay",
+      "step": "Replay"
+    },
+    {
+      "actor": "machine",
+      "evidence": "admission receipt or refusal with its ground",
+      "step": "Admit"
+    }
+  ],
+  "differentiators": [
+    {
+      "detail": "A calculus derives each claim's strength from chronology, evaluator and custodian independence and fixed caps.",
+      "title": "Claim strength is computed"
+    },
+    {
+      "detail": "A refused submission keeps its ground, and a repair links back to it.",
+      "title": "Refusal is a record"
+    },
+    {
+      "detail": "The group never restates or derives a domain's verdict.",
+      "title": "Verdicts stay verbatim"
+    },
+    {
+      "detail": "A record admitted for one purpose is refused for another its rights do not cover.",
+      "title": "Rights are evaluated per use"
+    },
+    {
+      "detail": "Historical, conditionally recomputed, independently verified and blocked by a missing source are four states.",
+      "title": "The origin of every value is explicit"
+    },
+    {
+      "detail": "A frozen scope; a simulator never replicates hardware; shared acquisitions are one family; a missing record caps the claim.",
+      "title": "Syntheses cannot inflate"
+    },
+    {
+      "detail": "Stated confidences are scored against admitted outcomes only.",
+      "title": "The fleet is measured too"
+    },
+    {
+      "detail": "A step whose window passes without an event raises a routed blocker to a named authority.",
+      "title": "Silence is never a state"
+    }
+  ],
+  "edition": "2026-12-04",
+  "group": "Scientific Discovery and Experimentation",
+  "repositories": [
+    {
+      "import_status": "design",
+      "imports": [],
+      "key": "PROBANTIA-ADMISSION",
+      "name": "Probantia Admission",
+      "responsibility": "Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors",
+      "settles": "Implemented record model and gates; mutation-tested rules; cross-vendor review; local release",
+      "short": "records, gates, ceilings",
+      "status": "Foundation",
+      "status_detail": "build plan reviewed",
+      "target": "A released admission engine whose gates and ceilings are qualified against shared conformance vectors",
+      "url": "https://github.com/anulum/probantia-admission"
+    },
+    {
+      "import_status": "design",
+      "imports": [
+        "PROBANTIA-ADMISSION"
+      ],
+      "key": "CONGRUENTIA-BENCHMARK",
+      "name": "Congruentia Benchmark",
+      "responsibility": "Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer",
+      "settles": "Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer",
+      "short": "format, catalogue, synthesis",
+      "status": "Implemented",
+      "status_detail": "first capability: the units-and-windows catalogue verifier, computational prototype",
+      "target": "A cross-domain benchmark specification with a reference validator, adopted by the domains",
+      "url": "https://github.com/anulum/congruentia-benchmark"
+    },
+    {
+      "import_status": "design",
+      "imports": [
+        "PROBANTIA-ADMISSION",
+        "CONGRUENTIA-BENCHMARK"
+      ],
+      "key": "PROBANTIA",
+      "name": "Probantia",
+      "responsibility": "The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules",
+      "settles": "Dry cycle reaching every state; two closed simulator cycles",
+      "short": "discovery cycle",
+      "status": "Foundation",
+      "status_detail": "autonomy ladder reviewed cross-vendor",
+      "target": "A discovery cycle that closes real experiments end to end, with explicit authority",
+      "url": "https://github.com/anulum/probantia"
+    },
+    {
+      "import_status": "design",
+      "imports": [
+        "PROBANTIA-ADMISSION",
+        "CONGRUENTIA-BENCHMARK"
+      ],
+      "key": "PROBANTIA-EXPERIMENTS",
+      "name": "Probantia Experiments",
+      "responsibility": "Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers",
+      "settles": "First adapter passing the existing checks through the protocol",
+      "short": "adapters, inspectors",
+      "status": "Foundation",
+      "status_detail": "",
+      "target": "One adapter per experiment, each with planted challenges",
+      "url": "https://github.com/anulum/probantia-experiments"
+    },
+    {
+      "import_status": "design",
+      "imports": [],
+      "key": "PROBANTIA-REGISTRY",
+      "name": "Probantia Registry",
+      "responsibility": "The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection",
+      "settles": "Append-only CI; the joint withdrawal test; the sealed projection read by the Studio Hub",
+      "short": "record graph (data)",
+      "status": "Foundation",
+      "status_detail": "",
+      "target": "A machine-checked record graph with a public projection per audience",
+      "url": "https://github.com/anulum/probantia-registry",
+      "validated_by": [
+        "PROBANTIA-ADMISSION",
+        "CONGRUENTIA-BENCHMARK"
+      ]
+    },
+    {
+      "import_status": "design",
+      "imports": [
+        "PROBANTIA-ADMISSION",
+        "CONGRUENTIA-BENCHMARK"
+      ],
+      "key": "PROBANTIA-AGENT-CALIBRATION",
+      "name": "Probantia Agent Calibration",
+      "responsibility": "The agent fleet measured as a scientific instrument: forecast bindings, cohorts, calibration reports, playbooks, reviewer independence",
+      "settles": "Two measured rounds after closed cycles",
+      "short": "fleet calibration",
+      "status": "Foundation",
+      "status_detail": "",
+      "target": "Calibration of the fleet on admitted outcomes, round after round",
+      "url": "https://github.com/anulum/probantia-agent-calibration"
+    },
+    {
+      "import_status": "design",
+      "imports": [
+        "PROBANTIA-ADMISSION"
+      ],
+      "key": "PROBANTIA-LABORATORY-BRIDGE",
+      "name": "Probantia Laboratory Bridge",
+      "responsibility": "Read-only bridge to partner laboratories: requests out; manifests, verdict references and receipts back; typed unavailability; the action boundary",
+      "settles": "Interface contract; action boundary; a partner agreement",
+      "short": "laboratory bridge",
+      "status": "Foundation",
+      "status_detail": "",
+      "target": "Laboratory loops through partners' own workflow engines, read-only",
+      "url": "https://github.com/anulum/probantia-laboratory-bridge"
+    }
+  ],
+  "roles": [
+    {
+      "consumes": "Submissions of your verdicts, projections and replay receipts; benchmark cases and reports",
+      "role": "A domain team (quantum, reactor, neuromorphic, control)",
+      "start": [
+        "PROBANTIA-ADMISSION",
+        "CONGRUENTIA-BENCHMARK"
+      ]
+    },
+    {
+      "consumes": "Read-only observation manifests and verdict references",
+      "role": "A laboratory or facility",
+      "start": [
+        "PROBANTIA-LABORATORY-BRIDGE"
+      ]
+    },
+    {
+      "consumes": "Admission receipts with computed claim ceilings; replays",
+      "role": "A reviewer or evaluator",
+      "start": [
+        "PROBANTIA-ADMISSION",
+        "PROBANTIA-REGISTRY"
+      ]
+    },
+    {
+      "consumes": "Calibration reports and measured reviewer independence",
+      "role": "An agent-fleet operator",
+      "start": [
+        "PROBANTIA-AGENT-CALIBRATION"
+      ]
+    },
+    {
+      "consumes": "Frames, experiment requests and adapters",
+      "role": "An experiment designer",
+      "start": [
+        "PROBANTIA",
+        "PROBANTIA-EXPERIMENTS"
+      ]
+    }
+  ],
+  "schema": "probantia.programme_catalogue.v1"
+}

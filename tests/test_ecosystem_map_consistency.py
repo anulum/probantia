@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# PROBANTIA — group and project map consistency tests
+"""Keep the group and project map, its catalogue and its figures in agreement."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = ROOT / "docs" / "ecosystem.md"
+ASSETS = ROOT / "docs" / "assets"
+CATALOGUE = ASSETS / "sdae_programme_catalogue.json"
+
+
+def _catalogue() -> dict[str, Any]:
+    """Return the programme catalogue as parsed JSON."""
+    loaded: dict[str, Any] = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+    return loaded
+
+
+def _page() -> str:
+    """Return the group and project map page."""
+    return PAGE.read_text(encoding="utf-8")
+
+
+def test_catalogue_names_seven_repositories_with_one_way_imports() -> None:
+    """Hold seven unique repositories whose imports name known repositories and form no cycle."""
+    catalogue = _catalogue()
+    assert catalogue["schema"] == "probantia.programme_catalogue.v1"
+    repositories = {entry["key"]: entry for entry in catalogue["repositories"]}
+    assert len(repositories) == len(catalogue["repositories"]) == 7
+    for entry in repositories.values():
+        assert entry["import_status"] in {"design", "declared"}
+        assert set(entry["imports"]) <= set(repositories) - {entry["key"]}
+        assert set(entry.get("validated_by", [])) <= set(repositories)
+        assert entry["status"] in {"Foundation", "Implemented"}
+        assert entry["url"] == "https://github.com/anulum/" + entry["key"].lower()
+    order: list[str] = []
+    while len(order) < len(repositories):
+        ready = sorted(
+            key
+            for key, entry in repositories.items()
+            if key not in order and set(entry["imports"]) <= set(order)
+        )
+        assert ready, "the imports form a cycle"
+        order.extend(ready)
+
+
+def test_page_table_states_each_repository_as_the_catalogue_does() -> None:
+    """State every repository in the overview table with the catalogue's status and imports."""
+    page = _page()
+    catalogue = _catalogue()
+    names = {entry["key"]: entry["name"] for entry in catalogue["repositories"]}
+    for entry in catalogue["repositories"]:
+        rows = [
+            line for line in page.splitlines() if f"[**{entry['key']}**]({entry['url']})" in line
+        ]
+        assert len(rows) == 1, entry["key"]
+        cells = [cell.strip() for cell in rows[0].strip("|").split("|")]
+        assert cells[1] == entry["responsibility"]
+        assert cells[3].startswith(entry["status"])
+        imported = [names[key] for key in entry["imports"]]
+        if entry.get("validated_by"):
+            assert cells[2] == ", ".join(names[k] for k in entry["validated_by"]) + " (in CI)"
+        else:
+            assert cells[2] == (", ".join(imported) or "none of the group's repositories")
+
+
+def test_dependencies_not_yet_declared_are_stated_as_design() -> None:
+    """State every dependency as design while none is declared, in the table and in the group map.
+
+    Declaring the first dependency changes the catalogue's ``import_status`` and must change
+    this test with it.
+    """
+    page = _page()
+    catalogue = _catalogue()
+    group_map = (ASSETS / "sdae_group_map.svg").read_text(encoding="utf-8")
+    statuses = {entry["import_status"] for entry in catalogue["repositories"]}
+    assert statuses == {"design"}
+    assert "| Imports (by design) |" in page
+    assert "None of these dependencies is\ndeclared yet." in page
+    assert "NONE IS DECLARED YET" in group_map
+    code_importers = [e for e in catalogue["repositories"] if not e.get("validated_by")]
+    assert group_map.count(">Will import: ") == len(code_importers)
+    assert group_map.count(">Will import nothing; its CI will run the") == 1
+
+
+def test_every_referenced_figure_exists_and_names_what_it_shows() -> None:
+    """Resolve every figure the page links and check that each map names its subjects."""
+    page = _page()
+    linked = set(re.findall(r"\(assets/([^)\s]+)\)", page))
+    assert linked
+    for name in linked:
+        assert (ASSETS / name).is_file(), name
+    catalogue = _catalogue()
+    group_map = (ASSETS / "sdae_group_map.svg").read_text(encoding="utf-8")
+    delivery = (ASSETS / "sdae_delivery_status_2026.svg").read_text(encoding="utf-8")
+    process = (ASSETS / "sdae_process_map.svg").read_text(encoding="utf-8")
+    for entry in catalogue["repositories"]:
+        assert f">{entry['key']}<" in group_map
+        assert f">{entry['name']}<" in delivery
+    for step in catalogue["cycle"]:
+        assert f">{step['step']}<" in process
+    for item in catalogue["differentiators"]:
+        assert f"**{item['title']}.**" in page
+
+
+def test_partner_entries_point_at_catalogued_repositories() -> None:
+    """Start every kind of partner at repositories the catalogue and the page both list."""
+    page = _page()
+    catalogue = _catalogue()
+    keys = {entry["key"] for entry in catalogue["repositories"]}
+    for role in catalogue["roles"]:
+        assert set(role["start"]) <= keys
+        assert f"| {role['role']} | {role['consumes']} |" in page

@@ -12,10 +12,15 @@ PROBANTIA — group and project map
 
 ## What this programme is for
 
-The **Scientific Discovery and Experimentation** group builds the machinery of a scientific discovery loop. A
-hypothesis becomes a frozen protocol. The protocol is executed by the domain that owns the science. The outcomes are
-opened only after the forecasts are anchored, and each domain's verdict is carried verbatim. An independent engine
-then decides what the evidence may claim and how strongly. Every step leaves a record that someone else can check.
+The **Scientific Discovery and Experimentation** group builds the machinery of a scientific discovery loop. The loop
+runs in five moves:
+1. a hypothesis becomes a frozen protocol;
+2. the domain that owns the science executes the protocol;
+3. the outcomes are opened only after the forecasts are anchored;
+4. each domain's verdict is carried verbatim;
+5. an independent engine decides what the evidence may claim, and how strongly.
+
+Every step leaves a record that someone else can check.
 
 It serves:
 - **domain teams** that want their models compared and their claims bounded by evidence;
@@ -23,8 +28,8 @@ It serves:
 - **reviewers** who need to see why a claim carries the strength it does;
 - **operators of an agent fleet** who need the fleet itself measured.
 
-_Last reviewed: 2026-12-03. Status describes the documented delivery boundary of each repository, not a
-qualification of any scientific result._
+_Last reviewed: 2026-12-05. Status describes each repository's documented delivery boundary, checked against the
+live public services on 2026-12-04. It is not a qualification of any scientific result._
 
 **In one sentence:** the group never owns a domain model, simulator or oracle. It owns the rules and records that let
 evidence from those domains be admitted, compared, synthesised and traced, with every claim's strength **computed, not
@@ -35,15 +40,34 @@ asserted**.
 | Label | Meaning on this page |
 | --- | --- |
 | **Foundation** | A repository at the enterprise Tier 0 standard exists on `main` and is published. It holds validation tooling, governance and documentation, and an independent scaffold audit has passed. Domain capabilities and claims are empty |
+| **Implemented** | A domain capability runs through the repository's real entry points and has tests. The repository's metadata states its evidence maturity |
 | **Architecture documented** | A written, reviewed design and its interfaces exist, such as a specification or a build plan. Implementation, qualification and release are separate milestones |
-| **Implemented** | A domain capability is exercised through the repository's real entry points with tests. Its evidence maturity is stated in the repository's metadata |
 | **Planned** | An adopted responsibility; no implementation is announced |
 
-Architecture and delivery are separate axes. A reviewed specification, a passing test suite, an admitted record and an
-independently replicated result each establish different facts. Releases and package
-publication are separate decisions.
+Architecture and delivery are separate axes, and different evidence establishes different facts:
+- a reviewed specification;
+- a passing test suite;
+- an admitted record;
+- an independently replicated result.
+
+Releases and package publication are separate decisions again.
 
 ## Where your team fits
+
+![Five kinds of partner, what each produces or consumes, and the repositories each starts with. Arrows show where to begin reading, not a package dependency.](assets/sdae_partner_entry_map.svg)
+
+The map pairs each kind of partner with the repositories it should read first:
+- **A domain team** (quantum, reactor, neuromorphic, control) brings its own verdicts, projections and replay
+  receipts. It meets the group at admission, which decides what the evidence may claim, and at the benchmark format
+  its cases and reports are written in.
+- **A laboratory or facility** never hands over equipment. It answers requests with observation manifests and
+  references to its own verdicts, through the read-only bridge.
+- **A reviewer or evaluator** reads admission receipts, which show how each ceiling was computed, and the registry,
+  which holds every admitted record and every refusal.
+- **An operator of an agent fleet** reads the calibration reports, which score the fleet's stated confidence against
+  admitted outcomes only.
+- **An experiment designer** writes frames and experiment requests for the cycle and the adapters that inspect each
+  experiment.
 
 | You are | You produce or consume | Start with |
 | --- | --- | --- |
@@ -53,15 +77,33 @@ publication are separate decisions.
 | An agent-fleet operator | Calibration reports and measured reviewer independence | [Probantia Agent Calibration](#probantia-agent-calibration) |
 | An experiment designer | Frames, experiment requests and adapters | [Probantia](#probantia), [Probantia Experiments](#probantia-experiments) |
 
+### Presentation
+
+The detailed maps keep every repository and every boundary. These 16:9 figures carry larger text for presenting:
+
+- [From a hypothesis to an admitted claim — PNG](assets/sdae_process_slide.png)
+  ([SVG](assets/sdae_process_slide.svg));
+- [Where your team fits — PNG](assets/sdae_partner_slide.png) ([SVG](assets/sdae_partner_slide.svg)).
+
 ## Programme overview
 
-Seven repositories, each with one responsibility. Dependencies run one way only, and only through pinned releases,
-never through a sibling's source tree.
+![The seven repositories of the group with their responsibilities and status. Arrows show the dependency direction the architecture fixes; none is declared yet. The dashed arrows mark validators that the registry's CI will run without an import.](assets/sdae_group_map.svg)
 
-| Repository | Responsibility | Imports | Status (2026-12-03) |
+Seven repositories, each with one responsibility. The architecture fixes how they will depend on each other: one
+way only, and only through pinned releases, never through a sibling's source tree. **None of these dependencies is
+declared yet.** Today every repository's dependency list is empty, and no repository imports a sibling. The
+arrows and the imports column below show the design:
+- **Probantia Admission** will import nothing from the group. Every other repository will build on its record model
+  and its gates.
+- **Congruentia Benchmark** and **Probantia Laboratory Bridge** will import only Probantia Admission.
+- **Probantia**, **Probantia Experiments** and **Probantia Agent Calibration** will import both of those.
+- **Probantia Registry** holds data. It will import none of the group's code; its CI will run the validators of
+  Probantia Admission and Congruentia Benchmark against every record.
+
+| Repository | Responsibility | Imports (by design) | Status (2026-12-04) |
 | --- | --- | --- | --- |
 | <a id="probantia-admission"></a>[**PROBANTIA-ADMISSION**](https://github.com/anulum/probantia-admission) | Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors | none of the group's repositories | Foundation; build plan reviewed |
-| <a id="congruentia-benchmark"></a>[**CONGRUENTIA-BENCHMARK**](https://github.com/anulum/congruentia-benchmark) | Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer | Probantia Admission | Foundation; format and synthesis rule reviewed by four domains |
+| <a id="congruentia-benchmark"></a>[**CONGRUENTIA-BENCHMARK**](https://github.com/anulum/congruentia-benchmark) | Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer | Probantia Admission | Implemented; first capability: the units-and-windows catalogue verifier, computational prototype |
 | <a id="probantia"></a>[**PROBANTIA**](https://github.com/anulum/probantia) | The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules | Probantia Admission, Congruentia Benchmark | Foundation; autonomy ladder reviewed cross-vendor |
 | <a id="probantia-experiments"></a>[**PROBANTIA-EXPERIMENTS**](https://github.com/anulum/probantia-experiments) | Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers | Probantia Admission, Congruentia Benchmark | Foundation |
 | <a id="probantia-registry"></a>[**PROBANTIA-REGISTRY**](https://github.com/anulum/probantia-registry) | The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection | Probantia Admission, Congruentia Benchmark (in CI) | Foundation |
@@ -73,7 +115,7 @@ never through a sibling's source tree.
 ```mermaid
 flowchart LR
     A["Probantia Admission<br/>records · gates · ceilings"]
-    B["Congruentia Benchmark<br/>format · validator · synthesis"]
+    B["Congruentia Benchmark<br/>format · catalogue · synthesis"]
     P["Probantia<br/>discovery cycle"]
     E["Probantia Experiments<br/>adapters"]
     R["Probantia Registry<br/>record graph (data)"]
@@ -92,12 +134,41 @@ flowchart LR
     P -. "loads adapters by entry point<br/>(never imports them)" .-> E
 ```
 
-Arrows point from a repository to what it imports. Dotted arrows are not imports: the registry's CI runs the
-validators, and the cycle discovers experiment adapters through the protocol that Probantia Admission defines.
+Arrows point from a repository to what it will import once the dependency is declared. Dotted arrows are not
+imports:
+- the registry's CI will run the validators;
+- the cycle will discover experiment adapters through the protocol that Probantia Admission defines.
 
 ## Processes and interfaces
 
 ### The discovery cycle
+
+![The ten steps of the discovery cycle, each placed in the lane of the authority that acts: the owner's word, the domain project, an agent inside the frozen protocol, or a machine step. Under each step is the evidence it leaves.](assets/sdae_process_map.svg)
+
+The cycle has ten steps. Each step sits in the lane of the authority that may take it, and each leaves evidence that
+another party can check:
+
+1. **Hypothesis.** An agent records the hypothesis.
+2. **Frame.** The domain reviews the frame, together with a second vendor.
+3. **Freeze.** The owner's word freezes the protocol and fixes the roles. From here on, nothing in the protocol
+   changes.
+4. **Forecast.** Forecasts are registered and anchored before any outcome exists.
+5. **Request.** An experiment request goes to the domain, and the domain's decision on it is recorded. A decline or a
+   deferral is counted, not hidden.
+6. **Execute.** The cycle runs digital experiments itself; a domain system is run by its domain.
+7. **Open.** The custodian opens the outcomes for the first time, after the anchor.
+8. **Verdict.** The domain's verdict is carried verbatim.
+9. **Replay.** An independent replay reproduces the result, or records that it did not.
+10. **Admit.** Admission runs its ordered gates and computes the claim ceiling. The result is a receipt or a refusal
+    with its ground.
+
+After admission, an admitted record can be:
+- entered in the registry;
+- rendered in a report under its ceiling;
+- combined with other records in a synthesis, under a scope frozen before opening;
+- withdrawn, and later restored, by the named authority.
+
+A refusal is a record too, and a repair links back to it.
 
 ```mermaid
 flowchart TD
@@ -124,7 +195,8 @@ flowchart TD
 - An agent acts only inside the frozen protocol.
 - A domain decides what concerns its science.
 - The owner's word is needed for compute, freeze, publication and every outward act, each separately.
-- A step whose window passes without an event raises a routed blocker. **Silence is never a state.**
+- A step whose window passes without an event raises a routed blocker to a named authority. **Silence is never a
+  state.**
 
 ### What crosses the boundary with other groups
 
@@ -140,6 +212,8 @@ Domain records are always referenced by digest and owner. They are never copied 
 
 ## What makes this different
 
+![Eight properties that keep the strength of a scientific claim bounded by its evidence, under the statement that existing tools do not decide how strongly a claim may be stated.](assets/sdae_differentiators.svg)
+
 - **Claim strength is computed.** A calculus derives each claim's strength from chronology, evaluator and custodian
   independence and fixed caps. Nobody can assert a stronger claim than the evidence carries.
 - **Refusal is a record.** A refused submission keeps its ground, and a repair links back to it. Both stay in the
@@ -147,8 +221,13 @@ Domain records are always referenced by digest and owner. They are never copied 
 - **Verdicts stay verbatim.** The group never restates or derives a domain's verdict.
 - **Rights are evaluated per use.** A record admitted for one purpose is refused for another its rights do not cover.
   A withdrawn record needs a fresh admission to return.
-- **The origin of every value is explicit.** Historical as reported, conditionally recomputed, independently verified
-  and blocked by a missing source are four different states. A registered digest alone never promotes a value.
+- **The origin of every value is explicit.** A value is in one of four states:
+  - historical, as reported;
+  - conditionally recomputed;
+  - independently verified;
+  - blocked by a missing source.
+
+  A registered digest alone never promotes a value from one state to another.
 - **Syntheses cannot inflate.**
   - A synthesis is bound to a scope frozen before opening.
   - A simulator never replicates hardware.
@@ -156,18 +235,26 @@ Domain records are always referenced by digest and owner. They are never copied 
   - A missing record caps the claim.
 - **The fleet is measured too.** Agents' stated confidences are scored against admitted outcomes only, and never
   ranked on labels some of them could not see.
+- **Silence is never a state.** A step whose window passes without an event raises a routed blocker to a named
+  authority.
 
-**Existing tools and what they do not do.** Preregistration registries hold human documents. Provenance standards
-describe lineage. Self-driving-laboratory orchestrators run experiments. Benchmarks rank one metric. **None of them
-decides, deterministically and per use, how strongly a scientific claim may be stated.** That decision is this
-group's purpose.
+**Existing tools and what they do not do.**
+- Preregistration registries hold human documents.
+- Provenance standards describe lineage.
+- Self-driving-laboratory orchestrators run experiments.
+- Benchmarks rank one metric.
+
+**None of them decides, deterministically and per use, how strongly a scientific claim may be stated.** That decision
+is this group's purpose.
 
 ## Where the programme is heading
 
-| Repository | Today (2026-12-03) | Target | What settles the move |
+![Each repository today, the evidence that settles its next move, and its target.](assets/sdae_programme_trajectory.svg)
+
+| Repository | Today (2026-12-04) | Target | What settles the move |
 | --- | --- | --- | --- |
 | Probantia Admission | Foundation | A released admission engine whose gates and ceilings are qualified against shared conformance vectors | Implemented record model and gates; mutation-tested rules; cross-vendor review; local release |
-| Congruentia Benchmark | Foundation | A cross-domain benchmark specification with a reference validator, adopted by the domains | Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer |
+| Congruentia Benchmark | Implemented | A cross-domain benchmark specification with a reference validator, adopted by the domains | Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer |
 | Probantia | Foundation | A discovery cycle that closes real experiments end to end, with explicit authority | Dry cycle reaching every state; two closed simulator cycles |
 | Probantia Experiments | Foundation | One adapter per experiment, each with planted challenges | First adapter passing the existing checks through the protocol |
 | Probantia Registry | Foundation | A machine-checked record graph with a public projection per audience | Append-only CI; the joint withdrawal test; the sealed projection read by the Studio Hub |
@@ -180,17 +267,45 @@ date.
 ### Build order
 
 1. **Foundations** of all seven repositories: done on 2026-12-03, each published with its own hosted checks.
-2. **Record model and admission** in Probantia Admission: the canonical form, the observation basis, ordered gates,
+2. **The first capability** in Congruentia Benchmark: done on 2026-12-04. The units-and-windows catalogue verifier
+   keeps each domain's statements verbatim and refuses a record that restates a row instead of citing it.
+3. **Record model and admission** in Probantia Admission: the canonical form, the observation basis, ordered gates,
    ceilings and receipts.
-3. **Benchmark validator and synthesis reducer** in Congruentia Benchmark, against the databank's own decisions.
-4. **The discovery cycle** in Probantia, together with the first experiment adapter.
-5. **The registry's validators and queries**, then the joint withdrawal test and the public projection.
-6. **Two closed cycles.** Then calibration of the fleet, and the laboratory bridge with its first partner.
+4. **Benchmark validator and synthesis reducer** in Congruentia Benchmark, against the databank's own decisions.
+5. **The discovery cycle** in Probantia, together with the first experiment adapter.
+6. **The registry's validators and queries**, then the joint withdrawal test and the public projection.
+7. **Two closed cycles.** Then calibration of the fleet, and the laboratory bridge with its first partner.
 
 Each step is a complete change: code, tests at full statement and branch coverage, documentation and evidence
 together.
 
+## Delivery status
+
+![What each repository has published and registered on 2026-12-04, checked against the live services. Open circles are planned steps.](assets/sdae_delivery_status_2026.svg)
+
+Every repository's foundation is published, and two public checks back it:
+- **REUSE.** Each repository is registered with the REUSE API. The service's check of the current `main` reports it
+  compliant.
+- **OpenSSF Best Practices.** Each repository has a project at the passing level:
+
+  | Repository | Project |
+  | --- | --- |
+  | Congruentia Benchmark | 17488 |
+  | Probantia | 17489 |
+  | Probantia Admission | 17490 |
+  | Probantia Experiments | 17491 |
+  | Probantia Registry | 17492 |
+  | Probantia Agent Calibration | 17493 |
+  | Probantia Laboratory Bridge | 17494 |
+
+Each repository's README carries both badges, each linked to its evidence page.
+
+Package publication on PyPI and archived releases with a DOI are planned. Each needs its own gate and the owner's
+word.
+
 ## One repository standard
+
+![The three stages of the repository standard, Foundation, Package and Release, and what each stage carries.](assets/sdae_repository_standard.svg)
 
 Every repository of the group is built to one enterprise standard, so whoever knows one finds everything in the same
 place in all of them.
@@ -198,8 +313,8 @@ place in all of them.
 | Stage | What the repository carries |
 | --- | --- |
 | Foundation | Identity, legal texts with REUSE metadata, governance, architecture and threat model, native documentation, pinned read-only workflows, hash-locked tooling, repository validation controls with full coverage, and one reviewed process launcher |
-| Package | Everything above, plus a typed, installable package with its capability inventory, tests through real entry points, and a reproducible local release |
-| Release | Everything above, plus release and attested publishing. Each step needs its own decision |
+| Package | Everything above, plus a typed, installable package with its capability inventory, tests through real entry points, the installed-wheel boundary, reproducible builds, guard mutation and a reproducible local release |
+| Release | Everything above, plus release notes, attested publishing, a software bill of materials, provenance and an archived DOI. Each step needs its own decision |
 
 A repository never carries a file of a stage it has not reached.
 
@@ -208,7 +323,7 @@ A repository never carries a file of a stage it has not reached.
 - **Domain team:**
   1. this map;
   2. Probantia Admission's architecture and threat model;
-  3. Congruentia Benchmark's architecture.
+  3. Congruentia Benchmark's architecture and its catalogue reference.
 - **Reviewer:**
   1. "How to read status";
   2. "What makes this different";
@@ -229,8 +344,13 @@ A repository never carries a file of a stage it has not reached.
 | Roster | Every attempted case in a scope at a registry head |
 | Replay capsule | The pinned environment that lets a frozen protocol be replayed years later |
 | Autonomy ladder | The table of who may act at each step of the cycle and what evidence the step leaves |
+| Units-and-windows catalogue | Each domain's statements about its case kinds, kept verbatim as rows that records cite and never restate |
 
 ## Get involved
 
 Questions about scope, licensing or contributions: Miroslav Šotek, ANULUM, protoscience@anulum.li. All projects run
 under the PROTOSCIENCE umbrella.
+
+The figures on this page are drawn from one machine-readable catalogue,
+[`assets/sdae_programme_catalogue.json`](assets/sdae_programme_catalogue.json). A repository test keeps this page,
+the catalogue and the figures consistent.
