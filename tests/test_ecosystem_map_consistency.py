@@ -12,7 +12,9 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "docs" / "ecosystem.md"
@@ -20,10 +22,37 @@ ASSETS = ROOT / "docs" / "assets"
 CATALOGUE = ASSETS / "sdae_programme_catalogue.json"
 
 
+def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Build one JSON object, refusing a repeated key."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate key " + key)
+        result[key] = value
+    return result
+
+
+def _finite(name: str) -> NoReturn:
+    """Refuse the non-finite JSON constants."""
+    raise ValueError("non-finite constant " + name)
+
+
+def _strict(text: str) -> Any:
+    """Parse JSON text, refusing duplicate keys and non-finite numbers."""
+    return json.loads(text, object_pairs_hook=_unique, parse_constant=_finite)
+
+
 def _catalogue() -> dict[str, Any]:
-    """Return the programme catalogue as parsed JSON."""
-    loaded: dict[str, Any] = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+    """Return the programme catalogue as strictly parsed JSON."""
+    loaded: dict[str, Any] = _strict(CATALOGUE.read_text(encoding="utf-8"))
     return loaded
+
+
+@pytest.mark.parametrize("text", ['{"a": 1, "a": 2}', '{"a": NaN}', '{"a": Infinity}'])
+def test_the_catalogue_reader_refuses_duplicate_keys_and_non_finite_numbers(text: str) -> None:
+    """Refuse a catalogue the strict reader cannot represent faithfully."""
+    with pytest.raises(ValueError):
+        _strict(text)
 
 
 def _page() -> str:
@@ -66,7 +95,8 @@ def test_page_table_states_each_repository_as_the_catalogue_does() -> None:
         assert len(rows) == 1, entry["key"]
         cells = [cell.strip() for cell in rows[0].strip("|").split("|")]
         assert cells[1] == entry["responsibility"]
-        assert cells[3].startswith(entry["status"])
+        detail = entry["status_detail"]
+        assert cells[3] == entry["status"] + ("; " + detail if detail else "")
         imported = [names[key] for key in entry["imports"]]
         if entry.get("validated_by"):
             assert cells[2] == ", ".join(names[k] for k in entry["validated_by"]) + " (in CI)"
