@@ -17,6 +17,7 @@ PROBANTIA — repository foundation
 - Repository foundation at architecture-only maturity: identity and legal texts, governance, architecture and threat model, native documentation, the seven repository validation controls, the single process launcher and seven bounded workflows.
 - Seven planned record schemas, declared by name only; none is registered or qualified.
 - The group and project map of the Scientific Discovery and Experimentation group (`docs/ecosystem.md`): the seven repositories, their one-way dependencies, the discovery cycle, the interfaces with other groups and the build order.
+- The README shows the OpenSSF Scorecard badge. It reads the result that the Scorecard workflow publishes from the main branch and links to that result in the Scorecard viewer.
 
 ### Changed
 
