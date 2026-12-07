@@ -112,7 +112,7 @@
       "title": "Silence is never a state"
     }
   ],
-  "edition": "2026-12-04",
+  "edition": "2026-12-06",
   "group": "Scientific Discovery and Experimentation",
   "repositories": [
     {
@@ -124,7 +124,7 @@
       "settles": "Implemented record model and gates; mutation-tested rules; cross-vendor review; local release",
       "short": "records, gates, ceilings",
       "status": "Foundation",
-      "status_detail": "build plan reviewed",
+      "status_detail": "build plan reviewed; foundation release 0.0.1",
       "target": "A released admission engine whose gates and ceilings are qualified against shared conformance vectors",
       "url": "https://github.com/anulum/probantia-admission"
     },
@@ -139,7 +139,7 @@
       "settles": "Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer",
       "short": "format, catalogue, synthesis",
       "status": "Implemented",
-      "status_detail": "first capability: the units-and-windows catalogue verifier, computational prototype",
+      "status_detail": "first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.1 on PyPI",
       "target": "A cross-domain benchmark specification with a reference validator, adopted by the domains",
       "url": "https://github.com/anulum/congruentia-benchmark"
     },
@@ -155,7 +155,7 @@
       "settles": "Dry cycle reaching every state; two closed simulator cycles",
       "short": "discovery cycle",
       "status": "Foundation",
-      "status_detail": "autonomy ladder reviewed cross-vendor",
+      "status_detail": "autonomy ladder reviewed cross-vendor; foundation release 0.0.1",
       "target": "A discovery cycle that closes real experiments end to end, with explicit authority",
       "url": "https://github.com/anulum/probantia"
     },
@@ -171,7 +171,7 @@
       "settles": "First adapter passing the existing checks through the protocol",
       "short": "adapters, inspectors",
       "status": "Foundation",
-      "status_detail": "",
+      "status_detail": "foundation release 0.0.1",
       "target": "One adapter per experiment, each with planted challenges",
       "url": "https://github.com/anulum/probantia-experiments"
     },
@@ -184,7 +184,7 @@
       "settles": "Append-only CI; the joint withdrawal test; the sealed projection read by the Studio Hub",
       "short": "record graph (data)",
       "status": "Foundation",
-      "status_detail": "",
+      "status_detail": "foundation release 0.0.1",
       "target": "A machine-checked record graph with a public projection per audience",
       "url": "https://github.com/anulum/probantia-registry",
       "validated_by": [
@@ -204,7 +204,7 @@
       "settles": "Two measured rounds after closed cycles",
       "short": "fleet calibration",
       "status": "Foundation",
-      "status_detail": "",
+      "status_detail": "foundation release 0.0.1",
       "target": "Calibration of the fleet on admitted outcomes, round after round",
       "url": "https://github.com/anulum/probantia-agent-calibration"
     },
@@ -219,7 +219,7 @@
       "settles": "Interface contract; action boundary; a partner agreement",
       "short": "laboratory bridge",
       "status": "Foundation",
-      "status_detail": "",
+      "status_detail": "foundation release 0.0.1",
       "target": "Laboratory loops through partners' own workflow engines, read-only",
       "url": "https://github.com/anulum/probantia-laboratory-bridge"
     }

@@ -28,8 +28,8 @@ It serves:
 - **reviewers** who need to see why a claim carries the strength it does;
 - **operators of an agent fleet** who need the fleet itself measured.
 
-_Last reviewed: 2026-12-05. Status describes each repository's documented delivery boundary, checked against the
-live public services on 2026-12-04. It is not a qualification of any scientific result._
+_Last reviewed: 2026-12-06. Status describes each repository's documented delivery boundary, checked against the
+live public services on 2026-12-06. It is not a qualification of any scientific result._
 
 **In one sentence:** the group never owns a domain model, simulator or oracle. It owns the rules and records that let
 evidence from those domains be admitted, compared, synthesised and traced, with every claim's strength **computed, not
@@ -100,15 +100,15 @@ arrows and the imports column below show the design:
 - **Probantia Registry** holds data. It will import none of the group's code; its CI will run the validators of
   Probantia Admission and Congruentia Benchmark against every record.
 
-| Repository | Responsibility | Imports (by design) | Status (2026-12-04) |
+| Repository | Responsibility | Imports (by design) | Status (2026-12-06) |
 | --- | --- | --- | --- |
-| <a id="probantia-admission"></a>[**PROBANTIA-ADMISSION**](https://github.com/anulum/probantia-admission) | Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors | none of the group's repositories | Foundation; build plan reviewed |
-| <a id="congruentia-benchmark"></a>[**CONGRUENTIA-BENCHMARK**](https://github.com/anulum/congruentia-benchmark) | Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer | Probantia Admission | Implemented; first capability: the units-and-windows catalogue verifier, computational prototype |
-| <a id="probantia"></a>[**PROBANTIA**](https://github.com/anulum/probantia) | The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules | Probantia Admission, Congruentia Benchmark | Foundation; autonomy ladder reviewed cross-vendor |
-| <a id="probantia-experiments"></a>[**PROBANTIA-EXPERIMENTS**](https://github.com/anulum/probantia-experiments) | Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers | Probantia Admission, Congruentia Benchmark | Foundation |
-| <a id="probantia-registry"></a>[**PROBANTIA-REGISTRY**](https://github.com/anulum/probantia-registry) | The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection | Probantia Admission, Congruentia Benchmark (in CI) | Foundation |
-| <a id="probantia-agent-calibration"></a>[**PROBANTIA-AGENT-CALIBRATION**](https://github.com/anulum/probantia-agent-calibration) | The agent fleet measured as a scientific instrument: forecast bindings, cohorts, calibration reports, playbooks, reviewer independence | Probantia Admission, Congruentia Benchmark | Foundation |
-| <a id="probantia-laboratory-bridge"></a>[**PROBANTIA-LABORATORY-BRIDGE**](https://github.com/anulum/probantia-laboratory-bridge) | Read-only bridge to partner laboratories: requests out; manifests, verdict references and receipts back; typed unavailability; the action boundary | Probantia Admission | Foundation |
+| <a id="probantia-admission"></a>[**PROBANTIA-ADMISSION**](https://github.com/anulum/probantia-admission) | Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors | none of the group's repositories | Foundation; build plan reviewed; foundation release 0.0.1 |
+| <a id="congruentia-benchmark"></a>[**CONGRUENTIA-BENCHMARK**](https://github.com/anulum/congruentia-benchmark) | Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer | Probantia Admission | Implemented; first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.1 on PyPI |
+| <a id="probantia"></a>[**PROBANTIA**](https://github.com/anulum/probantia) | The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules | Probantia Admission, Congruentia Benchmark | Foundation; autonomy ladder reviewed cross-vendor; foundation release 0.0.1 |
+| <a id="probantia-experiments"></a>[**PROBANTIA-EXPERIMENTS**](https://github.com/anulum/probantia-experiments) | Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers | Probantia Admission, Congruentia Benchmark | Foundation; foundation release 0.0.1 |
+| <a id="probantia-registry"></a>[**PROBANTIA-REGISTRY**](https://github.com/anulum/probantia-registry) | The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection | Probantia Admission, Congruentia Benchmark (in CI) | Foundation; foundation release 0.0.1 |
+| <a id="probantia-agent-calibration"></a>[**PROBANTIA-AGENT-CALIBRATION**](https://github.com/anulum/probantia-agent-calibration) | The agent fleet measured as a scientific instrument: forecast bindings, cohorts, calibration reports, playbooks, reviewer independence | Probantia Admission, Congruentia Benchmark | Foundation; foundation release 0.0.1 |
+| <a id="probantia-laboratory-bridge"></a>[**PROBANTIA-LABORATORY-BRIDGE**](https://github.com/anulum/probantia-laboratory-bridge) | Read-only bridge to partner laboratories: requests out; manifests, verdict references and receipts back; typed unavailability; the action boundary | Probantia Admission | Foundation; foundation release 0.0.1 |
 
 ### Dependency graph
 
@@ -251,7 +251,7 @@ is this group's purpose.
 
 ![Each repository today, the evidence that settles its next move, and its target.](assets/sdae_programme_trajectory.svg)
 
-| Repository | Today (2026-12-04) | Target | What settles the move |
+| Repository | Today (2026-12-06) | Target | What settles the move |
 | --- | --- | --- | --- |
 | Probantia Admission | Foundation | A released admission engine whose gates and ceilings are qualified against shared conformance vectors | Implemented record model and gates; mutation-tested rules; cross-vendor review; local release |
 | Congruentia Benchmark | Implemented | A cross-domain benchmark specification with a reference validator, adopted by the domains | Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer |
@@ -281,7 +281,7 @@ together.
 
 ## Delivery status
 
-![What each repository has published and registered on 2026-12-04, checked against the live services. Open circles are planned steps.](assets/sdae_delivery_status_2026.svg)
+![What each repository has published and registered on 2026-12-06, checked against the live services. Open circles are planned steps.](assets/sdae_delivery_status_2026.svg)
 
 Every repository's foundation is published, and two public checks back it:
 - **REUSE.** Each repository is registered with the REUSE API. The service's check of the current `main` reports it
@@ -300,8 +300,11 @@ Every repository's foundation is published, and two public checks back it:
 
 Each repository's README carries both badges, each linked to its evidence page.
 
-Package publication on PyPI and archived releases with a DOI are planned. Each needs its own gate and the owner's
-word.
+Every repository's releases are archived on Zenodo, each with a DOI, and its README shows the concept DOI as a badge.
+The six Probantia repositories have published the foundation release 0.0.1, a source archive without a package.
+Congruentia Benchmark publishes its package on PyPI, release 0.1.1, each file reproducible from the tagged tree and
+attested by the repository's publication workflow. Package publication of the six Probantia repositories is
+planned. Each step needs its own gate and the owner's word.
 
 ## One repository standard
 
