@@ -21,6 +21,7 @@ PROBANTIA — repository foundation
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia)](https://api.reuse.software/info/github.com/anulum/probantia)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17489/badge)](https://www.bestpractices.dev/projects/17489)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24905877.svg)](https://doi.org/10.5281/zenodo.24905877)
 
 Probantia is being built to run the scientific discovery cycle with a multi-vendor agent fleet, asking for human authority exactly where the rules require it and never stalling silently. It covers:
 
@@ -96,10 +97,10 @@ None of the planned record schemas is registered or qualified by this foundation
 
 ## Documentation and support
 
-Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
+Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
-- a hosted service, released package or DOI;
+- a hosted service or released package;
 - a public CI status;
 - a completed discovery cycle, an autonomous experiment or a replication.
 
