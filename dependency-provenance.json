@@ -3735,13 +3735,13 @@
     ],
     "file_sha256": {
       ".github/dependabot.yml": "07716b967f9324aa8e85076321dab0301034da9cd02aef9d8d4547cb841723b7",
-      ".github/workflows/ci.yml": "5b72c5e9fde8192f561bbf239d15d9364a70d1d34e78212a0b368e27f31241b5",
-      ".github/workflows/codeql.yml": "42acfb21351e6755be1d8121b688711cfc141795a2a38479a642436a59f22664",
-      ".github/workflows/docs.yml": "fceea4f64368be8b29068f54de723cc745a08ed5fd72ee141a2695c70fd00060",
-      ".github/workflows/pre-commit.yml": "4c27410ff5912998fa6809dd5e301da76e6168b4f395c606a630ffbeefced269",
-      ".github/workflows/sbom.yml": "9f2c9abe1263aa7ff00e8b60da9c97ec8f3f323a59d33f91b9456c972ba7cf42",
-      ".github/workflows/scorecard.yml": "75f580d3fca0af3df2fdcb76d6120a457ccfb50346bc4d98e2c924f610ddd295",
-      ".github/workflows/security-audit.yml": "4d0641282be75c9219c712c6af38138c5effcf3c74b4303a255386fa0e6a8487",
+      ".github/workflows/ci.yml": "854a91b63fa5805d5c9b39dbd44821d87d277d5574513c5b231edfe41ffb8457",
+      ".github/workflows/codeql.yml": "3282d4e652a3a72f8585c2978951ae523ef3e5fefd97771ee89c0b1f94b514b5",
+      ".github/workflows/docs.yml": "1daf38d94dec2ab527c57fe4a07d72d77c8d1e3e05f1dbb9bf6427b20952fcc7",
+      ".github/workflows/pre-commit.yml": "2deb4dccbc2a795835f04768140c9fd2025542e6d21aeccd75ca4096e7f5fe8c",
+      ".github/workflows/sbom.yml": "ffd0bed5cc21ad0cf34fb552fcfbe525090e85200c7f94207a4766776bae5b60",
+      ".github/workflows/scorecard.yml": "9ddb977a017559e50a491467d0d7822b46c9542b51c7c75842d75ca4232c2ea5",
+      ".github/workflows/security-audit.yml": "237fd1402dd2f1bf4cd151c0d2f38c22cce6e2b0aa564fc0f777d5913bea2205",
       ".pre-commit-config.yaml": "72b9170e45da5b6f4a4e3117ff3d1a1b897c89a0f282fb2ec1ed070713f1eb63",
       "Makefile": "d76eaa6691f92fec29a312e65f74890a0422b42fafdff0f8190660754f8f51f2",
       "native-tool-provenance.json": "759936d65940bb5604ef48f9e1ace62b1eec366effa3eb60165cd68f6d057c13",
@@ -3750,7 +3750,7 @@
       "requirements-dev.txt": "83ab23c7da33eaea4db06efe6e68945e0a62ad8d643a48046c6278d710af4e23",
       "requirements-rejection.in": "014c2a8bf82758b9e7baac2a195487c6e363732fa678f0e993ef0d385dbd6664",
       "requirements-rejection.txt": "eecbdc6f0e1566c9e7d73757815d1f249f282d8d858581e636592db10300c9e9",
-      "workflow-provenance.json": "fe585362cd6b8df5c2a62282deecb7a6e1d20be6d065c925a00f10a5640ee1f8"
+      "workflow-provenance.json": "16e6ae0ba14680b3c37845358f10b2b8e14b4f87de4003480acc41967b73d251"
     },
     "installed_metadata_sha256": {
       "mkdocs-1.6.1.dist-info/METADATA": "fc27725a75617c8fa3a63108f1086ec2149071d6f8edf790a30b586f7700b34e",
