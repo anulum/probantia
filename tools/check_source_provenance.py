@@ -20,6 +20,8 @@ from decimal import Decimal, DecimalException
 from pathlib import Path
 from typing import NoReturn, TextIO
 
+from check_repository_metadata import SCOPE
+
 LICENCE_TAG = "SPDX" + "-License-Identifier"
 COPYRIGHT_TAG = "SPDX" + "-FileCopyrightText"
 PROJECT_PREFIX = "PROBANTIA — "
@@ -89,6 +91,8 @@ SELECTED_ORIGINALS = {
     "docs/assets/sdae_process_slide.svg": "848084695998587641647fdeb1cae556f1448d381032d09e899fcc3220ca94e5",
     "docs/assets/sdae_programme_trajectory.svg": "01d7526efaee70bada599f78c3b73f3d7b4a8c945131d01b66ec12172300d3ad",
     "docs/assets/sdae_repository_standard.svg": "308ba7203350af676874dfa69deea889f72f3b859b658e9b5cee8e921ec70f7d",
+    # The PEP 561 typing marker: exactly empty, so it carries no licence text and REUSE skips it.
+    "src/probantia/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 }
 COMMENT_SUFFIXES = frozenset({".py", ".md", ".yml", ".yaml", ".toml", ".cff", ".in", ".txt"})
 COMMENT_NAMES = frozenset(
@@ -136,7 +140,7 @@ class SourceReport:
         """Return only the named local source-provenance gate and located reasons."""
         return {
             "gate": "source_provenance",
-            "scope": "local_scaffold",
+            "scope": SCOPE,
             "status": {0: "pass", 2: "refused", 3: "unavailable", 4: "invalid"}[self.exit_code],
             "reasons": [{"path": x.path, "code": x.code} for x in self.reasons],
         }
