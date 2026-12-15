@@ -18,8 +18,8 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "ba6b9b77f7a07345a904a847528f8184fb1ee288012b0aee5121afa29618528c",
-    "tools/documentation_hooks.py": "dc97dd22589e24f83e55ec077c7544fdec2dbc5f5a62d927755d17f7d060831b",
+    "mkdocs.yml": "39505cb6f00bb16c15064c2adc2d781070992ce79dfd4ba9ea93d3036aacc28f",
+    "tools/documentation_hooks.py": "f2773a2af890b4b65bc84c026546a14c3b39ebdd64c705f4b7c215de585dd2af",
     "CITATION.cff": "059e20f44fdf513ef755ae513d4cbc7a07cb5a47d7e4be01f9a33719a2644bee",
     ".zenodo.json": "bda2c1bb4efd4db79f44a69d626075075ca3f416c8a7bee8622f4c212fb859b4",
 }
@@ -68,6 +68,7 @@ API_MODULES = frozenset(
         "workflow_rules",
         "workflow_yaml",
         "check_documentation",
+        "check_accessibility",
         "documentation_html",
         "documentation_policy",
         "documentation_hooks",
