@@ -23,11 +23,13 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - domain decisions and verdicts;
 - agent proposals and frames;
 - run-journal events.
 
 They grant no authority to:
+
 - freeze a protocol;
 - spend compute;
 - publish;

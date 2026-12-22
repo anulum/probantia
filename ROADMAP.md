@@ -13,6 +13,7 @@ PROBANTIA — repository foundation
 ## Current foundation
 
 **Being qualified:**
+
 - repository identity and legal texts;
 - architecture and governance;
 - native documentation;
@@ -27,12 +28,14 @@ PROBANTIA — repository foundation
 3. **Spend accounting, replication bundles and replay capsules.**
 
 **Enrolled with every implementation change:**
+
 - strict native typing and linting;
 - native documentation;
 - meaningful statement and branch coverage;
 - affected boundary tests and benchmarks.
 
 **Requires its own evidence and explicit approval:**
+
 - any compute spend, protocol freeze or outward act;
 - public activation and release.
 

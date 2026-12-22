@@ -17,6 +17,7 @@ A discovery cycle touches every concern of the group. If the cycle imported its 
 ## Decision
 
 **What Probantia owns:**
+
 - cycle state;
 - experiment request;
 - stage transition;
@@ -45,6 +46,7 @@ A discovery cycle touches every concern of the group. If the cycle imported its 
 **What it cannot qualify:** unimplemented schemas, checks or records.
 
 **Architectural consequences:**
+
 - The core changes only when the cycle itself changes; a new experiment is a new adapter.
 - Judging evidence stays in admission, so the cycle cannot raise its own claims.
 - A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.

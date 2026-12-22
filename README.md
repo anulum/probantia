@@ -37,6 +37,7 @@ Probantia is part of the **Scientific Discovery and Experimentation** group (SCI
 There is no cycle, launch or bundle command, no registered record format, and no discovery cycle, experiment request or replication bundle.
 
 **What does not exist yet:**
+
 - a cycle state machine or stage launcher;
 - an experiment request or blocker route;
 - a replication bundle or replay capsule;
@@ -70,6 +71,7 @@ There is no cycle, launch or bundle command, no registered record format, and no
 **Downstream:** experiment adapters register through an entry point and are never imported.
 
 **Explicit non-claims and operating boundaries:**
+
 - A Discovery agent executes only digital or simulated runs; a run on a domain system is that domain's act.
 - Physical actuation is never performed by this repository or its agents.
 - Compute, freeze, publication and every outward act need the owner's word, each separately.
@@ -78,6 +80,7 @@ There is no cycle, launch or bundle command, no registered record format, and no
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -100,6 +103,7 @@ None of the planned record schemas is registered or qualified by this foundation
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
+
 - a hosted service or released package;
 - a public CI status;
 - a completed discovery cycle, an autonomous experiment or a replication.
@@ -125,6 +129,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine

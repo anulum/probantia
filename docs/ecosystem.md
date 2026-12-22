@@ -14,6 +14,7 @@ PROBANTIA — group and project map
 
 The **Scientific Discovery and Experimentation** group builds the machinery of a scientific discovery loop. The loop
 runs in five moves:
+
 1. a hypothesis becomes a frozen protocol;
 2. the domain that owns the science executes the protocol;
 3. the outcomes are opened only after the forecasts are anchored;
@@ -23,6 +24,7 @@ runs in five moves:
 Every step leaves a record that someone else can check.
 
 It serves:
+
 - **domain teams** that want their models compared and their claims bounded by evidence;
 - **laboratories** that want to close a loop without handing over their equipment;
 - **reviewers** who need to see why a claim carries the strength it does;
@@ -45,6 +47,7 @@ asserted**.
 | **Planned** | An adopted responsibility; no implementation is announced |
 
 Architecture and delivery are separate axes, and different evidence establishes different facts:
+
 - a reviewed specification;
 - a passing test suite;
 - an admitted record;
@@ -57,6 +60,7 @@ Releases and package publication are separate decisions again.
 ![Five kinds of partner, what each produces or consumes, and the repositories each starts with. Arrows show where to begin reading, not a package dependency.](assets/sdae_partner_entry_map.svg)
 
 The map pairs each kind of partner with the repositories it should read first:
+
 - **A domain team** (quantum, reactor, neuromorphic, control) brings its own verdicts, projections and replay
   receipts. It meets the group at admission, which decides what the evidence may claim, and at the benchmark format
   its cases and reports are written in.
@@ -93,6 +97,7 @@ Seven repositories, each with one responsibility. The architecture fixes how the
 way only, and only through pinned releases, never through a sibling's source tree. **None of these dependencies is
 declared yet.** Today every repository's dependency list is empty, and no repository imports a sibling. The
 arrows and the imports column below show the design:
+
 - **Probantia Admission** will import nothing from the group. Every other repository will build on its record model
   and its gates.
 - **Congruentia Benchmark** and **Probantia Laboratory Bridge** will import only Probantia Admission.
@@ -136,6 +141,7 @@ flowchart LR
 
 Arrows point from a repository to what it will import once the dependency is declared. Dotted arrows are not
 imports:
+
 - the registry's CI will run the validators;
 - the cycle will discover experiment adapters through the protocol that Probantia Admission defines.
 
@@ -163,6 +169,7 @@ another party can check:
     with its ground.
 
 After admission, an admitted record can be:
+
 - entered in the registry;
 - rendered in a report under its ceiling;
 - combined with other records in a synthesis, under a scope frozen before opening;
@@ -191,6 +198,7 @@ flowchart TD
 ```
 
 **Authority is explicit at every step.**
+
 - A machine step runs alone.
 - An agent acts only inside the frozen protocol.
 - A domain decides what concerns its science.
@@ -239,6 +247,7 @@ Domain records are always referenced by digest and owner. They are never copied 
   authority.
 
 **Existing tools and what they do not do.**
+
 - Preregistration registries hold human documents.
 - Provenance standards describe lineage.
 - Self-driving-laboratory orchestrators run experiments.
@@ -284,6 +293,7 @@ together.
 ![What each repository has published and registered on 2026-12-06, checked against the live services. Open circles are planned steps.](assets/sdae_delivery_status_2026.svg)
 
 Every repository's foundation is published, and two public checks back it:
+
 - **REUSE.** Each repository is registered with the REUSE API. The service's check of the current `main` reports it
   compliant.
 - **OpenSSF Best Practices.** Each repository has a project at the passing level:
