@@ -41,7 +41,7 @@ asserted**.
 
 | Label | Meaning on this page |
 | --- | --- |
-| **Foundation** | A repository at the enterprise Tier 0 standard exists on `main` and is published. It holds validation tooling, governance and documentation, and an independent scaffold audit has passed. Domain capabilities and claims are empty |
+| **Foundation** | A repository with the common engineering foundation exists on `main` and is published. It holds validation tooling, governance and documentation, and an independent scaffold audit has passed. Domain capabilities and claims are empty |
 | **Implemented** | A domain capability runs through the repository's real entry points and has tests. The repository's metadata states its evidence maturity |
 | **Architecture documented** | A written, reviewed design and its interfaces exist, such as a specification or a build plan. Implementation, qualification and release are separate milestones |
 | **Planned** | An adopted responsibility; no implementation is announced |
