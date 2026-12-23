@@ -19,7 +19,7 @@
   "name": "Probantia",
   "programmingLanguage": "Python",
   "runtimePlatform": "Python >=3.13.16,<3.14",
-  "softwareHelp": "https://github.com/anulum/probantia/tree/main/docs",
+  "softwareHelp": "https://anulum.github.io/probantia/",
   "softwareRequirements": [],
   "url": "https://github.com/anulum/probantia",
   "version": "0.0.2"

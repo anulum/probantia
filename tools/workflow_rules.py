@@ -14,7 +14,7 @@ from pathlib import Path
 
 from check_repository_metadata import LIFECYCLE, SCOPE
 
-PROVENANCE_SHA256 = "a5433c9ee7d73f7c9e83a308ffab736f236c826d0970d691b5cd4cee8679fb7f"
+PROVENANCE_SHA256 = "fe537b4f1e381af8b6b32b9827e9225cfc52c595ab64f5ff4d15f6b1fcfead36"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
@@ -26,6 +26,7 @@ ROLES = {
     "link-check.yml": "link-check",
     "semgrep.yml": "rules",
     "dependency-review.yml": "review",
+    "pages.yml": "site-publication",
     # Package publication exists only after the release transition; before it, publish.yml refuses.
     **({"publish.yml": "package-publication"} if LIFECYCLE == "release_or_deployment" else {}),
 }
@@ -468,6 +469,46 @@ _TOOLING_ENVIRONMENT = {
     "PRE_COMMIT_HOME": _expression("github.workspace") + "/.tool-cache/pre-commit",
     "PYTHONDONTWRITEBYTECODE": "1",
 }
+
+
+def expression(text: str) -> str:
+    """Return a GitHub expression that holds the text.
+
+    Parameters
+    ----------
+    text : str
+        The expression without its delimiters.
+
+    Returns
+    -------
+    str
+        The delimited expression.
+    """
+    return _expression(text)
+
+
+def build_steps() -> list[dict[str, object]]:
+    """Return the steps that read the source and create the locked tool environment.
+
+    Returns
+    -------
+    list of dict
+        A new list of the selected steps, after the hardening step and before the job's own.
+    """
+    return list(_SETUP_STEPS)
+
+
+def tooling_environment() -> dict[str, str]:
+    """Return the environment every workflow with the project's tools selects.
+
+    Returns
+    -------
+    dict
+        A new mapping of the selected variables.
+    """
+    return dict(_TOOLING_ENVIRONMENT)
+
+
 PACKAGE_JOBS: dict[str, dict[str, object]] = {
     "build": {
         "name": "Build the release artefacts",

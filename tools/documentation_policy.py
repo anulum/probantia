@@ -18,8 +18,8 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "f644aed5ad6999ee49c5326c0161a7f4cea53daae21a9f7860a0a6218e75ac3a",
-    "tools/documentation_hooks.py": "3e23d81fb5d5f0efd0baefd24bfc45e965f60c43be171ae20947121946d530b8",
+    "mkdocs.yml": "7e20c0c4b862fca86ca914ea6de3cf63df37689373d071a751693be0d100360b",
+    "tools/documentation_hooks.py": "dce75c4a5a11eefc61017c90948f843d35cf563e5fd55f5572b259629ca20df5",
     "CITATION.cff": "059e20f44fdf513ef755ae513d4cbc7a07cb5a47d7e4be01f9a33719a2644bee",
     ".zenodo.json": "bda2c1bb4efd4db79f44a69d626075075ca3f416c8a7bee8622f4c212fb859b4",
 }
@@ -69,6 +69,7 @@ API_MODULES = frozenset(
         "check_dependency_alignment",
         "check_workflow_policy",
         "workflow_rules",
+        "site_workflow_rules",
         "workflow_yaml",
         "check_documentation",
         "check_accessibility",
@@ -92,6 +93,8 @@ API_MODULES = frozenset(
         "probantia.command",
     }
 )
+#: The path of the published site on its host; the renderer starts root-relative links with it.
+SITE_PATH = "/probantia/"
 PRIVATE_PARTS = frozenset({"internal", ".coordination", "agentic-shared", "agentic_project_memory"})
 FORBIDDEN_TEXT = re.compile(
     r"SPDX-License-Identifier:|© Concepts|© Code|docs/internal/|\.coordination/|"

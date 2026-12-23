@@ -2,10 +2,10 @@
   "format": "probantia.development-dependency-provenance.v1",
   "graph_validation": {
     "all_active_constraints_satisfied": true,
-    "direct_count": 41,
-    "installed_count": 156,
-    "method": "Own current installed METADATA: independent packaging requirement/marker evaluation, fixed-point active-extra closure and all edge/version checks from the 41 direct inputs.",
-    "reachable_count": 156
+    "direct_count": 42,
+    "installed_count": 159,
+    "method": "Own current installed METADATA: independent packaging requirement/marker evaluation, fixed-point active-extra closure and all edge/version checks from the 42 direct inputs.",
+    "reachable_count": 159
   },
   "packages": [
     {
@@ -1502,6 +1502,45 @@
       "version": "2.3.1"
     },
     {
+      "active_dependencies": [],
+      "active_extras": [],
+      "installed_metadata_path": "inversion-1.0.1.dist-info/METADATA",
+      "installed_metadata_sha256": "a1cc72b3a1dc52df1d7dd1fd83bcb2a339449067d71831f17b0000824934a592",
+      "licence_classifiers": [],
+      "licence_expression": null,
+      "licence_label": "BSD-3-Clause OR Apache-2.0",
+      "name": "inversion",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [
+        "build ; extra == 'dev'",
+        "coverage[toml] ; extra == 'dev'",
+        "flake8 >=3.7 ; extra == 'dev'",
+        "flake8-quotes ; extra == 'dev'",
+        "ghp-import ; extra == 'dev'",
+        "mypy ; extra == 'dev'",
+        "pytest ; extra == 'dev'",
+        "pretend ; extra == 'dev'",
+        "sphinx ; extra == 'dev'",
+        "coverage[toml] ; extra == 'test'",
+        "flake8 >=3.7 ; extra == 'test'",
+        "flake8-quotes ; extra == 'test'",
+        "mypy ; extra == 'test'",
+        "pytest ; extra == 'test'",
+        "pretend ; extra == 'test'"
+      ],
+      "requires_python": ">=3.7",
+      "role": "transitive",
+      "source_artifact": {
+        "bytes": 19846,
+        "filename": "inversion-1.0.1-py3-none-any.whl",
+        "kind": "bdist_wheel",
+        "sha256": "a8b7b7bb1bef85318179421ef11e5222bd492f477373f0dcb80f323f8b0595d2",
+        "url": "https://files.pythonhosted.org/packages/16/78/d1caf51e136f98eef9f45fd417a21f2389bf8042e8d8f3f1ed7832a500ca/inversion-1.0.1-py3-none-any.whl"
+      },
+      "source_metadata_observation_sha256": "ac13453ca2b67f11c5c2adc4ecaf2a03c66eb4c45efbf04422f588f988ed0715",
+      "version": "1.0.1"
+    },
+    {
       "active_dependencies": [
         {
           "requirement": "arrow (>=0.15.0)",
@@ -2266,6 +2305,77 @@
       },
       "source_metadata_observation_sha256": "792a7d99c36904b3dc79c3dcb8bc0a985e8274662b1c472edd2d386eaf351095",
       "version": "1.3.4"
+    },
+    {
+      "active_dependencies": [
+        {
+          "requirement": "jinja2 (>=2.7)",
+          "selected_name": "jinja2",
+          "selected_version": "3.1.6"
+        },
+        {
+          "requirement": "mkdocs (~=1.0)",
+          "selected_name": "mkdocs",
+          "selected_version": "1.6.1"
+        },
+        {
+          "requirement": "pyparsing (>=3.0)",
+          "selected_name": "pyparsing",
+          "selected_version": "3.3.3"
+        },
+        {
+          "requirement": "pyyaml (>=5.1)",
+          "selected_name": "pyyaml",
+          "selected_version": "6.0.5"
+        },
+        {
+          "requirement": "pyyaml-env-tag",
+          "selected_name": "pyyaml-env-tag",
+          "selected_version": "1.1"
+        },
+        {
+          "requirement": "verspec",
+          "selected_name": "verspec",
+          "selected_version": "0.2.1"
+        }
+      ],
+      "active_extras": [],
+      "installed_metadata_path": "mike-2.2.0.dist-info/METADATA",
+      "installed_metadata_sha256": "3fbf8775d93c211c603140aff8f79bb229b3683a789e0070be334b244501bd4c",
+      "licence_classifiers": [],
+      "licence_expression": null,
+      "licence_label": "BSD-3-Clause",
+      "name": "mike",
+      "purpose": "Versions of the documentation site.",
+      "requires_dist": [
+        "jinja2 (>=2.7)",
+        "mkdocs (~=1.0)",
+        "pyparsing (>=3.0)",
+        "pyyaml (>=5.1)",
+        "pyyaml-env-tag",
+        "verspec",
+        "importlib-metadata ; python_version < \"3.10\"",
+        "importlib-resources ; python_version < \"3.10\"",
+        "coverage ; extra == 'dev'",
+        "flake8-quotes ; extra == 'dev'",
+        "flake8 (>=3.0) ; extra == 'dev'",
+        "shtab ; extra == 'dev'",
+        "coverage ; extra == 'test'",
+        "flake8-quotes ; extra == 'test'",
+        "flake8 (>=3.0) ; extra == 'test'",
+        "shtab ; extra == 'test'"
+      ],
+      "requires_python": null,
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 34026,
+        "filename": "mike-2.2.0-py3-none-any.whl",
+        "kind": "bdist_wheel",
+        "sha256": "e1f4981c1152eec7c2490a3401142292cc47d686194188416db2648fdfe1d040",
+        "url": "https://files.pythonhosted.org/packages/76/8e/56ccb09c7232a55403a7637caa21922f3b65901a37f5e8bdb405d0de0946/mike-2.2.0-py3-none-any.whl"
+      },
+      "source_metadata_observation_sha256": "098034341bb8a0f60c4d6d218527f1b2b69f533ac7c546340bac1e8f4ebb231a",
+      "version": "2.2.0"
     },
     {
       "active_dependencies": [
@@ -5378,6 +5488,37 @@
     {
       "active_dependencies": [
         {
+          "requirement": "inversion",
+          "selected_name": "inversion",
+          "selected_version": "1.0.1"
+        }
+      ],
+      "active_extras": [],
+      "installed_metadata_path": "verspec-0.2.1.dist-info/METADATA",
+      "installed_metadata_sha256": "ed56970a6e83547c88214391df682e69a03811075edc22b354276c2058ed5e80",
+      "licence_classifiers": [],
+      "licence_expression": null,
+      "licence_label": "BSD-3-Clause OR Apache-2.0",
+      "name": "verspec",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [
+        "inversion"
+      ],
+      "requires_python": ">=3.7",
+      "role": "transitive",
+      "source_artifact": {
+        "bytes": 2632,
+        "filename": "verspec-0.2.1-py3-none-any.whl",
+        "kind": "bdist_wheel",
+        "sha256": "bc192db9f51ba0c14cd3874167656f84aca1736bef002385299dab675b07377d",
+        "url": "https://files.pythonhosted.org/packages/e6/9d/b0f5248cdaae8c34a779db8cb282b6ebab760cfa349f05f5d0bb2530e508/verspec-0.2.1-py3-none-any.whl"
+      },
+      "source_metadata_observation_sha256": "b5b21d151aa166e8ebe77d2021dd7cb4a6c25b48e9ffcd8915ca5ee52482f6fd",
+      "version": "0.2.1"
+    },
+    {
+      "active_dependencies": [
+        {
           "requirement": "distlib<1,>=0.4.3",
           "selected_name": "distlib",
           "selected_version": "0.4.4"
@@ -5646,6 +5787,7 @@
       "deptry",
       "hypothesis",
       "lint-imports",
+      "mike",
       "mkdocs",
       "mypy",
       "pip-audit",
@@ -5675,14 +5817,14 @@
       ".github/workflows/scorecard.yml": "734cf7ad0e3d086295c3eedb2112290e05f7d32062c875e9d9de66142a2bb569",
       ".github/workflows/security-audit.yml": "fbb62aa8c762eb19d1c4153f5b75195bd179d7fca82cad7480987950925a8cbd",
       ".pre-commit-config.yaml": "abc0df023ece436336c4a544f6c257605c6f703a7e9bd1b8dc8c0f0e4352117f",
-      "Makefile": "e998473ec05ccdd681ede37aff9f5d14623f2e12b01639ec58a612c1587ee8f6",
+      "Makefile": "c1d37ca8f6e79f21da9b3ef8f5d97cc79e5a0b8c59d802b511c824ffea63872f",
       "native-tool-provenance.json": "2ec9f6082422770c872ae49811bedbdc1153223be347f4f989907f7f8d46ec6d",
-      "pyproject.toml": "6bde34038b973598751e2c0c261c2a2a1e6642a38c95cd796f1919a9a5390322",
-      "requirements-dev.in": "2960d8361ac69bd7acbba56e8eb5bf8cf9e7ac08a3a09f73a2ec44f41aedc2be",
-      "requirements-dev.txt": "37fd0474de569f4e30b7de6ddf5da66f79d5915d58acfb6fff493639be1cb3fa",
+      "pyproject.toml": "6533daf1add1c33515db3fd3bd0a196e1c1c5b8b46b657ed9eeea28b73e6164e",
+      "requirements-dev.in": "df0ef428764bafb62e57ee21ec2ed5576525f93c7e60fd7c213d8e9a490492f6",
+      "requirements-dev.txt": "bba6f2aeacea3d8539d6a2a4eae44b300eb095ead5910bfeef98a6c064b170e7",
       "requirements-rejection.in": "014c2a8bf82758b9e7baac2a195487c6e363732fa678f0e993ef0d385dbd6664",
       "requirements-rejection.txt": "eecbdc6f0e1566c9e7d73757815d1f249f282d8d858581e636592db10300c9e9",
-      "workflow-provenance.json": "a5433c9ee7d73f7c9e83a308ffab736f236c826d0970d691b5cd4cee8679fb7f"
+      "workflow-provenance.json": "fe537b4f1e381af8b6b32b9827e9225cfc52c595ab64f5ff4d15f6b1fcfead36"
     },
     "installed_metadata_sha256": {
       "mkdocs-1.6.1.dist-info/METADATA": "fc27725a75617c8fa3a63108f1086ec2149071d6f8edf790a30b586f7700b34e",
@@ -5840,7 +5982,10 @@
       "typing_inspection-0.4.5.dist-info/METADATA": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
       "validate_pyproject-0.27.dist-info/METADATA": "e9c9c1accec0a0871931b7529ab77fc8c2d312b1b24fa9cda05d83081155711e",
       "vulture-2.16.dist-info/METADATA": "dc0c645b6db7a384662649ded3137758a1319e07756e24b92b2f70e5d314c755",
-      "wheel_filename-1.4.2.dist-info/METADATA": "5f45a4357cc3eab3c8cf8415a29a3188ace54c3281ab925e307c154db4d23d67"
+      "wheel_filename-1.4.2.dist-info/METADATA": "5f45a4357cc3eab3c8cf8415a29a3188ace54c3281ab925e307c154db4d23d67",
+      "inversion-1.0.1.dist-info/METADATA": "a1cc72b3a1dc52df1d7dd1fd83bcb2a339449067d71831f17b0000824934a592",
+      "mike-2.2.0.dist-info/METADATA": "3fbf8775d93c211c603140aff8f79bb229b3683a789e0070be334b244501bd4c",
+      "verspec-0.2.1.dist-info/METADATA": "ed56970a6e83547c88214391df682e69a03811075edc22b354276c2058ed5e80"
     }
   },
   "source_observation": "Official source-artifact identities retained from the selected graph; every artifact hash occurs in the actual development lock."
