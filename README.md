@@ -18,7 +18,7 @@ PROBANTIA — repository foundation
 [![Documentation](https://github.com/anulum/probantia/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/anulum/probantia/actions/workflows/docs.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/probantia)](https://api.reuse.software/info/github.com/anulum/probantia)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17489/badge)](https://www.bestpractices.dev/projects/17489)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/probantia/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/probantia)
