@@ -10,7 +10,7 @@ PROBANTIA — repository foundation
 
 # Probantia
 
-Probantia is being built to run the scientific discovery cycle with an agent fleet, asking for human authority exactly where the rules require it: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. Its current executable surface is repository validation tooling. It has no cycle, launch or bundle command, no registered record format and no completed discovery cycle.
+Probantia is being built to run the scientific discovery cycle with an agent fleet, asking for human authority exactly where the rules require it: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. Its current executable surface is the package `probantia`, whose command prints the declared design, and repository validation tooling. It has no cycle, launch or bundle command, no registered record format and no completed discovery cycle.
 
 Silence is never a state, and no step of the cycle may produce a claim ceiling.
 

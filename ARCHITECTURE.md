@@ -14,6 +14,7 @@ PROBANTIA — repository foundation
 
 The checkout contains:
 
+- the package `probantia`, whose command prints the declared design;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
