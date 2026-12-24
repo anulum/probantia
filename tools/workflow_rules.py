@@ -14,7 +14,7 @@ from pathlib import Path
 
 from check_repository_metadata import LIFECYCLE, SCOPE
 
-PROVENANCE_SHA256 = "0433519e3878b6da3a6c18a0490b744433eee6677ab68374cb40166bcf876d30"
+PROVENANCE_SHA256 = "569aa00e5ab004e8a6f61ce24f72994999dff940710c0441e73dcbf9ebade4a0"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
@@ -29,8 +29,12 @@ ROLES = {
     "pages.yml": "site-publication",
     "compatibility.yml": "scheduled",
     "benchmarks.yml": "scheduled",
-    # Package publication exists only after the release transition; before it, publish.yml refuses.
-    **({"publish.yml": "package-publication"} if LIFECYCLE == "release_or_deployment" else {}),
+    # Package publication exists only after the release transition; before it, both workflows refuse.
+    **(
+        {"publish.yml": "package-publication", "release-build.yml": "release-build"}
+        if LIFECYCLE == "release_or_deployment"
+        else {}
+    ),
 }
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 SETUP_UV = "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
@@ -511,6 +515,12 @@ def tooling_environment() -> dict[str, str]:
     return dict(_TOOLING_ENVIRONMENT)
 
 
+#: Require exactly the files of the manifest in the downloaded release.
+MANIFEST_COMMAND = (
+    "cd .tool-cache/release/dist\n"
+    "sha256sum --check --strict ../manifest/SHA256SUMS\n"
+    'test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < ../manifest/SHA256SUMS)"'
+)
 PACKAGE_JOBS: dict[str, dict[str, object]] = {
     "build": {
         "name": "Build the release artefacts",
@@ -588,11 +598,7 @@ PACKAGE_JOBS: dict[str, dict[str, object]] = {
             },
             {
                 "name": "Require exactly the manifest's files",
-                "run": (
-                    "cd .tool-cache/release/dist\n"
-                    "sha256sum --check --strict ../manifest/SHA256SUMS\n"
-                    'test "$(find . -mindepth 1 | wc -l)" -eq "$(wc -l < ../manifest/SHA256SUMS)"'
-                ),
+                "run": MANIFEST_COMMAND,
             },
             {
                 "name": "Publish with trusted publishing and attestations",
