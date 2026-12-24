@@ -14,7 +14,7 @@ from pathlib import Path
 
 from check_repository_metadata import LIFECYCLE, SCOPE
 
-PROVENANCE_SHA256 = "569aa00e5ab004e8a6f61ce24f72994999dff940710c0441e73dcbf9ebade4a0"
+PROVENANCE_SHA256 = "2492bcaf3577b9bc7e16aa02051713b73a07fb730ee6ce4fc7478545e70d71fd"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
@@ -29,6 +29,7 @@ ROLES = {
     "pages.yml": "site-publication",
     "compatibility.yml": "scheduled",
     "benchmarks.yml": "scheduled",
+    "fuzzing.yml": "scheduled",
     # Package publication exists only after the release transition; before it, both workflows refuse.
     **(
         {"publish.yml": "package-publication", "release-build.yml": "release-build"}
@@ -172,7 +173,11 @@ APPROVED_OPERATIONS: dict[str, list[tuple[str, str]]] = {
     ],
     "docs.yml": [*BASE_OPERATIONS, ("run", "make docs"), ("run", "make accessibility")],
     "link-check.yml": [*BASE_OPERATIONS, ("run", "make link-check")],
-    "semgrep.yml": [*BASE_OPERATIONS[:2], ("run", "make semgrep")],
+    "semgrep.yml": [
+        *BASE_OPERATIONS[:2],
+        ("run", "make semgrep"),
+        ("run", "make container-recipe"),
+    ],
     "dependency-review.yml": [*BASE_OPERATIONS[:2], ("uses", DEPENDENCY_REVIEW)],
     "pre-commit.yml": [*BASE_OPERATIONS, ("run", "make native-tools"), ("run", "make hook-check")],
     "sbom.yml": [*BASE_OPERATIONS, ("run", "make native-tools"), ("run", "make sbom")],
@@ -942,7 +947,7 @@ def check_job_policy(name: str, job: object) -> list[WorkflowIssue]:
         "pre-commit.yml": {"make hook-check", "make native-tools"},
         "docs.yml": {"make docs", "make accessibility"},
         "link-check.yml": {"make link-check"},
-        "semgrep.yml": {"make semgrep"},
+        "semgrep.yml": {"make semgrep", "make container-recipe"},
         "dependency-review.yml": set(),
         "security-audit.yml": {"make source-audit", "make native-tools"},
         "sbom.yml": {"make sbom", "make native-tools"},
