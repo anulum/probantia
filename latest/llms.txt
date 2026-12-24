@@ -1,0 +1,25 @@
+# Probantia
+
+> Architecture and repository foundation for running the scientific discovery cycle under explicit authority
+
+## Documentation
+
+- [Overview](./)
+- [Group and project map](ecosystem/)
+- [Architecture](ARCHITECTURE/)
+- [Validation tooling](validation-tooling/)
+- [Command reference](api/command/)
+- [Describe reference](api/describe/)
+- [Tutorial](tutorials/first-report/)
+- [Package description](package/)
+- [Data and authority boundaries](THREAT_MODEL/)
+- [Repository boundary](adr/0001-repository-boundary/)
+- Contribution and support
+  - [Contributing](CONTRIBUTING/)
+  - [Contributor conduct](CODE_OF_CONDUCT/)
+  - [Governance](GOVERNANCE/)
+  - [Maintainers](MAINTAINERS/)
+  - [Contributors](CONTRIBUTORS/)
+  - [Support](SUPPORT/)
+  - [Reporting a concern](SECURITY/)
+  - [Validation scope](VALIDATION/)
