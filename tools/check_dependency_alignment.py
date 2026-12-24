@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import TextIO, TypedDict, cast
 
 from bootstrap_native_tools import bootstrap_native_tools
+from process_exit import run_main
 
 PROVENANCE_SHA256 = "1964f5aedb9f6208d22be049ea176a7f4680af5940286536e2187b3e3e648e56"
 MAX_INPUT_BYTES = 2_097_152
@@ -245,4 +246,4 @@ def main(argv: list[str] | None = None, *, stdout: TextIO | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_main(main))

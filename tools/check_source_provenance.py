@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import NoReturn, TextIO
 
 from check_repository_metadata import SCOPE
+from process_exit import run_main
 from repository_policy import CHANGELOG_FRAGMENT, RECORDED_TEXTS
 
 LICENCE_TAG = "SPDX" + "-License-Identifier"
@@ -421,4 +422,4 @@ def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_main(main))
