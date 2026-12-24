@@ -29,7 +29,7 @@ Issues = "https://github.com/anulum/probantia/issues"
 Changelog = "https://github.com/anulum/probantia/blob/main/CHANGELOG.md"
 
 [project.scripts]
-probantia = "probantia.command:main"
+probantia = "probantia.command:run"
 
 [dependency-groups]
 dev = [
