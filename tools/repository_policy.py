@@ -158,6 +158,7 @@ REQUIRED_PATHS = frozenset(
         "requirements-fuzz.txt",
         "tests/test_fuzz_checks.py",
         "tools/fuzz_checks.py",
+        "tests/test_user_journeys.py",
         "tests/test_documentation.py",
         "tests/test_ecosystem_map_consistency.py",
         "tests/test_preflight.py",
