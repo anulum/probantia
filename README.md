@@ -60,7 +60,7 @@ There is no cycle, launch or bundle command, no registered record format, and no
 | Replication bundle | Everything an independent party needs to replay a cycle |
 | Replay capsule | The pinned environment of a frozen protocol: distributions, container digests, build epoch and schema versions |
 
-**Static imports:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+**Static imports allowed by the design, none of them made yet:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
 **Records read without importing their code:**
 
@@ -70,7 +70,7 @@ There is no cycle, launch or bundle command, no registered record format, and no
 | Probantia Registry | records by digest, never by import |
 | The run journal | content-addressed lifecycle events, operated outside this group |
 
-**Downstream:** experiment adapters register through an entry point and are never imported.
+**Planned downstream:** experiment adapters register through an entry point and are never imported.
 
 **Explicit non-claims and operating boundaries:**
 
@@ -106,7 +106,7 @@ The [documentation](https://anulum.github.io/probantia/) has a tutorial, the com
 
 **Not claimed:**
 
-- a hosted service or released package;
+- a hosted service or a package on PyPI;
 - a completed discovery cycle, an autonomous experiment or a replication.
 
 ## Licence
