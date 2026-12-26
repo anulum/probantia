@@ -33,6 +33,7 @@ from check_documentation import (
     unsupported_link,
     validate_documentation,
 )
+from documentation_html import inspect_html
 from documentation_policy import CONCEPT_DOI, DOI_LINKS, RELEASE_TAG_URL_PREFIX, SITE_PATH
 from project_environment import SETTING, environment_executable
 from repository_policy import PUBLIC_PATHS
@@ -811,6 +812,11 @@ def test_changed_root_policy_requires_a_fresh_native_build(candidate: Path) -> N
         ("## [Unreleased]\n## [0.1.0] - 2026-12-05\n", "", "release_or_deployment", False),
         ("## [Unreleased]\n## [0.1.0] - 2026-02-30\n", "0.1.0", "release_or_deployment", False),
         ("## [Unreleased]\n## [0.1.0] - 2026-99-99\n", "0.1.0", "release_or_deployment", False),
+        ("## [Unreleased]\n\n```sh\n## build\n```\n", "0.1.0", "public_repository", True),
+        ("## [Unreleased]\n\n```sh\n```\n## build\n", "0.1.0", "public_repository", False),
+        ("## [Unreleased]\n   ## build\n", "0.1.0", "public_repository", False),
+        ("## [Unreleased]\n##\n", "0.1.0", "public_repository", False),
+        ("##[Unreleased]\n", "0.1.0", "public_repository", False),
     ],
 )
 def test_changelog_release_sections_follow_the_lifecycle(
@@ -918,12 +924,23 @@ RELEASE_COMMAND_BYPASSES = (
     "uv tool install probantia",
     "uv add probantia",
     "PIP INSTALL probantia",
+    "pip install probantia \\\n    --pre",
+    'pip install probantia "--pre"',
+    "pip install --pre \\\n    probantia",
+    "pip --no-cache-dir install probantia",
+    "pip3.14 install --upgrade probantia",
+    "pip install git+https://github.com/anulum/probantia",
+    "pipx run probantia",
+    "uv tool run probantia",
+    "conda install -c conda-forge probantia",
+    "poetry add probantia",
+    "pdm add probantia",
 )
 
 
 @pytest.mark.parametrize("text", RELEASE_COMMAND_BYPASSES)
 def test_a_near_install_command_is_refused_after_the_release_transition(text: str) -> None:
-    """Refuse a command that names another package, version, extra or source, or takes an option."""
+    """Refuse a command with another installer, version, extra or source, or with an option."""
     assert unsupported_claim(text, "release_or_deployment", "0.1.0")
 
 
@@ -934,8 +951,27 @@ def test_install_commands_are_admitted_inside_prose() -> None:
         "pip install probantia probantia describe --help"
     )
     assert not unsupported_claim(prose, "release_or_deployment", "0.1.0")
-    checkout = "python -m pip install . probantia --help"  # two lines of one code block
-    assert not unsupported_claim(checkout, "public_repository", "0.1.0")
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        "<pre>python -m pip install .\nprobantia --help</pre>",
+        "<pre>pip install --require-hashes -r requirements-dev.txt\nprobantia --help</pre>",
+        "<pre><b>pip</b> install -r <i>requirements-dev.txt</i>\n<b>cd</b> probantia</pre>",
+        "<pre><b>uv tool install</b> <i>ruff</i><b>\n</b><b>probantia</b> --help</pre>",
+        "<p>Run <code>pipx install pre-commit</code>.\nThe probantia package has hooks.</p>",
+    ],
+)
+def test_commands_that_install_something_else_are_no_claim(page: str) -> None:
+    """Admit a page whose install command ends before the name of this package comes."""
+    assert not unsupported_claim(inspect_html(page).command_text, "public_repository", "0.1.0")
+
+
+def test_an_install_command_is_found_across_the_marks_of_a_code_block() -> None:
+    """Refuse the command although the page sets each word apart and breaks the line."""
+    page = "<pre><b>pip</b><i> </i>install<i> </i><b>\\</b>\n  <b>--pre</b><i> </i>probantia</pre>"
+    assert unsupported_claim(inspect_html(page).command_text, "public_repository", "0.1.0")
 
 
 def test_a_release_tag_of_another_version_is_refused() -> None:
