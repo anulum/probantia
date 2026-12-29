@@ -42,12 +42,16 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["capabilities"] == [
         "child-process-meter",
         "discovery-cycle",
+        "run-check",
+        "run-record",
+        "run-witnesses",
         "spend-accounting",
         "spend-collectors",
         "spend-record",
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia.run_record.v1",
         "probantia.spend_entry.v1",
         "probantia.stage_transition.v1",
     ]
@@ -57,6 +61,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia.stage_transition.v1",
         "probantia.blocker.v1",
         "probantia.spend_entry.v1",
+        "probantia.run_record.v1",
         "probantia.replication_bundle.v1",
         "probantia.replay_capsule.v1",
     ]

@@ -491,7 +491,9 @@ def _case_issues(
     directory = work / name
     directory.mkdir()
     for relative, text in sorted(files.items()):
-        (directory / str(relative)).write_text(str(text), encoding="utf-8")
+        target = directory / str(relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(str(text), encoding="utf-8")
     result = _child(
         [str(environment_dir / "bin" / str(argv[0])), *map(str, argv[1:])], directory, cache
     )

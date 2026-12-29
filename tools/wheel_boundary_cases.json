@@ -12,6 +12,9 @@
         "capabilities": [
           "child-process-meter",
           "discovery-cycle",
+          "run-check",
+          "run-record",
+          "run-witnesses",
           "spend-accounting",
           "spend-collectors",
           "spend-record"
@@ -149,6 +152,57 @@
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "run",
+        "check",
+        "run",
+        "bf5d6f1ed4c6d9ec2c1d70a4b0e716422a15cfe4d9c347a217b1c88b8420f624"
+      ],
+      "exit": 0,
+      "files": {
+        "run/after.json": "{\"before_sha256\":\"9eaada7634fdddd7b14b863401bc130bd93c2586a4b06102443612c163e0e477\",\"code\":0,\"ending\":\"exited\",\"output\":{\"files\":[{\"executable\":false,\"name\":\"sum.txt\",\"sha256\":\"084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0\",\"size\":3}],\"folders\":[]},\"reads\":[{\"differences\":[],\"name\":\"data\"},{\"differences\":[],\"name\":\"tools\"}],\"record\":\"final_image_witness\",\"recorded_utc\":\"2026-12-27T09:01:00Z\",\"schema_id\":\"probantia.run_record.v1\"}",
+        "run/before.json": "{\"host\":{\"architecture\":\"x86_64\",\"free_bytes\":8589934592,\"kernel\":\"6.8.0\",\"memory_bytes\":4294967296,\"processors\":4,\"root_filesystem\":false},\"plan\":{\"attempt_id\":\"add-1\",\"bounds\":{\"output_bytes\":4096,\"seconds\":60},\"command\":[\"/tools/add\",\"/data/numbers.txt\"],\"environment\":[{\"name\":\"LANG\",\"value\":\"C\"}],\"expected_files\":[\"sum.txt\"],\"frame_sha256\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"harness\":null,\"need\":{\"free_bytes\":4096,\"memory_bytes\":16777216,\"processors\":1,\"root_filesystem\":true}},\"reads\":[{\"image\":{\"files\":[{\"executable\":false,\"name\":\"numbers.txt\",\"sha256\":\"3898810ffb0dfedca07b77b8979e52f91d887ee1ffbc0aa019b0d75b3ec31d9b\",\"size\":6}],\"folders\":[]},\"name\":\"data\"},{\"image\":{\"files\":[{\"executable\":true,\"name\":\"add\",\"sha256\":\"a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf\",\"size\":10}],\"folders\":[]},\"name\":\"tools\"}],\"record\":\"pre_execution_witness\",\"recorded_utc\":\"2026-12-27T09:00:00Z\",\"schema_id\":\"probantia.run_record.v1\",\"shortfalls\":[]}",
+        "run/manifest.json": "{\"after_sha256\":\"09b765f00fd0a8cad5ea2e7bc92102456b2fd1247613618b9ae28a8ecfd424a6\",\"before_sha256\":\"9eaada7634fdddd7b14b863401bc130bd93c2586a4b06102443612c163e0e477\",\"record\":\"run_manifest\",\"recorded_utc\":\"2026-12-27T09:02:00Z\",\"schema_id\":\"probantia.run_record.v1\",\"spend_entry_sha256\":\"6b156f1d283a2114efd4adca664af27ca8c71e44725299271623bb085e685a4b\",\"state\":\"complete\"}",
+        "run/output/sum.txt": "42\n",
+        "run/spend.json": "{\"attempt_id\":\"add-1\",\"measured\":[],\"missing\":[{\"component\":\"processor_time\",\"owner_record\":null,\"reason\":\"not_collected\",\"source\":\"host-a\"}],\"record\":\"entry\",\"request_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"}"
+      },
+      "name": "run-sound",
+      "report": {
+        "findings": [],
+        "manifest_sha256": "bf5d6f1ed4c6d9ec2c1d70a4b0e716422a15cfe4d9c347a217b1c88b8420f624",
+        "state": "complete",
+        "status": "sound"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "run",
+        "check",
+        "run"
+      ],
+      "exit": 5,
+      "files": {
+        "run/after.json": "{\"before_sha256\":\"9eaada7634fdddd7b14b863401bc130bd93c2586a4b06102443612c163e0e477\",\"code\":0,\"ending\":\"exited\",\"output\":{\"files\":[{\"executable\":false,\"name\":\"sum.txt\",\"sha256\":\"084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0\",\"size\":3}],\"folders\":[]},\"reads\":[{\"differences\":[],\"name\":\"data\"},{\"differences\":[],\"name\":\"tools\"}],\"record\":\"final_image_witness\",\"recorded_utc\":\"2026-12-27T09:01:00Z\",\"schema_id\":\"probantia.run_record.v1\"}",
+        "run/before.json": "{\"host\":{\"architecture\":\"x86_64\",\"free_bytes\":8589934592,\"kernel\":\"6.8.0\",\"memory_bytes\":4294967296,\"processors\":4,\"root_filesystem\":false},\"plan\":{\"attempt_id\":\"add-1\",\"bounds\":{\"output_bytes\":4096,\"seconds\":60},\"command\":[\"/tools/add\",\"/data/numbers.txt\"],\"environment\":[{\"name\":\"LANG\",\"value\":\"C\"}],\"expected_files\":[\"sum.txt\"],\"frame_sha256\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"harness\":null,\"need\":{\"free_bytes\":4096,\"memory_bytes\":16777216,\"processors\":1,\"root_filesystem\":true}},\"reads\":[{\"image\":{\"files\":[{\"executable\":false,\"name\":\"numbers.txt\",\"sha256\":\"3898810ffb0dfedca07b77b8979e52f91d887ee1ffbc0aa019b0d75b3ec31d9b\",\"size\":6}],\"folders\":[]},\"name\":\"data\"},{\"image\":{\"files\":[{\"executable\":true,\"name\":\"add\",\"sha256\":\"a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf\",\"size\":10}],\"folders\":[]},\"name\":\"tools\"}],\"record\":\"pre_execution_witness\",\"recorded_utc\":\"2026-12-27T09:00:00Z\",\"schema_id\":\"probantia.run_record.v1\",\"shortfalls\":[]}",
+        "run/manifest.json": "{\"after_sha256\":\"09b765f00fd0a8cad5ea2e7bc92102456b2fd1247613618b9ae28a8ecfd424a6\",\"before_sha256\":\"9eaada7634fdddd7b14b863401bc130bd93c2586a4b06102443612c163e0e477\",\"record\":\"run_manifest\",\"recorded_utc\":\"2026-12-27T09:02:00Z\",\"schema_id\":\"probantia.run_record.v1\",\"spend_entry_sha256\":\"6b156f1d283a2114efd4adca664af27ca8c71e44725299271623bb085e685a4b\",\"state\":\"complete\"}",
+        "run/output/sum.txt": "43\n",
+        "run/spend.json": "{\"attempt_id\":\"add-1\",\"measured\":[],\"missing\":[{\"component\":\"processor_time\",\"owner_record\":null,\"reason\":\"not_collected\",\"source\":\"host-a\"}],\"record\":\"entry\",\"request_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"}"
+      },
+      "name": "run-altered",
+      "report": {
+        "findings": [
+          {
+            "code": "changed",
+            "detail": "",
+            "path": "output/sum.txt"
+          }
+        ],
+        "status": "altered"
       }
     },
     {

@@ -631,7 +631,7 @@ def test_every_case_is_compared_with_its_expectation(tmp_path: Path) -> None:
     good = {
         "name": "good",
         "argv": ["example", '{"status": "verified", "rows": 1}', "0"],
-        "files": {"c.json": "{}"},
+        "files": {"c.json": "{}", "folder/inside/d.json": "{}"},
         "exit": 0,
         "report": {"status": "verified"},
     }

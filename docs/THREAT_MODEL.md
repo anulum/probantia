@@ -20,6 +20,18 @@ PROBANTIA — repository foundation
 
 Foundation qualification is in progress.
 
+## Stored runs
+
+**A stored run is data.** The check opens the files of the folder, and starts none of them. It follows no link and waits for no pipe.
+
+**A folder can be exchanged while it is read.** Every file is opened through its open folder, and never by a path a second time. A file or folder that changes meanwhile is refused.
+
+**Agreement, not origin.** The documents of a run are not signed. Whoever can write into the folder can replace the whole run by another one that agrees with itself. The digest of the manifest has to be kept elsewhere to show it.
+
+**What the witness does not see.** It compares the folders that the caller names, once before and once after the program. It does not watch the program.
+
+**Commands can betray.** The command and its variables are stored as they are, and so are the names of files. That no secret stands in them is left to the caller.
+
 ## Ledgers and sources of spend
 
 **A document is data.** The spend command reads the file it is given and carries nothing of its content into a refusal, which names the rule and the place.

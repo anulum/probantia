@@ -15,6 +15,7 @@ This checkout's repository foundation is under qualification. Another repository
 **Not qualified here:**
 
 - any schema of a cycle state, request, blocker, bundle or capsule;
+- what a program does while it runs, beyond the folders that its run names;
 - any launcher, request or bundle;
 - any discovery cycle that was run.
 
@@ -46,6 +47,42 @@ The cycle of steps is `probantia.cycle.cycle_state`, run as `probantia cycle sta
 - the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.
 
 **Limits.** All events of the tests are invented. The function takes an event as it is stated: who wrote it, and whether a cited record exists and says what it should, is not checked. A legal history is one whose order and authority were right, not one whose science was.
+
+## Run record
+
+The three documents of `probantia.run_json`: before the start of a program, after its end, and the manifest.
+
+**What its tests establish** (`tests/test_run_json.py`):
+
+- every member is required and no other is taken, at every depth, and each listed breach of a rule is refused for its own reason;
+- the reader and the hosted JSON Schema give one answer to every listed breach and to a value of each other type at each place, except for the rules that the schema's description leaves to the reader;
+- a document is read in its one form only, and is written back to the same bytes.
+
+## Run witnesses
+
+The writing of a run by `probantia.run_folder`, with the images of `probantia.folder_image` and the offer of `probantia.run_host`.
+
+**What its tests establish** (`tests/test_run_folder.py`, `tests/test_folder_image.py`, `tests/test_run_host.py`, `tests/test_control_group.py`):
+
+- a real program is run between the documents, and each document holds what independent readings of the same folders give;
+- a folder with a link, a pipe, a socket, a second name of a file, a name that is no text or a file that changes meanwhile has no image, and every other change of a folder is a difference;
+- a writer that is killed before any file that it opens, makes or links leaves no half document, and the run can be ended afterwards as incomplete;
+- a machine that offers one unit less than the plan needs is refused with that reason, and the state of a run follows from each way to end;
+- the events `start_run` and `finish_run` that cite the stored files of a real run are accepted by the cycle, for a complete, a failed and an incomplete run;
+- the tightest limit of the control groups on the way to the root decides. Its cases are files in the form of the kernel; no process of the tests runs under such a limit.
+
+## Run check
+
+The comparison of `probantia.run_check`, run as `probantia run check` through `probantia.run_command`.
+
+**What its tests establish** (`tests/test_run_check.py`, `tests/test_run_command.py`):
+
+- each value of each document is altered once, and each alteration is found; the time in the manifest only against the digest that was kept elsewhere;
+- each document that is missing or in another form, and each kind of change of the output, is named with its path;
+- a run that was replaced as a whole, or that lost its last documents, is found with the kept digest and not without it;
+- each outcome has its own exit code.
+
+**Limits of the record.** The runs of the tests are short runs of a program that adds two numbers. A crash of the machine was not tested. Nothing here shows that a result is right, only that it is the stored one.
 
 ## Spend record
 

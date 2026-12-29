@@ -45,6 +45,7 @@ def test_help_lists_the_groups() -> None:
         assert usage.startswith("usage: probantia GROUP ARGUMENTS\n")
         assert "  cycle     say in which step a discovery cycle is and who may act next\n" in usage
         assert "  describe  print the declared state of the project\n" in usage
+        assert "  run       check a stored run against its own documents\n" in usage
         assert "  spend     check a ledger of what the attempts of a request used\n" in usage
 
 
@@ -53,7 +54,7 @@ def test_every_group_that_the_usage_names_answers_for_itself() -> None:
     stream = io.StringIO()
     assert main(["--help"], output=stream) == 0
     groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
-    assert groups == ["cycle", "describe", "spend"]
+    assert groups == ["cycle", "describe", "run", "spend"]
     for group in groups:
         stream = io.StringIO()
         assert main([group, "--help"], output=stream) == 0
@@ -90,6 +91,13 @@ def test_the_spend_group_receives_the_remaining_arguments(tmp_path: Path) -> Non
     assert _run(["spend", "check"]) == (4, INVALID)
 
 
+def test_the_run_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
+    """Pass everything after ``run`` to the run command unchanged."""
+    code, report = _run(["run", "check", str(tmp_path)])
+    assert (code, report["status"], report["findings"]) == (5, "unfinished", [])
+    assert _run(["run", "check"]) == (4, INVALID)
+
+
 def test_a_failing_destination_is_unavailable() -> None:
     """Return 3 or higher when the usage or report cannot be written."""
     closed = io.StringIO()
@@ -104,6 +112,8 @@ REFUSED_OUTPUT = [
     (["describe", "--help"], 3),
     (["cycle", "--help"], 3),
     (["cycle", "dry", "review"], 5),
+    (["run", "--help"], 3),
+    (["run", "check"], 4),
     (["spend", "--help"], 3),
     (["spend", "check"], 4),
     (["unknown"], 4),

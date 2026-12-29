@@ -186,7 +186,7 @@ PACKAGE_PYTHON ?= $(PROJECT_ENVIRONMENT)/bin/python
 PACKAGE_OPTIONS_locked := --constraints requirements-dev.txt
 PACKAGE_OPTIONS_lowest := --resolution lowest-direct --constraints requirements-dev.txt
 PACKAGE_OPTIONS_newest := --resolution highest --refresh
-PACKAGE_TESTS := cycle_documents.py spend_documents.py test_command.py test_cycle.py test_cycle_command.py test_cycle_properties.py test_cycle_rules.py test_describe.py test_properties.py test_report_snapshots.py test_spend.py test_spend_command.py test_spend_entry.py test_spend_meter.py test_spend_properties.py test_spend_record.py test_spend_sources.py test_strict_json.py
+PACKAGE_TESTS := cycle_documents.py real_runs.py run_documents.py spend_documents.py test_command.py test_control_group.py test_cycle.py test_cycle_command.py test_cycle_properties.py test_cycle_rules.py test_describe.py test_folder_image.py test_properties.py test_report_snapshots.py test_run_check.py test_run_command.py test_run_folder.py test_run_host.py test_spend.py test_spend_command.py test_spend_entry.py test_spend_meter.py test_spend_properties.py test_spend_record.py test_spend_sources.py test_strict_json.py
 PACKAGE_ROOT := .tool-cache/package-tests
 
 package-lane:

@@ -8,13 +8,15 @@
 """Hold the readers of documents to their promises for one arbitrary document.
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound ledgers and histories.
+The engine starts from the files of the wheel check, which hold sound ledgers, histories and runs.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 import zipfile
+from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
@@ -22,6 +24,9 @@ from probantia._strict_json import JsonValue, StrictJsonError, canonical_bytes, 
 from probantia.cycle import cycle_state
 from probantia.event_json import read_events, write_events
 from probantia.events import Event, EventError
+from probantia.run_error import RunError
+from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
+from probantia.run_record import After, Before, Manifest
 from probantia.spend import account, findings
 from probantia.spend_error import SpendError
 from probantia.spend_ledger import Ledger
@@ -191,6 +196,51 @@ def check_history(data: bytes) -> None:
     except EventError:
         return
     require_agreeing_answer(events, answer_at_the_end(events))
+
+
+def require_one_reading(form: bytes, records: Sequence[Before | After | Manifest]) -> None:
+    """Require canonical bytes to be at most one document of a run, which writes itself back.
+
+    Parameters
+    ----------
+    form : bytes
+        The canonical bytes of a document.
+    records : Sequence[Before | After | Manifest]
+        What the three readers made of them.
+
+    Raises
+    ------
+    AssertionError
+        When two readers accept the same bytes, or a document is written back in another form.
+    """
+    if len(records) > 1:
+        raise AssertionError("one document is read as two")
+    for record in records:
+        if record_bytes(record) != form:
+            raise AssertionError("a document of a run is written back in another form")
+
+
+def check_run(data: bytes) -> None:
+    """Require a document to be refused by name by each reader of a run, or to write itself back.
+
+    The readers take canonical bytes only, which an engine seldom makes. A document that is strict
+    JSON is therefore brought into that form first. Any other exception passes through, so the
+    engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        form = canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES))
+    except StrictJsonError:
+        form = data
+    records: list[Before | After | Manifest] = []
+    for read in (parse_before, parse_after, parse_manifest):
+        with contextlib.suppress(RunError):
+            records.append(read(form))
+    require_one_reading(form, records)
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

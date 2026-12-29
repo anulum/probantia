@@ -31,11 +31,13 @@ nav:
   - Cycle reference: api/cycle.md
   - Event reference: api/events.md
   - Dry cycle reference: api/dry-cycle.md
+  - Run reference: api/run.md
   - Spend reference: api/spend.md
   - Collectors reference: api/spend-collectors.md
   - Describe reference: api/describe.md
   - Tutorial: tutorials/first-report.md
   - Cycle tutorial: tutorials/follow-a-cycle.md
+  - Run tutorial: tutorials/record-a-run.md
   - Spend tutorial: tutorials/account-for-spend.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md

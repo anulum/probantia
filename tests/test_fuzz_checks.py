@@ -30,16 +30,23 @@ from fuzz_checks import (
     answer_at_the_end,
     check_history,
     check_ledger,
+    check_run,
     check_strict_json,
     require_agreeing_answer,
     require_canonical_form,
+    require_one_reading,
     require_same,
     require_same_account,
     write_seeds,
 )
+from probantia.run_error import RunError
+from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
 from probantia.spend_ledger import Component
 from probantia.spend_record import parse_ledger
 from probantia.state import CycleState, Refusal
+from run_documents import AFTER, BEFORE, MANIFEST
+from run_documents import SOUND as RUN_DOCUMENTS
+from run_documents import encode as encode_run
 from scheduled_workflow_rules import FUZZ_IMAGES
 from spend_documents import FULL, SOUND, encode, ledger
 from workflow_rules import SETUP_UV_INPUTS
@@ -186,6 +193,34 @@ def test_an_answer_about_other_events_is_a_finding() -> None:
         require_agreeing_answer(turned, state)
 
 
+def test_a_document_of_a_run_is_read_in_any_layout() -> None:
+    """Accept each document of a run also when it is not in its one form, and refuse the rest."""
+    for document in RUN_DOCUMENTS.values():
+        for data in (encode_run(document), json.dumps(document, indent=1).encode()):
+            assert _readings(data) == 1
+    for data in (b"", b"[]", b"{", b"\xff", encode_run({**MANIFEST, "state": "sound"})):
+        assert _readings(data) == 0
+
+
+def _readings(data: bytes) -> int:
+    """Run the check and return how many documents were written back in it."""
+    profile = cProfile.Profile()
+    profile.runcall(check_run, data)
+    calls = {entry.code: entry.callcount for entry in profile.getstats()}
+    assert calls[require_one_reading.__code__] == 1
+    # A reader writes its document once to compare the bytes, and the check once more.
+    return calls.get(record_bytes.__code__, 0) // 2
+
+
+def test_a_document_with_two_readings_or_another_form_is_a_finding() -> None:
+    """Report bytes that two readers accept, and a document that is not what was read."""
+    before, after = parse_before(encode_run(BEFORE)), parse_after(encode_run(AFTER))
+    with pytest.raises(AssertionError, match="read as two"):
+        require_one_reading(encode_run(BEFORE), [before, after])
+    with pytest.raises(AssertionError, match="another form"):
+        require_one_reading(encode_run(BEFORE), [parse_manifest(encode_run(MANIFEST))])
+
+
 @pytest.fixture(scope="module")
 def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     """Return the documents that the engine starts from, by their names in the archive."""
@@ -211,6 +246,20 @@ def test_the_engine_starts_from_sound_documents(
     assert all(name.endswith(".json") for name in seeds)
 
 
+def test_the_engine_starts_from_every_document_of_a_run(seeds: dict[str, bytes]) -> None:
+    """Find each of the three documents of a run among the files that the engine starts from."""
+    for reader in (parse_before, parse_after, parse_manifest):
+        assert sum(_accepts(reader, one) for one in seeds.values()) >= 1
+
+
+def _accepts(reader: Callable[[bytes], object], data: bytes) -> bool:
+    try:
+        reader(data)
+    except RunError:
+        return False
+    return True
+
+
 def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     """Refuse to write over an archive that is there."""
     archive = tmp_path / "seeds.zip"
@@ -220,11 +269,11 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     assert archive.read_bytes() == b"kept"
 
 
-@pytest.mark.parametrize("check", ["strict_json", "ledger", "history"])
+@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history; do\n" in loop
+    assert "\nfor check in strict_json ledger history run; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")

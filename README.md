@@ -34,16 +34,16 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 
 Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, the record of a run before and after it, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no experiment, sends no request and opens none of the records that an event cites.
+The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It writes down what a run starts with and what it leaves, and finds what was altered later, with `probantia run check`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no experiment, sends no request and opens none of the records that an event cites.
 
 **What does not exist yet:**
 
 - a launcher that takes the next step by itself;
 - the sending of experiment requests and blockers;
 - a replication bundle or replay capsule;
-- the other five planned record schemas, and a registration of any of the seven;
+- the other five planned record schemas, and a registration of any of the eight;
 - any discovery cycle that was run.
 
 ## Following a cycle
@@ -59,6 +59,16 @@ It exits with 0 when every event was allowed, with 5 when one is refused and wit
 `probantia cycle dry` goes through invented cycles until every step, failure state, refusal and repair has been reached, and exits with 5 when one is missing. See the [steps and their rules](docs/cycle-steps.md), the [cycle tutorial](docs/tutorials/follow-a-cycle.md), the [cycle reference](docs/api/cycle.md) and [Validation](VALIDATION.md#discovery-cycle).
 
 When the loop is finished, it will take the steps that need no person by itself, ask the named peers and the owner for the others, and hand the cited records to the packages that check them.
+
+## The record of a run
+
+A run is one execution of a program for an attempt. Before the start, the package writes down the plan, the images of the folders that the program will read, and what the machine offers. A machine that offers less than the plan needs is refused, with every reason. After the end, it writes down how the program ended, what it left and what became of the folders that it read. A manifest closes the run. The command compares a stored run with its documents and executes nothing:
+
+```text
+probantia run check FOLDER [MANIFEST_SHA256]
+```
+
+It exits with 0 when everything agrees and with 5 when something was altered or is unfinished, and names each path. The documents are not signed: a run that was replaced as a whole shows only against the digest of the manifest that was kept elsewhere. The package starts no program itself. When the loop is finished, it will start one through the harness of the experiment's own package. See the [run tutorial](docs/tutorials/record-a-run.md), the [run reference](docs/api/run.md) and [Validation](VALIDATION.md#run-check).
 
 ## Spend accounting
 
@@ -112,7 +122,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with five implemented capabilities, one of the discovery cycle and four of the spend accounting, and an empty claim inventory.
+Metadata declares computational-prototype maturity with eight implemented capabilities, one of the discovery cycle, three of the record of a run and four of the spend accounting, and an empty claim inventory.
 
 ## Checks
 
@@ -124,11 +134,11 @@ Metadata declares computational-prototype maturity with five implemented capabil
 
 Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
 
-Two of the seven planned record schemas are implemented as prototypes: `probantia.stage_transition.v1` and `probantia.spend_entry.v1`. None of the seven is registered.
+Three of the eight planned record schemas are implemented as prototypes: `probantia.stage_transition.v1`, `probantia.run_record.v1` and `probantia.spend_entry.v1`. None of the eight is registered.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia/) has three tutorials, the steps of a cycle, the command, cycle, spend and collectors references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia/) has four tutorials, the steps of a cycle, the command, cycle, run, spend and collectors references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

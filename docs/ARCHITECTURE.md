@@ -32,6 +32,20 @@ Foundation qualification is in progress.
 
 **Digests are opaque.** An event cites its records by digest. Nothing here opens a record or verifies who wrote an event. That is the work of the package that owns the record and of whoever keeps the history.
 
+## The record of a run
+
+**Two witnesses and a manifest.** One document is stored before a program starts and one after its end. The manifest names both, and the spend entry, by their digests. The [cycle](cycle-steps.md) cites them when it records the start and the end of an execution.
+
+**Images, not paths.** A folder is described by the names, sizes and digests of what is in it. Where it lies is not written down, so an image can be compared on another machine.
+
+**Refusals are documents.** A machine that offers too little leaves the same first document as any other, with every shortfall in it. It can therefore be counted.
+
+**States follow.** Whether a run is complete, failed or incomplete is computed from the two witnesses. Neither the caller nor the manifest chooses it, and the check computes it again.
+
+**Once and whole.** Each document is written into a file without a name, which then gets its name in one step. A name that exists is never replaced, so a broken writing leaves an unfinished run and no half document.
+
+**Nothing is started.** The package has no way to start a program. The isolation of a program is the work of the harness in the package of the experiment.
+
 ## Spend accounting
 
 **One entry for each attempt.** An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.
@@ -46,7 +60,7 @@ Foundation qualification is in progress.
 
 ## Layers
 
-The command stands above its groups `cycle`, `describe` and `spend`. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. Both stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
+The command stands above its groups `cycle`, `describe`, `run` and `spend`. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer and the check do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
 
 ## Intended domain boundaries
 
@@ -73,9 +87,10 @@ The command stands above its groups `cycle`, `describe` and `spend`. In the cycl
 - `probantia.stage_transition.v1`
 - `probantia.blocker.v1`
 - `probantia.spend_entry.v1`
+- `probantia.run_record.v1`
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
 
-`probantia.stage_transition.v1` and `probantia.spend_entry.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The other five are planned identifiers. None of the seven is registered.
+`probantia.stage_transition.v1`, `probantia.spend_entry.v1` and `probantia.run_record.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run. The other five are planned identifiers. None of the eight is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

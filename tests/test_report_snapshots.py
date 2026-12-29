@@ -33,6 +33,8 @@ from probantia.command import main
         ["describe"],
         ["describe", "--help"],
         ["describe", "now"],
+        ["run", "--help"],
+        ["run", "check"],
         ["spend", "--help"],
         ["spend", "check"],
         ["unknown"],

@@ -5,13 +5,14 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — time the package's functions beside the standard library
-"""Time the strict JSON reader, the canonical writer, the account of a ledger and the state of a cycle.
+"""Time the strict JSON reader, the canonical writer, the account of a ledger, the state of a cycle and a witness of a run.
 
 Every row is one operation on one fixed document, done by the package or by the standard library's plain work on the same
 bytes. The two are not equivalent: the strict reader also refuses duplicate names, fractions, unpaired surrogates and
 deep nesting, and the canonical writer orders names by UTF-16 code unit. The account of a ledger also holds every field
 to its rules and keeps each gap, where the standard library only adds up the costs. The state of a cycle applies every
-rule to every event, where the standard library only counts them. The pair shows what those checks cost; it is no
+rule to every event, where the standard library only counts them. The reader of a witness holds each path of an image to its
+rules and compares the bytes with the one form, where the standard library only reads them. The pair shows what those checks cost; it is no
 comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
@@ -40,6 +41,9 @@ from probantia._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia.cycle import cycle_state
 from probantia.event_json import read_events, write_events
 from probantia.events import Citation, Event
+from probantia.folder_image import FolderImage, ImageFile
+from probantia.run_json import parse_before, record_bytes
+from probantia.run_record import Before, Bounds, Host, Need, Plan, ReadFolder
 from probantia.spend import account
 from probantia.spend_entry import Entry, Interval, Measurement
 from probantia.spend_ledger import Attempt, Component, Ledger
@@ -49,7 +53,7 @@ from probantia.synthetic import synthetic_event
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document, of attempts in each ledger and of events in each history.
+#: The number of records in each document, of attempts in each ledger, of events in each history and of files in each witness.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
 CPU_INFORMATION = Path("/proc/cpuinfo")
@@ -63,7 +67,7 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write``, ``account`` or ``state``.
+        What the call does: ``read``, ``write``, ``account``, ``state`` or ``witness``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
@@ -163,6 +167,43 @@ def history(events: int) -> bytes:
     return write_events((first, *map(later, range(2, events + 1))))
 
 
+def witness(files: int) -> bytes:
+    """Return the bytes of a first witness of a run, the same on every machine.
+
+    Parameters
+    ----------
+    files : int
+        The number of files in the image of the one folder that the program reads.
+
+    Returns
+    -------
+    bytes
+        A valid document of a machine that suffices.
+    """
+    image = FolderImage(
+        ("data",),
+        tuple(ImageFile(f"data/{at:05d}", at, f"{at:064x}", False) for at in range(files)),
+    )
+    plan = Plan("0" * 64, "run-1", ("/bin/true",), (), Bounds(60, 0), (), Need(1, 1, 1, True))
+    host = Host("x86_64", "6.8.0", 1, 1, 1, root_filesystem=True)
+    return record_bytes(
+        Before("2026-01-01T00:00:00Z", plan, (ReadFolder("data", image),), host, ())
+    )
+
+
+def _witness_rows(data: bytes) -> list[Operation]:
+    def read_witness() -> object:
+        return len(parse_before(data).reads[0].image.files)
+
+    def read_standard() -> object:
+        return len(json.loads(data)["reads"][0]["image"]["files"])
+
+    return [
+        Operation("witness", "package", len(data), read_witness),
+        Operation("witness", "standard library", len(data), read_standard),
+    ]
+
+
 def operations() -> list[Operation]:
     """Return every timed call: both implementations of each operation for each document.
 
@@ -215,6 +256,7 @@ def operations() -> list[Operation]:
             Operation("account", "standard library", len(spent), add_standard),
             Operation("state", "package", len(told), state),
             Operation("state", "standard library", len(told), state_standard),
+            *_witness_rows(witness(records)),
         ]
     return rows
 

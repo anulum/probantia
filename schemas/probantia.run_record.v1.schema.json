@@ -1,0 +1,602 @@
+{
+  "$defs": {
+    "bounds": {
+      "additionalProperties": false,
+      "properties": {
+        "output_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seconds": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "output_bytes",
+        "seconds"
+      ],
+      "type": "object"
+    },
+    "difference": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "added",
+            "changed",
+            "missing"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "kind",
+        "path"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "file": {
+      "additionalProperties": false,
+      "properties": {
+        "executable": {
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "size": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "executable",
+        "name",
+        "sha256",
+        "size"
+      ],
+      "type": "object"
+    },
+    "final_image_witness": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ending": {
+                "const": "exited"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ending": {
+                "const": "signalled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ending": {
+                "enum": [
+                  "time_limit",
+                  "output_limit",
+                  "not_started",
+                  "unobserved"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "before_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ending": {
+          "enum": [
+            "exited",
+            "signalled",
+            "time_limit",
+            "output_limit",
+            "not_started",
+            "unobserved"
+          ]
+        },
+        "output": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/image"
+            },
+            {
+              "$ref": "#/$defs/unreadable"
+            }
+          ]
+        },
+        "reads": {
+          "items": {
+            "$ref": "#/$defs/read_after"
+          },
+          "type": "array"
+        },
+        "record": {
+          "const": "final_image_witness"
+        },
+        "recorded_utc": {
+          "$ref": "#/$defs/utc_second"
+        },
+        "schema_id": {
+          "const": "probantia.run_record.v1"
+        }
+      },
+      "required": [
+        "before_sha256",
+        "code",
+        "ending",
+        "output",
+        "reads",
+        "record",
+        "recorded_utc",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "harness": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/system_word"
+        },
+        "package": {
+          "$ref": "#/$defs/system_word"
+        },
+        "target": {
+          "$ref": "#/$defs/system_word"
+        },
+        "version": {
+          "$ref": "#/$defs/system_word"
+        }
+      },
+      "required": [
+        "name",
+        "package",
+        "target",
+        "version"
+      ],
+      "type": "object"
+    },
+    "host": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "$ref": "#/$defs/system_word"
+        },
+        "free_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kernel": {
+          "$ref": "#/$defs/system_word"
+        },
+        "memory_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "processors": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "root_filesystem": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "architecture",
+        "free_bytes",
+        "kernel",
+        "memory_bytes",
+        "processors",
+        "root_filesystem"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$",
+      "type": "string"
+    },
+    "image": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "items": {
+            "$ref": "#/$defs/file"
+          },
+          "type": "array"
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "files",
+        "folders"
+      ],
+      "type": "object"
+    },
+    "label": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "need": {
+      "additionalProperties": false,
+      "properties": {
+        "free_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "memory_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "processors": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "root_filesystem": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "free_bytes",
+        "memory_bytes",
+        "processors",
+        "root_filesystem"
+      ],
+      "type": "object"
+    },
+    "path": {
+      "pattern": "^(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\u0000]+(?:/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\u0000]+)*(?![\\s\\S])",
+      "type": "string"
+    },
+    "plan": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "bounds": {
+          "$ref": "#/$defs/bounds"
+        },
+        "command": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/text",
+              "minLength": 1
+            }
+          ],
+          "type": "array"
+        },
+        "environment": {
+          "items": {
+            "$ref": "#/$defs/variable"
+          },
+          "type": "array"
+        },
+        "expected_files": {
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "type": "array"
+        },
+        "frame_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "harness": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/harness"
+            }
+          ]
+        },
+        "need": {
+          "$ref": "#/$defs/need"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "bounds",
+        "command",
+        "environment",
+        "expected_files",
+        "frame_sha256",
+        "harness",
+        "need"
+      ],
+      "type": "object"
+    },
+    "pre_execution_witness": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "$ref": "#/$defs/host"
+        },
+        "plan": {
+          "$ref": "#/$defs/plan"
+        },
+        "reads": {
+          "items": {
+            "$ref": "#/$defs/read_folder"
+          },
+          "type": "array"
+        },
+        "record": {
+          "const": "pre_execution_witness"
+        },
+        "recorded_utc": {
+          "$ref": "#/$defs/utc_second"
+        },
+        "schema_id": {
+          "const": "probantia.run_record.v1"
+        },
+        "shortfalls": {
+          "items": {
+            "$ref": "#/$defs/shortfall"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "host",
+        "plan",
+        "reads",
+        "record",
+        "recorded_utc",
+        "schema_id",
+        "shortfalls"
+      ],
+      "type": "object"
+    },
+    "read_after": {
+      "additionalProperties": false,
+      "properties": {
+        "differences": {
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/difference"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/unreadable"
+            }
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "differences",
+        "name"
+      ],
+      "type": "object"
+    },
+    "read_folder": {
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "name": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "image",
+        "name"
+      ],
+      "type": "object"
+    },
+    "run_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "after_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "before_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "record": {
+          "const": "run_manifest"
+        },
+        "recorded_utc": {
+          "$ref": "#/$defs/utc_second"
+        },
+        "schema_id": {
+          "const": "probantia.run_record.v1"
+        },
+        "spend_entry_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "failed",
+            "incomplete"
+          ]
+        }
+      },
+      "required": [
+        "after_sha256",
+        "before_sha256",
+        "record",
+        "recorded_utc",
+        "schema_id",
+        "spend_entry_sha256",
+        "state"
+      ],
+      "type": "object"
+    },
+    "shortfall": {
+      "enum": [
+        "processors",
+        "memory",
+        "free_space",
+        "root_filesystem"
+      ]
+    },
+    "system_word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[!-~]{1,128}$",
+      "type": "string"
+    },
+    "text": {
+      "not": {
+        "pattern": "\\u0000"
+      },
+      "type": "string"
+    },
+    "unreadable": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "changed_while_read",
+            "file_has_other_names",
+            "folder_too_deep",
+            "folder_too_large",
+            "name_not_text",
+            "not_a_folder",
+            "unavailable",
+            "unsupported_file"
+          ]
+        },
+        "detail": {
+          "$ref": "#/$defs/text",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "utc_second": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^2[0-9]{3}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3])(?::[0-5][0-9]){2}Z$",
+      "type": "string"
+    },
+    "variable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[^=\\u0000]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.run_record.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What is written down about one run of a program: before it starts, when it has ended, and to close the run. The member record tells the three documents apart. Rules beyond this schema, enforced by probantia.run_json: a document has at most 16777216 bytes and is its own RFC 8785 form; a time is a time of the calendar; folders, files, variables, expected files, differences and the folders that are read stand in the order of the UTF-8 bytes of their names, each once; the folders and files of an image form a tree; the shortfalls are those that follow from the need and the host. Whether the documents agree with one another and with the output is a finding of the check, not a fault of a document.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/pre_execution_witness"
+    },
+    {
+      "$ref": "#/$defs/final_image_witness"
+    },
+    {
+      "$ref": "#/$defs/run_manifest"
+    }
+  ],
+  "title": "Documents of a stored run"
+}

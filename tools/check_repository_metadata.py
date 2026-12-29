@@ -43,13 +43,14 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The seven record schemas this repository plans to own and byte-host, in contract order.
+#: The eight record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.cycle_state.v1",
     "probantia.experiment_request.v1",
     "probantia.stage_transition.v1",
     "probantia.blocker.v1",
     "probantia.spend_entry.v1",
+    "probantia.run_record.v1",
     "probantia.replication_bundle.v1",
     "probantia.replay_capsule.v1",
 )
@@ -96,6 +97,53 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia.cycle",
         "public_entry_points": ["cycle_state"],
         "schema_ids_qualified": ["probantia.stage_transition.v1"],
+    },
+    {
+        "capability_id": "run-check",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_run_check.py", "tests/test_run_command.py"],
+            "validation_anchor": "run-check",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_check",
+        "public_entry_points": ["RunCheck", "RunFinding", "check_run"],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "run-record",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_run_json.py"],
+            "validation_anchor": "run-record",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_json",
+        "public_entry_points": [
+            "parse_after",
+            "parse_before",
+            "parse_manifest",
+            "record_bytes",
+            "record_sha256",
+        ],
+        "schema_ids_qualified": ["probantia.run_record.v1"],
+    },
+    {
+        "capability_id": "run-witnesses",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_control_group.py",
+                "tests/test_folder_image.py",
+                "tests/test_run_folder.py",
+                "tests/test_run_host.py",
+            ],
+            "validation_anchor": "run-witnesses",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_folder",
+        "public_entry_points": ["close_run", "end_run", "open_run"],
+        "schema_ids_qualified": [],
     },
     {
         "capability_id": "spend-accounting",

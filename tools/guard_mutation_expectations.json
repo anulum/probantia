@@ -61,6 +61,21 @@
       ]
     },
     {
+      "decisions": 7,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_memory",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_control_group.py",
+      "tests": [
+        "tests/test_control_group.py",
+        "tests/test_run_host.py"
+      ]
+    },
+    {
       "decisions": 0,
       "guards": [
         {
@@ -163,6 +178,45 @@
         "tests/test_cycle_command.py",
         "tests/test_spend_record.py",
         "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "command",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "flag",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "ordered.read_all",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_run_form.py",
+      "tests": [
+        "tests/test_run_json.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 1,
+          "function": "read_document",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_run_store.py",
+      "tests": [
+        "tests/test_run_check.py",
+        "tests/test_run_folder.py"
       ]
     },
     {
@@ -540,6 +594,184 @@
       "path": "src/probantia/event_json.py",
       "tests": [
         "tests/test_event_json.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 2,
+          "function": "_file",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_open_entry",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_read_entry",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_read_folder",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "folder_image",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/folder_image.py",
+      "tests": [
+        "tests/test_folder_image.py"
+      ]
+    },
+    {
+      "decisions": 43,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_Stored.document",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Stored.document",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_entry",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_start_found",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_status",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/run_check.py",
+      "tests": [
+        "tests/test_run_check.py"
+      ]
+    },
+    {
+      "decisions": 15,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_check",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/run_command.py",
+      "tests": [
+        "tests/test_run_command.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_read_after",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "close_run",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "end_run",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/run_folder.py",
+      "tests": [
+        "tests/test_run_folder.py"
+      ]
+    },
+    {
+      "decisions": 1,
+      "guards": [],
+      "path": "src/probantia/run_host.py",
+      "tests": [
+        "tests/test_run_host.py"
+      ]
+    },
+    {
+      "decisions": 1,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_after.code",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_after.code",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_before",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_harness",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_image",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_output",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_parsed",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_word.word",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/run_json.py",
+      "tests": [
+        "tests/test_run_json.py"
+      ]
+    },
+    {
+      "decisions": 8,
+      "guards": [
+        {
+          "count": 3,
+          "function": "run_state",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/run_record.py",
+      "tests": [
+        "tests/test_run_folder.py",
+        "tests/test_run_host.py"
       ]
     },
     {
