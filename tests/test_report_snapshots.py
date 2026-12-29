@@ -24,7 +24,15 @@ from probantia.command import main
 
 @pytest.mark.parametrize(
     "arguments",
-    [["--help"], ["describe"], ["describe", "--help"], ["describe", "now"], ["unknown"]],
+    [
+        ["--help"],
+        ["describe"],
+        ["describe", "--help"],
+        ["describe", "now"],
+        ["spend", "--help"],
+        ["spend", "check"],
+        ["unknown"],
+    ],
     ids=" ".join,
 )
 def test_the_report_is_the_recorded_one(arguments: list[str], snapshot: SnapshotAssertion) -> None:

@@ -5,7 +5,7 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — declared design tests
-"""Describe the declared design from the packaged descriptor, and refuse a descriptor that says more."""
+"""Describe the declared state from the packaged descriptor, and refuse a descriptor that says more."""
 
 from __future__ import annotations
 
@@ -34,12 +34,19 @@ def _descriptor(**change: object) -> bytes:
     return json.dumps(value).encode("utf-8")
 
 
-def test_the_description_names_the_design_and_claims_nothing() -> None:
-    """Describe the declared design with no capability and no claim."""
+def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
+    """Describe the declared state with its capabilities, their schema and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA"
-    assert report["evidence_maturity"] == "architecture_only"
-    assert report["capabilities"] == [] and report["claims"] == []
+    assert report["evidence_maturity"] == "computational_prototype"
+    assert report["capabilities"] == [
+        "child-process-meter",
+        "spend-accounting",
+        "spend-collectors",
+        "spend-record",
+    ]
+    assert report["claims"] == []
+    assert report["qualified_owned_schema_ids"] == ["probantia.spend_entry.v1"]
     assert report["planned_owned_schema_ids"] == [
         "probantia.cycle_state.v1",
         "probantia.experiment_request.v1",
@@ -50,7 +57,7 @@ def test_the_description_names_the_design_and_claims_nothing() -> None:
         "probantia.replay_capsule.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
-    assert "implements no capability" in str(report["statement"])
+    assert "runs no discovery cycle and makes no claim" in str(report["statement"])
 
 
 @pytest.mark.parametrize(
@@ -71,9 +78,17 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
     "change",
     [
         {"repository_name": "PROBANTIA-OTHER"},
-        {"evidence_maturity": "computational_prototype"},
+        {"evidence_maturity": "architecture_only"},
+        {"evidence_maturity": "qualified"},
+        {"capabilities": []},
+        {"capabilities": None},
+        {"capabilities": ["spend-record"]},
         {"capabilities": [{"capability_id": "x"}]},
-        {"qualified_owned_schema_ids": ["x"]},
+        {"capabilities": [{"capability_id": name} for name in reversed(describe.CAPABILITIES)]},
+        {"capabilities": [{"capability_id": name} for name in describe.CAPABILITIES[1:]]},
+        {"capabilities": [{"capability_id": name} for name in (*describe.CAPABILITIES, "x")]},
+        {"qualified_owned_schema_ids": []},
+        {"qualified_owned_schema_ids": ["probantia.cycle_state.v1"]},
         {"claims": ["x"]},
         {"planned_owned_schema_ids": "x"},
         {"planned_owned_schema_ids": [1]},
@@ -82,7 +97,7 @@ def test_a_descriptor_that_is_not_one_strict_object_is_refused(data: bytes) -> N
     ],
 )
 def test_a_descriptor_that_says_more_or_other_is_refused(change: dict[str, object]) -> None:
-    """Refuse another repository, a capability, a qualified schema, a claim or a wrongly typed field."""
+    """Refuse another repository, maturity, capability or schema, a claim or a wrongly typed field."""
     with pytest.raises(DescriptorError) as refused:
         describe.describe(_descriptor(**change))
     assert (refused.value.code, refused.value.exit_code) == ("descriptor_not_selected", 2)

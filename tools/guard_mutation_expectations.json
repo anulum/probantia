@@ -2,6 +2,200 @@
   "description": "Hand-written decisions per module, from reading the source; independent of the tool's own enumeration. A guard is an if whose body leaves; decisions counts everything else that the tool weakens.",
   "modules": [
     {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 2,
+          "function": "open_regular_file",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_regular_files.py",
+      "tests": [
+        "tests/test_spend_record.py",
+        "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 6,
+      "guards": [
+        {
+          "count": 1,
+          "function": "SourceLine._at",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "SourceLine.text",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "SourceLine.key",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "SourceLine.count",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "SourceLine.number_at",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "SourceLine.microseconds",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_once",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_parsed",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_next",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "source_lines",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "source_lines",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_source_lines.py",
+      "tests": [
+        "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "open_regular",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_spend_files.py",
+      "tests": [
+        "tests/test_spend_record.py",
+        "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_Members.__init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Members.take",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Members.close",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Members.text",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Members.flag",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Members.maybe",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_Members.each",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_heading",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "document",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_in_order",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_spend_form.py",
+      "tests": [
+        "tests/test_spend_record.py",
+        "tests/test_spend_command.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 1,
+          "function": "matching",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "choice",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "exact_quantity",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "exact_quantity",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "once",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "filled",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_spend_rules.py",
+      "tests": [
+        "tests/test_spend_entry.py",
+        "tests/test_spend_record.py"
+      ]
+    },
+    {
       "decisions": 14,
       "guards": [
         {
@@ -71,7 +265,7 @@
       ]
     },
     {
-      "decisions": 13,
+      "decisions": 15,
       "guards": [
         {
           "count": 2,
@@ -87,6 +281,138 @@
       "path": "src/probantia/describe.py",
       "tests": [
         "tests/test_describe.py"
+      ]
+    },
+    {
+      "decisions": 57,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_fault",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_joined",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_amount",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_disposition",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_entry_findings",
+          "kind": "continue"
+        }
+      ],
+      "path": "src/probantia/spend.py",
+      "tests": [
+        "tests/test_spend.py",
+        "tests/test_spend_properties.py"
+      ]
+    },
+    {
+      "decisions": 9,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_check",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/spend_command.py",
+      "tests": [
+        "tests/test_spend_command.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "Interval.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Missing.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Entry.__post_init__",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/spend_entry.py",
+      "tests": [
+        "tests/test_spend_entry.py",
+        "tests/test_spend_record.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "Component.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Amount.__post_init__",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/spend_ledger.py",
+      "tests": [
+        "tests/test_spend_entry.py",
+        "tests/test_spend_record.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 2,
+          "function": "finish_child",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/spend_meter.py",
+      "tests": [
+        "tests/test_spend_meter.py"
+      ]
+    },
+    {
+      "decisions": 43,
+      "guards": [
+        {
+          "count": 1,
+          "function": "SourceShape.__post_init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_Attribution.of",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "count_journal_messages",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/spend_sources.py",
+      "tests": [
+        "tests/test_spend_sources.py"
       ]
     }
   ]

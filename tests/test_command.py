@@ -13,6 +13,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ import pytest
 import probantia
 from probantia import command
 from probantia.command import main, run
+from spend_documents import encode, ledger
 
 INVALID = {"code": "invalid_arguments", "status": "invalid_invocation"}
 
@@ -41,7 +43,20 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia GROUP ARGUMENTS\n")
-        assert "  describe  print the declared design (architecture only)\n" in usage
+        assert "  describe  print the declared state of the project\n" in usage
+        assert "  spend     check a ledger of what the attempts of a request used\n" in usage
+
+
+def test_every_group_that_the_usage_names_answers_for_itself() -> None:
+    """Ask each group of the usage for help, and find no other group in it."""
+    stream = io.StringIO()
+    assert main(["--help"], output=stream) == 0
+    groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
+    assert groups == ["describe", "spend"]
+    for group in groups:
+        stream = io.StringIO()
+        assert main([group, "--help"], output=stream) == 0
+        assert stream.getvalue().startswith(f"usage: probantia {group}")
 
 
 def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
@@ -64,6 +79,15 @@ def test_the_describe_group_receives_the_remaining_arguments() -> None:
     assert _run(["describe", "now"]) == (4, INVALID)
 
 
+def test_the_spend_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
+    """Pass everything after ``spend`` to the spend command unchanged."""
+    path = tmp_path / "ledger.json"
+    path.write_bytes(encode(ledger()))
+    code, report = _run(["spend", "check", str(path)])
+    assert (code, report["status"]) == (0, "consistent")
+    assert _run(["spend", "check"]) == (4, INVALID)
+
+
 def test_a_failing_destination_is_unavailable() -> None:
     """Return 3 or higher when the usage or report cannot be written."""
     closed = io.StringIO()
@@ -73,7 +97,13 @@ def test_a_failing_destination_is_unavailable() -> None:
 
 
 PROCESS = "import sys; from probantia.command import run; sys.exit(run())"
-REFUSED_OUTPUT = [(["--help"], 3), (["describe", "--help"], 3), (["unknown"], 4)]
+REFUSED_OUTPUT = [
+    (["--help"], 3),
+    (["describe", "--help"], 3),
+    (["spend", "--help"], 3),
+    (["spend", "check"], 4),
+    (["unknown"], 4),
+]
 
 
 def _process(

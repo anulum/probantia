@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "Architecture-only repository validation tooling and design for running the scientific discovery cycle with an agent fleet under explicit authority: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. No cycle command or record schema is released.",
+  "description": "A prototype of the spend accounting of attempts, with repository validation tooling and the design of running the scientific discovery cycle with an agent fleet under explicit authority: cycle state machine, autonomy ladder, experiment requests and replay capsules. No cycle command is released.",
   "keywords": [
     "scientific discovery",
     "autonomous experimentation",

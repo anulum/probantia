@@ -14,13 +14,13 @@ PROBANTIA — repository foundation
 
 The checkout contains:
 
-- the package `probantia`, whose command prints the declared design;
+- the package `probantia` with the accounting of spend and its command;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-No domain component of Probantia is implemented yet. The metadata keeps domain capabilities, claims and qualified record formats empty.
+One domain component is implemented, the accounting of spend. The metadata records its four capabilities and its schema, and no claim. The cycle, requests, blockers, bundles and capsules are planned.
 
 ## Intended data flow
 
@@ -31,7 +31,7 @@ No domain component of Probantia is implemented yet. The metadata keeps domain c
 
 ## Ownership
 
-**This project owns** the planned Probantia records and their boundary rules.
+**This project owns** the Probantia records, implemented and planned, and their boundary rules.
 
 **Owned elsewhere:**
 

@@ -18,10 +18,10 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "45e68db0929210d37d1b2cf15555a86de1df46204ff794a937f6ea07dc68abbb",
+    "mkdocs.yml": "2cc41489d76b493050147602ce42d0998869602b06a6ca9a8d7be20b82551fc7",
     "tools/documentation_hooks.py": "dce75c4a5a11eefc61017c90948f843d35cf563e5fd55f5572b259629ca20df5",
-    "CITATION.cff": "059e20f44fdf513ef755ae513d4cbc7a07cb5a47d7e4be01f9a33719a2644bee",
-    ".zenodo.json": "bda2c1bb4efd4db79f44a69d626075075ca3f416c8a7bee8622f4c212fb859b4",
+    "CITATION.cff": "9540c4aadd8ed10a10cbad6d9848c5ef3351098c5c1eea39196dce025b889b59",
+    ".zenodo.json": "d2feb443ac5656161d40faef3ffe827c51b31a6502c4043514d131474d77348e",
 }
 ROOT_DOCUMENTS = frozenset(
     {
@@ -99,6 +99,14 @@ API_MODULES = frozenset(
         "runtime_dependencies",
         "guard_mutation",
         "probantia.describe",
+        "probantia.spend",
+        "probantia.spend_command",
+        "probantia.spend_entry",
+        "probantia.spend_error",
+        "probantia.spend_ledger",
+        "probantia.spend_meter",
+        "probantia.spend_record",
+        "probantia.spend_sources",
         "probantia.command",
     }
 )

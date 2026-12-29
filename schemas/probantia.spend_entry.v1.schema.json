@@ -1,0 +1,529 @@
+{
+  "$defs": {
+    "account": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "items": {
+            "$ref": "#/$defs/attempt_amounts"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "budget": {
+          "items": {
+            "$ref": "#/$defs/limit_result"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "totals": {
+          "items": {
+            "$ref": "#/$defs/amount"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "attempts",
+        "budget",
+        "totals"
+      ],
+      "type": "object"
+    },
+    "amount": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "quantity": {
+            "type": "null"
+          }
+        }
+      },
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "component": {
+          "$ref": "#/$defs/component_name"
+        },
+        "quantity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/total_quantity"
+            }
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        }
+      },
+      "required": [
+        "complete",
+        "component",
+        "quantity",
+        "unit"
+      ],
+      "then": {
+        "properties": {
+          "complete": {
+            "const": false
+          }
+        }
+      },
+      "type": "object"
+    },
+    "attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "terminal_state": {
+          "$ref": "#/$defs/terminal_state"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "terminal_state"
+      ],
+      "type": "object"
+    },
+    "attempt_amounts": {
+      "additionalProperties": false,
+      "properties": {
+        "amounts": {
+          "items": {
+            "$ref": "#/$defs/amount"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "attempt": {
+          "$ref": "#/$defs/attempt"
+        }
+      },
+      "required": [
+        "amounts",
+        "attempt"
+      ],
+      "type": "object"
+    },
+    "component": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "unit": {
+            "pattern": "^[a-z]"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "money"
+          }
+        }
+      },
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/component_name"
+        },
+        "kind": {
+          "enum": [
+            "amount",
+            "count",
+            "money",
+            "peak"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        }
+      },
+      "required": [
+        "component",
+        "kind",
+        "unit"
+      ],
+      "then": {
+        "properties": {
+          "unit": {
+            "pattern": "^[A-Z]"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "component_name": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "type": "string"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "entry": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "measured": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "missing": {
+              "minItems": 1
+            }
+          }
+        }
+      ],
+      "properties": {
+        "attempt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "measured": {
+          "items": {
+            "$ref": "#/$defs/measurement"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "missing": {
+          "items": {
+            "$ref": "#/$defs/missing"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "record": {
+          "const": "entry"
+        },
+        "request_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.spend_entry.v1"
+        },
+        "terminal_state": {
+          "$ref": "#/$defs/terminal_state"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "measured",
+        "missing",
+        "record",
+        "request_sha256",
+        "schema_id",
+        "terminal_state"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$",
+      "type": "string"
+    },
+    "interval": {
+      "additionalProperties": false,
+      "properties": {
+        "ended_utc": {
+          "$ref": "#/$defs/utc_second"
+        },
+        "started_utc": {
+          "$ref": "#/$defs/utc_second"
+        }
+      },
+      "required": [
+        "ended_utc",
+        "started_utc"
+      ],
+      "type": "object"
+    },
+    "label": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "ledger": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "items": {
+            "$ref": "#/$defs/limit"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/component"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/entry"
+          },
+          "type": "array"
+        },
+        "record": {
+          "const": "ledger"
+        },
+        "request_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "roster": {
+          "items": {
+            "$ref": "#/$defs/attempt"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema_id": {
+          "const": "probantia.spend_entry.v1"
+        },
+        "statement": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/account"
+            }
+          ]
+        }
+      },
+      "required": [
+        "budget",
+        "components",
+        "entries",
+        "record",
+        "request_sha256",
+        "roster",
+        "schema_id",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "limit": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/component_name"
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        }
+      },
+      "required": [
+        "component",
+        "quantity",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "limit_result": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "enum": [
+            "exceeded",
+            "undecided",
+            "within"
+          ]
+        },
+        "limit": {
+          "$ref": "#/$defs/limit"
+        }
+      },
+      "required": [
+        "disposition",
+        "limit"
+      ],
+      "type": "object"
+    },
+    "measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/component_name"
+        },
+        "interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "method": {
+          "$ref": "#/$defs/component_name"
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "source": {
+          "$ref": "#/$defs/label"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        }
+      },
+      "required": [
+        "component",
+        "interval",
+        "method",
+        "quantity",
+        "source",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "missing": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "owner_record": {
+            "type": "null"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "reason": {
+            "const": "held_by_another_owner"
+          }
+        }
+      },
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/component_name"
+        },
+        "owner_record": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/owner_record"
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            "contradictory_records",
+            "held_by_another_owner",
+            "no_meter",
+            "no_record",
+            "not_attributed",
+            "not_collected",
+            "not_recorded",
+            "not_separable",
+            "source_unavailable"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "required": [
+        "component",
+        "owner_record",
+        "reason",
+        "source"
+      ],
+      "then": {
+        "properties": {
+          "owner_record": {
+            "type": "object"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "owner_record": {
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/label"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "owner",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "quantity": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?:0|[1-9][0-9]{0,29})(?:\\.[0-9]{0,29}[1-9])?$",
+      "type": "string"
+    },
+    "terminal_state": {
+      "enum": [
+        "abandoned",
+        "completed",
+        "failed",
+        "refused"
+      ]
+    },
+    "total_quantity": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?:0|[1-9][0-9]{0,39})(?:\\.[0-9]{0,29}[1-9])?$",
+      "type": "string"
+    },
+    "unit": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?:[a-z][a-z0-9_]{0,63}|[A-Z]{3})$",
+      "type": "string"
+    },
+    "utc_second": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^(?:[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3])(?::[0-5][0-9]){2}Z)$",
+      "type": "string"
+    }
+  },
+  "$id": "probantia.spend_entry.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What one attempt used, or the entries of all attempts of one request with their budget. The member record tells the two documents apart. Each array is a set: its order says nothing. Rules beyond this schema, enforced by probantia.spend_record: the document has at most 16777216 bytes and is strict JSON, in which a member has one occurrence; a time is a time of the calendar, and an interval ends after its start; a set names one thing once, also when its two members differ. Whether the entries fit the roster, the components and the stated account is a finding of the check, not a fault of the document.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/entry"
+    },
+    {
+      "$ref": "#/$defs/ledger"
+    }
+  ],
+  "title": "Spend entry and spend ledger"
+}

@@ -9,9 +9,14 @@
       "files": {},
       "name": "describe",
       "report": {
-        "capabilities": [],
+        "capabilities": [
+          "child-process-meter",
+          "spend-accounting",
+          "spend-collectors",
+          "spend-record"
+        ],
         "claims": [],
-        "evidence_maturity": "architecture_only",
+        "evidence_maturity": "computational_prototype",
         "repository": "PROBANTIA",
         "status": "described"
       }
@@ -53,6 +58,192 @@
       "report": {
         "code": "invalid_arguments",
         "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "spend",
+        "check",
+        "ledger.json"
+      ],
+      "exit": 0,
+      "files": {
+        "ledger.json": "{\"budget\":[{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}],\"components\":[{\"component\":\"cost\",\"kind\":\"money\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"kind\":\"count\",\"unit\":\"token\"}],\"entries\":[{\"attempt_id\":\"attempt-a\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"3\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"failed\"}],\"record\":\"ledger\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"roster\":[{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}],\"schema_id\":\"probantia.spend_entry.v1\",\"statement\":{\"attempts\":[{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"3\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"}}],\"budget\":[{\"disposition\":\"exceeded\",\"limit\":{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}}],\"totals\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"11\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"120\",\"unit\":\"token\"}]}}"
+      },
+      "name": "spend-consistent",
+      "report": {
+        "findings": [],
+        "ledger_sha256": "159bdcbd6e60328c1be7db94ee58a44807417f0f542883c19c722c71f1a5c216",
+        "statement_compared": true,
+        "status": "consistent"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "spend",
+        "check",
+        "ledger.json"
+      ],
+      "exit": 0,
+      "files": {
+        "ledger.json": "{\"budget\":[{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}],\"components\":[{\"component\":\"cost\",\"kind\":\"money\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"kind\":\"count\",\"unit\":\"token\"}],\"entries\":[{\"attempt_id\":\"attempt-a\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"measured\":[{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[{\"component\":\"cost\",\"owner_record\":null,\"reason\":\"no_record\",\"source\":\"host-a\"}],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"failed\"}],\"record\":\"ledger\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"roster\":[{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}],\"schema_id\":\"probantia.spend_entry.v1\",\"statement\":null}"
+      },
+      "name": "spend-incomplete",
+      "report": {
+        "account": {
+          "attempts": [
+            {
+              "amounts": [
+                {
+                  "complete": true,
+                  "component": "cost",
+                  "quantity": "4",
+                  "unit": "EUR"
+                },
+                {
+                  "complete": true,
+                  "component": "output_tokens",
+                  "quantity": "40",
+                  "unit": "token"
+                }
+              ],
+              "attempt": {
+                "attempt_id": "attempt-a",
+                "terminal_state": "completed"
+              }
+            },
+            {
+              "amounts": [
+                {
+                  "complete": true,
+                  "component": "cost",
+                  "quantity": "4",
+                  "unit": "EUR"
+                },
+                {
+                  "complete": true,
+                  "component": "output_tokens",
+                  "quantity": "40",
+                  "unit": "token"
+                }
+              ],
+              "attempt": {
+                "attempt_id": "attempt-b",
+                "terminal_state": "completed"
+              }
+            },
+            {
+              "amounts": [
+                {
+                  "complete": false,
+                  "component": "cost",
+                  "quantity": null,
+                  "unit": "EUR"
+                },
+                {
+                  "complete": true,
+                  "component": "output_tokens",
+                  "quantity": "40",
+                  "unit": "token"
+                }
+              ],
+              "attempt": {
+                "attempt_id": "attempt-f",
+                "terminal_state": "failed"
+              }
+            }
+          ],
+          "budget": [
+            {
+              "disposition": "undecided",
+              "limit": {
+                "component": "cost",
+                "quantity": "10",
+                "unit": "EUR"
+              }
+            }
+          ],
+          "totals": [
+            {
+              "complete": false,
+              "component": "cost",
+              "quantity": "8",
+              "unit": "EUR"
+            },
+            {
+              "complete": true,
+              "component": "output_tokens",
+              "quantity": "120",
+              "unit": "token"
+            }
+          ]
+        },
+        "findings": [],
+        "statement_compared": false,
+        "status": "consistent"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "spend",
+        "check",
+        "ledger.json"
+      ],
+      "exit": 5,
+      "files": {
+        "ledger.json": "{\"budget\":[{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}],\"components\":[{\"component\":\"cost\",\"kind\":\"money\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"kind\":\"count\",\"unit\":\"token\"}],\"entries\":[{\"attempt_id\":\"attempt-a\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"3\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"failed\"}],\"record\":\"ledger\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"roster\":[{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}],\"schema_id\":\"probantia.spend_entry.v1\",\"statement\":{\"attempts\":[{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"3\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}}],\"budget\":[{\"disposition\":\"exceeded\",\"limit\":{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}}],\"totals\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"11\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"120\",\"unit\":\"token\"}]}}"
+      },
+      "name": "spend-exchanged",
+      "report": {
+        "findings": [
+          {
+            "attempt_id": "attempt-a",
+            "code": "stated_quantity_differs",
+            "component": "cost"
+          },
+          {
+            "attempt_id": "attempt-f",
+            "code": "stated_quantity_differs",
+            "component": "cost"
+          }
+        ],
+        "status": "different"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "spend",
+        "check",
+        "ledger.json"
+      ],
+      "exit": 2,
+      "files": {
+        "ledger.json": "{\"budget\":[{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}],\"components\":[{\"component\":\"cost\",\"kind\":\"money\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"kind\":\"count\",\"unit\":\"token\"}],\"entries\":[{\"attempt_id\":\"attempt-a\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"4\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"measured\":[{\"component\":\"cost\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"3\",\"source\":\"host-a\",\"unit\":\"EUR\"},{\"component\":\"output_tokens\",\"interval\":{\"ended_utc\":\"2026-12-27T10:00:00Z\",\"started_utc\":\"2026-12-27T09:00:00Z\"},\"method\":\"invoice_line\",\"quantity\":\"40\",\"source\":\"host-a\",\"unit\":\"token\"}],\"missing\":[],\"record\":\"entry\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"schema_id\":\"probantia.spend_entry.v1\",\"terminal_state\":\"failed\"}],\"record\":\"account\",\"request_sha256\":\"e05da7415785d85884c1170fc1d7b1a0b87056a90a312c3c2957ed0eba9571be\",\"roster\":[{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"},{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}],\"schema_id\":\"probantia.spend_entry.v1\",\"statement\":{\"attempts\":[{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"3\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-f\",\"terminal_state\":\"failed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-a\",\"terminal_state\":\"completed\"}},{\"amounts\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"4\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"40\",\"unit\":\"token\"}],\"attempt\":{\"attempt_id\":\"attempt-b\",\"terminal_state\":\"completed\"}}],\"budget\":[{\"disposition\":\"exceeded\",\"limit\":{\"component\":\"cost\",\"quantity\":\"10\",\"unit\":\"EUR\"}}],\"totals\":[{\"complete\":true,\"component\":\"cost\",\"quantity\":\"11\",\"unit\":\"EUR\"},{\"complete\":true,\"component\":\"output_tokens\",\"quantity\":\"120\",\"unit\":\"token\"}]}}"
+      },
+      "name": "spend-no-ledger",
+      "report": {
+        "code": "wrong_schema",
+        "detail": "ledger.record is not ledger",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "spend",
+        "check",
+        "ledger.json"
+      ],
+      "exit": 3,
+      "files": {},
+      "name": "spend-absent",
+      "report": {
+        "code": "file_unavailable",
+        "status": "unavailable"
       }
     }
   ]

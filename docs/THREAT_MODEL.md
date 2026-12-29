@@ -20,6 +20,18 @@ PROBANTIA — repository foundation
 
 Foundation qualification is in progress.
 
+## Ledgers and sources of spend
+
+**A document is data.** The spend command reads the file it is given and carries nothing of its content into a refusal, which names the rule and the place.
+
+**What was said stays in the source.** The collectors read files that also hold messages. They read the members that the caller names, and return numbers and words of closed lists. A refusal is raised anew without the frames that held the line, so neither its text, its chain nor its traceback repeats the line.
+
+**Bounded reading.** A document has at most 16 MiB and 64 levels, a line of a source 16 MiB and a source 1 GiB. The path must be a regular file; a symbolic link, a pipe, a socket or a folder is refused at once.
+
+**Agreement, not truth.** A consistent ledger agrees with itself. Whether a measurement is true, the roster complete or an invoice real is not decided by it, and no signature is checked.
+
+**Labels can betray.** Attempts, sources and owners are named by short labels in which no sentence can stand. That a label names no person is left to its author.
+
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:

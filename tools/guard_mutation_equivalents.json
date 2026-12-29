@@ -1,4 +1,10 @@
 {
   "description": "Reviewed equivalent mutants; each entry needs a justification and a reviewer. Empty at the start.",
-  "equivalents": []
+  "equivalents": [
+    {
+      "justification": "The two forms differ only when the clock shows the very nanosecond of the start at the later moment of the question. A caller cannot bring that about, and in that nanosecond both answers are right: the start is not in the future, and no time has passed.",
+      "mutant_id": "src/probantia/spend_meter.py::finish_child#1::compare0.0:Gt->GtE",
+      "reviewer": "Arcane Sapience"
+    }
+  ]
 }

@@ -84,8 +84,8 @@ def tree(tmp_path: Path) -> Path:
 
 
 def test_actual_capability_is_grounded() -> None:
-    """Declare no capability, so the actual tree has nothing to ground and nothing is refused."""
-    assert CAPABILITIES == ()
+    """Ground every selected capability of this repository in its tracked tree."""
+    assert CAPABILITIES
     assert inspect_capability_grounding(ROOT, CAPABILITIES) == ()
 
 

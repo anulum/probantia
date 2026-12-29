@@ -7,27 +7,28 @@
 # PROBANTIA — command line
 """Run the ``probantia`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its one group is ``describe``:
+The command carries the project's name. Its groups are ``describe`` and ``spend``:
 
 .. code-block:: text
 
     probantia describe
+    probantia spend check LEDGER
 
-Everything after the group name goes unchanged to the group's own entry point, here
-:func:`probantia.describe.main`. That entry point writes the report and chooses the
-exit code.
+Everything after the group name goes unchanged to the group's own entry point,
+:func:`probantia.describe.main` or :func:`probantia.spend_command.main`. That entry point writes
+the report and chooses the exit code.
 """
 
 from __future__ import annotations
 
 import io
-import json
 import os
 import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia import describe
+from probantia import describe, spend_command
+from probantia._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
 
@@ -40,25 +41,14 @@ class _Group(Protocol):
         ...
 
 
-_GROUPS: dict[str, _Group] = {"describe": describe.main}
-
-
-def _emit(output: TextIO, text: str, code: int) -> int:
-    """Write and flush the usage or the invocation report; a failing destination gives 3 or higher."""
-    try:
-        output.write(text)
-        output.flush()
-    except (OSError, ValueError):
-        return max(3, code)
-    return code
-
-
+_GROUPS: dict[str, _Group] = {"describe": describe.main, "spend": spend_command.main}
 _USAGE = (
     "usage: probantia GROUP ARGUMENTS\n"
     "groups:\n"
-    "  describe  print the declared design (architecture only)\n"
+    "  describe  print the declared state of the project\n"
+    "  spend     check a ledger of what the attempts of a request used\n"
     "Run 'probantia GROUP --help' for a group's usage.\n"
-    "Exit 0 described, 2 refused, 3 unavailable input, 4 invalid invocation.\n"
+    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 the answer is no.\n"
 )
 
 
@@ -68,7 +58,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        The group name followed by that group's arguments, for example ``describe``.
+        The group name followed by that group's arguments, for example ``spend check LEDGER``.
         Defaults to the process arguments. ``--help`` prints the groups.
     output : TextIO | None
         Report destination, defaulting to standard output. It is passed on to the group.
@@ -88,11 +78,10 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     stream = sys.stdout if output is None else output
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments in (["--help"], ["-h"]):
-        return _emit(stream, _USAGE, 0)
+        return emit(stream, _USAGE, 0)
     group = _GROUPS.get(arguments[0]) if arguments else None
     if group is None:
-        report = {"code": "invalid_arguments", "status": "invalid_invocation"}
-        return _emit(stream, json.dumps(report, sort_keys=True, ensure_ascii=False) + "\n", 4)
+        return invalid_invocation(stream)
     return group(arguments[1:], output=stream)
 
 

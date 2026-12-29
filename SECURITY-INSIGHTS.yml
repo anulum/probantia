@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA
     url: https://github.com/anulum/probantia
-    comment: The declared design with a describe command; it has no executable research runtime.
+    comment: The accounting of spend with its command-line package, before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false
@@ -37,7 +37,7 @@ project:
     support-policy: https://github.com/anulum/probantia/blob/main/SUPPORT.md
 repository:
   url: https://github.com/anulum/probantia
-  status: concept
+  status: WIP
   accepts-change-request: true
   accepts-automated-change-request: true
   core-team:
@@ -129,7 +129,7 @@ repository:
       results: {}
     - name: ClusterFuzzLite
       type: fuzzing
-      comment: Fuzzes the strict JSON reader once a week.
+      comment: Fuzzes the readers of documents once a week.
       rulesets:
       - built-in
       integration:

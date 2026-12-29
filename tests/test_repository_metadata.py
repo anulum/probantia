@@ -23,6 +23,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from check_repository_metadata import (
+    CAPABILITIES,
     PLANNED_OWNED_SCHEMA_IDS,
     SCOPE,
     capability_invariant_issues,
@@ -46,7 +47,7 @@ INPUTS = (
 )
 
 
-#: A capability entry of the selected shape. This repository declares none, so the maturity cases add this one.
+#: A capability entry of the selected shape that this repository does not declare.
 SAMPLE_CAPABILITY = {
     "capability_id": "example-capability",
     "evidence": {
@@ -150,8 +151,16 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("lifecycle", "local_scaffold", []),
         ("public_remote", "https://github.com/anulum/another-project", []),
         ("public_remote", "https://github.com/anulum/PROBANTIA", []),
-        ("evidence_maturity", "qualified", ["maturity_capability_mismatch"]),
-        ("capabilities", ["run"], []),
+        (
+            "evidence_maturity",
+            "qualified",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
+        (
+            "capabilities",
+            ["run"],
+            ["maturity_capability_mismatch", "qualified_schema_ids_not_union"],
+        ),
         ("claims", ["equivalent"], []),
         (
             "qualified_owned_schema_ids",
@@ -175,12 +184,16 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("tooling_python.development_lock_sha256", "0" * 64, []),
         ("schema_id", "unselected-evidence-format", []),
         ("claims", None, []),
-        ("capabilities", False, []),
-        ("evidence_maturity", "computational_prototype", ["maturity_capability_mismatch"]),
+        ("capabilities", False, ["maturity_capability_mismatch", "qualified_schema_ids_not_union"]),
+        (
+            "evidence_maturity",
+            "architecture_only",
+            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+        ),
         (
             "capabilities",
-            [SAMPLE_CAPABILITY],
-            ["maturity_capability_mismatch", "capability_maturity_exceeds_repository"],
+            [{**entry, "maturity": "qualified"} for entry in CAPABILITIES],
+            ["capability_maturity_exceeds_repository"],
         ),
     ],
 )
@@ -459,6 +472,9 @@ def test_a_capability_within_the_repository_maturity_is_admitted() -> None:
         "qualified_owned_schema_ids": [],
     }
     assert capability_invariant_issues(value) == ()
+    value["qualified_owned_schema_ids"] = ["probantia.spend_entry.v1"]
+    [issue] = capability_invariant_issues(value)
+    assert issue.code == "qualified_schema_ids_not_union"
 
 
 def test_codemeta_must_be_the_selection_from_its_inputs(candidate: Path) -> None:

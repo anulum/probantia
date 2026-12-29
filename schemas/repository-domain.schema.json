@@ -137,7 +137,9 @@
       "const": "https://github.com/anulum/probantia"
     },
     "qualified_owned_schema_ids": {
-      "const": []
+      "const": [
+        "probantia.spend_entry.v1"
+      ]
     },
     "repository_name": {
       "const": "PROBANTIA"

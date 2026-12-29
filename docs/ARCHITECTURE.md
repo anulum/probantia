@@ -20,6 +20,20 @@ PROBANTIA — repository foundation
 
 Foundation qualification is in progress.
 
+## Spend accounting
+
+**One entry for each attempt.** An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.
+
+**Measured or missing.** Each component of an entry is a quantity with its source, unit, method and interval, or a gap with a reason. A cost that another owner has on record is named by the digest of that record and not repeated.
+
+**Derived, never taken over.** Amounts, totals and what the budget says come from the entries. A stated account is only compared with them.
+
+**Sets.** The arrays of a document are sets. In the canonical bytes, whose SHA-256 is the identity of an entry or a ledger, they stand in the ascending order of their members' canonical bytes.
+
+**Content stays outside.** A collector is given the names of the members it may read. It returns numbers and words of closed lists, and its refusals name a line by its number.
+
+**Layers.** The command stands above the groups `spend` and `describe`. Below them stand the account, the documents, the collectors and the meter, which do not import one another, then the readers of documents and lines, the values of a ledger and of an entry, their rules and the strict JSON reader. The import check of the repository holds this order.
+
 ## Intended domain boundaries
 
 | Record | Responsibility | Required evidence |
@@ -28,7 +42,7 @@ Foundation qualification is in progress.
 | Experiment request | Asking a domain to execute | Frozen frame digest, applicability, limits, resource envelope |
 | Stage transition | A permitted step | The evidence the transition requires |
 | Blocker | A missed window | Route, recipient, receipt check |
-| Spend entry | Resource use | Request reference and measured use |
+| Spend entry | Resource use of one attempt | Request reference and measured use |
 | Replication bundle | Independent replay | Every digest a replayer needs |
 | Replay capsule | Long-term replayability | Distribution and container digests, build epoch, schema versions |
 
@@ -48,6 +62,6 @@ Foundation qualification is in progress.
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
 
-These are planned identifiers. None of them is registered or qualified here.
+`probantia.spend_entry.v1` is implemented here as a prototype, with its schema in `schemas/`. It covers the entry and the ledger that holds entries. The other six are planned identifiers, and none of them is registered or qualified here.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

@@ -19,13 +19,13 @@ PROBANTIA — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Domain capabilities and claims:** empty.
+**Implemented:** the accounting of spend, the first part of milestone 3. **Claims:** none.
 
 ## Capability milestones
 
 1. **The cycle state machine and autonomy ladder,** with a dry cycle that reaches every step and failure state.
 2. **Experiment requests and blocker routing,** with the run-journal client.
-3. **Spend accounting, replication bundles and replay capsules.**
+3. **Spend accounting, replication bundles and replay capsules.** The bundles and capsules are still open, as are meters for energy and accelerators.
 
 **Enrolled with every implementation change:**
 

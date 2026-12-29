@@ -58,7 +58,85 @@ MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The packages of this programme that the package needs at run time, by their names.
 RUNTIME_DEPENDENCIES: tuple[str, ...] = ()
 #: The implemented capabilities, selected in source like every other descriptor field.
-CAPABILITIES: tuple[dict[str, object], ...] = ()
+CAPABILITIES: tuple[dict[str, object], ...] = (
+    {
+        "capability_id": "child-process-meter",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_spend_meter.py"],
+            "validation_anchor": "child-process-meter",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.spend_meter",
+        "public_entry_points": [
+            "ChildProcess",
+            "FinishedChild",
+            "HostMoment",
+            "finish_child",
+            "host_moment",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "spend-accounting",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_command.py",
+                "tests/test_spend.py",
+                "tests/test_spend_command.py",
+                "tests/test_spend_properties.py",
+            ],
+            "validation_anchor": "spend-accounting",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.spend",
+        "public_entry_points": ["Finding", "account", "findings"],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "spend-collectors",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_spend_sources.py"],
+            "validation_anchor": "spend-collectors",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.spend_sources",
+        "public_entry_points": [
+            "Scope",
+            "SourceShape",
+            "count_journal_messages",
+            "sum_usage_counts",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "spend-record",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_spend_entry.py",
+                "tests/test_spend_record.py",
+                "tests/test_spend_schema.py",
+                "tests/test_strict_json.py",
+            ],
+            "validation_anchor": "spend-record",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.spend_record",
+        "public_entry_points": [
+            "entry_bytes",
+            "entry_sha256",
+            "ledger_bytes",
+            "ledger_sha256",
+            "parse_entry",
+            "parse_ledger",
+            "read_ledger_file",
+        ],
+        "schema_ids_qualified": ["probantia.spend_entry.v1"],
+    },
+)
 #: Repository maturity follows from the capability inventory, never the reverse.
 EVIDENCE_MATURITY = MATURITY_ORDER[1] if CAPABILITIES else MATURITY_ORDER[0]
 #: The sorted union of every capability's qualified schema identifiers.

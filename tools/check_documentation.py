@@ -541,8 +541,8 @@ def validate_documentation(root: Path) -> DocumentationReport:
             )
         )
     required_text = {
-        "README.md": "There is no cycle, launch or bundle command, no registered record format, and no discovery cycle, experiment request or replication bundle.",
-        "docs/index.md": "It has no cycle, launch or bundle command, no registered record format and no completed discovery cycle.",
+        "README.md": "There is no cycle, launch or bundle command, and no discovery cycle, experiment request or replication bundle.",
+        "docs/index.md": "It has no cycle, launch or bundle command and no completed discovery cycle.",
     }
     for name, text in required_text.items():
         if name in documents and text not in documents[name].visible_text:

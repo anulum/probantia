@@ -4,12 +4,13 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA — time the strict JSON reader and writer beside the standard library
-"""Time the package's strict JSON reader and canonical writer beside the standard library.
+# PROBANTIA — time the strict JSON and spend functions beside the standard library
+"""Time the package's strict JSON reader, canonical writer and spend account beside the standard library.
 
 Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
 the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
-names by UTF-16 code unit. The pair shows what those checks cost; it is no comparison of products.
+names by UTF-16 code unit. The account of a ledger also holds every field to its rules and keeps each gap, where the
+standard library only adds up the costs. The pair shows what those checks cost; it is no comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -28,15 +29,20 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 from command_runner import ChildUnavailableError, run_child
 from probantia import __version__
 from probantia._strict_json import JsonValue, canonical_bytes, parse_strict
+from probantia.spend import account
+from probantia.spend_entry import Entry, Interval, Measurement
+from probantia.spend_ledger import Attempt, Component, Ledger
+from probantia.spend_record import ledger_bytes, parse_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document.
+#: The number of records in each document, and of attempts in each ledger.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
 CPU_INFORMATION = Path("/proc/cpuinfo")
@@ -50,7 +56,7 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read`` or ``write``.
+        What the call does: ``read``, ``write`` or ``account``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
@@ -92,8 +98,36 @@ def document(records: int) -> JsonValue:
     }
 
 
+def ledger(attempts: int) -> bytes:
+    """Return the canonical bytes of a ledger, the same on every machine.
+
+    Parameters
+    ----------
+    attempts : int
+        The number of attempts, each with one cost.
+
+    Returns
+    -------
+    bytes
+        A valid ledger in which every total is complete.
+    """
+    hour = Interval("2026-01-01T00:00:00Z", "2026-01-01T01:00:00Z")
+    roster = tuple(Attempt(f"run-{index:05d}", "completed") for index in range(attempts))
+    entries = tuple(
+        Entry(
+            attempt.attempt_id,
+            attempt.terminal_state,
+            "0" * 64,
+            (Measurement("cost", "invoice", Decimal(f"{index}.25"), "EUR", "invoice_line", hour),),
+            (),
+        )
+        for index, attempt in enumerate(roster)
+    )
+    return ledger_bytes(Ledger("0" * 64, (Component("cost", "money", "EUR"),), roster, entries))
+
+
 def operations() -> list[Operation]:
-    """Return every timed call: both implementations of reading and writing for each document.
+    """Return every timed call: both implementations of each operation for each document.
 
     Returns
     -------
@@ -104,6 +138,7 @@ def operations() -> list[Operation]:
     for records in RECORDS:
         value = document(records)
         data = canonical_bytes(value)
+        spent = ledger(records)
 
         def read(data: bytes = data) -> object:
             return parse_strict(data, max_bytes=MAX_BYTES)
@@ -118,11 +153,20 @@ def operations() -> list[Operation]:
             text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
             return text.encode("utf-8")
 
+        def add(spent: bytes = spent) -> object:
+            return account(parse_ledger(spent)).totals[0].quantity
+
+        def add_standard(spent: bytes = spent) -> object:
+            entries = json.loads(spent)["entries"]
+            return sum(Decimal(item["quantity"]) for one in entries for item in one["measured"])
+
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
             Operation("write", "package", len(data), write),
             Operation("write", "standard library", len(data), write_standard),
+            Operation("account", "package", len(spent), add),
+            Operation("account", "standard library", len(spent), add_standard),
         ]
     return rows
 
@@ -314,7 +358,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         Zero once the report is written. The process ends with 2 for arguments that are refused and
         with 3 for a report that cannot be written.
     """
-    parser = argparse.ArgumentParser(description="Time the strict JSON reader and writer.")
+    parser = argparse.ArgumentParser(description="Time the strict JSON and spend functions.")
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")
     parser.add_argument("--samples", type=int, default=400, help="calls kept per round")

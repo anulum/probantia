@@ -34,16 +34,16 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 
 Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia`, which prints the declared design and implements none of it, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the spend accounting of attempts, in the package `probantia`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no cycle, launch or bundle command, no registered record format, and no discovery cycle, experiment request or replication bundle.
+There is no cycle, launch or bundle command, and no discovery cycle, experiment request or replication bundle.
 
 **What does not exist yet:**
 
 - a cycle state machine or stage launcher;
 - an experiment request or blocker route;
 - a replication bundle or replay capsule;
-- a registered record schema;
+- the other six planned record schemas;
 - any discovery cycle.
 
 ## Boundary
@@ -56,7 +56,7 @@ There is no cycle, launch or bundle command, no registered record format, and no
 | Experiment request | A request to a domain project naming the frozen frame, applicability, limits and resource envelope |
 | Stage transition | One permitted transition with the evidence it requires |
 | Blocker | A routed blocker raised when a step's window passes without an event; silence is never a state |
-| Spend entry | Compute and resource use per cycle, bound to the request it served |
+| Spend entry | Compute and resource use per attempt, bound to the request it served |
 | Replication bundle | Everything an independent party needs to replay a cycle |
 | Replay capsule | The pinned environment of a frozen protocol: distributions, container digests, build epoch and schema versions |
 
@@ -88,7 +88,19 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares architecture-only maturity with empty implemented domain capability and claim inventories.
+Metadata declares computational-prototype maturity with four implemented capabilities, all of the spend accounting, and an empty claim inventory.
+
+## Spend accounting
+
+A ledger states what each attempt of a request used, the failed attempts included: a quantity with its unit, method and interval, or a gap with its reason. The command derives the amounts of every attempt, the totals and what the budget says, and compares a stated account with them:
+
+```text
+probantia spend check ledger.json
+```
+
+It exits 0 when everything agrees and 5 when something differs. A total with a gap says that it is not complete, and two currencies are never added. Collectors count messages and tokens in files of other programs without returning their text, and measure finished child processes on Linux. See the [spend tutorial](docs/tutorials/account-for-spend.md), the [spend reference](docs/api/spend.md), the [collectors reference](docs/api/spend-collectors.md) and [Validation](VALIDATION.md#spend-accounting).
+
+## Checks
 
 - Use the exact environment in [Contributing](CONTRIBUTING.md).
 - Full CI and preflight belong in CI or in an explicitly admitted pre-push environment.
@@ -98,11 +110,11 @@ Metadata declares architecture-only maturity with empty implemented domain capab
 
 Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
 
-None of the planned record schemas is registered or qualified by this foundation.
+The schema `probantia.spend_entry.v1` is implemented as a prototype. None of the other six planned record schemas is registered or qualified here.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia/) has a tutorial, the command reference and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia/) has two tutorials, the command, spend and collectors references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

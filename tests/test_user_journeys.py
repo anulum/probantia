@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA — journeys of a user, a peer system, a visitor and a contributor
-"""Follow four people from their first step to their last, with real commands, files, processes and HTTP.
+# PROBANTIA — journeys of a user, a peer system, a manager, a visitor and a contributor
+"""Follow five people from their first step to their last, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -31,6 +31,7 @@ from urllib.request import urlopen
 import pytest
 
 from project_environment import environment_executable
+from spend_documents import COSTS, account, encode, ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT = ROOT / environment_executable("python").parents[1]
@@ -49,7 +50,9 @@ import json, sys
 report, design = (json.load(open(name, encoding="utf-8")) for name in sys.argv[1:])
 pairs = {"repository": "repository_name", "public_remote": "public_remote", "lifecycle": "lifecycle",
          "evidence_maturity": "evidence_maturity", "capabilities": "capabilities", "claims": "claims",
+         "qualified_owned_schema_ids": "qualified_owned_schema_ids",
          "planned_owned_schema_ids": "planned_owned_schema_ids"}
+design["capabilities"] = [entry["capability_id"] for entry in design["capabilities"]]
 differing = sorted(name for name, source in pairs.items() if report[name] != design[source])
 print(json.dumps(differing))
 raise SystemExit(1 if differing else 0)
@@ -160,6 +163,31 @@ def test_a_peer_system_checks_the_report_it_is_handed(
     report["planned_owned_schema_ids"].append("one.more/1")
     (receiver / "report.json").write_text(json.dumps(report), encoding="utf-8")
     assert json.loads(_run(peer, receiver, {}, expected=1).stdout) == ["planned_owned_schema_ids"]
+
+
+def test_a_manager_finds_two_exchanged_amounts_in_a_ledger(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Check with the line of the README an account whose total is right, correct it, and check again."""
+    _, variables, _ = installed
+    [line] = _printed_commands("README.md", "Spend accounting")
+
+    def checked(costs: dict[str, str], expected: int) -> dict[str, Any]:
+        (tmp_path / "ledger.json").write_bytes(
+            encode(ledger(statement=account(costs, "11", "exceeded")))
+        )
+        report: dict[str, Any] = json.loads(
+            _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected).stdout
+        )
+        return report
+
+    exchanged = {**COSTS, "attempt-a": COSTS["attempt-f"], "attempt-f": COSTS["attempt-a"]}
+    found = checked(exchanged, 5)["findings"]
+    assert [(one["attempt_id"], one["code"]) for one in found] == [
+        ("attempt-a", "stated_quantity_differs"),
+        ("attempt-f", "stated_quantity_differs"),
+    ]
+    assert checked(COSTS, 0)["status"] == "consistent"
 
 
 class _Page(HTMLParser):

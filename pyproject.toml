@@ -13,7 +13,7 @@ build-backend = "poetry.core.masonry.api"
 [project]
 name = "probantia"
 version = "0.0.2"
-description = "The declared design of running the scientific discovery cycle with an agent fleet under explicit authority; architecture only, with a describe command."
+description = "Spend accounting for the attempts of a planned scientific discovery cycle: what each attempt used, by which method, and what is missing."
 readme = "docs/package.md"
 requires-python = ">=3.13.16,<3.16"
 license = "AGPL-3.0-or-later"
@@ -126,13 +126,20 @@ known_first_party = ["probantia"]
 root_package = "probantia"
 
 [[tool.importlinter.contracts]]
-name = "Probantia: the command above the capability above the strict JSON reader"
+name = "Probantia: the command above the capabilities above their readers above the strict JSON reader"
 type = "layers"
 containers = ["probantia"]
 exhaustive = true
 layers = [
     "command",
-    "describe",
+    "describe | spend_command",
+    "_command_report | spend | spend_meter | spend_record | spend_sources",
+    "_source_lines | _spend_form",
+    "_spend_files | spend_ledger",
+    "spend_entry",
+    "_spend_rules",
+    "spend_error",
+    "_regular_files",
     "_strict_json",
 ]
 

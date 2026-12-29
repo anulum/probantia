@@ -51,7 +51,7 @@ The metadata command is also directly available:
 
     .venv/bin/python tools/check_repository_metadata.py --root . --json
 
-The fixed inputs are repository-domain.json, schemas/repository-domain.schema.json and requirements-dev.txt, and for the software metadata pyproject.toml, CITATION.cff and codemeta.json, which must equal its selection from them. Each read is bounded to one MiB. The expected project, owner, lifecycle, empty capability/claim population, planned schema names and complete toolchain/profile tuple are selected by maintained source. Supplied fields or a substituted schema cannot choose another policy. The command reads no generated capability inventory and never rewrites an input. Its finite descriptor selection is enforced by maintained source without loading a received schema or requiring a runtime schema plugin. It also checks the actual executing interpreter against the selected final Python version; a declared matching version cannot qualify a different runtime.
+The fixed inputs are repository-domain.json, schemas/repository-domain.schema.json and requirements-dev.txt, and for the software metadata pyproject.toml, CITATION.cff and codemeta.json, which must equal its selection from them. Each read is bounded to one MiB. The expected project, owner, lifecycle, implemented capabilities, empty claim population, planned schema names and complete toolchain/profile tuple are selected by maintained source. Supplied fields or a substituted schema cannot choose another policy. The command reads no generated capability inventory and never rewrites an input. Its finite descriptor selection is enforced by maintained source without loading a received schema or requiring a runtime schema plugin. It also checks the actual executing interpreter against the selected final Python version; a declared matching version cannot qualify a different runtime.
 
 A planned schema name is a declaration, not registration or support. This local governance schema is not a scientific evidence format. Metadata success does not qualify the installed environment, frames, cycle records, current trust, cycle results or downstream consumers.
 
@@ -233,7 +233,7 @@ Generate to an exclusive new caller-chosen output:
 
     .venv/bin/python tools/check_repository_inventory.py --root . --mode generate --output NEW_OUTPUT_PATH --json
 
-Generation first validates the actual selected metadata inputs. It creates exactly the repository identity, lifecycle state, empty capabilities/claims/qualified schema arrays and raw descriptor digest. It needs neither a previous inventory nor a complete required tree. A planned schema name does not become qualified. The output has no self-digest, and its attribution sidecar is authored separately. Publication uses a same-directory temporary regular file and an exclusive hard link; existing files, directories and links are preserved. This is atomic exclusive creation, without a durability or concurrent-source-snapshot guarantee.
+Generation first validates the actual selected metadata inputs. It creates exactly the repository identity, lifecycle state, the implemented capabilities with their qualified schemas, an empty claims array and the raw descriptor digest. It needs neither a previous inventory nor a complete required tree. A planned schema name does not become qualified. The output has no self-digest, and its attribution sidecar is authored separately. Publication uses a same-directory temporary regular file and an exclusive hard link; existing files, directories and links are preserved. This is atomic exclusive creation, without a durability or concurrent-source-snapshot guarantee.
 
 Verification independently checks the received inventory against actual metadata and source-selected policy. It checks every required path, actual file kinds, a bounded public source cohort, forbidden actual state, links, unexpected/generated material, source-size limits and actual native Git root/branch/remotes/index/private-ignore behaviour. Exact source-selected ignore, file-attribute and update configuration complements the finite native probes; a filename-specific private exception cannot select a weaker policy. The published repository accepts main, including an unborn main, or a detached HEAD as in a hosted pull-request checkout; any other named branch is refused. It accepts no remote, or exactly one remote named origin at its canonical public remote, <https://github.com/anulum/probantia>, with or without the .git suffix; any other remote, URL or second remote is refused. Cache contents and ignored private documentation are outside the source cohort, after their enclosing paths are checked for links. Git must be available at /usr/bin/git on the selected Linux tooling platform. This does not qualify Git's build, history, remote transport or hosted settings.
 
@@ -281,7 +281,7 @@ A guard is an `if` whose body leaves the normal path. Every guard of the package
 
 The full command is intended for CI or an explicitly reserved pre-push environment:
 
-    .venv/bin/python tools/preflight.py --root . --profile local-scaffold --json
+    .venv/bin/python tools/preflight.py --root . --profile implemented-capability --json
 
 Focused diagnosis runs only maintained named checks:
 
@@ -411,15 +411,15 @@ For every push to main the workflow `compatibility.yml` runs the lowest lane on 
 
 ## Timing report
 
-`make benchmarks` times the strict JSON reader and the canonical writer beside the standard library's on three fixed documents and writes `.tool-cache/reports/benchmarks.json`. The report has the percentiles of each row, the mean with its standard uncertainty, the median of every round and the facts needed to read them: the command, the commit, the processors, the load, the frequency governor, the hardware and the versions. The strict reader refuses more than the standard library does, so a row shows the cost of its checks and compares no products. The machine is never isolated, and the report says so. The workflow `benchmarks.yml` keeps one report a week as an artefact. This documentation publishes no figure.
+`make benchmarks` times the strict JSON reader, the canonical writer and the account of a ledger beside the standard library's work on three fixed documents and three fixed ledgers, and writes `.tool-cache/reports/benchmarks.json`. The report has the percentiles of each row, the mean with its standard uncertainty, the median of every round and the facts needed to read them: the command, the commit, the processors, the load, the frequency governor, the hardware and the versions. The strict reader refuses more than the standard library does, and the account holds every field to its rules and keeps each gap, so a row shows the cost of these checks and compares no products. The machine is never isolated, and the report says so. The workflow `benchmarks.yml` keeps one report a week as an artefact. This documentation publishes no figure.
 
 ::: measure
 
 ## Fuzzing
 
-The workflow `fuzzing.yml` gives the strict JSON reader documents of the engine's making for twenty minutes a week. Every document must be refused by name, or its value must have a canonical form that reads back as itself and, for ASCII text, equals the output of an independent encoder. Any other exception is a finding and fails the run. ClusterFuzzLite builds the fuzzer in the image of `.clusterfuzzlite/Dockerfile`, runs it and keeps the documents that reached new code for the next run. Its own actions name their images by a moving tag, so the workflow starts the same images by digest.
+The workflow `fuzzing.yml` gives the readers of documents what the engine makes, for twenty minutes a week. One fuzzer holds the strict JSON reader: every document must be refused by name, or its value must have a canonical form that reads back as itself and, for ASCII text, equals the output of an independent encoder. The other holds the ledger: a document must be refused by name, or its canonical bytes must read back as a ledger with the same account, and the ledger must agree with that account. It starts from the files of the wheel check. Any other exception is a finding and fails the run. ClusterFuzzLite builds the fuzzers in the image of `.clusterfuzzlite/Dockerfile`, runs them and keeps the documents that reached new code for the next run. Its own actions name their images by a moving tag, so the workflow starts the same images by digest.
 
-The check is `tools/fuzz_checks.py`. The tests run it on the documents worth keeping. The engine, Atheris, exists for x86-64 Linux only and is not part of the development environment: `requirements-fuzz.txt` is its own lock, which the dependency audits read as well, and its launcher is written in `.clusterfuzzlite/build.sh`. `make container-recipe`, the second command of the Semgrep workflow, lints the Dockerfile with hadolint, which also runs in a container selected by digest. The image is never published.
+The checks are `tools/fuzz_checks.py`. The tests run them on the documents worth keeping. The engine, Atheris, exists for x86-64 Linux only and is not part of the development environment: `requirements-fuzz.txt` is its own lock, which the dependency audits read as well, and the launchers are written in `.clusterfuzzlite/build.sh`. `make container-recipe`, the second command of the Semgrep workflow, lints the Dockerfile with hadolint, which also runs in a container selected by digest. The image is never published.
 
 ::: fuzz_checks
 
@@ -429,6 +429,7 @@ The check is `tools/fuzz_checks.py`. The tests run it on the documents worth kee
 
 - **A reader** runs the installation commands of the tutorial, from the checkout and without the network.
 - **A peer system** receives the report of `describe`, compares it with the descriptor of the commit and names the field that differs.
+- **A manager** checks a ledger with the line of the README, finds two amounts exchanged under the right total, and corrects them.
 - **A visitor** opens the documentation site that `make site` builds, served under its public path, follows the redirect to the newest version and reaches every page of the navigation.
 - **A contributor** prepares a checkout as CONTRIBUTING.md says, is stopped by the hooks for a spelling fault and for a commit subject of another form, and commits once both are corrected.
 
