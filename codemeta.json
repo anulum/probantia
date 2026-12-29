@@ -11,7 +11,7 @@
   ],
   "codeRepository": "https://github.com/anulum/probantia",
   "datePublished": "2026-12-08",
-  "description": "Spend accounting for the attempts of a planned scientific discovery cycle: what each attempt used, by which method, and what is missing.",
+  "description": "The sixteen steps of a scientific discovery cycle under explicit authority, decided from recorded events: which step a cycle is in and who may act next, with an account of what its attempts used.",
   "developmentStatus": "https://www.repostatus.org/#wip",
   "identifier": "https://doi.org/10.5281/zenodo.24905877",
   "issueTracker": "https://github.com/anulum/probantia/issues",

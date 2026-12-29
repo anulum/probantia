@@ -14,13 +14,13 @@ PROBANTIA — repository foundation
 
 The checkout contains:
 
-- the package `probantia` with the accounting of spend and its command;
+- the package `probantia` with the table of steps, the events of a cycle, the function that decides from them, the accounting of spend and their command;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-One domain component is implemented, the accounting of spend. The metadata records its four capabilities and its schema, and no claim. The cycle, requests, blockers, bundles and capsules are planned.
+Two domain components are implemented: the discovery cycle as a function of its events, and the accounting of spend. The metadata records their five capabilities and two schemas, and no claim. The launcher, the requests, the bundles and the capsules are planned.
 
 ## Intended data flow
 
@@ -49,4 +49,4 @@ One domain component is implemented, the accounting of spend. The metadata recor
 - **Authority is explicit.** A step that needs a word waits for it; nothing infers or batches it.
 - **Silence is never a state.** A missed window raises a routed blocker.
 
-Read [the documentation architecture](docs/ARCHITECTURE.md) for the planned records, domain rules and schema identifiers.
+Read [the steps of a cycle](docs/cycle-steps.md) for every act and its rules, and [the documentation architecture](docs/ARCHITECTURE.md) for the records, domain rules and schema identifiers.

@@ -14,9 +14,9 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any schema of a cycle state, transition, request, blocker, bundle or capsule;
-- any state machine, request or bundle;
-- any discovery cycle.
+- any schema of a cycle state, request, blocker, bundle or capsule;
+- any launcher, request or bundle;
+- any discovery cycle that was run.
 
 ## Maintained scope
 
@@ -30,6 +30,22 @@ The Python repository controls and their dedicated tests are enrolled in:
 **Coverage target:** full meaningful coverage of every maintained source file.
 
 **Test surface:** each repository control exposes a public entry point tested on both success and refusal paths.
+
+## Discovery cycle
+
+The cycle of steps is `probantia.cycle.cycle_state`, run as `probantia cycle state` and `probantia cycle dry` through the command module `probantia.command`.
+
+**What its tests establish** (`tests/test_steps.py`, `tests/test_event_json.py`, `tests/test_cycle.py`, `tests/test_cycle_rules.py`, `tests/test_cycle_properties.py`, `tests/test_dry_cycle.py`, `tests/test_cycle_command.py`):
+
+- the table of the package and the published steps in `docs/cycle-steps.md` are equal row by row, so neither changes alone;
+- the reader of events and the hosted JSON Schema give one answer for every kind of event with a member removed, added or given another type;
+- one whole cycle, written by hand with four parties, is legal, and each of its windows, blockers, repairs and refusals gives the state that the tests write out;
+- each of the eight rules refuses or records what breaks it, and each refusal has a legal neighbour that differs in the one fact;
+- for random walks, every act that the state offers is accepted and no other, a further event changes no earlier meaning, and an independent statement of the rules finds nothing in an accepted history;
+- the dry cycle reaches everything that the published steps list, and misses something as soon as one of its scenarios is left out;
+- the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.
+
+**Limits.** All events of the tests are invented. The function takes an event as it is stated: who wrote it, and whether a cited record exists and says what it should, is not checked. A legal history is one whose order and authority were right, not one whose science was.
 
 ## Spend record
 
@@ -71,7 +87,7 @@ The numbers of `probantia.spend_meter` for a finished child process.
 
 **What its tests establish** (`tests/test_spend_meter.py`): real children that work, sleep, fill memory, fail and are killed have the processor time, the wall time, the peak and the exit code that belong to them; a peak that the kernel took over from the parent is stated as a gap; and a child that somebody else collected is refused.
 
-**Limits of all four.** The ledgers and sources of the tests are invented. The numbers of a child are those of the kernel, and no other instrument was compared with them. A consistent ledger agrees with itself; nothing here checks an invoice, a signature or whether the roster names every attempt.
+**Limits of the accounting.** The ledgers and sources of the tests are invented. The numbers of a child are those of the kernel, and no other instrument was compared with them. A consistent ledger agrees with itself; nothing here checks an invoice, a signature or whether the roster names every attempt.
 
 ## Local and CI entry points
 

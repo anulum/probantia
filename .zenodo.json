@@ -6,7 +6,7 @@
       "orcid": "0009-0009-3560-0851"
     }
   ],
-  "description": "A prototype of the spend accounting of attempts, with repository validation tooling and the design of running the scientific discovery cycle with an agent fleet under explicit authority: cycle state machine, autonomy ladder, experiment requests and replay capsules. No cycle command is released.",
+  "description": "A prototype of the scientific discovery cycle under explicit authority: its sixteen steps, the form of its events, a function that decides from them which step a cycle is in and who may act next, and the accounting of what attempts used, with repository validation tooling and the design of experiment requests and replay capsules. No launcher that takes a step is released.",
   "keywords": [
     "scientific discovery",
     "autonomous experimentation",

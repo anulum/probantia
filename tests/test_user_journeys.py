@@ -30,8 +30,10 @@ from urllib.request import urlopen
 
 import pytest
 
+from cycle_documents import changed, encode, until
 from project_environment import environment_executable
-from spend_documents import COSTS, account, encode, ledger
+from spend_documents import COSTS, account, ledger
+from spend_documents import encode as encode_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 ENVIRONMENT = ROOT / environment_executable("python").parents[1]
@@ -165,7 +167,29 @@ def test_a_peer_system_checks_the_report_it_is_handed(
     assert json.loads(_run(peer, receiver, {}, expected=1).stdout) == ["planned_owned_schema_ids"]
 
 
-def test_a_manager_finds_two_exchanged_amounts_in_a_ledger(
+def test_a_manager_asks_where_a_cycle_stands(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Ask with the line of the README, learn that the owner's word is missing, get it, and ask again."""
+    _, variables, _ = installed
+    [line] = _printed_commands("README.md", "Following a cycle")
+
+    def asked(documents: list[dict[str, Any]], expected: int) -> dict[str, Any]:
+        (tmp_path / "events.json").write_bytes(encode(documents))
+        ended = _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected)
+        report: dict[str, Any] = json.loads(ended.stdout)
+        return report
+
+    documents = until("freeze_protocol")
+    wordless = [*documents[:-1], changed(documents[-1], ("word",), None)]
+    refusal = asked(wordless, 5)["refusal"]
+    assert (refusal["act"], refusal["reasons"]) == ("freeze_protocol", ["owner_word_missing"])
+    state = asked(documents, 0)["state"]
+    assert (state["current_step"], state["completed_steps"]) == (5, [1, 2, 3, 4])
+    assert state["overdue"] == ["register_forecasts", "request_execution"]
+
+
+def test_an_accountant_finds_two_exchanged_amounts_in_a_ledger(
     installed: tuple[Path, dict[str, str], str], tmp_path: Path
 ) -> None:
     """Check with the line of the README an account whose total is right, correct it, and check again."""
@@ -174,7 +198,7 @@ def test_a_manager_finds_two_exchanged_amounts_in_a_ledger(
 
     def checked(costs: dict[str, str], expected: int) -> dict[str, Any]:
         (tmp_path / "ledger.json").write_bytes(
-            encode(ledger(statement=account(costs, "11", "exceeded")))
+            encode_ledger(ledger(statement=account(costs, "11", "exceeded")))
         )
         report: dict[str, Any] = json.loads(
             _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected).stdout

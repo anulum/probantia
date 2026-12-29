@@ -26,6 +26,10 @@ from probantia.command import main
     "arguments",
     [
         ["--help"],
+        ["cycle", "--help"],
+        ["cycle", "dry", "early opening"],
+        ["cycle", "state", "no-such-file.json", "2026-12-27T09:00:00Z"],
+        ["cycle", "state", "no-such-file.json", "now"],
         ["describe"],
         ["describe", "--help"],
         ["describe", "now"],

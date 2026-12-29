@@ -18,14 +18,20 @@ import zipfile
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
-from types import CodeType
+from types import CodeType, FunctionType
 
 import pytest
 
+from cycle_documents import WHOLE
+from cycle_documents import encode as encode_events
+from cycle_documents import events as read
 from fuzz_checks import (
     MAX_DOCUMENT_BYTES,
+    answer_at_the_end,
+    check_history,
     check_ledger,
     check_strict_json,
+    require_agreeing_answer,
     require_canonical_form,
     require_same,
     require_same_account,
@@ -33,6 +39,7 @@ from fuzz_checks import (
 )
 from probantia.spend_ledger import Component
 from probantia.spend_record import parse_ledger
+from probantia.state import CycleState, Refusal
 from scheduled_workflow_rules import FUZZ_IMAGES
 from spend_documents import FULL, SOUND, encode, ledger
 from workflow_rules import SETUP_UV_INPUTS
@@ -145,6 +152,40 @@ def test_another_ledger_is_a_finding() -> None:
             require_same_account(sound, other)
 
 
+def test_a_history_gets_an_agreeing_answer() -> None:
+    """Come to the comparison for a legal, an empty and a refused history, and for no other document."""
+    comparison = require_agreeing_answer.__code__
+    whole = list(WHOLE)
+    for documents in (
+        whole,
+        [],
+        whole[:3],
+        whole[1:],
+        [*whole, whole[0]],
+        [*whole[:9], *whole[2:]],
+    ):
+        assert _reached(check_history, encode_events(documents), comparison)
+    for data in (b"", b"{}", b"[", b"[1]", encode_events([{**whole[0], "act": "guess"}])):
+        assert not _reached(check_history, data, comparison)
+
+
+def test_an_answer_about_other_events_is_a_finding() -> None:
+    """Report an answer that accepts a refused event, and a history that is not in its one form."""
+    whole = read(list(WHOLE))
+    broken = read([*WHOLE[:4], *WHOLE[5:]])
+    refusal = answer_at_the_end(broken)
+    assert isinstance(refusal, Refusal) and refusal.sequence == 5
+    require_agreeing_answer(broken, refusal)
+    state = answer_at_the_end(whole)
+    assert isinstance(state, CycleState)
+    for answer in (state, replace(refusal, sequence=6)):
+        with pytest.raises(AssertionError, match="does not fit the events"):
+            require_agreeing_answer(broken, answer)
+    turned = tuple(replace(event, records=event.records[::-1]) for event in whole)
+    with pytest.raises(AssertionError, match="another history"):
+        require_agreeing_answer(turned, state)
+
+
 @pytest.fixture(scope="module")
 def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     """Return the documents that the engine starts from, by their names in the archive."""
@@ -156,9 +197,15 @@ def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     return documents
 
 
-def test_the_engine_starts_from_sound_ledgers(seeds: dict[str, bytes]) -> None:
-    """Find ledgers among them that reach their comparison, and one document that is refused."""
-    reached = [_reached(check_ledger, one, require_same_account.__code__) for one in seeds.values()]
+@pytest.mark.parametrize(
+    ("check", "comparison"),
+    [(check_ledger, require_same_account), (check_history, require_agreeing_answer)],
+)
+def test_the_engine_starts_from_sound_documents(
+    seeds: dict[str, bytes], check: Callable[[bytes], None], comparison: FunctionType
+) -> None:
+    """Find documents of each kind that reach their comparison, and one that is refused."""
+    reached = [_reached(check, one, comparison.__code__) for one in seeds.values()]
     assert sum(reached) >= 2
     assert not all(reached)
     assert all(name.endswith(".json") for name in seeds)
@@ -173,18 +220,18 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     assert archive.read_bytes() == b"kept"
 
 
-@pytest.mark.parametrize("check", ["strict_json", "ledger"])
+@pytest.mark.parametrize("check", ["strict_json", "ledger", "history"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger; do\n" in loop
+    assert "\nfor check in strict_json ledger history; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
 
 
 def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
-    """Run the last command of the build as it stands and find the archive under the name the engine expects."""
+    """Run the last command of the build as it stands and find both archives under the names the engine expects."""
     command = BUILD[BUILD.index("PYTHONPATH=src:tools python") :]
     environment = {
         "OUT": str(tmp_path),
@@ -192,6 +239,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    archive = tmp_path / "fuzz_ledger_seed_corpus.zip"
-    with zipfile.ZipFile(archive) as stored:
-        assert "0.json" in stored.namelist()
+    for check in ("ledger", "history"):
+        with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
+            assert "0.json" in stored.namelist()

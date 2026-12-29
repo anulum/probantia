@@ -8,7 +8,7 @@
 """Hold the readers of documents to their promises for one arbitrary document.
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound ledgers.
+The engine starts from the files of the wheel check, which hold sound ledgers and histories.
 """
 
 from __future__ import annotations
@@ -19,10 +19,14 @@ from dataclasses import replace
 from pathlib import Path
 
 from probantia._strict_json import JsonValue, StrictJsonError, canonical_bytes, parse_strict
+from probantia.cycle import cycle_state
+from probantia.event_json import read_events, write_events
+from probantia.events import Event, EventError
 from probantia.spend import account, findings
 from probantia.spend_error import SpendError
 from probantia.spend_ledger import Ledger
 from probantia.spend_record import ledger_bytes, parse_ledger
+from probantia.state import CycleState, Refusal
 
 #: The largest document the reader is given; the engine stays far below it.
 MAX_DOCUMENT_BYTES = 1 << 16
@@ -129,6 +133,64 @@ def check_ledger(data: bytes) -> None:
     except SpendError:
         return
     require_same_account(ledger, parse_ledger(ledger_bytes(ledger)))
+
+
+def answer_at_the_end(events: tuple[Event, ...]) -> CycleState | Refusal:
+    """Ask the cycle function about a history at the time of its last event.
+
+    Parameters
+    ----------
+    events : tuple[Event, ...]
+        The history.
+
+    Returns
+    -------
+    CycleState | Refusal
+        The state, or the refusal of the first event that may not follow the ones before it.
+    """
+    return cycle_state(events, events[-1].recorded_utc if events else "2026-01-01T00:00:00Z")
+
+
+def require_agreeing_answer(events: tuple[Event, ...], answer: CycleState | Refusal) -> None:
+    """Require a history to read back as itself, and an answer to fit the events that it accepts.
+
+    Parameters
+    ----------
+    events : tuple[Event, ...]
+        What the reader made of a document.
+    answer : CycleState | Refusal
+        What the cycle function said about them.
+
+    Raises
+    ------
+    AssertionError
+        When the canonical bytes hold another history, or when the events that the answer accepts
+        are refused on their own or do not each have a meaning.
+    """
+    if read_events(write_events(events)) != events:
+        raise AssertionError("the canonical form of a history is another history")
+    accepted = events[: answer.sequence - 1] if isinstance(answer, Refusal) else events
+    state = answer_at_the_end(accepted)
+    if isinstance(state, Refusal) or len(state.meanings) != len(accepted):
+        raise AssertionError("an answer does not fit the events that it accepts")
+
+
+def check_history(data: bytes) -> None:
+    """Require a document to be refused by name as a history, or the cycle function to answer.
+
+    Any other exception passes through, so the engine reports it as a finding. That includes a
+    refusal of the form that the package itself wrote.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+    """
+    try:
+        events = read_events(data)
+    except EventError:
+        return
+    require_agreeing_answer(events, answer_at_the_end(events))
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

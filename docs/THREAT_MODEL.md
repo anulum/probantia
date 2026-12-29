@@ -63,5 +63,6 @@ They grant no authority to:
 ## Residuals named, not removed
 
 - **Agent judgment.** The ladder bounds what an agent may do, not whether its proposal is good science.
+- **The history itself.** The cycle function applies the first three rules to the events that it is given, and reports a missed window. It does not check who wrote an event or whether a cited record exists, so whoever keeps the history vouches for it.
 
 **Not claimed:** no isolation, physical, statistical, safety or durability guarantee is claimed by this foundation.

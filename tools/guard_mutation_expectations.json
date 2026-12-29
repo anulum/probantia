@@ -2,6 +2,154 @@
   "description": "Hand-written decisions per module, from reading the source; independent of the tool's own enumeration. A guard is an if whose body leaves; decisions counts everything else that the tool weakens.",
   "modules": [
     {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_string",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "plain",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "matching",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "number",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "array",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.__init__",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.close",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.part",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "Members.choice",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "Members.set_of",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_closed_object.py",
+      "tests": [
+        "tests/test_event_json.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "read_history_file",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_history_file.py",
+      "tests": [
+        "tests/test_cycle_command.py"
+      ]
+    },
+    {
+      "decisions": 84,
+      "guards": [
+        {
+          "count": 1,
+          "function": "judge",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "expected_repairs",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_agent_outside_digital_run",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_expected_frame",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_owner_word_for_another_act",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_owner_word_used_before",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_ceiling_above_bound",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_window_still_open",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_blocker_off_route",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_judgement.py",
+      "tests": [
+        "tests/test_cycle.py",
+        "tests/test_cycle_rules.py"
+      ]
+    },
+    {
+      "decisions": 27,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_own_failures",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_wait",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_recording.py",
+      "tests": [
+        "tests/test_cycle.py",
+        "tests/test_cycle_rules.py"
+      ]
+    },
+    {
       "decisions": 0,
       "guards": [
         {
@@ -12,8 +160,17 @@
       ],
       "path": "src/probantia/_regular_files.py",
       "tests": [
+        "tests/test_cycle_command.py",
         "tests/test_spend_record.py",
         "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 3,
+      "guards": [],
+      "path": "src/probantia/_scenarios.py",
+      "tests": [
+        "tests/test_dry_cycle.py"
       ]
     },
     {
@@ -196,6 +353,26 @@
       ]
     },
     {
+      "decisions": 23,
+      "guards": [
+        {
+          "count": 1,
+          "function": "Standing.open_ways",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "relation",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_standing.py",
+      "tests": [
+        "tests/test_cycle.py",
+        "tests/test_cycle_rules.py"
+      ]
+    },
+    {
       "decisions": 14,
       "guards": [
         {
@@ -265,6 +442,45 @@
       ]
     },
     {
+      "decisions": 37,
+      "guards": [
+        {
+          "count": 1,
+          "function": "cycle_state",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "cycle_state",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_holder",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/cycle.py",
+      "tests": [
+        "tests/test_cycle.py",
+        "tests/test_cycle_rules.py"
+      ]
+    },
+    {
+      "decisions": 8,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_state",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/cycle_command.py",
+      "tests": [
+        "tests/test_cycle_command.py"
+      ]
+    },
+    {
       "decisions": 15,
       "guards": [
         {
@@ -281,6 +497,49 @@
       "path": "src/probantia/describe.py",
       "tests": [
         "tests/test_describe.py"
+      ]
+    },
+    {
+      "decisions": 9,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_told",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/dry_cycle.py",
+      "tests": [
+        "tests/test_dry_cycle.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_event",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_terms",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_window",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_windows",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/event_json.py",
+      "tests": [
+        "tests/test_event_json.py"
       ]
     },
     {
@@ -413,6 +672,36 @@
       "path": "src/probantia/spend_sources.py",
       "tests": [
         "tests/test_spend_sources.py"
+      ]
+    },
+    {
+      "decisions": 25,
+      "guards": [
+        {
+          "count": 2,
+          "function": "synthetic_event",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_actor",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_frame",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_next_message",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/synthetic.py",
+      "tests": [
+        "tests/test_dry_cycle.py",
+        "tests/test_cycle_properties.py"
       ]
     }
   ]

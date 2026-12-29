@@ -20,6 +20,18 @@ PROBANTIA — repository foundation
 
 Foundation qualification is in progress.
 
+## The discovery cycle
+
+![The sixteen steps of a discovery cycle, each with its window, its acts in the colour of the authority that may take them, and its failure states.](assets/probantia_cycle_steps.svg)
+
+**A table and a function.** The [sixteen steps](cycle-steps.md) are data. One function reads the events of a cycle in their order and applies the table to them. It answers with the state after the last event, or with the first event that is refused and every reason for it.
+
+**Nothing is hidden.** The function reads no clock, file or network. The time is an argument, the order is the order of the list, and the same events give the same answer. The digest of their canonical form identifies the history.
+
+**The past is fixed.** What an event did follows from the events before it. A later event adds to the history and changes no earlier meaning, and a repair names the refusal that it answers.
+
+**Digests are opaque.** An event cites its records by digest. Nothing here opens a record or verifies who wrote an event. That is the work of the package that owns the record and of whoever keeps the history.
+
 ## Spend accounting
 
 **One entry for each attempt.** An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.
@@ -32,7 +44,9 @@ Foundation qualification is in progress.
 
 **Content stays outside.** A collector is given the names of the members it may read. It returns numbers and words of closed lists, and its refusals name a line by its number.
 
-**Layers.** The command stands above the groups `spend` and `describe`. Below them stand the account, the documents, the collectors and the meter, which do not import one another, then the readers of documents and lines, the values of a ledger and of an entry, their rules and the strict JSON reader. The import check of the repository holds this order.
+## Layers
+
+The command stands above its groups `cycle`, `describe` and `spend`. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. Both stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
 
 ## Intended domain boundaries
 
@@ -52,7 +66,7 @@ Foundation qualification is in progress.
 - **No domain code.** Domain systems are reached by requests and their outputs arrive as data.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
-## Planned record schemas
+## Record schemas
 
 - `probantia.cycle_state.v1`
 - `probantia.experiment_request.v1`
@@ -62,6 +76,6 @@ Foundation qualification is in progress.
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
 
-`probantia.spend_entry.v1` is implemented here as a prototype, with its schema in `schemas/`. It covers the entry and the ledger that holds entries. The other six are planned identifiers, and none of them is registered or qualified here.
+`probantia.stage_transition.v1` and `probantia.spend_entry.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The other five are planned identifiers. None of the seven is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

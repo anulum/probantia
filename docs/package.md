@@ -10,12 +10,14 @@ PROBANTIA — package description
 
 # Probantia
 
-Probantia is the repository of a part of the Probantia evidence programme. This package holds its first part, the accounting of what the attempts of a request used. It is a prototype, and it runs no discovery cycle.
+Probantia is being built to run the scientific discovery cycle with an agent fleet, under explicit authority. This package is a prototype. It holds the sixteen steps of the cycle, decides from recorded events in which step a cycle is, who may act next and why an event is refused, and accounts for what the attempts of a request used.
 
+- The command `probantia cycle state EVENTS NOW` reads a file of events and prints the state of the cycle at that time.
+- The command `probantia cycle dry` goes through invented cycles until every step, failure state, refusal and repair has been reached.
 - The command `probantia spend check LEDGER` derives the account of a ledger from its entries, compares a stated account with it and lists everything that is missing. The modules `probantia.spend_record` and `probantia.spend` offer the same to a program.
 - `probantia.spend_sources` counts messages and sums token counts in files of other programs, and `probantia.spend_meter` measures a finished child process on Linux.
 - The command `probantia describe` prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.
-- Each command prints one JSON report and exits 0 when done, 2 when refused, 3 when a file is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when a ledger has differences.
-- The package ships the JSON Schema `probantia.spend_entry.v1`. The other six planned record schemas are declarations, not registered or qualified formats.
+- Each command prints one JSON report and exits 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event is refused, the dry cycle misses something or a ledger has differences.
+- The package ships the JSON Schemas `probantia.stage_transition.v1`, the form of one event, and `probantia.spend_entry.v1`. The other five planned record schemas are declarations, and none of the seven is registered.
 
-The package makes no claim about any result of the planned capabilities. Source, documentation, the validation gates and the archived releases are in the repository at <https://github.com/anulum/probantia>. The licence is AGPL-3.0-or-later; a commercial licence is available.
+The package starts no experiment, sends no request and opens none of the records that an event cites. When the loop is finished, it will take the steps that need no person by itself. The package makes no claim about any scientific result. Source, documentation, the validation gates and the archived releases are in the repository at <https://github.com/anulum/probantia>. The licence is AGPL-3.0-or-later; a commercial licence is available.

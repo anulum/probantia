@@ -35,18 +35,22 @@ def _descriptor(**change: object) -> bytes:
 
 
 def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
-    """Describe the declared state with its capabilities, their schema and no claim."""
+    """Describe the declared state with its capabilities, their schemas and no claim."""
     report = describe.describe(PACKAGED.read_bytes())
     assert report["repository"] == "PROBANTIA"
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
         "child-process-meter",
+        "discovery-cycle",
         "spend-accounting",
         "spend-collectors",
         "spend-record",
     ]
     assert report["claims"] == []
-    assert report["qualified_owned_schema_ids"] == ["probantia.spend_entry.v1"]
+    assert report["qualified_owned_schema_ids"] == [
+        "probantia.spend_entry.v1",
+        "probantia.stage_transition.v1",
+    ]
     assert report["planned_owned_schema_ids"] == [
         "probantia.cycle_state.v1",
         "probantia.experiment_request.v1",
@@ -57,7 +61,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia.replay_capsule.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
-    assert "runs no discovery cycle and makes no claim" in str(report["statement"])
+    assert "checks no cited record and makes no claim" in str(report["statement"])
 
 
 @pytest.mark.parametrize(

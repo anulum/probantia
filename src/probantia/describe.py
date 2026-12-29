@@ -10,8 +10,8 @@
 The package carries the repository descriptor ``repository-domain.json`` as the data file
 ``descriptor.json``. :func:`describe` reads it strictly and checks the fields that bound what the
 package may say: this repository, the prototype maturity, the implemented capabilities with the
-schemas they own, and no claim. The description adds the planned record schemas, the public remote and the
-concept DOI, and says what the package does not do.
+schemas they own, and no claim. The description adds the planned record schemas, the public remote
+and the concept DOI, and says what the package does not do.
 """
 
 from __future__ import annotations
@@ -36,13 +36,20 @@ DISTRIBUTION = "probantia"
 #: The concept DOI of the repository's Zenodo archive; it resolves to the newest archived release.
 CONCEPT_DOI = "10.5281/zenodo.24905877"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
-CAPABILITIES = ("child-process-meter", "spend-accounting", "spend-collectors", "spend-record")
-QUALIFIED_SCHEMA_IDS = ("probantia.spend_entry.v1",)
+CAPABILITIES = (
+    "child-process-meter",
+    "discovery-cycle",
+    "spend-accounting",
+    "spend-collectors",
+    "spend-record",
+)
+QUALIFIED_SCHEMA_IDS = ("probantia.spend_entry.v1", "probantia.stage_transition.v1")
 MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
-    "Prototype: this package records what attempts used, adds it up, compares a stated account "
-    "with it, and measures finished child processes. It runs no discovery cycle and makes no claim."
+    "Prototype: this package says from recorded events in which step a discovery cycle is and who "
+    "may act next, adds up what attempts used and measures finished child processes. It starts no "
+    "experiment, checks no cited record and makes no claim."
 )
 _USAGE = (
     "usage: probantia describe\n"
@@ -103,7 +110,7 @@ def describe(data: bytes) -> dict[str, object]:
     >>> from importlib import resources
     >>> packaged = resources.files("probantia").joinpath("descriptor.json").read_bytes()
     >>> describe(packaged)["capabilities"]
-    ['child-process-meter', 'spend-accounting', 'spend-collectors', 'spend-record']
+    ['child-process-meter', 'discovery-cycle', 'spend-accounting', 'spend-collectors', 'spend-record']
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

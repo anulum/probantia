@@ -1,0 +1,1111 @@
+{
+  "$defs": {
+    "actor": {
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "enum": [
+            "machine",
+            "agent",
+            "named_peer",
+            "owner"
+          ]
+        },
+        "party": {
+          "$ref": "#/$defs/party"
+        },
+        "role": {
+          "enum": [
+            "agent",
+            "author",
+            "executor",
+            "custodian",
+            "evaluator",
+            "domain_owner",
+            "second_vendor_reviewer",
+            "manager",
+            "owner",
+            "facility_owner",
+            "producer",
+            "replayer",
+            "comparator",
+            "admission_engine",
+            "report_gate",
+            "cycle_runner"
+          ]
+        }
+      },
+      "required": [
+        "authority",
+        "party",
+        "role"
+      ],
+      "type": "object"
+    },
+    "admission": {
+      "additionalProperties": false,
+      "properties": {
+        "ceiling": {
+          "$ref": "#/$defs/ceiling"
+        },
+        "rights_authority": {
+          "additionalProperties": false,
+          "properties": {
+            "party": {
+              "$ref": "#/$defs/party"
+            },
+            "role": {
+              "enum": [
+                "domain_owner",
+                "producer",
+                "custodian",
+                "owner"
+              ]
+            }
+          },
+          "required": [
+            "party",
+            "role"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "ceiling",
+        "rights_authority"
+      ],
+      "type": "object"
+    },
+    "blocker": {
+      "additionalProperties": false,
+      "properties": {
+        "awaited": {
+          "enum": [
+            "propose_hypothesis",
+            "draft_frame",
+            "domain_review",
+            "second_vendor_review",
+            "freeze_protocol",
+            "register_forecasts",
+            "request_execution",
+            "decide_request",
+            "request_compute",
+            "grant_compute",
+            "approve_physical_part",
+            "start_run",
+            "finish_run",
+            "open_outcomes",
+            "give_verdict",
+            "check_custody",
+            "replay_run",
+            "compare_replay",
+            "decide_admission",
+            "withdraw_record",
+            "restore_record",
+            "assemble_report",
+            "decide_report",
+            "propose_model_update",
+            "decide_model_update",
+            "decide_release",
+            "publish"
+          ]
+        },
+        "to": {
+          "enum": [
+            "awaited_party",
+            "group_manager",
+            "recorder",
+            "owner"
+          ]
+        }
+      },
+      "required": [
+        "awaited",
+        "to"
+      ],
+      "type": "object"
+    },
+    "ceiling": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "enum": [
+            "simulator",
+            "physical"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "feasibility",
+            "internal_development",
+            "development_comparison",
+            "prospective_single_vendor",
+            "prospective_confirmed"
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "strength"
+      ],
+      "type": "object"
+    },
+    "citation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "admission_receipt",
+            "blocker_record",
+            "compute_request",
+            "custody_check",
+            "deadlock_record",
+            "delivery_receipt",
+            "disposition",
+            "domain_decision",
+            "domain_verdict",
+            "execution_request",
+            "final_image_witness",
+            "forecast",
+            "frame",
+            "frame_verdict",
+            "freeze_record",
+            "hypothesis",
+            "model_decision",
+            "model_update_proposal",
+            "opening_record",
+            "pre_execution_witness",
+            "registration_anchor",
+            "release_decision",
+            "release_record",
+            "replay_output",
+            "replay_record",
+            "report",
+            "report_decision",
+            "run_manifest",
+            "spend_entry",
+            "statement_of_absence",
+            "usage_rights"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "kind",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "place": {
+          "enum": [
+            "own_compute",
+            "domain_system",
+            "physical_facility"
+          ]
+        }
+      },
+      "required": [
+        "place"
+      ],
+      "type": "object"
+    },
+    "freeze": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/party"
+        },
+        "custodian": {
+          "$ref": "#/$defs/party"
+        },
+        "domain_owner": {
+          "$ref": "#/$defs/party"
+        },
+        "evaluator": {
+          "$ref": "#/$defs/party"
+        },
+        "executor": {
+          "$ref": "#/$defs/party"
+        },
+        "software_sha256s": {
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "windows": {
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 5
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 6
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 7
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 8
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 9
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 10
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 11
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 14
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 15
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            },
+            {
+              "contains": {
+                "properties": {
+                  "step": {
+                    "const": 16
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 0
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/window"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "author",
+        "custodian",
+        "domain_owner",
+        "evaluator",
+        "executor",
+        "software_sha256s",
+        "windows"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "type": "string"
+    },
+    "party": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "vendor": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "vendor"
+      ],
+      "type": "object"
+    },
+    "place": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "report": {
+      "additionalProperties": false,
+      "properties": {
+        "ceiling": {
+          "$ref": "#/$defs/ceiling"
+        }
+      },
+      "required": [
+        "ceiling"
+      ],
+      "type": "object"
+    },
+    "window": {
+      "additionalProperties": false,
+      "properties": {
+        "hours": {
+          "maximum": 87600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "step": {
+          "enum": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ]
+        }
+      },
+      "required": [
+        "hours",
+        "step"
+      ],
+      "type": "object"
+    },
+    "word": {
+      "additionalProperties": false,
+      "properties": {
+        "act": {
+          "enum": [
+            "propose_hypothesis",
+            "draft_frame",
+            "domain_review",
+            "second_vendor_review",
+            "freeze_protocol",
+            "register_forecasts",
+            "request_execution",
+            "decide_request",
+            "request_compute",
+            "grant_compute",
+            "approve_physical_part",
+            "start_run",
+            "finish_run",
+            "open_outcomes",
+            "give_verdict",
+            "check_custody",
+            "replay_run",
+            "compare_replay",
+            "decide_admission",
+            "withdraw_record",
+            "restore_record",
+            "assemble_report",
+            "decide_report",
+            "propose_model_update",
+            "decide_model_update",
+            "decide_release",
+            "publish",
+            "raise_blocker",
+            "hand_on_blocker"
+          ]
+        },
+        "record_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "subject_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "act",
+        "record_sha256",
+        "subject_sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.stage_transition.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "An act that a party took in a cycle, with its outcome. A history is a JSON array of such events in the order in which the caller recorded them. Whether an event may follow the ones before it, and whether a day exists in the calendar, is decided by the reader and not by this schema.",
+  "oneOf": [
+    {
+      "properties": {
+        "act": {
+          "const": "propose_hypothesis"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "draft_frame"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "domain_review"
+        },
+        "outcome": {
+          "enum": [
+            "clear",
+            "changes_requested"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "second_vendor_review"
+        },
+        "outcome": {
+          "enum": [
+            "clear",
+            "changes_requested"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "freeze_protocol"
+        },
+        "outcome": {
+          "enum": [
+            "given"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/freeze"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "freeze_protocol"
+        },
+        "outcome": {
+          "enum": [
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "register_forecasts"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "request_execution"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/execution"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_request"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "declined",
+            "deferred"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "request_compute"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "grant_compute"
+        },
+        "outcome": {
+          "enum": [
+            "given",
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "approve_physical_part"
+        },
+        "outcome": {
+          "enum": [
+            "given",
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "start_run"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "finish_run"
+        },
+        "outcome": {
+          "enum": [
+            "complete",
+            "failed",
+            "incomplete"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "open_outcomes"
+        },
+        "outcome": {
+          "enum": [
+            "opened",
+            "missing"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "give_verdict"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "check_custody"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "replay_run"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "compare_replay"
+        },
+        "outcome": {
+          "enum": [
+            "reproduced",
+            "not_reproduced"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_admission"
+        },
+        "outcome": {
+          "enum": [
+            "admitted"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/admission"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_admission"
+        },
+        "outcome": {
+          "enum": [
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "withdraw_record"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "restore_record"
+        },
+        "outcome": {
+          "enum": [
+            "restored",
+            "rights_missing"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "assemble_report"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/report"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_report"
+        },
+        "outcome": {
+          "enum": [
+            "admissible",
+            "reference_overreach",
+            "strength_overreach",
+            "use_not_covered_by_rights",
+            "voided_by_upstream_retraction"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "propose_model_update"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_model_update"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "decide_release"
+        },
+        "outcome": {
+          "enum": [
+            "released",
+            "withheld"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "publish"
+        },
+        "outcome": {
+          "enum": [
+            "given",
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "raise_blocker"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/blocker"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "hand_on_blocker"
+        },
+        "outcome": {
+          "enum": [
+            "recorded",
+            "deadlock"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/blocker"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "act": {
+      "enum": [
+        "propose_hypothesis",
+        "draft_frame",
+        "domain_review",
+        "second_vendor_review",
+        "freeze_protocol",
+        "register_forecasts",
+        "request_execution",
+        "decide_request",
+        "request_compute",
+        "grant_compute",
+        "approve_physical_part",
+        "start_run",
+        "finish_run",
+        "open_outcomes",
+        "give_verdict",
+        "check_custody",
+        "replay_run",
+        "compare_replay",
+        "decide_admission",
+        "withdraw_record",
+        "restore_record",
+        "assemble_report",
+        "decide_report",
+        "propose_model_update",
+        "decide_model_update",
+        "decide_release",
+        "publish",
+        "raise_blocker",
+        "hand_on_blocker"
+      ]
+    },
+    "actor": {
+      "$ref": "#/$defs/actor"
+    },
+    "cycle": {
+      "$ref": "#/$defs/name"
+    },
+    "frame_sha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "recorded_utc": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^2[0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3])(:[0-5][0-9]){2}Z$",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/citation"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "repairs": {
+      "items": {
+        "$ref": "#/$defs/place"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_id": {
+      "const": "probantia.stage_transition.v1"
+    },
+    "sequence": {
+      "$ref": "#/$defs/place"
+    },
+    "terms": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "word": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "act",
+    "actor",
+    "cycle",
+    "frame_sha256",
+    "outcome",
+    "recorded_utc",
+    "records",
+    "repairs",
+    "schema_id",
+    "sequence",
+    "terms",
+    "word"
+  ],
+  "title": "One event of a discovery cycle",
+  "type": "object"
+}

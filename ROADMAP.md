@@ -19,11 +19,11 @@ PROBANTIA — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Implemented:** the accounting of spend, the first part of milestone 3. **Claims:** none.
+**Implemented:** the cycle of milestone 1, as a function of recorded events with its dry cycle, and the accounting of spend, the first part of milestone 3. **Claims:** none.
 
 ## Capability milestones
 
-1. **The cycle state machine and autonomy ladder,** with a dry cycle that reaches every step and failure state.
+1. **The cycle state machine and autonomy ladder,** with a dry cycle that reaches every step and failure state. The function and the dry cycle are implemented; a launcher that takes the next step is still open.
 2. **Experiment requests and blocker routing,** with the run-journal client.
 3. **Spend accounting, replication bundles and replay capsules.** The bundles and capsules are still open, as are meters for energy and accelerators.
 

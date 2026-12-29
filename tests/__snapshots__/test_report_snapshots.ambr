@@ -4,10 +4,45 @@
   exit 0
   usage: probantia GROUP ARGUMENTS
   groups:
+    cycle     say in which step a discovery cycle is and who may act next
     describe  print the declared state of the project
     spend     check a ledger of what the attempts of a request used
   Run 'probantia GROUP --help' for a group's usage.
-  Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 the answer is no.
+  Exit 0 done, 2 no valid input, 3 unavailable input, 4 invalid invocation, 5 the answer is no.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[cycle --help]
+  '''
+  exit 0
+  usage: probantia cycle state EVENTS NOW
+         probantia cycle dry [SCENARIO ...]
+  state  print where the cycle of a file of events stands at the time NOW
+  dry    go through synthetic cycles until every step, failure and refusal was reached
+  scenarios: publication, review, request, execution, early opening, missing opening, replay, withdrawal, report, overdue before the run, overdue after the run, author as custodian, refusals
+  Exit 0 legal or complete, 2 no valid events, 3 unavailable file, 4 invalid invocation,
+  5 an event is refused or the dry cycle is incomplete.
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[cycle dry early opening]
+  '''
+  exit 5
+  {"result": {"cycles": 1, "events": 12, "missing": ["step 6", "step 7", "step 8", "step 9", "step 11", "step 12", "step 13", "step 14", "step 15", "step 16", "step 5 completed", "step 10 completed", "step 11 completed", "step 12 completed", "step 14 completed", "step 15 completed", "step 16 completed", "domain_review: changes_requested", "domain_review: changes_requested repaired by draft_frame", "second_vendor_review: changes_requested", "second_vendor_review: changes_requested repaired by draft_frame", "freeze_protocol: refused", "freeze_protocol: refused repaired by freeze_protocol", "freeze_protocol: refused repaired by draft_frame", "register_forecasts: recorded", "decide_request: declined", "decide_request: declined repaired by request_execution", "decide_request: deferred", "decide_request: deferred repaired by request_execution", "grant_compute: refused", "grant_compute: refused repaired by request_compute", "approve_physical_part: given", "approve_physical_part: refused", "approve_physical_part: refused repaired by approve_physical_part", "finish_run: failed", "finish_run: failed repaired by request_execution", "finish_run: incomplete", "finish_run: incomplete repaired by request_execution", "open_outcomes: missing", "give_verdict: recorded", "check_custody: recorded", "replay_run: recorded", "compare_replay: reproduced", "compare_replay: not_reproduced", "decide_admission: admitted", "decide_admission: refused", "decide_admission: refused repaired by decide_admission", "decide_admission: refused repaired by check_custody", "withdraw_record: recorded", "restore_record: restored", "restore_record: rights_missing", "restore_record: rights_missing repaired by restore_record", "assemble_report: recorded", "decide_report: admissible", "decide_report: reference_overreach", "decide_report: reference_overreach repaired by assemble_report", "decide_report: strength_overreach", "decide_report: strength_overreach repaired by assemble_report", "decide_report: use_not_covered_by_rights", "decide_report: use_not_covered_by_rights repaired by assemble_report", "decide_report: voided_by_upstream_retraction", "decide_report: voided_by_upstream_retraction repaired by assemble_report", "propose_model_update: recorded", "decide_model_update: accepted", "decide_model_update: rejected", "decide_release: released", "decide_release: withheld", "decide_release: withheld repaired by decide_release", "publish: given", "publish: refused", "publish: refused repaired by decide_release", "raise_blocker: recorded", "hand_on_blocker: recorded", "hand_on_blocker: deadlock", "failure frame_review_overdue", "failure registration_late", "failure request_declined", "failure request_deferred", "failure domain_disposition_overdue", "failure run_failed", "failure run_incomplete", "failure opening_overdue", "failure opening_missing", "failure verdict_overdue", "failure replay_not_reproduced", "failure foreign_authority_ignored", "failure restore_without_current_rights", "failure claim_overreach_refused", "failure use_not_covered_by_rights", "failure voided_by_upstream_retraction", "failure report_overdue", "failure decision_overdue", "refusal other_cycle", "refusal out_of_order", "refusal time_runs_back", "refusal wrong_role", "refusal wrong_authority", "refusal role_substituted", "refusal not_independent", "refusal agent_outside_digital_run", "refusal other_frame", "refusal record_missing", "refusal already_recorded", "refusal wrong_records", "refusal record_used_before", "refusal owner_word_missing", "refusal owner_word_for_another_act", "refusal owner_word_used_before", "refusal ceiling_above_bound", "refusal ceiling_not_from_admission", "refusal wrong_repair_link", "refusal window_still_open", "refusal blocker_off_route", "bound chronology_capped", "bound development_comparison_at_most", "blocker at awaited_party", "blocker at group_manager", "blocker at recorder", "blocker at owner", "execution at domain_system", "execution at physical_facility"], "reached": 29, "refused": 0}, "status": "incomplete"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[cycle state no-such-file.json 2026-12-27T09:00:00Z]
+  '''
+  exit 3
+  {"code": "file_unavailable", "status": "unavailable"}
+  
+  '''
+# ---
+# name: test_the_report_is_the_recorded_one[cycle state no-such-file.json now]
+  '''
+  exit 4
+  {"code": "invalid_arguments", "status": "invalid_invocation"}
   
   '''
 # ---
@@ -30,7 +65,7 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": ["child-process-meter", "spend-accounting", "spend-collectors", "spend-record"], "claims": [], "concept_doi": "10.5281/zenodo.24905877", "distribution": "probantia", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia.cycle_state.v1", "probantia.experiment_request.v1", "probantia.stage_transition.v1", "probantia.blocker.v1", "probantia.spend_entry.v1", "probantia.replication_bundle.v1", "probantia.replay_capsule.v1"], "public_remote": "https://github.com/anulum/probantia", "qualified_owned_schema_ids": ["probantia.spend_entry.v1"], "repository": "PROBANTIA", "statement": "Prototype: this package records what attempts used, adds it up, compares a stated account with it, and measures finished child processes. It runs no discovery cycle and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["child-process-meter", "discovery-cycle", "spend-accounting", "spend-collectors", "spend-record"], "claims": [], "concept_doi": "10.5281/zenodo.24905877", "distribution": "probantia", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia.cycle_state.v1", "probantia.experiment_request.v1", "probantia.stage_transition.v1", "probantia.blocker.v1", "probantia.spend_entry.v1", "probantia.replication_bundle.v1", "probantia.replay_capsule.v1"], "public_remote": "https://github.com/anulum/probantia", "qualified_owned_schema_ids": ["probantia.spend_entry.v1", "probantia.stage_transition.v1"], "repository": "PROBANTIA", "statement": "Prototype: this package says from recorded events in which step a discovery cycle is and who may act next, adds up what attempts used and measures finished child processes. It starts no experiment, checks no cited record and makes no claim.", "status": "described", "version": "VERSION"}
   
   '''
 # ---

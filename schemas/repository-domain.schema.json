@@ -138,7 +138,8 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
-        "probantia.spend_entry.v1"
+        "probantia.spend_entry.v1",
+        "probantia.stage_transition.v1"
       ]
     },
     "repository_name": {

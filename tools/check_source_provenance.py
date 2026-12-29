@@ -72,6 +72,7 @@ SELECTED_ORIGINALS = {
     "docs/assets/brand/anulum_aaa.svg": "350b0de8ade43bc49fcc36a3970f9fc6bbcc0e4f263f379d660f88e31cb30115",
     "docs/assets/brand/anulum_aaa_transparent.png": "2efb1126ed18f5999da8efc4863fd1acc56fe5cdebf809d398887066e7ad39fd",
     "docs/assets/fortis_studio_logo.jpg": "2ca030309b1c4a8dafcf0cf9de57d2b44fa6ff7725aa915ddb1bdd4718dc9b06",
+    "docs/assets/probantia_cycle_steps.svg": "a89a6f9d40393237ac27fda77a56c93cc722246d6aa416d6a1c1460d6b82dee0",
     "docs/assets/probantia_header.png": "0ee7a644b4aea03326d14ea993542b82e035a90e7f7de4c8a9a5bab3e8f9e139",
     "docs/assets/protoscience_logo.png": "2d6a47a48250952212f9502d1f74801f3911547650b0091826b9ae24b97b5550",
     "docs/assets/sdae_delivery_status_2026.svg": "e61b9ce71850ffc27d2d3554e7100fe8c8368760f4c5735bbaa4b1ed97c959e9",

@@ -21,6 +21,30 @@
       "schema_ids_qualified": []
     },
     {
+      "capability_id": "discovery-cycle",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_cycle.py",
+          "tests/test_cycle_command.py",
+          "tests/test_cycle_properties.py",
+          "tests/test_cycle_rules.py",
+          "tests/test_dry_cycle.py",
+          "tests/test_event_json.py",
+          "tests/test_steps.py"
+        ],
+        "validation_anchor": "discovery-cycle"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.cycle",
+      "public_entry_points": [
+        "cycle_state"
+      ],
+      "schema_ids_qualified": [
+        "probantia.stage_transition.v1"
+      ]
+    },
+    {
       "capability_id": "spend-accounting",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -92,11 +116,12 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
-    "probantia.spend_entry.v1"
+    "probantia.spend_entry.v1",
+    "probantia.stage_transition.v1"
   ],
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "5341bcd22c700695c836d7fd39c870a9d2c9064a862f984847ac7a4b0dfd62ec"
+    "sha256": "ff8c43dfdfb3d655e41fb99a5e4b4703fecbde738dbf70e6ea096a4f073f520d"
   }
 }

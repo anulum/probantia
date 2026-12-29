@@ -34,17 +34,41 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 
 Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the spend accounting of attempts, in the package `probantia`, with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-There is no cycle, launch or bundle command, and no discovery cycle, experiment request or replication bundle.
+The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no experiment, sends no request and opens none of the records that an event cites.
 
 **What does not exist yet:**
 
-- a cycle state machine or stage launcher;
-- an experiment request or blocker route;
+- a launcher that takes the next step by itself;
+- the sending of experiment requests and blockers;
 - a replication bundle or replay capsule;
-- the other six planned record schemas;
-- any discovery cycle.
+- the other five planned record schemas, and a registration of any of the seven;
+- any discovery cycle that was run.
+
+## Following a cycle
+
+A cycle is a list of events, kept as one JSON array. Each event says who acted, with which authority and on which frame, and cites its records by digest. The command reads the file and answers for the time that it is given:
+
+```text
+probantia cycle state events.json 2026-12-27T09:00:00Z
+```
+
+It exits with 0 when every event was allowed, with 5 when one is refused and with 2 when the file holds no valid events. The report names the current step, what is overdue and who may act next, or the refused event with every reason.
+
+`probantia cycle dry` goes through invented cycles until every step, failure state, refusal and repair has been reached, and exits with 5 when one is missing. See the [steps and their rules](docs/cycle-steps.md), the [cycle tutorial](docs/tutorials/follow-a-cycle.md), the [cycle reference](docs/api/cycle.md) and [Validation](VALIDATION.md#discovery-cycle).
+
+When the loop is finished, it will take the steps that need no person by itself, ask the named peers and the owner for the others, and hand the cited records to the packages that check them.
+
+## Spend accounting
+
+A ledger states what each attempt of a request used, the failed attempts included: a quantity with its unit, method and interval, or a gap with its reason. The command derives the amounts of every attempt, the totals and what the budget says, and compares a stated account with them:
+
+```text
+probantia spend check ledger.json
+```
+
+It exits 0 when everything agrees and 5 when something differs. A total with a gap says that it is not complete, and two currencies are never added. Collectors count messages and tokens in files of other programs without returning their text, and measure finished child processes on Linux. See the [spend tutorial](docs/tutorials/account-for-spend.md), the [spend reference](docs/api/spend.md), the [collectors reference](docs/api/spend-collectors.md) and [Validation](VALIDATION.md#spend-accounting).
 
 ## Boundary
 
@@ -88,17 +112,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with four implemented capabilities, all of the spend accounting, and an empty claim inventory.
-
-## Spend accounting
-
-A ledger states what each attempt of a request used, the failed attempts included: a quantity with its unit, method and interval, or a gap with its reason. The command derives the amounts of every attempt, the totals and what the budget says, and compares a stated account with them:
-
-```text
-probantia spend check ledger.json
-```
-
-It exits 0 when everything agrees and 5 when something differs. A total with a gap says that it is not complete, and two currencies are never added. Collectors count messages and tokens in files of other programs without returning their text, and measure finished child processes on Linux. See the [spend tutorial](docs/tutorials/account-for-spend.md), the [spend reference](docs/api/spend.md), the [collectors reference](docs/api/spend-collectors.md) and [Validation](VALIDATION.md#spend-accounting).
+Metadata declares computational-prototype maturity with five implemented capabilities, one of the discovery cycle and four of the spend accounting, and an empty claim inventory.
 
 ## Checks
 
@@ -110,11 +124,11 @@ It exits 0 when everything agrees and 5 when something differs. A total with a g
 
 Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
 
-The schema `probantia.spend_entry.v1` is implemented as a prototype. None of the other six planned record schemas is registered or qualified here.
+Two of the seven planned record schemas are implemented as prototypes: `probantia.stage_transition.v1` and `probantia.spend_entry.v1`. None of the seven is registered.
 
 ## Documentation and support
 
-The [documentation](https://anulum.github.io/probantia/) has two tutorials, the command, spend and collectors references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
+The [documentation](https://anulum.github.io/probantia/) has three tutorials, the steps of a cycle, the command, cycle, spend and collectors references and the validation tooling. Read also [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff). Each release is archived on Zenodo. The DOI badge links the concept DOI, which always resolves to the newest archived release.
 
 **Not claimed:**
 

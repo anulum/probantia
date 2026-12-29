@@ -34,6 +34,7 @@ from check_repository_metadata import (
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia import __version__, describe
 from probantia.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
+from probantia.events import EVENT_SCHEMA_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "check_repository_metadata.py"
@@ -472,7 +473,7 @@ def test_a_capability_within_the_repository_maturity_is_admitted() -> None:
         "qualified_owned_schema_ids": [],
     }
     assert capability_invariant_issues(value) == ()
-    value["qualified_owned_schema_ids"] = ["probantia.spend_entry.v1"]
+    value["qualified_owned_schema_ids"] = ["probantia.spend_entry.v1", EVENT_SCHEMA_ID]
     [issue] = capability_invariant_issues(value)
     assert issue.code == "qualified_schema_ids_not_union"
 

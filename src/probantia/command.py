@@ -7,15 +7,18 @@
 # PROBANTIA — command line
 """Run the ``probantia`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its groups are ``describe`` and ``spend``:
+The command carries the project's name. Its groups are ``cycle``, ``describe`` and ``spend``:
 
 .. code-block:: text
 
+    probantia cycle state EVENTS NOW
+    probantia cycle dry [SCENARIO ...]
     probantia describe
     probantia spend check LEDGER
 
 Everything after the group name goes unchanged to the group's own entry point,
-:func:`probantia.describe.main` or :func:`probantia.spend_command.main`. That entry point writes
+:func:`probantia.cycle_command.main`, :func:`probantia.describe.main` or
+:func:`probantia.spend_command.main`. That entry point writes
 the report and chooses the exit code.
 """
 
@@ -27,7 +30,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia import describe, spend_command
+from probantia import cycle_command, describe, spend_command
 from probantia._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
@@ -41,14 +44,19 @@ class _Group(Protocol):
         ...
 
 
-_GROUPS: dict[str, _Group] = {"describe": describe.main, "spend": spend_command.main}
+_GROUPS: dict[str, _Group] = {
+    "cycle": cycle_command.main,
+    "describe": describe.main,
+    "spend": spend_command.main,
+}
 _USAGE = (
     "usage: probantia GROUP ARGUMENTS\n"
     "groups:\n"
+    "  cycle     say in which step a discovery cycle is and who may act next\n"
     "  describe  print the declared state of the project\n"
     "  spend     check a ledger of what the attempts of a request used\n"
     "Run 'probantia GROUP --help' for a group's usage.\n"
-    "Exit 0 done, 2 refused, 3 unavailable file, 4 invalid invocation, 5 the answer is no.\n"
+    "Exit 0 done, 2 no valid input, 3 unavailable input, 4 invalid invocation, 5 the answer is no.\n"
 )
 
 
@@ -58,7 +66,7 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Parameters
     ----------
     argv : Sequence[str] | None
-        The group name followed by that group's arguments, for example ``spend check LEDGER``.
+        The group name followed by that group's arguments, for example ``cycle dry``.
         Defaults to the process arguments. ``--help`` prints the groups.
     output : TextIO | None
         Report destination, defaulting to standard output. It is passed on to the group.

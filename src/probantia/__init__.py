@@ -5,12 +5,14 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — package identity
-"""Probantia: the spend accounting of a planned scientific discovery cycle.
+"""Probantia: the steps of a scientific discovery cycle, who may take them and what they used.
 
-:mod:`probantia.spend_record` reads and writes what each attempt used, :mod:`probantia.spend` adds
-it up and compares a stated account with it, :mod:`probantia.spend_sources` and
-:mod:`probantia.spend_meter` measure it, and :mod:`probantia.describe` prints the repository's
-declared state. The package runs no discovery cycle and spends nothing.
+:mod:`probantia.steps` states the steps, :mod:`probantia.events` what is recorded of them,
+:mod:`probantia.cycle` where a cycle stands, and :mod:`probantia.dry_cycle` goes through
+invented cycles until every state has been reached. :mod:`probantia.spend_record` reads and writes
+what each attempt used, :mod:`probantia.spend` adds it up and compares a stated account with it,
+and :mod:`probantia.spend_sources` and :mod:`probantia.spend_meter` measure it.
+:mod:`probantia.describe` prints the repository's declared state.
 """
 
 __all__ = ["__version__"]

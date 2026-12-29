@@ -4,13 +4,15 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# PROBANTIA — time the strict JSON and spend functions beside the standard library
-"""Time the package's strict JSON reader, canonical writer and spend account beside the standard library.
+# PROBANTIA — time the package's functions beside the standard library
+"""Time the strict JSON reader, the canonical writer, the account of a ledger and the state of a cycle.
 
-Every row is one operation with one implementation on one fixed document. The two implementations are not equivalent:
-the strict reader also refuses duplicate names, fractions, unpaired surrogates and deep nesting, and the canonical writer orders
-names by UTF-16 code unit. The account of a ledger also holds every field to its rules and keeps each gap, where the
-standard library only adds up the costs. The pair shows what those checks cost; it is no comparison of products.
+Every row is one operation on one fixed document, done by the package or by the standard library's plain work on the same
+bytes. The two are not equivalent: the strict reader also refuses duplicate names, fractions, unpaired surrogates and
+deep nesting, and the canonical writer orders names by UTF-16 code unit. The account of a ledger also holds every field
+to its rules and keeps each gap, where the standard library only adds up the costs. The state of a cycle applies every
+rule to every event, where the standard library only counts them. The pair shows what those checks cost; it is no
+comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states ``isolated: false``: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -27,22 +29,27 @@ import statistics
 import sys
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 from command_runner import ChildUnavailableError, run_child
 from probantia import __version__
 from probantia._strict_json import JsonValue, canonical_bytes, parse_strict
+from probantia.cycle import cycle_state
+from probantia.event_json import read_events, write_events
+from probantia.events import Citation, Event
 from probantia.spend import account
 from probantia.spend_entry import Entry, Interval, Measurement
 from probantia.spend_ledger import Attempt, Component, Ledger
 from probantia.spend_record import ledger_bytes, parse_ledger
+from probantia.state import CycleState
+from probantia.synthetic import synthetic_event
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document, and of attempts in each ledger.
+#: The number of records in each document, of attempts in each ledger and of events in each history.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
 CPU_INFORMATION = Path("/proc/cpuinfo")
@@ -56,7 +63,7 @@ class Operation:
     Parameters
     ----------
     name : str
-        What the call does: ``read``, ``write`` or ``account``.
+        What the call does: ``read``, ``write``, ``account`` or ``state``.
     implementation : str
         ``package`` or ``standard library``.
     document_bytes : int
@@ -126,6 +133,36 @@ def ledger(attempts: int) -> bytes:
     return ledger_bytes(Ledger("0" * 64, (Component("cost", "money", "EUR"),), roster, entries))
 
 
+def history(events: int) -> bytes:
+    """Return the canonical bytes of a legal history, the same on every machine.
+
+    Parameters
+    ----------
+    events : int
+        The number of events: one hypothesis, then one new draft of the frame each hour.
+
+    Returns
+    -------
+    bytes
+        The events of one cycle, none of which is refused.
+    """
+    start = datetime(2026, 1, 1, tzinfo=UTC)
+    first = synthetic_event((), "propose_hypothesis", "recorded", start)
+    draft = synthetic_event((first,), "draft_frame", "recorded", start + timedelta(hours=1))
+
+    def later(place: int) -> Event:
+        frame = f"{place:064x}"
+        return replace(
+            draft,
+            sequence=place,
+            recorded_utc=(start + timedelta(hours=place)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            frame_sha256=frame,
+            records=(Citation("frame", frame),),
+        )
+
+    return write_events((first, *map(later, range(2, events + 1))))
+
+
 def operations() -> list[Operation]:
     """Return every timed call: both implementations of each operation for each document.
 
@@ -139,6 +176,7 @@ def operations() -> list[Operation]:
         value = document(records)
         data = canonical_bytes(value)
         spent = ledger(records)
+        told = history(records)
 
         def read(data: bytes = data) -> object:
             return parse_strict(data, max_bytes=MAX_BYTES)
@@ -160,6 +198,14 @@ def operations() -> list[Operation]:
             entries = json.loads(spent)["entries"]
             return sum(Decimal(item["quantity"]) for one in entries for item in one["measured"])
 
+        def state(told: bytes = told) -> object:
+            events = read_events(told)
+            answer = cycle_state(events, events[-1].recorded_utc)
+            return len(answer.meanings) if isinstance(answer, CycleState) else answer
+
+        def state_standard(told: bytes = told) -> object:
+            return len(json.loads(told))
+
         rows += [
             Operation("read", "package", len(data), read),
             Operation("read", "standard library", len(data), read_standard),
@@ -167,6 +213,8 @@ def operations() -> list[Operation]:
             Operation("write", "standard library", len(data), write_standard),
             Operation("account", "package", len(spent), add),
             Operation("account", "standard library", len(spent), add_standard),
+            Operation("state", "package", len(told), state),
+            Operation("state", "standard library", len(told), state_standard),
         ]
     return rows
 
@@ -358,7 +406,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         Zero once the report is written. The process ends with 2 for arguments that are refused and
         with 3 for a report that cannot be written.
     """
-    parser = argparse.ArgumentParser(description="Time the strict JSON and spend functions.")
+    parser = argparse.ArgumentParser(description="Time the package beside the standard library.")
     parser.add_argument("--output", type=Path, required=True, help="the report to write")
     parser.add_argument("--warm-up", type=int, default=50, help="calls not kept per round")
     parser.add_argument("--samples", type=int, default=400, help="calls kept per round")

@@ -7,7 +7,7 @@
 # PROBANTIA — repository identity and validation foundation
 
 site_name: Probantia
-site_description: Spend accounting for the attempts of a planned scientific discovery cycle, with repository validation tooling
+site_description: The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling
 site_url: https://anulum.github.io/probantia/
 strict: true
 copyright: Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
@@ -24,13 +24,18 @@ hooks:
 nav:
   - Overview: index.md
   - Group and project map: ecosystem.md
+  - Steps of a cycle: cycle-steps.md
   - Architecture: ARCHITECTURE.md
   - Validation tooling: validation-tooling.md
   - Command reference: api/command.md
+  - Cycle reference: api/cycle.md
+  - Event reference: api/events.md
+  - Dry cycle reference: api/dry-cycle.md
   - Spend reference: api/spend.md
   - Collectors reference: api/spend-collectors.md
   - Describe reference: api/describe.md
   - Tutorial: tutorials/first-report.md
+  - Cycle tutorial: tutorials/follow-a-cycle.md
   - Spend tutorial: tutorials/account-for-spend.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md

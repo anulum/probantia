@@ -18,10 +18,10 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "2cc41489d76b493050147602ce42d0998869602b06a6ca9a8d7be20b82551fc7",
+    "mkdocs.yml": "6d86a6050eed7d4d65fe39995336ce946fead181a4c07731f2161f89dcedcf35",
     "tools/documentation_hooks.py": "dce75c4a5a11eefc61017c90948f843d35cf563e5fd55f5572b259629ca20df5",
     "CITATION.cff": "9540c4aadd8ed10a10cbad6d9848c5ef3351098c5c1eea39196dce025b889b59",
-    ".zenodo.json": "d2feb443ac5656161d40faef3ffe827c51b31a6502c4043514d131474d77348e",
+    ".zenodo.json": "098964724cdf477c2ac6c25f2e10b78763d2eb7f46f9b226d28bc755158d1a20",
 }
 ROOT_DOCUMENTS = frozenset(
     {
@@ -98,7 +98,12 @@ API_MODULES = frozenset(
         "repro_build",
         "runtime_dependencies",
         "guard_mutation",
+        "probantia.cycle",
+        "probantia.cycle_command",
         "probantia.describe",
+        "probantia.dry_cycle",
+        "probantia.event_json",
+        "probantia.events",
         "probantia.spend",
         "probantia.spend_command",
         "probantia.spend_entry",
@@ -107,6 +112,9 @@ API_MODULES = frozenset(
         "probantia.spend_meter",
         "probantia.spend_record",
         "probantia.spend_sources",
+        "probantia.state",
+        "probantia.steps",
+        "probantia.synthetic",
         "probantia.command",
     }
 )
@@ -152,7 +160,7 @@ UNSUPPORTED_CLAIM = re.compile(
     r"pypi\.org/project/probantia|"
     rf"{_INSTALLER}{_OPTIONS}{COMMAND_GAP}[\"'`]?(?:git\+\S+/)?"
     r"probantia|"
-    r"probantia\s+(?:cycle|launch|bundle)\b",
+    r"probantia\s+(?:launch|bundle)\b",
     re.IGNORECASE,
 )
 

@@ -43,6 +43,7 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia GROUP ARGUMENTS\n")
+        assert "  cycle     say in which step a discovery cycle is and who may act next\n" in usage
         assert "  describe  print the declared state of the project\n" in usage
         assert "  spend     check a ledger of what the attempts of a request used\n" in usage
 
@@ -52,7 +53,7 @@ def test_every_group_that_the_usage_names_answers_for_itself() -> None:
     stream = io.StringIO()
     assert main(["--help"], output=stream) == 0
     groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
-    assert groups == ["describe", "spend"]
+    assert groups == ["cycle", "describe", "spend"]
     for group in groups:
         stream = io.StringIO()
         assert main([group, "--help"], output=stream) == 0
@@ -66,6 +67,7 @@ def test_a_missing_or_unknown_group_is_an_invalid_invocation() -> None:
         ["admit"],
         ["Describe"],
         ["describes"],
+        ["state", "events.json"],
         ["--version"],
         ["--help", "describe"],
     ):
@@ -100,6 +102,8 @@ PROCESS = "import sys; from probantia.command import run; sys.exit(run())"
 REFUSED_OUTPUT = [
     (["--help"], 3),
     (["describe", "--help"], 3),
+    (["cycle", "--help"], 3),
+    (["cycle", "dry", "review"], 5),
     (["spend", "--help"], 3),
     (["spend", "check"], 4),
     (["unknown"], 4),

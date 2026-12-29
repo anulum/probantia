@@ -78,6 +78,26 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": [],
     },
     {
+        "capability_id": "discovery-cycle",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_cycle.py",
+                "tests/test_cycle_command.py",
+                "tests/test_cycle_properties.py",
+                "tests/test_cycle_rules.py",
+                "tests/test_dry_cycle.py",
+                "tests/test_event_json.py",
+                "tests/test_steps.py",
+            ],
+            "validation_anchor": "discovery-cycle",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.cycle",
+        "public_entry_points": ["cycle_state"],
+        "schema_ids_qualified": ["probantia.stage_transition.v1"],
+    },
+    {
         "capability_id": "spend-accounting",
         "evidence": {
             "coverage_scope": "src/probantia",
