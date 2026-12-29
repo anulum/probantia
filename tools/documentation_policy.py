@@ -96,6 +96,7 @@ API_MODULES = frozenset(
         "capability_grounding",
         "wheel_boundary",
         "repro_build",
+        "runtime_dependencies",
         "guard_mutation",
         "probantia.describe",
         "probantia.command",
