@@ -12,7 +12,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -47,7 +46,7 @@ def install(
     """Put a package that offers harnesses where this process and its children find it."""
     module = package.replace("-", "_")
     site.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(plain_harness.__file__, site / f"{module}.py")
+    (site / f"{module}.py").symlink_to(plain_harness.__file__)
     metadata = site / f"{module}-{version}.dist-info"
     metadata.mkdir()
     (metadata / "METADATA").write_text(
@@ -65,7 +64,8 @@ def measure_children(monkeypatch: pytest.MonkeyPatch, folder: Path) -> None:
     data = os.environ.get("COVERAGE_FILE", str(ROOT / ".tool-cache/coverage/data"))
     settings = folder / "coverage-of-children"
     settings.write_text(
-        f"[run]\nbranch = true\nparallel = true\ndata_file = {data}\nsource = {ROOT / 'src'}\n"
+        f"[run]\nbranch = true\nparallel = true\ndata_file = {data}\n"
+        f"source =\n  {ROOT / 'src'}\n  {ROOT / 'tests'}\n"
         "disable_warnings = no-data-collected\n",
         encoding="utf-8",
     )

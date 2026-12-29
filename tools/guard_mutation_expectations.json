@@ -326,11 +326,6 @@
         {
           "count": 1,
           "function": "source_lines",
-          "kind": "return"
-        },
-        {
-          "count": 1,
-          "function": "source_lines",
           "kind": "raise"
         }
       ],

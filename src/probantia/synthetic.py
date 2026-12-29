@@ -206,7 +206,7 @@ def _terms(kind: Terms, state: CycleState) -> EventTerms:
             )
         case "report":
             return ReportTerms(ceiling=state.ceiling or _CEILING)
-        case "blocker":
+        case _:  # a blocker
             return _next_message(state)
 
 

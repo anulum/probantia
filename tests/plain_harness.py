@@ -7,7 +7,7 @@
 # PROBANTIA — a small harness for the tests of the launcher
 """A harness that starts a program and holds it to its bounds, and others that break on the way.
 
-The tests put this file into a folder under the name of an installed package's module. It takes no
+The tests link this file into a folder under the name of an installed package's module. It takes no
 network away from the program, and it uses nothing but the standard library.
 """
 
@@ -19,7 +19,9 @@ import os
 import signal
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -60,9 +62,8 @@ def start(
     environment: dict[str, str],
     release: Path | None,
 ) -> Report:
-    """Start the program when the frame and the release are there, and wait for its end."""
-    if hashlib.sha256(frame.read_bytes()).hexdigest() != frame_sha256:
-        raise Refusal("frame_not_pinned", "the frame has another digest")
+    """Start the program when the release is there, and wait for its end."""
+    assert hashlib.sha256(frame.read_bytes()).hexdigest() == frame_sha256
     if release is not None and not release.is_file():
         raise Refusal("release_missing", "the secret is not released")
     with subprocess.Popen(
@@ -87,30 +88,27 @@ def talk(*arguments: Any, **more: Any) -> Report:
     return start(*arguments, **more)
 
 
-def fail(*arguments: Any, **more: Any) -> Report:
-    """Break after the program has run."""
+def _then(step: Callable[[], object], *arguments: Any, **more: Any) -> None:
+    """Take a step after the program has run, and report nothing."""
     start(*arguments, **more)
+    step()
+
+
+def _lose() -> None:
     raise RuntimeError("the report was lost")
 
 
-def half(*arguments: Any, **more: Any) -> Report:
-    """Break after the program has run, with an error that is only half a refusal."""
-    start(*arguments, **more)
+def _lose_half() -> None:
     raise Half
 
 
-def die(*arguments: Any, **more: Any) -> Report:
-    """End itself after the program has run."""
-    start(*arguments, **more)
-    os.kill(os.getpid(), signal.SIGKILL)
-    raise AssertionError
-
-
-def stay(*arguments: Any, **more: Any) -> Report:
-    """Never return."""
-    start(*arguments, **more)
-    while True:
-        signal.pause()
+#: Break after the program has run, the second time with an error that is only half a refusal.
+fail = partial(_then, _lose)
+half = partial(_then, _lose_half)
+#: End its own process after the program has run.
+die = partial(_then, partial(signal.raise_signal, signal.SIGKILL))
+#: Never return.
+stay = partial(_then, signal.pause)
 
 
 def tell(frame: Path, *arguments: Any, **more: Any) -> Report:
@@ -122,15 +120,10 @@ def tell(frame: Path, *arguments: Any, **more: Any) -> Report:
 def mortal(frame: Path, *arguments: Any, **more: Any) -> Report:
     """Run the program, and end its process before one of the files that it opens afterwards."""
     report = start(frame, *arguments, **more)
-    left = [int((frame.parent / "steps").read_text(encoding="utf-8"))]
-
-    def step(event: str, _: object) -> None:
-        if event == "open":
-            left[0] -= 1
-            if left[0] == 0:
-                os.kill(os.getpid(), signal.SIGKILL)
-
-    sys.addaudithook(step)
+    left = iter(range(int((frame.parent / "steps").read_text(encoding="utf-8")) - 1))
+    sys.addaudithook(
+        lambda event, _: event != "open" or next(left, None) is not None or os._exit(1)
+    )
     return report
 
 

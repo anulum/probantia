@@ -20,7 +20,6 @@ from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from io import BufferedReader
-from itertools import count
 from pathlib import Path
 from typing import NoReturn
 
@@ -138,11 +137,10 @@ def source_lines(path: Path, max_bytes: int) -> Iterator[SourceLine]:
     """Return the lines of a regular file, one after the other."""
     left = max_bytes
     with open_regular(path) as handle:
-        for number in count(1):
-            line = _next(handle, number)
-            if not line:
-                return
+        number = 1
+        while line := _next(handle, number):
             left -= len(line)
             if left < 0:
                 raise SpendError("source_too_large", f"the source exceeds {max_bytes} bytes")
             yield _parsed(line, number)
+            number += 1

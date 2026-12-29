@@ -20,11 +20,6 @@
       "justification": "The owner withdraws or restores only what stands admitted or withdrawn, and no later decision on the admission is possible then, so the newest event that cites a receipt is the one that admitted. A report is cited by one act, which has one outcome.",
       "mutant_id": "src/probantia/synthetic.py::_word#decision0::filter0:removed",
       "reviewer": "Arcane Sapience"
-    },
-    {
-      "justification": "The function that makes the terms has a case for each kind and returns None when there is none, which is what the event of an outcome without terms gets in the other form too.",
-      "mutant_id": "src/probantia/synthetic.py::synthetic_event#decision2::test:False",
-      "reviewer": "Arcane Sapience"
     }
   ]
 }

@@ -17,6 +17,7 @@ import fcntl
 import hashlib
 import json
 import os
+import select
 import shutil
 import signal
 import subprocess
@@ -512,15 +513,26 @@ def test_a_working_folder_that_cannot_be_made_starts_nothing(tmp_path: Path) -> 
     assert _start(one).state == "complete"
 
 
+def _mortal(place: Path, step: int) -> tuple[Launch, Manifest]:
+    """Start a harness whose process ends before one of the files that it opens."""
+    one = launch(place, "mortal")
+    (place / "protocol" / "steps").write_text(str(step), encoding="utf-8")
+    return one, _start(one.opened())
+
+
 @pytest.mark.parametrize("step", [1, 2, 3])
 def test_a_harness_that_ends_while_it_writes_has_seen_nothing(tmp_path: Path, step: int) -> None:
     """End its process before each file that it writes after the end of the program."""
-    one = launch(tmp_path / "place", "mortal")
-    (tmp_path / "place" / "protocol" / "steps").write_text(str(step), encoding="utf-8")
-    manifest = _start(one.opened())
+    one, manifest = _mortal(tmp_path / "place", step)
     assert (manifest.state, _ended(one)) == ("incomplete", ("unobserved", None))
     written = ["files", "stdout", "stderr"][:step]
     assert sorted(os.listdir(one.run / "output")) == sorted(written)
+
+
+def test_a_harness_that_would_end_much_later_is_believed(tmp_path: Path) -> None:
+    """Record the end of the program when the same harness can write everything."""
+    one, manifest = _mortal(tmp_path / "place", 10**6)
+    assert (manifest.state, _ended(one)) == ("complete", ("exited", 0))
 
 
 #: Starts copies of an opened run, each time ending the launcher one step later.
@@ -610,18 +622,21 @@ sys.exit(main())
 """
 
 
+def _until(happened: Callable[[], bool]) -> None:
+    """Wait for something that another process does."""
+    while not happened():
+        time.sleep(0.01)
+
+
 def _begun(one: Launch) -> tuple[subprocess.Popen[bytes], int]:
     """Start the launcher in a process of its own; return it and the number of the program."""
     (one.place / "tools" / "add").write_text(WAITING, encoding="utf-8")
     one.opened()
     launcher = subprocess.Popen([sys.executable, "-c", INTERRUPTIBLE, "start", *one.files()])
     files = one.run / "output" / "files"
-    while not files.exists():
-        assert launcher.poll() is None
-        time.sleep(0.01)
+    _until(lambda: files.exists() or launcher.poll() is not None)
     os.mkfifo(files / "pipe")
-    while not (files / "number").exists():
-        time.sleep(0.01)
+    _until((files / "number").exists)
     return launcher, int((files / "number").read_text(encoding="utf-8"))
 
 
@@ -633,13 +648,10 @@ def test_a_program_that_outlives_its_launcher_keeps_the_run(tmp_path: Path) -> N
     launcher.wait()
     _refused("still_running", lambda: _close(one))
     (one.run / "output" / "files" / "pipe").write_text("41\n", encoding="utf-8")
-    while True:
-        try:
-            manifest = _close(one)
-            break
-        except RunError as error:
-            assert error.code == "still_running"
-            time.sleep(0.01)
+    held = os.open(one.run, os.O_RDONLY)
+    fcntl.flock(held, fcntl.LOCK_EX)  # waits until neither the harness nor the program has the run
+    os.close(held)
+    manifest = _close(one)
     assert (manifest.state, _ended(one)) == ("incomplete", ("unobserved", None))
     assert (one.run / "output" / "files" / "sum.txt").read_text(encoding="utf-8") == "41\n"
 
@@ -648,11 +660,11 @@ def test_an_interrupted_launcher_ends_the_program(tmp_path: Path) -> None:
     """End the harness and its group, and leave a run that can be closed."""
     one = launch(tmp_path / "place")
     launcher, number = _begun(one)
+    program = os.pidfd_open(number)
     launcher.send_signal(signal.SIGINT)
     assert launcher.wait() != 0
-    state = Path(f"/proc/{number}/stat")
-    while state.exists() and state.read_text(encoding="utf-8").rpartition(")")[2].split()[0] != "Z":
-        time.sleep(0.01)
+    select.select([program], [], [])  # returns when the program has ended
+    os.close(program)
     assert _close(one).state == "incomplete"
     assert not (one.run / "output" / "files" / "sum.txt").exists()
 

@@ -143,7 +143,7 @@ def _fix_terms(standing: Standing, event: Event, place: int) -> None:
             standing.report = event.records[0].sha256
         case BlockerTerms() as terms:
             _reach(standing, terms, place)
-        case None:
+        case _:  # an outcome that states nothing besides
             pass
 
 
