@@ -135,6 +135,9 @@ def test_the_holders_of_fixed_roles_are_named() -> None:
     for act in ("second_vendor_review", "replay_run", "decide_report"):
         state = legal(whole[: PLACES[act] - 1])
         assert [each.party for each in state.next_acts if each.act == act] == [None]
+    rewritten = legal(grow((), *REVIEWED, ("draft_frame", "recorded")))
+    parties = {each.act: each.party for each in rewritten.next_acts}
+    assert parties["second_vendor_review"] is None
 
 
 def test_what_may_come_beside_the_awaited_acts() -> None:
@@ -751,6 +754,10 @@ def test_a_new_version_names_the_frame_that_it_brings() -> None:
     documents[-1] = changed(documents[-1], ("records",), [])
     documents[-1] = changed(documents[-1], ("frame_sha256",), None)
     assert refused(events(documents)).reasons == ("other_frame", "wrong_records")
+    documents = until("draft_frame")
+    another = {"kind": "execution_request", "sha256": digest("a request")}
+    documents[-1] = changed(documents[-1], ("records",), [another, *documents[-1]["records"]])
+    assert refused(events(documents)).reasons == ("wrong_records",)
     documents = until("propose_hypothesis")
     documents[-1] = changed(documents[-1], ("frame_sha256",), FRAME)
     assert refused(events(documents)).reasons == ("other_frame",)

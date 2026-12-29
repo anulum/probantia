@@ -16,10 +16,13 @@ import pytest
 
 from cycle_documents import (
     ADMITTED,
+    ALLOWED,
     FROZEN,
+    REGISTERED,
     REVIEWED,
     START,
     WHOLE,
+    attempt,
     events,
     grow,
     legal,
@@ -27,7 +30,7 @@ from cycle_documents import (
     until,
 )
 from probantia.dry_cycle import DRY_SCENARIOS, DryCycle, dry_cycle
-from probantia.events import BlockerTerms
+from probantia.events import BlockerTerms, DeclaredWindow
 from probantia.steps import ActName
 from probantia.synthetic import synthetic_event, synthetic_freeze, synthetic_party
 from published_pages import table
@@ -134,6 +137,23 @@ def test_a_made_up_message_goes_to_the_next_stop() -> None:
         history = (*history, synthetic_event(history, act, "recorded", at))
         assert history[-1].terms == terms
         legal(history)
+    drafted = grow((), *REVIEWED[:2])
+    message = synthetic_event(drafted, "raise_blocker", "recorded", at)
+    assert message.terms == BlockerTerms("domain_review", "awaited_party")
+    assert message.frame_sha256 == legal((*drafted, message)).frame_sha256
+
+
+def test_a_made_up_message_about_the_owner_goes_to_the_owner() -> None:
+    """Leave out the stops before the owner when the owner is the one that is waited for."""
+    terms = replace(synthetic_freeze(), windows=(DeclaredWindow(7, 1), DeclaredWindow(8, 24)))
+    frozen = attempt(
+        grow((), *REVIEWED), "freeze_protocol", "given", lambda event: replace(event, terms=terms)
+    )
+    history = grow(frozen, REGISTERED[-1], *ALLOWED[:3])
+    at = START + timedelta(days=30)
+    message = synthetic_event(history, "raise_blocker", "recorded", at)
+    assert message.terms == BlockerTerms("grant_compute", "owner")
+    legal((*history, message))
 
 
 def test_the_made_up_word_names_what_the_act_is_about() -> None:

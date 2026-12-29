@@ -57,7 +57,8 @@
       ],
       "path": "src/probantia/_closed_object.py",
       "tests": [
-        "tests/test_event_json.py"
+        "tests/test_event_json.py",
+        "tests/test_run_json.py"
       ]
     },
     {
@@ -262,8 +263,8 @@
       ],
       "path": "src/probantia/_run_store.py",
       "tests": [
-        "tests/test_run_check.py",
-        "tests/test_run_folder.py"
+        "tests/test_run_folder.py",
+        "tests/test_run_check.py"
       ]
     },
     {
@@ -410,7 +411,8 @@
       "path": "src/probantia/_spend_form.py",
       "tests": [
         "tests/test_spend_record.py",
-        "tests/test_spend_command.py"
+        "tests/test_spend_command.py",
+        "tests/test_spend_schema.py"
       ]
     },
     {
@@ -450,7 +452,8 @@
       "path": "src/probantia/_spend_rules.py",
       "tests": [
         "tests/test_spend_entry.py",
-        "tests/test_spend_record.py"
+        "tests/test_spend_record.py",
+        "tests/test_spend_schema.py"
       ]
     },
     {
@@ -975,7 +978,8 @@
       "path": "src/probantia/spend_entry.py",
       "tests": [
         "tests/test_spend_entry.py",
-        "tests/test_spend_record.py"
+        "tests/test_spend_record.py",
+        "tests/test_spend_schema.py"
       ]
     },
     {
@@ -995,7 +999,8 @@
       "path": "src/probantia/spend_ledger.py",
       "tests": [
         "tests/test_spend_entry.py",
-        "tests/test_spend_record.py"
+        "tests/test_spend_record.py",
+        "tests/test_spend_schema.py"
       ]
     },
     {

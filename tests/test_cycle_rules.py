@@ -458,6 +458,29 @@ def test_only_the_named_authority_withdraws(role: Role) -> None:
     assert _count(tried, "restore_record", "restored") == 1
 
 
+def test_a_foreign_act_neither_repairs_nor_moves_the_cycle() -> None:
+    """Leave an open refusal open and the last step where it was."""
+    stranger = _by("domain_owner", "named_peer", "somebody-else")
+    reported = grow((), *REPORTED)
+    unrestored = grow(
+        reported, ("withdraw_record", "recorded"), ("restore_record", "rights_missing")
+    )
+    before = legal(unrestored)
+    assert len(before.refusals) == 1
+    tries: tuple[tuple[tuple[Event, ...], ActName, OutcomeName], ...] = (
+        (unrestored, "restore_record", "restored"),
+        (reported, "withdraw_record", "recorded"),
+    )
+    for history, act, outcome in tries:
+        (*_, event) = attempt(history, act, outcome)
+        event = _spoken(replace(event, actor=stranger, repairs=()), history)
+        state = legal((*history, event))
+        assert state.meanings[-1].effect == "ignored"
+        assert state.refusals == legal(history).refusals
+        assert state.current_step == legal(history).current_step
+    assert legal(reported).current_step == 14
+
+
 def _spoken(event: Event, history: tuple[Event, ...]) -> Event:
     """Give the event a word when the owner acts in it, and none otherwise."""
     if event.actor.authority != "owner":

@@ -2,8 +2,28 @@
   "description": "Reviewed equivalent mutants; each entry needs a justification and a reviewer. Empty at the start.",
   "equivalents": [
     {
+      "justification": "The two forms differ only when nobody but the author and the custodian holds a role. The freeze names the holders of five roles at once, and every act of a custodian needs a record that comes after the freeze, so a custodian is never one of only two holders.",
+      "mutant_id": "src/probantia/_judgement.py::_ceiling_above_bound#decision1::compare0:GtE->Gt",
+      "reviewer": "Arcane Sapience"
+    },
+    {
+      "justification": "An accepted event cites exactly the records that its outcome names. Those of a request for an execution and of a start are one record each, of the kind that is asked for, and only accepted histories reach this function.",
+      "mutant_id": "src/probantia/_run_grant.py::_cited#decision0::filter0:removed",
+      "reviewer": "Arcane Sapience"
+    },
+    {
       "justification": "The two forms differ only when the clock shows the very nanosecond of the start at the later moment of the question. A caller cannot bring that about, and in that nanosecond both answers are right: the start is not in the future, and no time has passed.",
       "mutant_id": "src/probantia/spend_meter.py::finish_child#1::compare0.0:Gt->GtE",
+      "reviewer": "Arcane Sapience"
+    },
+    {
+      "justification": "The owner withdraws or restores only what stands admitted or withdrawn, and no later decision on the admission is possible then, so the newest event that cites a receipt is the one that admitted. A report is cited by one act, which has one outcome.",
+      "mutant_id": "src/probantia/synthetic.py::_word#decision0::filter0:removed",
+      "reviewer": "Arcane Sapience"
+    },
+    {
+      "justification": "The function that makes the terms has a case for each kind and returns None when there is none, which is what the event of an outcome without terms gets in the other form too.",
+      "mutant_id": "src/probantia/synthetic.py::synthetic_event#decision2::test:False",
       "reviewer": "Arcane Sapience"
     }
   ]

@@ -12,6 +12,8 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +21,7 @@ import pytest
 
 from probantia.spend_command import main
 from probantia.spend_record import ledger_sha256, parse_ledger
+from real_runs import child_environment
 from spend_documents import (
     COSTS,
     FULL,
@@ -172,6 +175,25 @@ def test_help_names_every_exit_code(arguments: list[str]) -> None:
     assert usage.startswith("usage: probantia spend check LEDGER\n")
     assert "Exit 0 consistent, 2 no valid ledger, 3 unavailable file, 4 invalid" in usage
     assert "5 differences." in usage
+
+
+def test_the_group_runs_in_a_process_of_its_own(tmp_path: Path) -> None:
+    """Read the arguments of the process, and print the report where a shell expects it."""
+    path = tmp_path / "ledger.json"
+    path.write_bytes(encode(ledger()))
+    program = "import sys; from probantia.spend_command import main; sys.exit(main())"
+    for arguments, code, status in ((["check", str(path)], 0, "consistent"), ([], 4, None)):
+        completed = subprocess.run(
+            [sys.executable, "-c", program, *arguments],
+            env=child_environment(),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+        assert (completed.returncode, completed.stderr) == (code, "")
+        printed = json.loads(completed.stdout)
+        assert printed["status"] == (status or INVALID["status"])
 
 
 def test_a_report_that_cannot_be_written_is_not_a_result(tmp_path: Path) -> None:

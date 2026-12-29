@@ -170,6 +170,7 @@ def test_the_dry_cycle_ends_with_what_it_reached() -> None:
     code, report = _run("dry")
     assert (code, report["status"], report["result"]["missing"]) == (0, "complete", [])
     assert report["result"]["cycles"] == len(DRY_SCENARIOS)
+    assert _run("dry", *DRY_SCENARIOS) == (code, report)
     code, report = _run("dry", "review", "early opening")
     assert (code, report["status"], report["result"]["cycles"]) == (5, "incomplete", 2)
     assert "step 16" in report["result"]["missing"]

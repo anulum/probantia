@@ -149,6 +149,9 @@ def test_the_root_file_system_needs_a_permission(tmp_path: Path) -> None:
     on_root = tmp_path.stat().st_dev == Path("/").stat().st_dev
     assert before.host.root_filesystem == on_root
     assert before.shortfalls == (("root_filesystem",) if on_root else ())
+    rooted = replace(before.host, root_filesystem=True)
+    assert shortfalls(replace(NEED, root_filesystem=False), rooted) == ("root_filesystem",)
+    assert shortfalls(replace(NEED, root_filesystem=True), rooted) == ()
 
 
 @pytest.mark.parametrize("need", ["processors", "memory_bytes", "free_bytes"])

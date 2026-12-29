@@ -27,6 +27,7 @@ from probantia.spend_sources import (
     count_journal_messages,
     sum_usage_counts,
 )
+from real_runs import child_environment
 
 PLANTED = "Nobody may ever read this sentence"
 AT = "2026-12-27T09:30:00Z"
@@ -408,6 +409,7 @@ def test_a_program_prints_nothing_of_a_source(tmp_path: Path, last: list[Any]) -
         text=True,
         check=False,
         timeout=300,
+        env=child_environment(),
     )
     assert run.returncode == (1 if last else 0)
     assert ("member_of_another_form: line 2" in run.stderr) == bool(last)
