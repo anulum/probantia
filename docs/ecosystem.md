@@ -218,6 +218,16 @@ flowchart TD
 
 Domain records are always referenced by digest and owner. They are never copied or re-issued.
 
+Five of these exchanges already have one project on each side. All five are goals: nothing of them is exchanged today.
+
+| Project of this group | Project of the other group | What will cross when it is finished |
+| --- | --- | --- |
+| PROBANTIA | SYNAPSE-CHANNEL | The run journal will be held in SYNAPSE-CHANNEL, and PROBANTIA will read it. |
+| PROBANTIA-ADMISSION | RIGOR-FOUNDRY | RIGOR-FOUNDRY will hold the custody envelope and its verifier. PROBANTIA-ADMISSION will use both as data. |
+| PROBANTIA-ADMISSION | SCPN-QC-CONTRACTS | Evidence records will come from SCPN-QC-CONTRACTS, and admission receipts will go back, both as data. |
+| PROBANTIA-ADMISSION | SCPN-FUSION-CORE | Model-selection submissions with rights per use will come from SCPN-FUSION-CORE. Receipts will go back, with refusals and linked repairs, and one withdrawal will be tested together. |
+| PROBANTIA-REGISTRY | SCPN-STUDIO | SCPN-STUDIO will read a sealed public projection of the records and never write one. |
+
 ## What makes this different
 
 ![Eight properties that keep the strength of a scientific claim bounded by its evidence, under the statement that existing tools do not decide how strongly a claim may be stated.](assets/sdae_differentiators.svg)
