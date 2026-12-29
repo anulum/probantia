@@ -43,7 +43,7 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The eight record schemas this repository plans to own and byte-host, in contract order.
+#: The nine record schemas this repository plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.cycle_state.v1",
     "probantia.experiment_request.v1",
@@ -51,6 +51,7 @@ PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.blocker.v1",
     "probantia.spend_entry.v1",
     "probantia.run_record.v1",
+    "probantia.run_order.v1",
     "probantia.replication_bundle.v1",
     "probantia.replay_capsule.v1",
 )
@@ -99,6 +100,25 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": ["probantia.stage_transition.v1"],
     },
     {
+        "capability_id": "installed-harnesses",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_harnesses.py",
+            ],
+            "validation_anchor": "installed-harnesses",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.harnesses",
+        "public_entry_points": [
+            "HarnessReport",
+            "StartProgram",
+            "find_harness",
+            "installed_harnesses",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
         "capability_id": "run-check",
         "evidence": {
             "coverage_scope": "src/probantia",
@@ -109,6 +129,45 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia.run_check",
         "public_entry_points": ["RunCheck", "RunFinding", "check_run"],
         "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "run-launch",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_launch_command.py",
+                "tests/test_run_launch.py",
+            ],
+            "validation_anchor": "run-launch",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_launch",
+        "public_entry_points": [
+            "close_ordered_run",
+            "finish_records",
+            "open_ordered_run",
+            "start_ordered_run",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "run-order",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_run_order.py",
+            ],
+            "validation_anchor": "run-order",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_order",
+        "public_entry_points": [
+            "FilePlace",
+            "OrderedFolder",
+            "RunOrder",
+            "parse_order",
+        ],
+        "schema_ids_qualified": ["probantia.run_order.v1"],
     },
     {
         "capability_id": "run-record",

@@ -126,20 +126,21 @@ known_first_party = ["probantia"]
 root_package = "probantia"
 
 [[tool.importlinter.contracts]]
-name = "Probantia: the commands above the cycle and the accounting of spend, each above its own readers, above the strict JSON reader"
+name = "Probantia: the commands above the launcher, the cycle and the accounting of spend, each above its own readers, above the strict JSON reader"
 type = "layers"
 containers = ["probantia"]
 exhaustive = true
 layers = [
     "command",
     "cycle_command | describe | run_command | spend_command",
-    "run_check | run_folder",
+    "run_launch",
+    "_harness_call | _harness_process | run_check | run_folder",
     "_command_report | _run_store | dry_cycle | spend | spend_meter | spend_record | spend_sources",
     "_scenarios | _source_lines | _spend_form",
-    "_spend_files | spend_ledger | synthetic",
-    "cycle | run_host | run_json | spend_entry",
-    "_run_form",
-    "_control_group | _recording | _spend_rules | run_record",
+    "_run_grant | _spend_files | spend_ledger | synthetic",
+    "cycle | run_host | run_json | run_order | spend_entry",
+    "_run_form | harnesses",
+    "_control_group | _entry_points | _recording | _spend_rules | run_record",
     "folder_image",
     "_judgement | run_error | spend_error",
     "_standing",

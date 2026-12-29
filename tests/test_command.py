@@ -45,7 +45,7 @@ def test_help_lists_the_groups() -> None:
         assert usage.startswith("usage: probantia GROUP ARGUMENTS\n")
         assert "  cycle     say in which step a discovery cycle is and who may act next\n" in usage
         assert "  describe  print the declared state of the project\n" in usage
-        assert "  run       check a stored run against its own documents\n" in usage
+        assert "  run       start a run that a cycle allows, and check a stored one\n" in usage
         assert "  spend     check a ledger of what the attempts of a request used\n" in usage
 
 

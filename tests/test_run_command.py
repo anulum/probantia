@@ -149,7 +149,7 @@ def test_the_usage_names_every_exit_code(
     """Print the usage on the standard output when no other one is given."""
     assert main(arguments) == 0
     usage = capsys.readouterr().out
-    assert usage.startswith("usage: probantia run check FOLDER [MANIFEST_SHA256]\n")
+    assert usage.startswith("usage: probantia run harnesses\n")
     assert all(f"{code} " in usage for code in (0, 2, 3, 4, 5))
 
 

@@ -12,7 +12,10 @@
         "capabilities": [
           "child-process-meter",
           "discovery-cycle",
+          "installed-harnesses",
           "run-check",
+          "run-launch",
+          "run-order",
           "run-record",
           "run-witnesses",
           "spend-accounting",
@@ -203,6 +206,40 @@
           }
         ],
         "status": "altered"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "run",
+        "harnesses"
+      ],
+      "exit": 0,
+      "files": {},
+      "name": "run-harnesses",
+      "report": {
+        "harnesses": [],
+        "status": "listed"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "run",
+        "open",
+        "order.json",
+        "events.json",
+        "run"
+      ],
+      "exit": 2,
+      "files": {
+        "events.json": "[{\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"propose_hypothesis\", \"outcome\": \"recorded\", \"actor\": {\"party\": {\"name\": \"helper\", \"vendor\": \"vendor-one\"}, \"role\": \"agent\", \"authority\": \"agent\"}, \"frame_sha256\": null, \"records\": [{\"kind\": \"hypothesis\", \"sha256\": \"44bc93fa12a9b72504719ae1beb9141281ad6cd61c703dce498d993483d5db1d\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 1, \"recorded_utc\": \"2026-03-02T09:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"draft_frame\", \"outcome\": \"recorded\", \"actor\": {\"party\": {\"name\": \"writer\", \"vendor\": \"vendor-one\"}, \"role\": \"author\", \"authority\": \"agent\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"frame\", \"sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 2, \"recorded_utc\": \"2026-03-02T10:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"domain_review\", \"outcome\": \"clear\", \"actor\": {\"party\": {\"name\": \"domain-desk\", \"vendor\": \"vendor-one\"}, \"role\": \"domain_owner\", \"authority\": \"named_peer\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"frame_verdict\", \"sha256\": \"ced975293a70ccfb510cd46e6d599674fd80025fa34b59610c6e11a67a767552\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 3, \"recorded_utc\": \"2026-03-02T11:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"second_vendor_review\", \"outcome\": \"clear\", \"actor\": {\"party\": {\"name\": \"second-reader\", \"vendor\": \"vendor-two\"}, \"role\": \"second_vendor_reviewer\", \"authority\": \"named_peer\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"frame_verdict\", \"sha256\": \"89db7e4aa726292f85ec1d11e32f03f3577e53538d84b0154908822f00974218\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 4, \"recorded_utc\": \"2026-03-02T12:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"freeze_protocol\", \"outcome\": \"given\", \"actor\": {\"party\": {\"name\": \"the-owner\", \"vendor\": null}, \"role\": \"owner\", \"authority\": \"owner\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"freeze_record\", \"sha256\": \"4d3bd017dcd89a6acc9197a65f515906fbb688ab5c92f36f84a939e905132dfe\"}], \"repairs\": [], \"word\": {\"act\": \"freeze_protocol\", \"subject_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"record_sha256\": \"1ab27a634680b84334ccd78e474f1f5ebc6d3a0b520c82fa7cd46e04b7493fbc\"}, \"terms\": {\"software_sha256s\": [\"35390f5453e810b6248028c63e5860ce4b2ec6401d3849a7f4f871c0d183c22b\"], \"author\": {\"name\": \"writer\", \"vendor\": \"vendor-one\"}, \"domain_owner\": {\"name\": \"domain-desk\", \"vendor\": \"vendor-one\"}, \"executor\": {\"name\": \"runner\", \"vendor\": \"vendor-one\"}, \"custodian\": {\"name\": \"keeper\", \"vendor\": \"vendor-two\"}, \"evaluator\": {\"name\": \"scorer\", \"vendor\": null}, \"windows\": [{\"step\": 8, \"hours\": 12}]}, \"sequence\": 5, \"recorded_utc\": \"2026-03-02T13:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"register_forecasts\", \"outcome\": \"recorded\", \"actor\": {\"party\": {\"name\": \"writer\", \"vendor\": \"vendor-one\"}, \"role\": \"author\", \"authority\": \"agent\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"forecast\", \"sha256\": \"a33dc7a95017d0d6b5b37639e4beb4b5cf6a36f5643daa706b4fc8a9e077a483\"}, {\"kind\": \"registration_anchor\", \"sha256\": \"ea25b075729160117a3f98d1b644d6a9ba0462f5378499c1fec6a42374f5b1fd\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 6, \"recorded_utc\": \"2026-03-02T14:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"request_execution\", \"outcome\": \"recorded\", \"actor\": {\"party\": {\"name\": \"helper\", \"vendor\": \"vendor-one\"}, \"role\": \"agent\", \"authority\": \"agent\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"execution_request\", \"sha256\": \"c518d186665bba354f94caaa1d5a8fbbf24ac2af8b583dead2cedbfee67fa0e7\"}], \"repairs\": [], \"word\": null, \"terms\": {\"place\": \"own_compute\"}, \"sequence\": 7, \"recorded_utc\": \"2026-03-02T15:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"decide_request\", \"outcome\": \"accepted\", \"actor\": {\"party\": {\"name\": \"domain-desk\", \"vendor\": \"vendor-one\"}, \"role\": \"domain_owner\", \"authority\": \"named_peer\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"domain_decision\", \"sha256\": \"429324b1195993c7f28a295fcda78f3ea0f7484cba1e9beb0363309190d196c3\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 8, \"recorded_utc\": \"2026-03-02T16:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"request_compute\", \"outcome\": \"recorded\", \"actor\": {\"party\": {\"name\": \"lead\", \"vendor\": \"vendor-one\"}, \"role\": \"manager\", \"authority\": \"agent\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"compute_request\", \"sha256\": \"b7433df0b49550c715f4cea4792b9b37d849561f8eb20345ce631f14618701f4\"}], \"repairs\": [], \"word\": null, \"terms\": null, \"sequence\": 9, \"recorded_utc\": \"2026-03-02T17:00:00Z\"}, {\"schema_id\": \"probantia.stage_transition.v1\", \"cycle\": \"example-cycle\", \"act\": \"grant_compute\", \"outcome\": \"given\", \"actor\": {\"party\": {\"name\": \"the-owner\", \"vendor\": null}, \"role\": \"owner\", \"authority\": \"owner\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [], \"repairs\": [], \"word\": {\"act\": \"grant_compute\", \"subject_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"record_sha256\": \"b572905b16b7ac1694984a07ea4550e6a9dcaf54273ce637720090de6e68a4ea\"}, \"terms\": null, \"sequence\": 10, \"recorded_utc\": \"2026-03-02T18:00:00Z\"}]\n",
+        "order.json": "{\"schema_id\": \"probantia.run_order.v1\", \"attempt_id\": \"run-1\", \"command\": [\"/tools/step\", \"\", \"--days=1\"], \"environment\": [{\"name\": \"LANG\", \"value\": \"C.UTF-8\"}, {\"name\": \"SEED\", \"value\": \"\"}], \"bounds\": {\"seconds\": 60, \"output_bytes\": 4096}, \"expected_files\": [\"day/sum.txt\", \"sum.txt\"], \"need\": {\"processors\": 2, \"memory_bytes\": 1024, \"free_bytes\": 1024, \"root_filesystem\": true}, \"harness\": \"isolated-step\", \"host\": \"host-a\", \"reads\": [{\"name\": \"data\", \"path\": \"/data\"}, {\"name\": \"protocol\", \"path\": \"/protocol v1\"}], \"frame\": {\"folder\": \"protocol\", \"path\": \"frames/frame.json\"}, \"release\": {\"folder\": \"protocol\", \"path\": \"release.json\"}}\n"
+      },
+      "name": "run-open-without-a-harness",
+      "report": {
+        "code": "unknown_harness",
+        "status": "refused"
       }
     },
     {

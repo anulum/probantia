@@ -15,6 +15,10 @@ The command carries the project's name. Its groups are ``cycle``, ``describe``, 
     probantia cycle state EVENTS NOW
     probantia cycle dry [SCENARIO ...]
     probantia describe
+    probantia run harnesses
+    probantia run open ORDER EVENTS FOLDER
+    probantia run start ORDER EVENTS FOLDER
+    probantia run close ORDER EVENTS FOLDER
     probantia run check FOLDER [MANIFEST_SHA256]
     probantia spend check LEDGER
 
@@ -57,7 +61,7 @@ _USAGE = (
     "groups:\n"
     "  cycle     say in which step a discovery cycle is and who may act next\n"
     "  describe  print the declared state of the project\n"
-    "  run       check a stored run against its own documents\n"
+    "  run       start a run that a cycle allows, and check a stored one\n"
     "  spend     check a ledger of what the attempts of a request used\n"
     "Run 'probantia GROUP --help' for a group's usage.\n"
     "Exit 0 done, 2 no valid input, 3 unavailable input, 4 invalid invocation, 5 the answer is no.\n"

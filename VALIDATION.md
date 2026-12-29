@@ -16,7 +16,7 @@ This checkout's repository foundation is under qualification. Another repository
 
 - any schema of a cycle state, request, blocker, bundle or capsule;
 - what a program does while it runs, beyond the folders that its run names;
-- any launcher, request or bundle;
+- any loop, request or bundle;
 - any discovery cycle that was run.
 
 ## Maintained scope
@@ -47,6 +47,42 @@ The cycle of steps is `probantia.cycle.cycle_state`, run as `probantia cycle sta
 - the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.
 
 **Limits.** All events of the tests are invented. The function takes an event as it is stated: who wrote it, and whether a cited record exists and says what it should, is not checked. A legal history is one whose order and authority were right, not one whose science was.
+
+## Run order
+
+The reader of `probantia.run_order`, for what somebody wants to start.
+
+**What its tests establish** (`tests/test_run_order.py`):
+
+- every member is required and no other is taken, at every depth, and each listed breach of a rule is refused for its own reason;
+- the reader and the hosted JSON Schema give one answer to every listed breach and to a value of each other type at each place, except for the rules that the schema's description leaves to the reader;
+- no bytes make the reader fail in any other way than by a refusal.
+
+## Installed harnesses
+
+The finder of `probantia.harnesses`.
+
+**What its tests establish** (`tests/test_harnesses.py`):
+
+- the harnesses of real packages in folders of the test are found by their metadata, in one order, and none of the packages is loaded;
+- an entry point of another group is no harness;
+- a name that nobody offers, or that two packages offer, is refused.
+
+## Run launch
+
+The launcher of `probantia.run_launch`, run as `probantia run open`, `run start` and `run close` through `probantia.run_command`.
+
+**What its tests establish** (`tests/test_run_launch.py`, `tests/test_launch_command.py`):
+
+- a real program goes from the order to the closed run through a real harness in a process of its own, and the cycle accepts both events with the digests of the stored files;
+- nothing is started when the history is refused, does not wait for this step or cites another witness, or when the order, the frame, the harness, the machine, the kernel or a folder is not that of the opening;
+- the time of the processors in the spend entry is compared with what the kernel says about the same processes;
+- a program that fails, that is ended by a signal or that reaches a bound, and a harness that refuses, that cannot be loaded, that breaks, that ends itself, that never returns or that answers anything else, each leave a closed run with the state that follows;
+- a launcher that is killed before any file that it opens leaves a run that can be started, closed or checked, and nothing is started twice;
+- a run whose program goes on after its launcher was killed cannot be closed until the program and its harness have ended, and an interrupted launcher ends the program;
+- each outcome of the three commands has its own exit code.
+
+**Limits of the launch.** The harnesses of the tests are small ones, made for them, and some break on purpose. None of them isolates a program, so nothing here shows an isolation. No run of an experiment was launched.
 
 ## Run record
 

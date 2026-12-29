@@ -30,17 +30,21 @@ from fuzz_checks import (
     answer_at_the_end,
     check_history,
     check_ledger,
+    check_order,
     check_run,
     check_strict_json,
     require_agreeing_answer,
     require_canonical_form,
+    require_files_in_read_folders,
     require_one_reading,
     require_same,
     require_same_account,
     write_seeds,
 )
+from order_documents import BROKEN, ORDER, changed
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
+from probantia.run_order import parse_order
 from probantia.spend_ledger import Component
 from probantia.spend_record import parse_ledger
 from probantia.state import CycleState, Refusal
@@ -221,6 +225,24 @@ def test_a_document_with_two_readings_or_another_form_is_a_finding() -> None:
         require_one_reading(encode_run(BEFORE), [parse_manifest(encode_run(MANIFEST))])
 
 
+def test_an_order_is_read_in_any_layout() -> None:
+    """Accept an order as it is written by hand, and pass over what is refused by name."""
+    broken = [changed(ORDER, place, value) for place, value, _, _ in BROKEN.values()]
+    for document in (ORDER, changed(ORDER, ("release",), None), *broken):
+        check_order(json.dumps(document, indent=3).encode())
+    for data in (b"", b"[]", b"{", b"\xff"):
+        check_order(data)
+
+
+def test_an_order_that_points_outside_is_a_finding() -> None:
+    """Report an order whose frame would lie above the folders that the program reads."""
+    order = parse_order(json.dumps(ORDER).encode())
+    require_files_in_read_folders(order)
+    outside = replace(order, frame=replace(order.frame, path="/etc/hosts"))
+    with pytest.raises(AssertionError, match="outside the folders"):
+        require_files_in_read_folders(outside)
+
+
 @pytest.fixture(scope="module")
 def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     """Return the documents that the engine starts from, by their names in the archive."""
@@ -247,8 +269,8 @@ def test_the_engine_starts_from_sound_documents(
 
 
 def test_the_engine_starts_from_every_document_of_a_run(seeds: dict[str, bytes]) -> None:
-    """Find each of the three documents of a run among the files that the engine starts from."""
-    for reader in (parse_before, parse_after, parse_manifest):
+    """Find each document of a run and its order among the files that the engine starts from."""
+    for reader in (parse_before, parse_after, parse_manifest, parse_order):
         assert sum(_accepts(reader, one) for one in seeds.values()) >= 1
 
 
@@ -269,11 +291,11 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     assert archive.read_bytes() == b"kept"
 
 
-@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run"])
+@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run", "order"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history run; do\n" in loop
+    assert "\nfor check in strict_json ledger history run order; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")

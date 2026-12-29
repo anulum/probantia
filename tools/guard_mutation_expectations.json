@@ -76,6 +76,34 @@
       ]
     },
     {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_ending",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_harness_call.py",
+      "tests": [
+        "tests/test_run_launch.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_answer",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_harness_process.py",
+      "tests": [
+        "tests/test_run_launch.py"
+      ]
+    },
+    {
       "decisions": 0,
       "guards": [
         {
@@ -202,6 +230,25 @@
       "path": "src/probantia/_run_form.py",
       "tests": [
         "tests/test_run_json.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_cited",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "granted",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_run_grant.py",
+      "tests": [
+        "tests/test_run_launch.py"
       ]
     },
     {
@@ -631,6 +678,20 @@
       ]
     },
     {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 2,
+          "function": "find_harness",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/harnesses.py",
+      "tests": [
+        "tests/test_harnesses.py"
+      ]
+    },
+    {
       "decisions": 43,
       "guards": [
         {
@@ -665,16 +726,27 @@
       ]
     },
     {
-      "decisions": 15,
+      "decisions": 18,
       "guards": [
         {
           "count": 1,
-          "function": "_check",
+          "function": "_input",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_nothing",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_opened",
           "kind": "return"
         }
       ],
       "path": "src/probantia/run_command.py",
       "tests": [
+        "tests/test_launch_command.py",
         "tests/test_run_command.py"
       ]
     },
@@ -757,6 +829,64 @@
       "path": "src/probantia/run_json.py",
       "tests": [
         "tests/test_run_json.py"
+      ]
+    },
+    {
+      "decisions": 8,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_file_sha256",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_opened",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_still_as_opened",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "close_ordered_run",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "open_ordered_run",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "start_ordered_run",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/run_launch.py",
+      "tests": [
+        "tests/test_run_launch.py"
+      ]
+    },
+    {
+      "decisions": 4,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_bounds",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_order",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/run_order.py",
+      "tests": [
+        "tests/test_run_order.py"
       ]
     },
     {

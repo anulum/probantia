@@ -541,8 +541,8 @@ def validate_documentation(root: Path) -> DocumentationReport:
             )
         )
     required_text = {
-        "README.md": "It starts no experiment, sends no request and opens none of the records that an event cites.",
-        "docs/index.md": "It starts no experiment, sends no request and opens none of the records that an event cites.",
+        "README.md": "It starts no program without a recorded start, sends no request and does not check who wrote an event.",
+        "docs/index.md": "It starts no program without a recorded start, sends no request and does not check who wrote an event.",
     }
     for name, text in required_text.items():
         if name in documents and text not in documents[name].visible_text:

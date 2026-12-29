@@ -8,7 +8,7 @@
 """Hold the readers of documents to their promises for one arbitrary document.
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound ledgers, histories and runs.
+The engine starts from the files of the wheel check, which hold sound ledgers, histories, runs and orders.
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from probantia.event_json import read_events, write_events
 from probantia.events import Event, EventError
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
+from probantia.run_order import RunOrder, parse_order
 from probantia.run_record import After, Before, Manifest
 from probantia.spend import account, findings
 from probantia.spend_error import SpendError
@@ -241,6 +242,51 @@ def check_run(data: bytes) -> None:
         with contextlib.suppress(RunError):
             records.append(read(form))
     require_one_reading(form, records)
+
+
+def require_files_in_read_folders(order: RunOrder) -> None:
+    """Require each file of an order to lie in a folder that the program reads.
+
+    Parameters
+    ----------
+    order : RunOrder
+        An order that was read.
+
+    Raises
+    ------
+    AssertionError
+        When the frame or the release would lie outside every folder of the order.
+    """
+    folders = order.folders().values()
+    for file in (order.frame, order.release):
+        if file is not None and not any(
+            order.place(file).is_relative_to(folder) for folder in folders
+        ):
+            raise AssertionError("an order names a file outside the folders that are read")
+
+
+def check_order(data: bytes) -> None:
+    """Require a document to be refused by name, or to be one order in every layout.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+
+    Raises
+    ------
+    AssertionError
+        When the canonical bytes of the document are read as another order.
+    """
+    try:
+        order = parse_order(data)
+    except RunError:
+        return
+    require_files_in_read_folders(order)
+    again = parse_order(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
+    require_same(again, order, "an order is read differently in another layout")
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

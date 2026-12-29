@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "absolute_path": {
+      "pattern": "^/[^\\u0000]*(?![\\s\\S])",
+      "type": "string"
+    },
+    "bounds": {
+      "additionalProperties": false,
+      "properties": {
+        "output_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seconds": {
+          "maximum": 31622400,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "output_bytes",
+        "seconds"
+      ],
+      "type": "object"
+    },
+    "file": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "$ref": "#/$defs/label"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "folder",
+        "path"
+      ],
+      "type": "object"
+    },
+    "folder": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "path": {
+          "$ref": "#/$defs/absolute_path"
+        }
+      },
+      "required": [
+        "name",
+        "path"
+      ],
+      "type": "object"
+    },
+    "identifier": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$",
+      "type": "string"
+    },
+    "label": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "need": {
+      "additionalProperties": false,
+      "properties": {
+        "free_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "memory_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "processors": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "root_filesystem": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "free_bytes",
+        "memory_bytes",
+        "processors",
+        "root_filesystem"
+      ],
+      "type": "object"
+    },
+    "path": {
+      "pattern": "^(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\u0000]+(?:/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\u0000]+)*(?![\\s\\S])",
+      "type": "string"
+    },
+    "system_word": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[!-~]{1,128}$",
+      "type": "string"
+    },
+    "text": {
+      "not": {
+        "pattern": "\\u0000"
+      },
+      "type": "string"
+    },
+    "variable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[^=\\u0000]+(?![\\s\\S])",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.run_order.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What somebody wants to start: the program, the folders that it reads, its bounds, the least that the machine must offer and the harness. The digest of the frozen frame and the request come from the events of the cycle and do not stand here. Rules beyond this schema, enforced by probantia.run_order: an order has at most 1048576 bytes; variables, expected files and folders stand in the order of the UTF-8 bytes of their names, each once; the frame and the release lie in one of the named folders.",
+  "properties": {
+    "attempt_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "bounds": {
+      "$ref": "#/$defs/bounds"
+    },
+    "command": {
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 1,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/absolute_path"
+        }
+      ],
+      "type": "array"
+    },
+    "environment": {
+      "items": {
+        "$ref": "#/$defs/variable"
+      },
+      "type": "array"
+    },
+    "expected_files": {
+      "items": {
+        "$ref": "#/$defs/path"
+      },
+      "type": "array"
+    },
+    "frame": {
+      "$ref": "#/$defs/file"
+    },
+    "harness": {
+      "$ref": "#/$defs/system_word"
+    },
+    "host": {
+      "$ref": "#/$defs/label"
+    },
+    "need": {
+      "$ref": "#/$defs/need"
+    },
+    "reads": {
+      "items": {
+        "$ref": "#/$defs/folder"
+      },
+      "type": "array"
+    },
+    "release": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/file"
+        }
+      ]
+    },
+    "schema_id": {
+      "const": "probantia.run_order.v1"
+    }
+  },
+  "required": [
+    "attempt_id",
+    "bounds",
+    "command",
+    "environment",
+    "expected_files",
+    "frame",
+    "harness",
+    "host",
+    "need",
+    "reads",
+    "release",
+    "schema_id"
+  ],
+  "title": "Order of a run",
+  "type": "object"
+}

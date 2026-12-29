@@ -39,7 +39,10 @@ CONCEPT_DOI = "10.5281/zenodo.24905877"
 CAPABILITIES = (
     "child-process-meter",
     "discovery-cycle",
+    "installed-harnesses",
     "run-check",
+    "run-launch",
+    "run-order",
     "run-record",
     "run-witnesses",
     "spend-accounting",
@@ -47,6 +50,7 @@ CAPABILITIES = (
     "spend-record",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia.run_order.v1",
     "probantia.run_record.v1",
     "probantia.spend_entry.v1",
     "probantia.stage_transition.v1",
@@ -55,8 +59,9 @@ MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
     "Prototype: this package says from recorded events in which step a discovery cycle is and who "
-    "may act next, writes down and checks runs, adds up what attempts used and measures finished "
-    "child processes. It starts no experiment, checks no cited record and makes no claim."
+    "may act next, starts a run that these events allow through an installed harness, writes down "
+    "and checks runs, adds up what attempts used and measures finished child processes. It does not "
+    "check who wrote an event, and makes no claim."
 )
 _USAGE = (
     "usage: probantia describe\n"

@@ -162,6 +162,6 @@ The dry cycle goes through 13 invented cycles and reports whether every step, fa
 
 ## What the function does not know
 
-Every digest on this page is invented, and the function did not notice. It checks who acts, with which authority, in which order and on which frame. It does not open a record, verify who wrote an event or start anything. When the loop is finished, it will take the steps that need no person by itself, and other packages will check the records.
+Every digest on this page is invented, and the function did not notice. It checks who acts, with which authority, in which order and on which frame. It does not open a record, verify who wrote an event or start anything. Another part of the package [starts a run](start-a-run.md) when the events allow it. When the loop is finished, it will take the steps that need no person by itself, and other packages will check the records.
 
 The [cycle reference](../api/cycle.md), the [event reference](../api/events.md) and the [dry cycle reference](../api/dry-cycle.md) list every value and code.

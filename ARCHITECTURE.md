@@ -14,13 +14,13 @@ PROBANTIA — repository foundation
 
 The checkout contains:
 
-- the package `probantia` with the table of steps, the events of a cycle, the function that decides from them, the record of a run, the accounting of spend and their command;
+- the package `probantia` with the table of steps, the events of a cycle, the function that decides from them, the launcher and the record of a run, the accounting of spend and their command;
 - repository validation tooling;
 - dedicated tests;
 - workflow definitions;
 - native documentation.
 
-Three domain components are implemented: the discovery cycle as a function of its events, the record of a run with its check, and the accounting of spend. The metadata records their eight capabilities and three schemas, and no claim. The launcher, the requests, the bundles and the capsules are planned.
+Four domain components are implemented: the discovery cycle as a function of its events, the launcher of a run, the record of a run with its check, and the accounting of spend. The metadata records their eleven capabilities and four schemas, and no claim. The loop that takes the steps, the requests, the bundles and the capsules are planned.
 
 ## Intended data flow
 

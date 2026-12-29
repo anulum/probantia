@@ -67,7 +67,7 @@ The plan names the frozen frame, the attempt, the command with every variable th
 
 ## Start the program and write down its end
 
-Starting the program is the caller's work. This page starts it directly. An experiment will start it through the harness of its own package, which also takes its network away.
+Starting the program is the caller's work. This page starts it directly. An experiment starts it [through a harness](start-a-run.md), when the events of its cycle allow it.
 
 ```pycon
 >>> variables = {one.name: one.value for one in plan.environment}

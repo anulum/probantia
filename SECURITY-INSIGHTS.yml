@@ -22,7 +22,7 @@ project:
   repositories:
   - name: PROBANTIA
     url: https://github.com/anulum/probantia
-    comment: The steps of a discovery cycle, the function that decides from recorded events, the record of a run and the accounting of spend, with their command-line package, before a stable release.
+    comment: The steps of a discovery cycle, the function that decides from recorded events, the launcher and the record of a run and the accounting of spend, with their command-line package, before a stable release.
   vulnerability-reporting:
     reports-accepted: true
     bug-bounty-available: false

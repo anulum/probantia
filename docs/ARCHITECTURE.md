@@ -44,7 +44,19 @@ Foundation qualification is in progress.
 
 **Once and whole.** Each document is written into a file without a name, which then gets its name in one step. A name that exists is never replaced, so a broken writing leaves an unfinished run and no half document.
 
-**Nothing is started.** The package has no way to start a program. The isolation of a program is the work of the harness in the package of the experiment.
+## Starting a run
+
+**The events decide.** The launcher starts nothing that the recorded events of a cycle do not allow. It applies the same function as everybody else to them, and takes the digest of the frozen frame and that of the request from them. The order cannot state either.
+
+**Two steps, with a record between them.** Opening a run stores its first document. Only a start on record that cites this document lets the program start. The launcher writes no event itself.
+
+**The harness is found, never imported.** A package names its harness in its own metadata. The launcher loads it in a process of its own, so what it breaks there is not broken here. The process gets the call as one document and answers with one. Whatever is not such an answer means that nobody saw the end.
+
+**Everything is compared again.** The machine, the kernel, the harness and the images of the folders at the start must be those of the opening.
+
+**One launcher at a time.** The folder of a run is locked by the launcher and by the process of the harness. A run can therefore be closed by somebody else only when both are gone.
+
+**Isolation is the work of the harness.** The launcher bounds the time of the harness, ends its group of processes and measures what they used. It takes nothing away from the program.
 
 ## Spend accounting
 
@@ -60,7 +72,7 @@ Foundation qualification is in progress.
 
 ## Layers
 
-The command stands above its groups `cycle`, `describe`, `run` and `spend`. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer and the check do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
+The command stands above its groups `cycle`, `describe`, `run` and `spend`. Below the group `run` stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
 
 ## Intended domain boundaries
 
@@ -76,7 +88,7 @@ The command stands above its groups `cycle`, `describe`, `run` and `spend`. In t
 
 ## Isolation
 
-- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register through an entry point; this repository never imports them.
+- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register through an entry point, and so do harnesses. This repository never imports them. A harness is loaded by its name in a process of its own.
 - **No domain code.** Domain systems are reached by requests and their outputs arrive as data.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
@@ -88,9 +100,10 @@ The command stands above its groups `cycle`, `describe`, `run` and `spend`. In t
 - `probantia.blocker.v1`
 - `probantia.spend_entry.v1`
 - `probantia.run_record.v1`
+- `probantia.run_order.v1`
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
 
-`probantia.stage_transition.v1`, `probantia.spend_entry.v1` and `probantia.run_record.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run. The other five are planned identifiers. None of the eight is registered.
+`probantia.stage_transition.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1` and `probantia.run_order.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, and the fourth is the order from which one is started. The other five are planned identifiers. None of the nine is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

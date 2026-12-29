@@ -79,6 +79,7 @@
                 "probantia.blocker.v1",
                 "probantia.spend_entry.v1",
                 "probantia.run_record.v1",
+                "probantia.run_order.v1",
                 "probantia.replication_bundle.v1",
                 "probantia.replay_capsule.v1"
               ]
@@ -131,6 +132,7 @@
         "probantia.blocker.v1",
         "probantia.spend_entry.v1",
         "probantia.run_record.v1",
+        "probantia.run_order.v1",
         "probantia.replication_bundle.v1",
         "probantia.replay_capsule.v1"
       ]
@@ -140,6 +142,7 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia.run_order.v1",
         "probantia.run_record.v1",
         "probantia.spend_entry.v1",
         "probantia.stage_transition.v1"

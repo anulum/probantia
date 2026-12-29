@@ -38,6 +38,7 @@ nav:
   - Tutorial: tutorials/first-report.md
   - Cycle tutorial: tutorials/follow-a-cycle.md
   - Run tutorial: tutorials/record-a-run.md
+  - Start-a-run tutorial: tutorials/start-a-run.md
   - Spend tutorial: tutorials/account-for-spend.md
   - Package description: package.md
   - Data and authority boundaries: THREAT_MODEL.md

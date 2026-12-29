@@ -6,7 +6,7 @@
   groups:
     cycle     say in which step a discovery cycle is and who may act next
     describe  print the declared state of the project
-    run       check a stored run against its own documents
+    run       start a run that a cycle allows, and check a stored one
     spend     check a ledger of what the attempts of a request used
   Run 'probantia GROUP --help' for a group's usage.
   Exit 0 done, 2 no valid input, 3 unavailable input, 4 invalid invocation, 5 the answer is no.
@@ -66,18 +66,26 @@
 # name: test_the_report_is_the_recorded_one[describe]
   '''
   exit 0
-  {"capabilities": ["child-process-meter", "discovery-cycle", "run-check", "run-record", "run-witnesses", "spend-accounting", "spend-collectors", "spend-record"], "claims": [], "concept_doi": "10.5281/zenodo.24905877", "distribution": "probantia", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia.cycle_state.v1", "probantia.experiment_request.v1", "probantia.stage_transition.v1", "probantia.blocker.v1", "probantia.spend_entry.v1", "probantia.run_record.v1", "probantia.replication_bundle.v1", "probantia.replay_capsule.v1"], "public_remote": "https://github.com/anulum/probantia", "qualified_owned_schema_ids": ["probantia.run_record.v1", "probantia.spend_entry.v1", "probantia.stage_transition.v1"], "repository": "PROBANTIA", "statement": "Prototype: this package says from recorded events in which step a discovery cycle is and who may act next, writes down and checks runs, adds up what attempts used and measures finished child processes. It starts no experiment, checks no cited record and makes no claim.", "status": "described", "version": "VERSION"}
+  {"capabilities": ["child-process-meter", "discovery-cycle", "installed-harnesses", "run-check", "run-launch", "run-order", "run-record", "run-witnesses", "spend-accounting", "spend-collectors", "spend-record"], "claims": [], "concept_doi": "10.5281/zenodo.24905877", "distribution": "probantia", "evidence_maturity": "computational_prototype", "lifecycle": "release_or_deployment", "planned_owned_schema_ids": ["probantia.cycle_state.v1", "probantia.experiment_request.v1", "probantia.stage_transition.v1", "probantia.blocker.v1", "probantia.spend_entry.v1", "probantia.run_record.v1", "probantia.run_order.v1", "probantia.replication_bundle.v1", "probantia.replay_capsule.v1"], "public_remote": "https://github.com/anulum/probantia", "qualified_owned_schema_ids": ["probantia.run_order.v1", "probantia.run_record.v1", "probantia.spend_entry.v1", "probantia.stage_transition.v1"], "repository": "PROBANTIA", "statement": "Prototype: this package says from recorded events in which step a discovery cycle is and who may act next, starts a run that these events allow through an installed harness, writes down and checks runs, adds up what attempts used and measures finished child processes. It does not check who wrote an event, and makes no claim.", "status": "described", "version": "VERSION"}
   
   '''
 # ---
 # name: test_the_report_is_the_recorded_one[run --help]
   '''
   exit 0
-  usage: probantia run check FOLDER [MANIFEST_SHA256]
-  Compare a stored run with its own documents and print one JSON report. The digest of the
-  manifest, when it was kept elsewhere, also shows a run that was replaced as a whole.
-  Exit 0 sound, 2 no folder, 3 unavailable, 4 invalid invocation, 5 altered, unfinished or
-  not admitted by the machine.
+  usage: probantia run harnesses
+         probantia run open ORDER EVENTS FOLDER
+         probantia run start ORDER EVENTS FOLDER
+         probantia run close ORDER EVENTS FOLDER
+         probantia run check FOLDER [MANIFEST_SHA256]
+  harnesses  print the harnesses that installed packages offer
+  open       store what is known before the start of a run that the cycle waits for
+  start      start an opened run whose start is on record, wait for its end and close it
+  close      close a run whose launcher ended before it had closed it
+  check      compare a stored run with its own documents; the digest of the manifest, when it
+             was kept elsewhere, also shows a run that was replaced as a whole
+  Exit 0 listed, opened, complete or sound, 2 refused, 3 unavailable, 4 invalid invocation,
+  5 not admitted by the machine, failed, incomplete, altered or unfinished.
   
   '''
 # ---

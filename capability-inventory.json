@@ -45,6 +45,25 @@
       ]
     },
     {
+      "capability_id": "installed-harnesses",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_harnesses.py"
+        ],
+        "validation_anchor": "installed-harnesses"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.harnesses",
+      "public_entry_points": [
+        "HarnessReport",
+        "StartProgram",
+        "find_harness",
+        "installed_harnesses"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "run-check",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -62,6 +81,47 @@
         "check_run"
       ],
       "schema_ids_qualified": []
+    },
+    {
+      "capability_id": "run-launch",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_launch_command.py",
+          "tests/test_run_launch.py"
+        ],
+        "validation_anchor": "run-launch"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.run_launch",
+      "public_entry_points": [
+        "close_ordered_run",
+        "finish_records",
+        "open_ordered_run",
+        "start_ordered_run"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
+      "capability_id": "run-order",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_run_order.py"
+        ],
+        "validation_anchor": "run-order"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.run_order",
+      "public_entry_points": [
+        "FilePlace",
+        "OrderedFolder",
+        "RunOrder",
+        "parse_order"
+      ],
+      "schema_ids_qualified": [
+        "probantia.run_order.v1"
+      ]
     },
     {
       "capability_id": "run-record",
@@ -178,6 +238,7 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia.run_order.v1",
     "probantia.run_record.v1",
     "probantia.spend_entry.v1",
     "probantia.stage_transition.v1"
@@ -185,6 +246,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "3fdf6128b0b90a4a8e8d3b03f1f77a88333b93372cbec3e85d7812d7f97d9bc9"
+    "sha256": "e4e7efd9685376217a605cad3bf4f8502e3bca1633726b6647c11a3fba69e493"
   }
 }

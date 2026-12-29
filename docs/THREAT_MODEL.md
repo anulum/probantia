@@ -20,6 +20,18 @@ PROBANTIA — repository foundation
 
 Foundation qualification is in progress.
 
+## Starting a program
+
+**The events are believed.** The launcher checks that the history is legal, that it cites the witness of this run and that the frame is the frozen one. It does not check who wrote an event. Whoever can hand it a history can let it start a program, so it runs with the rights of its user and gives no others.
+
+**A harness is code.** It has the rights of the user who starts the launcher. Every installed package can offer one. The launcher names the package, the version and the target in the first document, refuses a name that two packages offer, and starts through no other harness than the one of the opening. It does not compare the files of the package.
+
+**The answer of a harness is data.** It has a bounded length and one form. A harness that breaks, that is ended or that says anything else leaves a run whose end nobody saw.
+
+**A program can outlive its harness.** At the end, the launcher ends the group of processes of the harness. A program that left this group goes on. To prevent that is the work of the harness.
+
+**Orders are files of the user.** An order can name any program and any folder that the user can read. Nothing in it is run through a shell.
+
 ## Stored runs
 
 **A stored run is data.** The check opens the files of the folder, and starts none of them. It follows no link and waits for no pipe.
