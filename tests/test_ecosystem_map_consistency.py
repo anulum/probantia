@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -63,11 +64,11 @@ def _page() -> str:
 def test_catalogue_names_seven_repositories_with_one_way_imports() -> None:
     """Hold seven unique repositories whose imports name known repositories and form no cycle."""
     catalogue = _catalogue()
-    assert catalogue["schema"] == "probantia.programme_catalogue.v1"
+    assert catalogue["schema"] == "probantia.programme_catalogue.v2"
     repositories = {entry["key"]: entry for entry in catalogue["repositories"]}
     assert len(repositories) == len(catalogue["repositories"]) == 7
     for entry in repositories.values():
-        assert entry["import_status"] in {"design", "declared"}
+        assert set(entry["declared_imports"]) <= set(entry["imports"])
         assert set(entry["imports"]) <= set(repositories) - {entry["key"]}
         assert set(entry.get("validated_by", [])) <= set(repositories)
         assert entry["status"] in {"Foundation", "Implemented"}
@@ -81,6 +82,19 @@ def test_catalogue_names_seven_repositories_with_one_way_imports() -> None:
         )
         assert ready, "the imports form a cycle"
         order.extend(ready)
+
+
+def _imports(entry: dict[str, Any], names: dict[str, str]) -> str:
+    """Return what the table has to say about the imports of one repository."""
+    today = [names[key] for key in entry["declared_imports"]]
+    later = [names[key] for key in entry["imports"] if key not in entry["declared_imports"]]
+    said = [", ".join(today)] if today else []
+    if later:
+        said.append(("by design also " if today else "by design ") + ", ".join(later))
+    if entry.get("validated_by"):
+        checked = " and ".join(names[key] for key in entry["validated_by"])
+        said.append(f"by design the validators of {checked} in CI")
+    return "; ".join(said) or "none of the group's repositories"
 
 
 def test_page_table_states_each_repository_as_the_catalogue_does() -> None:
@@ -97,30 +111,37 @@ def test_page_table_states_each_repository_as_the_catalogue_does() -> None:
         assert cells[1] == entry["responsibility"]
         detail = entry["status_detail"]
         assert cells[3] == entry["status"] + ("; " + detail if detail else "")
-        imported = [names[key] for key in entry["imports"]]
-        if entry.get("validated_by"):
-            assert cells[2] == ", ".join(names[k] for k in entry["validated_by"]) + " (in CI)"
-        else:
-            assert cells[2] == (", ".join(imported) or "none of the group's repositories")
+        assert cells[2] == _imports(entry, names)
 
 
-def test_dependencies_not_yet_declared_are_stated_as_design() -> None:
-    """State every dependency as design while none is declared, in the table and in the group map.
-
-    Declaring the first dependency changes the catalogue's ``import_status`` and must change
-    this test with it.
-    """
-    page = _page()
+def test_an_import_is_stated_as_declared_only_when_a_package_declares_it() -> None:
+    """Hold this repository's own entry against its package, and the group map against the catalogue."""
     catalogue = _catalogue()
+    entries = {entry["key"]: entry for entry in catalogue["repositories"]}
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    needed = [re.split(r"[^a-z-]", one, maxsplit=1)[0].upper() for one in project["dependencies"]]
+    assert entries["PROBANTIA"]["declared_imports"] == needed
     group_map = (ASSETS / "sdae_group_map.svg").read_text(encoding="utf-8")
-    statuses = {entry["import_status"] for entry in catalogue["repositories"]}
-    assert statuses == {"design"}
-    assert "| Imports (by design) |" in page
-    assert "None of these dependencies is\ndeclared yet." in page
-    assert "NONE IS DECLARED YET" in group_map
-    code_importers = [e for e in catalogue["repositories"] if not e.get("validated_by")]
-    assert group_map.count(">Will import: ") == len(code_importers)
-    assert group_map.count(">Will import nothing; its CI will run the") == 1
+    declaring = [entry for entry in entries.values() if entry["declared_imports"]]
+    assert group_map.count(">Imports: ") == len(declaring) > 0
+    assert group_map.count("Imports none of the group's repositories") == 1
+
+
+def test_the_graph_of_the_page_draws_an_import_as_the_catalogue_states_it() -> None:
+    """Draw a solid arrow for every declared import, and a dotted one for every other."""
+    catalogue = _catalogue()
+    graph = _page().split("### Dependency graph")[1].split("```")[1]
+    nodes = {
+        name: letter for letter, name in re.findall(r'^    (\w)\["([^"<]+)', graph, re.MULTILINE)
+    }
+    names = {entry["key"]: nodes[entry["name"]] for entry in catalogue["repositories"]}
+    solid = set(re.findall(r"^    (\w) --> (\w)$", graph, re.MULTILINE))
+    planned = set(re.findall(r'^    (\w) -\. "by design" \.-> (\w)$', graph, re.MULTILINE))
+    for entry in catalogue["repositories"]:
+        for target in entry["imports"]:
+            drawn = solid if target in entry["declared_imports"] else planned
+            assert (names[entry["key"]], names[target]) in drawn
+    assert len(solid) + len(planned) == sum(len(e["imports"]) for e in catalogue["repositories"])
 
 
 def test_every_referenced_figure_exists_and_names_what_it_shows() -> None:
