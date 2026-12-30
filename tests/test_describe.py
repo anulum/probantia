@@ -42,6 +42,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["capabilities"] == [
         "child-process-meter",
         "discovery-cycle",
+        "installed-experiments",
         "installed-harnesses",
         "run-check",
         "run-launch",

@@ -43,10 +43,14 @@ def test_help_lists_the_groups() -> None:
         assert main([flag], output=stream) == 0
         usage = stream.getvalue()
         assert usage.startswith("usage: probantia GROUP ARGUMENTS\n")
-        assert "  cycle     say in which step a discovery cycle is and who may act next\n" in usage
-        assert "  describe  print the declared state of the project\n" in usage
-        assert "  run       start a run that a cycle allows, and check a stored one\n" in usage
-        assert "  spend     check a ledger of what the attempts of a request used\n" in usage
+        for group, line in (
+            ("cycle", "say in which step a discovery cycle is and who may act next"),
+            ("describe", "print the declared state of the project"),
+            ("experiment", "ask an installed experiment about folders of files"),
+            ("run", "start a run that a cycle allows, and check a stored one"),
+            ("spend", "check a ledger of what the attempts of a request used"),
+        ):
+            assert f"  {group:<10}  {line}\n" in usage
 
 
 def test_every_group_that_the_usage_names_answers_for_itself() -> None:
@@ -54,7 +58,7 @@ def test_every_group_that_the_usage_names_answers_for_itself() -> None:
     stream = io.StringIO()
     assert main(["--help"], output=stream) == 0
     groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
-    assert groups == ["cycle", "describe", "run", "spend"]
+    assert groups == ["cycle", "describe", "experiment", "run", "spend"]
     for group in groups:
         stream = io.StringIO()
         assert main([group, "--help"], output=stream) == 0
@@ -91,6 +95,13 @@ def test_the_spend_group_receives_the_remaining_arguments(tmp_path: Path) -> Non
     assert _run(["spend", "check"]) == (4, INVALID)
 
 
+def test_the_experiment_group_receives_the_remaining_arguments() -> None:
+    """Pass everything after ``experiment`` to the experiment command unchanged."""
+    code, report = _run(["experiment", "ask", "no such experiment", "folder"])
+    assert (code, report["code"]) == (3, "unknown_experiment")
+    assert _run(["experiment", "ask"]) == (4, INVALID)
+
+
 def test_the_run_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
     """Pass everything after ``run`` to the run command unchanged."""
     code, report = _run(["run", "check", str(tmp_path)])
@@ -112,6 +123,8 @@ REFUSED_OUTPUT = [
     (["describe", "--help"], 3),
     (["cycle", "--help"], 3),
     (["cycle", "dry", "review"], 5),
+    (["experiment", "list"], 3),
+    (["experiment", "ask"], 4),
     (["run", "--help"], 3),
     (["run", "check"], 4),
     (["spend", "--help"], 3),

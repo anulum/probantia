@@ -31,6 +31,7 @@ nav:
   - Cycle reference: api/cycle.md
   - Event reference: api/events.md
   - Dry cycle reference: api/dry-cycle.md
+  - Experiments reference: api/experiments.md
   - Run reference: api/run.md
   - Spend reference: api/spend.md
   - Collectors reference: api/spend-collectors.md
@@ -39,6 +40,7 @@ nav:
   - Tutorial: tutorials/first-report.md
   - Cycle tutorial: tutorials/follow-a-cycle.md
   - Run tutorial: tutorials/record-a-run.md
+  - Experiment tutorial: tutorials/ask-an-experiment.md
   - Start-a-run tutorial: tutorials/start-a-run.md
   - Spend tutorial: tutorials/account-for-spend.md
   - Package description: package.md

@@ -9,9 +9,10 @@
 
 :mod:`probantia.steps` states the steps, :mod:`probantia.events` what is recorded of them,
 :mod:`probantia.cycle` where a cycle stands, and :mod:`probantia.dry_cycle` goes through
-invented cycles until every state has been reached. :mod:`probantia.spend_record` reads and writes
-what each attempt used, :mod:`probantia.spend` adds it up and compares a stated account with it,
-and :mod:`probantia.spend_sources` and :mod:`probantia.spend_meter` measure it.
+invented cycles until every state has been reached. :mod:`probantia.experiments` finds the installed
+experiments and asks one about files. :mod:`probantia.spend_record` reads and writes what each
+attempt used, :mod:`probantia.spend` adds it up and compares a stated account with it, and
+:mod:`probantia.spend_sources` and :mod:`probantia.spend_meter` measure it.
 :mod:`probantia.describe` prints the repository's declared state.
 """
 

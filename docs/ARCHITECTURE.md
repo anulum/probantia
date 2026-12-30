@@ -58,6 +58,14 @@ Foundation qualification is in progress.
 
 **Isolation is the work of the harness.** The launcher bounds the time of the harness, ends its group of processes and measures what they used. It takes nothing away from the program.
 
+## Installed experiments
+
+**Found, never imported.** A package that holds an experiment names it in the entry point group `probantia.experiments`. Finding it reads metadata and runs nothing of the package. A name in two packages is refused, because a guess would ask the wrong one.
+
+**Asked, then trusted with its own field only.** An experiment answers about whole folders in its own words: accepted or refused, what became of every planned unit, one outcome, and whether two folders agree. The check of Probantia Admission asks everything twice over copies. Only answers that passed it are printed.
+
+**A broken experiment says nothing.** An experiment that raises an exception, changes its answer or writes into the files has a fault. That is never reported as a refusal of the files.
+
 ## Spend accounting
 
 **One entry for each attempt.** An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.
@@ -72,7 +80,7 @@ Foundation qualification is in progress.
 
 ## Layers
 
-The command stands above its groups `cycle`, `describe`, `run` and `spend`. Below the group `run` stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.
+The command stands above its groups `cycle`, `describe`, `experiment`, `run` and `spend`. Below the group `run` stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. The experiment group stands above the caller of experiments, which rests on Probantia Admission. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. Harnesses and experiments are found by one reader of entry points. The import check of the repository holds this order, and refuses an import of the package that holds the group's experiments.
 
 ## Intended domain boundaries
 
@@ -88,7 +96,7 @@ The command stands above its groups `cycle`, `describe`, `run` and `spend`. Belo
 
 ## Isolation
 
-- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register through an entry point, and so do harnesses. This repository never imports them. A harness is loaded by its name in a process of its own.
+- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register in the entry point group `probantia.experiments`, and harnesses in `probantia.harnesses`. This repository never imports them. A harness is loaded by its name in a process of its own.
 - **No domain code.** Domain systems are reached by requests and their outputs arrive as data.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 

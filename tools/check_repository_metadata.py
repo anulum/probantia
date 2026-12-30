@@ -34,7 +34,7 @@ LIFECYCLES = ("public_repository", "release_or_deployment")
 LIFECYCLE = "release_or_deployment"
 #: The canonical public remote: the lower-case repository name under the owner account.
 PUBLIC_REMOTE = "https://github.com/anulum/probantia"
-LOCK_SHA256 = "842b8c9ad993d11b648069fd0e4204ed8dc8a3f65ae4a7d7a3fad629cfea1856"
+LOCK_SHA256 = "30aa5406eda73c15bb4e0c4e29ebe6b864eaef9dbdcdc20261fcced261c8dec0"
 MAX_INPUT_BYTES = 1_048_576
 
 
@@ -58,7 +58,7 @@ PLANNED_OWNED_SCHEMA_IDS = (
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
 #: The packages of this programme that the package needs at run time, by their names.
-RUNTIME_DEPENDENCIES: tuple[str, ...] = ()
+RUNTIME_DEPENDENCIES: tuple[str, ...] = ("probantia-admission",)
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
     {
@@ -98,6 +98,24 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "module": "probantia.cycle",
         "public_entry_points": ["cycle_state"],
         "schema_ids_qualified": ["probantia.stage_transition.v1"],
+    },
+    {
+        "capability_id": "installed-experiments",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_experiment_command.py", "tests/test_experiments.py"],
+            "validation_anchor": "installed-experiments",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.experiments",
+        "public_entry_points": [
+            "ExperimentError",
+            "InstalledExperiment",
+            "examine_experiment",
+            "find_experiment",
+            "installed_experiments",
+        ],
+        "schema_ids_qualified": [],
     },
     {
         "capability_id": "installed-harnesses",

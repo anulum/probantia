@@ -34,9 +34,9 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 
 Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, the launcher that starts a run when these events allow it, the record of that run, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, the launcher that starts a run when these events allow it, the record of that run, the caller that asks an installed experiment, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It starts a run that the events allow, through an installed harness, and writes down what the run starts with and what it leaves, with `probantia run`. It finds what was altered later, with `probantia run check`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no program without a recorded start, sends no request and does not check who wrote an event.
+The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It starts a run that the events allow, through an installed harness, and writes down what the run starts with and what it leaves, with `probantia run`. It finds what was altered later, with `probantia run check`. It asks an installed experiment whether it accepts a folder of files and what it finds in them, with `probantia experiment ask`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no program without a recorded start, sends no request and does not check who wrote an event.
 
 **What does not exist yet:**
 
@@ -85,6 +85,20 @@ probantia run check FOLDER [MANIFEST_SHA256]
 
 It exits with 0 when everything agrees and with 5 when something was altered or is unfinished, and names each path. The documents are not signed: a run that was replaced as a whole shows only against the digest of the manifest that was kept elsewhere. See the [run tutorial](docs/tutorials/record-a-run.md), the [run reference](docs/api/run.md) and [Validation](VALIDATION.md#run-check).
 
+## Asking an experiment
+
+An experiment lives in a package of its own, which names it in the entry point group `probantia.experiments`. Probantia never imports one. It finds the installed ones by their metadata and asks each the same questions about a folder of files:
+
+```text
+probantia experiment list
+probantia experiment ask line-counts run-7/
+probantia experiment compare line-counts run-7/ replay-of-run-7/
+```
+
+`ask` exits 0 when the experiment accepts the files and 5 when it refuses them, `compare` 0 when two folders agree and 5 when they differ or cannot be compared. The experiment sees copies and is asked everything twice. When it changes an answer or a file, breaks, or uses a word that it has not declared, the command exits 2, names the faults and prints no answer. See the [experiment tutorial](docs/tutorials/ask-an-experiment.md), the [experiments reference](docs/api/experiments.md) and [Validation](VALIDATION.md#installed-experiments).
+
+No package with an experiment is published yet. When the loop is finished, it will ask the experiment of a frozen protocol at the replay and hand the counts of its units to the admission.
+
 ## Spend accounting
 
 A ledger states what each attempt of a request used, the failed attempts included: a quantity with its unit, method and interval, or a gap with its reason. The command derives the amounts of every attempt, the totals and what the budget says, and compares a stated account with them:
@@ -109,7 +123,7 @@ It exits 0 when everything agrees and 5 when something differs. A total with a g
 | Replication bundle | Everything an independent party needs to replay a cycle |
 | Replay capsule | The pinned environment of a frozen protocol: distributions, container digests, build epoch and schema versions |
 
-**Static imports allowed by the design, none of them made yet:** only Probantia Admission and Congruentia Benchmark. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
+**Static imports allowed by the design:** only Probantia Admission, whose adapter interface the experiment command uses, and Congruentia Benchmark, which is not imported yet. A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
 **Records read without importing their code:**
 
@@ -119,7 +133,7 @@ It exits 0 when everything agrees and 5 when something differs. A total with a g
 | Probantia Registry | records by digest, never by import |
 | The run journal | content-addressed lifecycle events, operated outside this group |
 
-**Planned downstream:** experiment adapters register through an entry point and are never imported.
+**Downstream:** experiments register in the entry point group `probantia.experiments` and are never imported.
 
 **Explicit non-claims and operating boundaries:**
 
@@ -137,7 +151,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with eleven implemented capabilities, one of the discovery cycle, three of starting a run, three of its record and four of the spend accounting, and an empty claim inventory.
+Metadata declares computational-prototype maturity with twelve implemented capabilities, one of the discovery cycle, three of starting a run, three of its record, one of the installed experiments and four of the spend accounting, and an empty claim inventory.
 
 ## Checks
 

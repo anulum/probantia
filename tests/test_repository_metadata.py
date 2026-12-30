@@ -31,6 +31,7 @@ from check_repository_metadata import (
     repository_schema,
     validate_repository_metadata,
 )
+from declared_dependencies import DECLARED
 from documentation_policy import CONCEPT_DOI as DOCUMENTED_DOI
 from probantia import __version__, describe
 from probantia.describe import CONCEPT_DOI, DISTRIBUTION, REPOSITORY
@@ -492,7 +493,7 @@ def test_codemeta_must_be_the_selection_from_its_inputs(candidate: Path) -> None
         ('["x"]', "runtime_dependencies_not_described"),
         ('["example-needed>=1"]', "runtime_dependencies_not_in_the_descriptor"),
     ):
-        pyproject.write_text(text.replace("dependencies = []", f"dependencies = {declared}"))
+        pyproject.write_text(text.replace(DECLARED, f"dependencies = {declared}"))
         assert _api_report(candidate, 2)["reasons"] == [{"path": "pyproject.toml", "code": code}]
 
 

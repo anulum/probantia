@@ -12,6 +12,7 @@
         "capabilities": [
           "child-process-meter",
           "discovery-cycle",
+          "installed-experiments",
           "installed-harnesses",
           "run-check",
           "run-launch",

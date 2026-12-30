@@ -7,14 +7,17 @@
 # PROBANTIA — command line
 """Run the ``probantia`` command: one entry point, one subcommand group per part.
 
-The command carries the project's name. Its groups are ``cycle``, ``describe``, ``run`` and
-``spend``:
+The command carries the project's name. Its groups are ``cycle``, ``describe``, ``experiment``,
+``run`` and ``spend``:
 
 .. code-block:: text
 
     probantia cycle state EVENTS NOW
     probantia cycle dry [SCENARIO ...]
     probantia describe
+    probantia experiment list
+    probantia experiment ask NAME FOLDER
+    probantia experiment compare NAME FIRST SECOND
     probantia run harnesses
     probantia run open ORDER EVENTS FOLDER
     probantia run start ORDER EVENTS FOLDER
@@ -24,8 +27,8 @@ The command carries the project's name. Its groups are ``cycle``, ``describe``, 
 
 Everything after the group name goes unchanged to the group's own entry point,
 :func:`probantia.cycle_command.main`, :func:`probantia.describe.main`,
-:func:`probantia.run_command.main` or :func:`probantia.spend_command.main`. That entry point writes
-the report and chooses the exit code.
+:func:`probantia.experiment_command.main`, :func:`probantia.run_command.main` or
+:func:`probantia.spend_command.main`. That entry point writes the report and chooses the exit code.
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ import sys
 from collections.abc import Sequence
 from typing import Protocol, TextIO
 
-from probantia import cycle_command, describe, run_command, spend_command
+from probantia import cycle_command, describe, experiment_command, run_command, spend_command
 from probantia._command_report import emit, invalid_invocation
 
 __all__ = ["main", "run"]
@@ -53,16 +56,18 @@ class _Group(Protocol):
 _GROUPS: dict[str, _Group] = {
     "cycle": cycle_command.main,
     "describe": describe.main,
+    "experiment": experiment_command.main,
     "run": run_command.main,
     "spend": spend_command.main,
 }
 _USAGE = (
     "usage: probantia GROUP ARGUMENTS\n"
     "groups:\n"
-    "  cycle     say in which step a discovery cycle is and who may act next\n"
-    "  describe  print the declared state of the project\n"
-    "  run       start a run that a cycle allows, and check a stored one\n"
-    "  spend     check a ledger of what the attempts of a request used\n"
+    "  cycle       say in which step a discovery cycle is and who may act next\n"
+    "  describe    print the declared state of the project\n"
+    "  experiment  ask an installed experiment about folders of files\n"
+    "  run         start a run that a cycle allows, and check a stored one\n"
+    "  spend       check a ledger of what the attempts of a request used\n"
     "Run 'probantia GROUP --help' for a group's usage.\n"
     "Exit 0 done, 2 no valid input, 3 unavailable input, 4 invalid invocation, 5 the answer is no.\n"
 )

@@ -20,7 +20,14 @@
   "programmingLanguage": "Python",
   "runtimePlatform": "Python >=3.13.16,<3.16",
   "softwareHelp": "https://anulum.github.io/probantia/",
-  "softwareRequirements": [],
+  "softwareRequirements": [
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "https://pypi.org/project/probantia-admission/",
+      "name": "probantia-admission",
+      "version": ">=0.1.0,<0.2"
+    }
+  ],
   "url": "https://github.com/anulum/probantia",
   "version": "0.0.2"
 }

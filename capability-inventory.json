@@ -45,6 +45,27 @@
       ]
     },
     {
+      "capability_id": "installed-experiments",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_experiment_command.py",
+          "tests/test_experiments.py"
+        ],
+        "validation_anchor": "installed-experiments"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.experiments",
+      "public_entry_points": [
+        "ExperimentError",
+        "InstalledExperiment",
+        "examine_experiment",
+        "find_experiment",
+        "installed_experiments"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "installed-harnesses",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -246,6 +267,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "66b3ce18d3633a41ab3152673ca1bfb64c5557d9b8983f8e1932b1516b0244be"
+    "sha256": "a26474a6d7e0bede22c3154cc8a0678f01fc50f88b9b1d1df49249648e75322f"
   }
 }

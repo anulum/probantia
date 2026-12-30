@@ -642,6 +642,34 @@
       ]
     },
     {
+      "decisions": 13,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_examined",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/experiment_command.py",
+      "tests": [
+        "tests/test_experiment_command.py"
+      ]
+    },
+    {
+      "decisions": 2,
+      "guards": [
+        {
+          "count": 2,
+          "function": "find_experiment",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/experiments.py",
+      "tests": [
+        "tests/test_experiments.py"
+      ]
+    },
+    {
       "decisions": 5,
       "guards": [
         {

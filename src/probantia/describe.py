@@ -39,6 +39,7 @@ CONCEPT_DOI = "10.5281/zenodo.24905877"
 CAPABILITIES = (
     "child-process-meter",
     "discovery-cycle",
+    "installed-experiments",
     "installed-harnesses",
     "run-check",
     "run-launch",
@@ -60,8 +61,8 @@ MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
     "Prototype: this package says from recorded events in which step a discovery cycle is and who "
     "may act next, starts a run that these events allow through an installed harness, writes down "
-    "and checks runs, adds up what attempts used and measures finished child processes. It does not "
-    "check who wrote an event, and makes no claim."
+    "and checks runs, asks an installed experiment about folders of files, adds up what attempts used "
+    "and measures finished child processes. It does not check who wrote an event, and makes no claim."
 )
 _USAGE = (
     "usage: probantia describe\n"

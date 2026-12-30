@@ -19,7 +19,7 @@ PROBANTIA — repository foundation
 - native documentation;
 - dedicated validation tools.
 
-**Implemented:** the cycle of milestone 1, as a function of recorded events with its dry cycle, the launcher of a run, the record of a run and its check, and the accounting of spend, the first part of milestone 3. **Claims:** none.
+**Implemented:** the cycle of milestone 1, as a function of recorded events with its dry cycle, the launcher of a run, the record of a run and its check, the caller that asks an installed experiment about files, and the accounting of spend, the first part of milestone 3. **Claims:** none.
 
 ## Capability milestones
 

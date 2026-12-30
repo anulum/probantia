@@ -132,6 +132,23 @@ The documents of `probantia.spend_record`: the entry of one attempt and the ledg
 - every order of the same statements has one digest;
 - only a regular file is read, up to its limit.
 
+## Installed experiments
+
+The caller of `probantia.experiments`, run as `probantia experiment` through `probantia.experiment_command`.
+
+**What its tests establish** (`tests/test_experiments.py`, `tests/test_experiment_command.py`):
+
+- packages that lie in a folder as an installer leaves them are found by their metadata, by name and package, and none of their code is loaded by that;
+- a name that nobody has and a name in two packages are refused, each with its own code;
+- the report of an accepted folder is compared member by member with one written by hand, with the digest of every file and the counts of the units;
+- a refused folder has a ground, no outcome and no counts; an experiment that breaks or cannot be loaded has faults and no answer;
+- two folders are compared in the order given, and each outcome has its own exit code;
+- what the experiment prints does not reach the report, and the files stay as they were.
+
+The import check refuses a module that imports the package with the group's experiments, and a test plants such an import.
+
+**Limits.** The experiment of the tests is invented. No actual study has been asked. The report names the package and its version as the metadata state them, and does not compare the installed files with the released ones.
+
 ## Spend accounting
 
 The account and the findings of `probantia.spend`, run as `probantia spend check` through `probantia.spend_command`.

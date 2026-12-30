@@ -40,13 +40,13 @@ The second command prints one JSON report.
 
 ```
 
-The report states what the package holds: eleven capabilities, as a prototype, and no claim.
+The report states what the package holds: twelve capabilities, as a prototype, and no claim.
 
 ```pycon
 >>> report["evidence_maturity"], report["claims"]
 ('computational_prototype', [])
 >>> report["capabilities"]
-['child-process-meter', 'discovery-cycle', 'installed-harnesses', 'run-check', 'run-launch', 'run-order', 'run-record', 'run-witnesses', 'spend-accounting', 'spend-collectors', 'spend-record']
+['child-process-meter', 'discovery-cycle', 'installed-experiments', 'installed-harnesses', 'run-check', 'run-launch', 'run-order', 'run-record', 'run-witnesses', 'spend-accounting', 'spend-collectors', 'spend-record']
 
 ```
 
@@ -73,4 +73,4 @@ descriptor_not_selected 2
 
 ```
 
-The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code. The next tutorials [follow a cycle](follow-a-cycle.md) and [account for what attempts used](account-for-spend.md).
+The [command reference](../api/command.md) and the [describe reference](../api/describe.md) list every code. The next tutorials [follow a cycle](follow-a-cycle.md), [ask an experiment](ask-an-experiment.md) and [account for what attempts used](account-for-spend.md).

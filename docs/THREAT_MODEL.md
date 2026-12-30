@@ -44,6 +44,12 @@ Foundation qualification is in progress.
 
 **Commands can betray.** The command and its variables are stored as they are, and so are the names of files. That no secret stands in them is left to the caller.
 
+## Installed experiments
+
+**An experiment is a program, not data.** `probantia experiment ask` and `compare` load it into their own process, where it has the rights of whoever runs the command. Install only a package whose code you would run yourself. It gets copies of the folders, which protects the originals from a mistake and not from an attack. `probantia experiment list` runs nothing of a package.
+
+**Its output stays apart.** What an experiment prints from Python goes to standard error. A process that it starts can still write to standard output, and then the report is not the only text there.
+
 ## Ledgers and sources of spend
 
 **A document is data.** The spend command reads the file it is given and carries nothing of its content into a refusal, which names the rule and the place.

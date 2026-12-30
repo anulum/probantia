@@ -109,12 +109,19 @@ def installed(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict[str,
         base,
         {"PATH": "/usr/bin:/bin", "HOME": str(base)},
     )
-    # The index would serve the build backend that pyproject.toml names; the locked environment holds the same files.
+    # The index would serve the build backend and the record package that pyproject.toml names; the locked environment
+    # holds the same files.
     packages = next((own / "lib").glob("python3.*/site-packages"))
     locked = next((ENVIRONMENT / "lib").glob("python3.*/site-packages"))
-    shutil.copytree(locked / "poetry/core", packages / "poetry/core")
-    for metadata in locked.glob("poetry_core-*.dist-info"):
-        shutil.copytree(metadata, packages / metadata.name)
+    for name, metadata in (
+        ("poetry/core", "poetry_core"),
+        ("probantia_admission", "probantia_admission"),
+    ):
+        shutil.copytree(
+            locked / name, packages / name, ignore=shutil.ignore_patterns("__pycache__")
+        )
+        for described in locked.glob(f"{metadata}-*.dist-info"):
+            shutil.copytree(described, packages / described.name)
     variables = {
         "PATH": f"{own / 'bin'}:/usr/bin:/bin",
         "HOME": str(base),

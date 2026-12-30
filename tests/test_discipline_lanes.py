@@ -122,6 +122,27 @@ def test_the_import_contract_is_exhaustive_and_one_way(tmp_path: Path) -> None:
     assert code == 1 and "BROKEN" in output
 
 
+def test_no_module_may_import_an_experiment(tmp_path: Path) -> None:
+    """Refuse the import of the package with the experiments, also where only a function makes it."""
+    settings = TOOL["importlinter"]
+    contract = settings["contracts"][1]
+    assert settings["include_external_packages"] is True
+    assert (contract["type"], contract["source_modules"]) == ("forbidden", ["probantia"])
+    assert contract["forbidden_modules"] == ["probantia_experiments"]
+    (tmp_path / "contract.toml").write_bytes(
+        b'[tool.importlinter]\nroot_package = "planted"\ninclude_external_packages = true\n\n'
+        b'[[tool.importlinter.contracts]]\nname = "planted"\ntype = "forbidden"\n'
+        b'source_modules = ["planted"]\nforbidden_modules = ["probantia_experiments"]\n'
+    )
+    arguments = ("--config", "contract.toml", "--no-cache")
+    _package(tmp_path, lower="import probantia_admission\n")
+    assert _run(tmp_path, "lint-imports", *arguments)[0] == 0
+    late = "def ask():\n    from probantia_experiments import harness\n    return harness\n"
+    _package(tmp_path, lower=late)
+    code, output = _run(tmp_path, "lint-imports", *arguments)
+    assert code == 1 and "planted.lower -> probantia_experiments" in output
+
+
 def test_an_undeclared_import_is_refused(tmp_path: Path) -> None:
     """Refuse an import of an installed distribution that the project does not declare."""
     assert TOOL["deptry"]["known_first_party"] == ["probantia"]
