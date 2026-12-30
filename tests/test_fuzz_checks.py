@@ -22,6 +22,7 @@ from types import CodeType, FunctionType
 
 import pytest
 
+from check_repository_metadata import RUNTIME_DEPENDENCIES
 from cycle_documents import WHOLE
 from cycle_documents import encode as encode_events
 from cycle_documents import events as read
@@ -122,6 +123,18 @@ def test_a_wrong_canonical_form_is_a_finding(claimed: bytes, reason: str) -> Non
     """Report bytes that are not in the canonical form, and those of another value."""
     with pytest.raises(AssertionError, match=reason):
         require_canonical_form({"a": 1}, claimed)
+
+
+def test_the_image_installs_what_the_package_needs() -> None:
+    """Pin each package of the run time in the lock of the image as the development lock pins it."""
+    development, image = (
+        (ROOT / name).read_text(encoding="utf-8")
+        for name in ("requirements-dev.txt", "requirements-fuzz.txt")
+    )
+    for name in RUNTIME_DEPENDENCIES:
+        pinned = re.findall(rf"^{name}==.*\n(?:    --hash=.*\n)+", development, re.MULTILINE)
+        assert len(pinned) == 1
+        assert f"\n{pinned[0]}" in image
 
 
 def test_the_image_builds_with_the_selected_releases() -> None:
