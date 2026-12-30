@@ -15,8 +15,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
+from hypothesis.configuration import set_hypothesis_home_dir
 from jsonschema import Draft202012Validator
 
 from order_documents import BROKEN, GONE, ORDER, changed
@@ -30,6 +31,10 @@ from probantia.run_order import (
 )
 from probantia.run_record import Bounds, Need, Variable
 
+# Hypothesis keeps its character tables in a directory; the ignored tool cache holds it, not the public tree.
+set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
+#: No example database: a failure prints the example, and nothing depends on an earlier run.
+PROFILE = settings(database=None, deadline=None)
 REVIEWED = Path(__file__).resolve().parents[1] / "schemas/probantia.run_order.v1.schema.json"
 SCHEMA = json.loads(REVIEWED.read_text(encoding="utf-8"))
 VALIDATOR = Draft202012Validator(SCHEMA)
@@ -186,6 +191,7 @@ def test_what_is_no_strict_document_is_refused(data: bytes, code: str) -> None:
     assert _refusal(data).code == code
 
 
+@PROFILE
 @given(st.binary(max_size=200))
 def test_no_input_breaks_the_reader(data: bytes) -> None:
     """Answer any bytes with an order or with a refusal."""

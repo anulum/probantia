@@ -18,8 +18,9 @@ import threading
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
+from hypothesis.configuration import set_hypothesis_home_dir
 
 from probantia.folder_image import (
     MAX_DEPTH,
@@ -32,6 +33,11 @@ from probantia.folder_image import (
     image_sha256,
 )
 from probantia.run_error import RunError
+
+# Hypothesis keeps its character tables in a directory; the ignored tool cache holds it, not the public tree.
+set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
+#: No example database: a failure prints the example, and nothing depends on an earlier run.
+PROFILE = settings(database=None, deadline=None)
 
 
 @pytest.fixture
@@ -144,6 +150,7 @@ IMAGES = st.builds(
 )
 
 
+@PROFILE
 @given(first=IMAGES, second=IMAGES)
 def test_differences_vanish_exactly_for_equal_images(
     first: FolderImage, second: FolderImage
