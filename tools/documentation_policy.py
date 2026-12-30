@@ -18,7 +18,7 @@ from pathlib import Path
 
 MAX_BYTES = 2_097_152
 SELECTED_INPUTS = {
-    "mkdocs.yml": "83544650e5b14518ce67ad437e564861cb660a9db608723b4765811eaafb09b7",
+    "mkdocs.yml": "3af6add69c42637ea63e86a0782d2469287f904177bc0fa8ce8ef7f38d34a11a",
     "tools/documentation_hooks.py": "dce75c4a5a11eefc61017c90948f843d35cf563e5fd55f5572b259629ca20df5",
     "CITATION.cff": "9540c4aadd8ed10a10cbad6d9848c5ef3351098c5c1eea39196dce025b889b59",
     ".zenodo.json": "daf6c464003fbf00178bb991e2e6b58b04c3c197e19a9a5744daa953fc41e474",
@@ -108,6 +108,7 @@ API_MODULES = frozenset(
         "probantia.experiments",
         "probantia.folder_image",
         "probantia.harnesses",
+        "probantia.model_update",
         "probantia.run_check",
         "probantia.run_command",
         "probantia.run_error",
@@ -128,6 +129,9 @@ API_MODULES = frozenset(
         "probantia.state",
         "probantia.steps",
         "probantia.synthetic",
+        "probantia.update_command",
+        "probantia.update_error",
+        "probantia.update_json",
         "probantia.command",
     }
 )

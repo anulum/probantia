@@ -45,7 +45,7 @@ The report of a step holds the `event` that has to be recorded next, with its ac
 | 5 | `not_admitted` | The machine does not suffice. There is no event to record. |
 | 5 | `failed`, `incomplete` | The run is closed with this state. |
 
-The [launch tutorial](../tutorials/start-a-run.md) goes through all steps with a small harness.
+The [start-a-run tutorial](../tutorials/start-a-run.md) goes through all steps with a small harness.
 
 ## What an order says
 

@@ -149,6 +149,21 @@ The import check refuses a module that imports the package with the group's expe
 
 **Limits.** The experiment of the tests is invented. No actual study has been asked. The report names the package and its version as the metadata state them, and does not compare the installed files with the released ones.
 
+## Model update proposals
+
+The drafts, proposals and answers of `probantia.model_update` and `probantia.update_json`, run as `probantia proposal` through `probantia.update_command`.
+
+**What its tests establish** (`tests/test_model_update.py`, `tests/test_update_json.py`, `tests/test_update_command.py`):
+
+- every fault has a draft and records that cause it and no other fault, and `check` lists several faults at once in one order, whatever the order of the arguments;
+- every pair of a claimed and an allowed strength and reference is decided as the order of the strengths says;
+- the text of a proposal is compared with one written by hand, and a text with quotation marks and line feeds adds no line to it;
+- the reader and the hosted JSON Schema give one answer to a missing member, an unknown member and a value of another type at every place, and to each listed breach of a rule;
+- the stored records are read back and hold their edges by the rules of Probantia Admission; a repeated command writes nothing, a file under the name of a record is never replaced, and a refused proposal or answer stores nothing;
+- a deferred proposal can be answered again, an accepted or rejected one never, and the role that proposed cannot answer.
+
+**Limits.** The receipts, models and roles of the tests are invented. No proposal for an actual model has been made. The command cannot see whether a receipt was issued by a gate, whether a role is who it says, or whether a withdrawal was left out, and it says nothing about the precision of an estimate.
+
 ## Spend accounting
 
 The account and the findings of `probantia.spend`, run as `probantia spend check` through `probantia.spend_command`.

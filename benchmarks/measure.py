@@ -12,7 +12,8 @@ bytes. The two are not equivalent: the strict reader also refuses duplicate name
 deep nesting, and the canonical writer orders names by UTF-16 code unit. The account of a ledger also holds every field
 to its rules and keeps each gap, where the standard library only adds up the costs. The state of a cycle applies every
 rule to every event, where the standard library only counts them. The reader of a witness holds each path of an image to its
-rules and compares the bytes with the one form, where the standard library only reads them. The pair shows what those checks cost; it is no
+rules and compares the bytes with the one form, where the standard library only reads them. The reader of a
+draft holds every member to its rules and finds what is named twice, where the standard library only reads it. The pair shows what those checks cost; it is no
 comparison of products.
 
 The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
@@ -50,10 +51,12 @@ from probantia.spend_ledger import Attempt, Component, Ledger
 from probantia.spend_record import ledger_bytes, parse_ledger
 from probantia.state import CycleState
 from probantia.synthetic import synthetic_event
+from probantia.update_json import parse_draft
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "json-timing-report.v1"
-#: The number of records in each document, of attempts in each ledger, of events in each history and of files in each witness.
+#: The number of records in each document, of attempts in each ledger, of events in each history, of files in each witness and
+#: of effects in each draft.
 RECORDS = (1, 16, 256)
 MAX_BYTES = 1 << 20
 CPU_INFORMATION = Path("/proc/cpuinfo")
@@ -191,6 +194,69 @@ def witness(files: int) -> bytes:
     )
 
 
+def draft(effects: int) -> bytes:
+    """Return the canonical bytes of the draft of a proposal, the same on every machine.
+
+    Parameters
+    ----------
+    effects : int
+        The number of expected effects, each with one receipt and one held coordinate.
+
+    Returns
+    -------
+    bytes
+        A valid draft.
+    """
+    expected: list[JsonValue] = [
+        {
+            "quantity": f"quantity-{at:05d}",
+            "statement": "It rises.",
+            "claimed_reference": "simulator",
+            "claimed_strength": "feasibility",
+            "receipt_sha256s": [f"{at:064x}"],
+            "estimand": {
+                "target": "coupling",
+                "unit": "1/s",
+                "nuisance_coordinates": ["noise"],
+                "fixed_coordinates": [{"name": "field", "value": "2 T"}],
+            },
+        }
+        for at in range(effects)
+    ]
+    producer: JsonValue = {
+        "producer_distribution": "example",
+        "producer_version": "1.0.0",
+        "producer_commit_sha": "0" * 40,
+        "author_role_id": "role-author",
+        "schema_id": "probantia_admission.record_identity.v1",
+    }
+    return canonical_bytes(
+        {
+            "schema_id": "probantia.model_update.v1",
+            "record": "draft",
+            "artifact_identity": producer,
+            "anchor_reference": None,
+            "model": "transport",
+            "model_version": "1",
+            "validity_window_change": "None.",
+            "effects": expected,
+        }
+    )
+
+
+def _draft_rows(data: bytes) -> list[Operation]:
+    def read_draft() -> object:
+        return len(parse_draft(data).effects)
+
+    def read_standard() -> object:
+        return len(json.loads(data)["effects"])
+
+    return [
+        Operation("draft", "package", len(data), read_draft),
+        Operation("draft", "standard library", len(data), read_standard),
+    ]
+
+
 def _witness_rows(data: bytes) -> list[Operation]:
     def read_witness() -> object:
         return len(parse_before(data).reads[0].image.files)
@@ -257,6 +323,7 @@ def operations() -> list[Operation]:
             Operation("state", "package", len(told), state),
             Operation("state", "standard library", len(told), state_standard),
             *_witness_rows(witness(records)),
+            *_draft_rows(draft(records)),
         ]
     return rows
 

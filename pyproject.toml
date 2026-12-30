@@ -134,7 +134,9 @@ containers = ["probantia"]
 exhaustive = true
 layers = [
     "command",
-    "cycle_command | describe | experiment_command | run_command | spend_command",
+    "cycle_command | describe | experiment_command | run_command | spend_command | update_command",
+    "update_json",
+    "model_update",
     "run_launch",
     "_harness_call | _harness_process | run_check | run_folder",
     "_command_report | _run_store | dry_cycle | experiments | spend | spend_meter | spend_record | spend_sources",
@@ -144,7 +146,7 @@ layers = [
     "_run_form | harnesses",
     "_control_group | _entry_points | _recording | _spend_rules | run_record",
     "folder_image",
-    "_judgement | run_error | spend_error",
+    "_judgement | run_error | spend_error | update_error",
     "_standing",
     "_history_file | state",
     "event_json",

@@ -41,6 +41,7 @@ CAPABILITIES = (
     "discovery-cycle",
     "installed-experiments",
     "installed-harnesses",
+    "model-update-proposals",
     "run-check",
     "run-launch",
     "run-order",
@@ -51,6 +52,7 @@ CAPABILITIES = (
     "spend-record",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia.model_update.v1",
     "probantia.run_order.v1",
     "probantia.run_record.v1",
     "probantia.spend_entry.v1",
@@ -61,8 +63,9 @@ MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
     "Prototype: this package says from recorded events in which step a discovery cycle is and who "
     "may act next, starts a run that these events allow through an installed harness, writes down "
-    "and checks runs, asks an installed experiment about folders of files, adds up what attempts used "
-    "and measures finished child processes. It does not check who wrote an event, and makes no claim."
+    "and checks runs, asks an installed experiment about folders of files, adds up what attempts used, "
+    "measures finished child processes, and holds a proposed change of a model against the receipts of "
+    "its evidence. It does not check who wrote an event, and makes no claim."
 )
 _USAGE = (
     "usage: probantia describe\n"

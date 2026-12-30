@@ -47,6 +47,7 @@ def test_help_lists_the_groups() -> None:
             ("cycle", "say in which step a discovery cycle is and who may act next"),
             ("describe", "print the declared state of the project"),
             ("experiment", "ask an installed experiment about folders of files"),
+            ("proposal", "propose a change of a model to its owner and record the answer"),
             ("run", "start a run that a cycle allows, and check a stored one"),
             ("spend", "check a ledger of what the attempts of a request used"),
         ):
@@ -58,7 +59,7 @@ def test_every_group_that_the_usage_names_answers_for_itself() -> None:
     stream = io.StringIO()
     assert main(["--help"], output=stream) == 0
     groups = re.findall(r"^  ([a-z]+)  ", stream.getvalue(), re.MULTILINE)
-    assert groups == ["cycle", "describe", "experiment", "run", "spend"]
+    assert groups == ["cycle", "describe", "experiment", "proposal", "run", "spend"]
     for group in groups:
         stream = io.StringIO()
         assert main([group, "--help"], output=stream) == 0
@@ -107,6 +108,19 @@ def test_the_run_group_receives_the_remaining_arguments(tmp_path: Path) -> None:
     code, report = _run(["run", "check", str(tmp_path)])
     assert (code, report["status"], report["findings"]) == (5, "unfinished", [])
     assert _run(["run", "check"]) == (4, INVALID)
+
+
+def test_the_main_function_takes_the_arguments_and_the_output_of_its_process() -> None:
+    """Call it in a real process without an argument, as the entry point of a console script does."""
+    called = subprocess.run(
+        [sys.executable, "-c", "import probantia.command as m; raise SystemExit(m.main())", "-h"],
+        env={**os.environ, "PYTHONPATH": str(Path(probantia.__file__).parents[1])},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (called.returncode, called.stderr) == (0, "")
+    assert called.stdout.startswith("usage: ")
 
 
 def test_a_failing_destination_is_unavailable() -> None:
@@ -189,16 +203,3 @@ def test_run_writes_what_main_writes(tmp_path: Path) -> None:
         expected = io.StringIO()
         assert main(arguments, output=expected) == code
         assert path.read_text(encoding="utf-8") == expected.getvalue()
-
-
-def test_the_main_function_takes_the_arguments_and_the_output_of_its_process() -> None:
-    """Call it in a real process without an argument, as the entry point of a console script does."""
-    called = subprocess.run(
-        [sys.executable, "-c", "import probantia.command as m; raise SystemExit(m.main())", "-h"],
-        env={**os.environ, "PYTHONPATH": str(Path(probantia.__file__).parents[1])},
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert (called.returncode, called.stderr) == (0, "")
-    assert called.stdout.startswith("usage: ")

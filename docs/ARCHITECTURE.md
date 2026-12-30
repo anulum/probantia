@@ -66,6 +66,14 @@ Foundation qualification is in progress.
 
 **A broken experiment says nothing.** An experiment that raises an exception, changes its answer or writes into the files has a fault. That is never reported as a refusal of the files.
 
+## Proposals of a changed model
+
+**Held against the receipts.** A draft names its effects, and each effect the receipts behind it. The check compares what is claimed with what each receipt allows, and lists every fault.
+
+**Two records, two roles.** The proposal and the answer are nodes of Probantia Admission, stored under their digests with their edges. The role that proposed cannot answer.
+
+**No model is changed.** The owner of the model decides, and changes it outside this package.
+
 ## Spend accounting
 
 **One entry for each attempt.** An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.
@@ -80,7 +88,7 @@ Foundation qualification is in progress.
 
 ## Layers
 
-The command stands above its groups `cycle`, `describe`, `experiment`, `run` and `spend`. Below the group `run` stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. The experiment group stands above the caller of experiments, which rests on Probantia Admission. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. Harnesses and experiments are found by one reader of entry points. The import check of the repository holds this order, and refuses an import of the package that holds the group's experiments.
+The command stands above its groups `cycle`, `describe`, `experiment`, `proposal`, `run` and `spend`. Below the group `run` stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. The experiment group stands above the caller of experiments, which rests on Probantia Admission. The proposal group stands above the reader of its two documents, and this above the check of a draft against its receipts, which rests on Probantia Admission too. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. Harnesses and experiments are found by one reader of entry points. The import check of the repository holds this order, and refuses an import of the package that holds the group's experiments.
 
 ## Intended domain boundaries
 
@@ -111,7 +119,8 @@ The command stands above its groups `cycle`, `describe`, `experiment`, `run` and
 - `probantia.run_order.v1`
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
+- `probantia.model_update.v1`
 
-`probantia.stage_transition.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1` and `probantia.run_order.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, and the fourth is the order from which one is started. The other five are planned identifiers. None of the nine is registered.
+`probantia.stage_transition.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1`, `probantia.run_order.v1` and `probantia.model_update.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, the fourth is the order from which one is started, and the fifth covers the draft of a proposed change of a model and the answer to it. The other five are planned identifiers. None of the ten is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

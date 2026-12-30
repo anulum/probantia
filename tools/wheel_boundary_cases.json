@@ -14,6 +14,7 @@
           "discovery-cycle",
           "installed-experiments",
           "installed-harnesses",
+          "model-update-proposals",
           "run-check",
           "run-launch",
           "run-order",
@@ -241,6 +242,67 @@
       "report": {
         "code": "unknown_harness",
         "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "proposal",
+        "check",
+        "draft.json",
+        "damping.json",
+        "transport.json"
+      ],
+      "exit": 0,
+      "files": {
+        "damping.json": "{\"artifact_identity\":{\"author_role_id\":\"role-gate\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"admission_receipt\",\"payload\":{\"admission_status\":\"admitted\",\"affected_sha256s\":null,\"attested_digests\":[],\"ceiling\":{\"reference\":\"simulator\",\"strength\":\"development_comparison\"},\"decided_utc\":\"2026-12-28T09:00:00Z\",\"ground\":null,\"outward_verifiable\":false,\"pending_reason\":null,\"submission_sha256\":\"fc738e51f9ec905c08b2f690518ba0823845f25d3cce18e098f4bacd0d5f0ad0\",\"trust_policy_sha256\":\"823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812\",\"verified_digests\":[]}}",
+        "draft.json": "{\"anchor_reference\":{\"reference_sha256\":\"79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd\",\"tier\":\"author_clock\"},\"artifact_identity\":{\"author_role_id\":\"role-seeker\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"effects\":[{\"claimed_reference\":\"simulator\",\"claimed_strength\":\"development_comparison\",\"estimand\":{\"fixed_coordinates\":[{\"name\":\"field\",\"value\":\"2 T\"},{\"name\":\"charge\",\"value\":\"1\"}],\"nuisance_coordinates\":[\"wall reflection\",\"density\"],\"target\":\"shear coefficient\",\"unit\":\"1/s\"},\"quantity\":\"damping rate\",\"receipt_sha256s\":[\"e250a135ab67d4b3e893904463031e66e7b961d01fcd4ef24986b454ad45fb8f\",\"899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\"],\"statement\":\"It rises by 3 to 5 percent.\"},{\"claimed_reference\":\"simulator\",\"claimed_strength\":\"feasibility\",\"estimand\":{\"fixed_coordinates\":[],\"nuisance_coordinates\":[],\"target\":\"confinement time\",\"unit\":\"ms\"},\"quantity\":\"confinement time\",\"receipt_sha256s\":[\"899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\"],\"statement\":\"It stays within its error.\"}],\"model\":\"edge transport\",\"model_version\":\"2.1\",\"record\":\"draft\",\"schema_id\":\"probantia.model_update.v1\",\"validity_window_change\":\"The range of the field would grow from 2 T to 3 T.\"}",
+        "transport.json": "{\"artifact_identity\":{\"author_role_id\":\"role-gate\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"admission_receipt\",\"payload\":{\"admission_status\":\"admitted\",\"affected_sha256s\":null,\"attested_digests\":[],\"ceiling\":{\"reference\":\"simulator\",\"strength\":\"prospective_confirmed\"},\"decided_utc\":\"2026-12-28T09:00:00Z\",\"ground\":null,\"outward_verifiable\":false,\"pending_reason\":null,\"submission_sha256\":\"6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad\",\"trust_policy_sha256\":\"823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812\",\"verified_digests\":[]}}"
+      },
+      "name": "proposal-carried",
+      "report": {
+        "faults": [],
+        "proposal_sha256": "86d7f2df7d0da88f306cd08f6cd0f0cf3a4cd6e1999b9ccaea8037b4d86621ab",
+        "status": "carried"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "proposal",
+        "write",
+        "draft.json",
+        ".",
+        "transport.json"
+      ],
+      "exit": 5,
+      "files": {
+        "draft.json": "{\"anchor_reference\":{\"reference_sha256\":\"79bfb0e2ba76b9d447606ddbcc494834f05a4c11deb052e74b49ea307a3c5bcd\",\"tier\":\"author_clock\"},\"artifact_identity\":{\"author_role_id\":\"role-seeker\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"effects\":[{\"claimed_reference\":\"simulator\",\"claimed_strength\":\"development_comparison\",\"estimand\":{\"fixed_coordinates\":[{\"name\":\"field\",\"value\":\"2 T\"},{\"name\":\"charge\",\"value\":\"1\"}],\"nuisance_coordinates\":[\"wall reflection\",\"density\"],\"target\":\"shear coefficient\",\"unit\":\"1/s\"},\"quantity\":\"damping rate\",\"receipt_sha256s\":[\"e250a135ab67d4b3e893904463031e66e7b961d01fcd4ef24986b454ad45fb8f\",\"899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\"],\"statement\":\"It rises by 3 to 5 percent.\"},{\"claimed_reference\":\"simulator\",\"claimed_strength\":\"feasibility\",\"estimand\":{\"fixed_coordinates\":[],\"nuisance_coordinates\":[],\"target\":\"confinement time\",\"unit\":\"ms\"},\"quantity\":\"confinement time\",\"receipt_sha256s\":[\"899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\"],\"statement\":\"It stays within its error.\"}],\"model\":\"edge transport\",\"model_version\":\"2.1\",\"record\":\"draft\",\"schema_id\":\"probantia.model_update.v1\",\"validity_window_change\":\"The range of the field would grow from 2 T to 3 T.\"}",
+        "transport.json": "{\"artifact_identity\":{\"author_role_id\":\"role-gate\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"admission_receipt\",\"payload\":{\"admission_status\":\"admitted\",\"affected_sha256s\":null,\"attested_digests\":[],\"ceiling\":{\"reference\":\"simulator\",\"strength\":\"prospective_confirmed\"},\"decided_utc\":\"2026-12-28T09:00:00Z\",\"ground\":null,\"outward_verifiable\":false,\"pending_reason\":null,\"submission_sha256\":\"6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad\",\"trust_policy_sha256\":\"823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812\",\"verified_digests\":[]}}"
+      },
+      "name": "proposal-without-its-receipt",
+      "report": {
+        "code": "receipt_missing",
+        "status": "refused"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "proposal",
+        "answer",
+        "answer.json",
+        ".",
+        "proposal.json"
+      ],
+      "exit": 0,
+      "files": {
+        "answer.json": "{\"anchor_reference\":null,\"artifact_identity\":{\"author_role_id\":\"role-owner\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"decision\":\"accepted\",\"owner_role_id\":\"role-owner\",\"proposal_sha256\":\"86d7f2df7d0da88f306cd08f6cd0f0cf3a4cd6e1999b9ccaea8037b4d86621ab\",\"record\":\"answer\",\"schema_id\":\"probantia.model_update.v1\"}",
+        "proposal.json": "{\"artifact_identity\":{\"author_role_id\":\"role-seeker\",\"producer_commit_sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"producer_distribution\":\"example-producer\",\"producer_version\":\"1.0.0\",\"schema_id\":\"probantia_admission.record_identity.v1\"},\"node_kind\":\"model_update_proposal\",\"payload\":{\"admitted_receipt_sha256s\":[\"899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\",\"e250a135ab67d4b3e893904463031e66e7b961d01fcd4ef24986b454ad45fb8f\"],\"expected_effect\":\"\\\"confinement time\\\": \\\"It stays within its error.\\\"\\n  estimated: \\\"confinement time\\\" in \\\"ms\\\"; fixed: nothing; unknown: nothing\\n  claimed: feasibility, simulator\\n  receipts: 899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095\\n\\\"damping rate\\\": \\\"It rises by 3 to 5 percent.\\\"\\n  estimated: \\\"shear coefficient\\\" in \\\"1/s\\\"; fixed: \\\"charge\\\" at \\\"1\\\", \\\"field\\\" at \\\"2 T\\\"; unknown: \\\"density\\\", \\\"wall reflection\\\"\\n  claimed: development_comparison, simulator\\n  receipts: 899f9732829db00dc498987fa9eea46494f53276eb6add910cc3a2ca8f7ce095, e250a135ab67d4b3e893904463031e66e7b961d01fcd4ef24986b454ad45fb8f\",\"model\":\"edge transport\",\"model_version\":\"2.1\",\"validity_window_change\":\"The range of the field would grow from 2 T to 3 T.\"}}"
+      },
+      "name": "proposal-answered",
+      "report": {
+        "status": "stored"
       }
     },
     {

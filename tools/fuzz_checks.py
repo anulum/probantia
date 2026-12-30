@@ -24,6 +24,7 @@ from probantia._strict_json import JsonValue, StrictJsonError, canonical_bytes, 
 from probantia.cycle import cycle_state
 from probantia.event_json import read_events, write_events
 from probantia.events import Event, EventError
+from probantia.model_update import Draft, expected_effect
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
 from probantia.run_order import RunOrder, parse_order
@@ -33,6 +34,8 @@ from probantia.spend_error import SpendError
 from probantia.spend_ledger import Ledger
 from probantia.spend_record import ledger_bytes, parse_ledger
 from probantia.state import CycleState, Refusal
+from probantia.update_error import UpdateError
+from probantia.update_json import parse_answer, parse_draft
 
 #: The largest document the reader is given; the engine stays far below it.
 MAX_DOCUMENT_BYTES = 1 << 16
@@ -287,6 +290,49 @@ def check_order(data: bytes) -> None:
     require_files_in_read_folders(order)
     again = parse_order(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
     require_same(again, order, "an order is read differently in another layout")
+
+
+def require_plain_text(draft: Draft) -> None:
+    """Require the text of a proposal to have four lines for each effect, whatever its author wrote.
+
+    Parameters
+    ----------
+    draft : Draft
+        An accepted draft.
+
+    Raises
+    ------
+    AssertionError
+        When something in the draft adds a line to the text or takes one away.
+    """
+    if expected_effect(draft.effects).count("\n") != 4 * len(draft.effects) - 1:
+        raise AssertionError("a text of the draft passes for a line of the proposal")
+
+
+def check_proposal(data: bytes) -> None:
+    """Require a document to be refused by name, or to be one draft or one answer in every layout.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+
+    Raises
+    ------
+    AssertionError
+        When the canonical bytes of the document are read as another draft or answer.
+    """
+    for reader in (parse_draft, parse_answer):
+        try:
+            said = reader(data)
+        except UpdateError:
+            continue
+        if isinstance(said, Draft):
+            require_plain_text(said)
+        again = reader(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
+        require_same(again, said, "a draft or an answer is read differently in another layout")
 
 
 def write_seeds(cases: Path, archive: Path) -> int:

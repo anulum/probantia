@@ -85,6 +85,35 @@
       "schema_ids_qualified": []
     },
     {
+      "capability_id": "model-update-proposals",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_model_update.py",
+          "tests/test_update_command.py",
+          "tests/test_update_json.py"
+        ],
+        "validation_anchor": "model-update-proposals"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.model_update",
+      "public_entry_points": [
+        "Answer",
+        "Draft",
+        "Effect",
+        "Estimand",
+        "Fault",
+        "FixedCoordinate",
+        "expected_effect",
+        "proposal_faults",
+        "propose",
+        "record_answer"
+      ],
+      "schema_ids_qualified": [
+        "probantia.model_update.v1"
+      ]
+    },
+    {
       "capability_id": "run-check",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -259,6 +288,7 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia.model_update.v1",
     "probantia.run_order.v1",
     "probantia.run_record.v1",
     "probantia.spend_entry.v1",
@@ -267,6 +297,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "a26474a6d7e0bede22c3154cc8a0678f01fc50f88b9b1d1df49249648e75322f"
+    "sha256": "1e4d44251539adad0463c4f04ef74a81e09a484ceb4293a34166798d4b0a9682"
   }
 }

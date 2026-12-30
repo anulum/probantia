@@ -34,16 +34,16 @@ Probantia is being built to run the scientific discovery cycle with a multi-vend
 
 Probantia is part of the **Scientific Discovery and Experimentation** group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The [group and project map](https://github.com/anulum/probantia/blob/main/docs/ecosystem.md) shows the group's seven repositories, their dependencies and where this repository sits.
 
-**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, the launcher that starts a run when these events allow it, the record of that run, the caller that asks an installed experiment, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
+**What this checkout holds:** the package `probantia` with the sixteen steps of the cycle, the function that decides from recorded events where a cycle stands, the launcher that starts a run when these events allow it, the record of that run, the caller that asks an installed experiment, the proposals of a changed model, and the accounting of what attempts used, together with the repository's validation tooling and documentation. Full foundation qualification is in progress.
 
-The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It starts a run that the events allow, through an installed harness, and writes down what the run starts with and what it leaves, with `probantia run`. It finds what was altered later, with `probantia run check`. It asks an installed experiment whether it accepts a folder of files and what it finds in them, with `probantia experiment ask`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no program without a recorded start, sends no request and does not check who wrote an event.
+The package says in which step a cycle is, who may act next and why an event is refused, with `probantia cycle state`. It starts a run that the events allow, through an installed harness, and writes down what the run starts with and what it leaves, with `probantia run`. It finds what was altered later, with `probantia run check`. It asks an installed experiment whether it accepts a folder of files and what it finds in them, with `probantia experiment ask`. It holds a proposed change of a model against the receipts of its evidence, with `probantia proposal check`. It adds up what the attempts of a request used and names what is missing, with `probantia spend check`. It starts no program without a recorded start, sends no request and does not check who wrote an event.
 
 **What does not exist yet:**
 
 - a loop that takes the next step by itself;
 - the sending of experiment requests and blockers;
 - a replication bundle or replay capsule;
-- the other five planned record schemas, and a registration of any of the nine;
+- the other five planned record schemas, and a registration of any of the ten;
 - any discovery cycle that was run.
 
 ## Following a cycle
@@ -99,6 +99,18 @@ probantia experiment compare line-counts run-7/ replay-of-run-7/
 
 No package with an experiment is published yet. When the loop is finished, it will ask the experiment of a frozen protocol at the replay and hand the counts of its units to the admission.
 
+## Proposing a change of a model
+
+Admitted evidence can speak for a change of a model. The draft of a proposal says what is expected, which receipts stand behind each effect, what was estimated under which conditions, and how strong the claim is. The command holds it against the receipts and stores the proposal, and later the answer of the model's owner:
+
+```text
+probantia proposal check draft.json receipt.json
+probantia proposal write draft.json records/ receipt.json
+probantia proposal answer answer.json records/ proposal.json
+```
+
+`check` exits 0 when the receipts carry the proposal and 5 when they do not, and names every fault. A claim that is stronger than its receipt, a withdrawn receipt and an estimate with a coordinate in two places are refused. The role that proposed cannot answer. No command changes a model. When the loop is finished, it will write the draft from the admitted report of a cycle and wait for the owner. See the [proposal tutorial](docs/tutorials/propose-a-change.md), the [proposal reference](docs/api/proposal.md) and [Validation](VALIDATION.md#model-update-proposals).
+
 ## Spend accounting
 
 A ledger states what each attempt of a request used, the failed attempts included: a quantity with its unit, method and interval, or a gap with its reason. The command derives the amounts of every attempt, the totals and what the budget says, and compares a stated account with them:
@@ -151,7 +163,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with twelve implemented capabilities, one of the discovery cycle, three of starting a run, three of its record, one of the installed experiments and four of the spend accounting, and an empty claim inventory.
+Metadata declares computational-prototype maturity with thirteen implemented capabilities, one of the discovery cycle, three of starting a run, three of its record, one of the installed experiments, one of the proposals of a changed model and four of the spend accounting, and an empty claim inventory.
 
 ## Checks
 
@@ -163,7 +175,7 @@ Metadata declares computational-prototype maturity with twelve implemented capab
 
 Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
 
-Four of the nine planned record schemas are implemented as prototypes: `probantia.stage_transition.v1`, `probantia.run_order.v1`, `probantia.run_record.v1` and `probantia.spend_entry.v1`. None of the nine is registered.
+Five of the ten planned record schemas are implemented as prototypes: `probantia.stage_transition.v1`, `probantia.run_order.v1`, `probantia.run_record.v1`, `probantia.spend_entry.v1` and `probantia.model_update.v1`. None of the ten is registered.
 
 ## Documentation and support
 

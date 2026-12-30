@@ -50,6 +50,16 @@ Foundation qualification is in progress.
 
 **Its output stays apart.** What an experiment prints from Python goes to standard error. A process that it starts can still write to standard output, and then the report is not the only text there.
 
+## Proposals of a changed model
+
+**A record is data.** The command reads the draft, the receipts and the earlier decisions that it is given. A refusal names the rule, the quantity and the subject, and `check` prints the text of the proposal, which holds what its author wrote.
+
+**A receipt is believed.** The command holds a receipt to the form of its record and to its digest. Whether a gate really issued it is decided by whoever checks the store of the gate. A role is a name that nobody proves here.
+
+**What was not handed over is not seen.** A withdrawal that the caller leaves out cannot stop a proposal. The records of the store have to be read as a whole for that.
+
+**No text passes for a condition.** What an author wrote stands in quotation marks in the proposal, with every quotation mark and line feed of its own escaped.
+
 ## Ledgers and sources of spend
 
 **A document is data.** The spend command reads the file it is given and carries nothing of its content into a refusal, which names the rule and the place.

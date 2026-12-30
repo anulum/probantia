@@ -718,6 +718,30 @@
       ]
     },
     {
+      "decisions": 20,
+      "guards": [
+        {
+          "count": 2,
+          "function": "_claim_faults",
+          "kind": "continue"
+        },
+        {
+          "count": 1,
+          "function": "propose",
+          "kind": "raise"
+        },
+        {
+          "count": 5,
+          "function": "record_answer",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/model_update.py",
+      "tests": [
+        "tests/test_model_update.py"
+      ]
+    },
+    {
       "decisions": 43,
       "guards": [
         {
@@ -1092,6 +1116,39 @@
       "tests": [
         "tests/test_dry_cycle.py",
         "tests/test_cycle_properties.py"
+      ]
+    },
+    {
+      "decisions": 7,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_document",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_store",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/update_command.py",
+      "tests": [
+        "tests/test_update_command.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_parsed",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/update_json.py",
+      "tests": [
+        "tests/test_update_json.py"
       ]
     }
   ]

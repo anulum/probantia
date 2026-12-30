@@ -31,12 +31,14 @@ from fuzz_checks import (
     check_history,
     check_ledger,
     check_order,
+    check_proposal,
     check_run,
     check_strict_json,
     require_agreeing_answer,
     require_canonical_form,
     require_files_in_read_folders,
     require_one_reading,
+    require_plain_text,
     require_same,
     require_same_account,
     write_seeds,
@@ -48,11 +50,14 @@ from probantia.run_order import parse_order
 from probantia.spend_ledger import Component
 from probantia.spend_record import parse_ledger
 from probantia.state import CycleState, Refusal
+from probantia.update_error import UpdateError
+from probantia.update_json import parse_answer, parse_draft
 from run_documents import AFTER, BEFORE, MANIFEST
 from run_documents import SOUND as RUN_DOCUMENTS
 from run_documents import encode as encode_run
 from scheduled_workflow_rules import FUZZ_IMAGES
 from spend_documents import FULL, SOUND, encode, ledger
+from update_documents import DOCUMENTS, DRAFT
 from workflow_rules import SETUP_UV_INPUTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -243,6 +248,27 @@ def test_an_order_that_points_outside_is_a_finding() -> None:
         require_files_in_read_folders(outside)
 
 
+def test_a_draft_and_an_answer_are_read_in_any_layout() -> None:
+    """Accept both documents as they are written by hand, and pass over what is refused by name."""
+    broken = [changed(document, ("record",), "other") for document in DOCUMENTS.values()]
+    for document in (*DOCUMENTS.values(), *broken):
+        check_proposal(json.dumps(document, indent=3).encode())
+    for data in (b"", b"[]", b"{", b"\xff"):
+        check_proposal(data)
+
+
+def test_a_text_that_adds_a_line_to_a_proposal_is_a_finding() -> None:
+    """Take a statement with line feeds, and report a draft whose text has another number of lines."""
+    line = chr(10)
+    changed_draft = changed(
+        DRAFT, ("effects", 0, "statement"), f'It rises."{line}  claimed: "all"{line}'
+    )
+    draft = parse_draft(json.dumps(changed_draft).encode())
+    require_plain_text(draft)
+    with pytest.raises(AssertionError, match="passes for a line"):
+        require_plain_text(replace(draft, effects=()))
+
+
 @pytest.fixture(scope="module")
 def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     """Return the documents that the engine starts from, by their names in the archive."""
@@ -274,10 +300,16 @@ def test_the_engine_starts_from_every_document_of_a_run(seeds: dict[str, bytes])
         assert sum(_accepts(reader, one) for one in seeds.values()) >= 1
 
 
+def test_the_engine_starts_from_a_draft_and_an_answer(seeds: dict[str, bytes]) -> None:
+    """Find both documents of a proposal among the files that the engine starts from."""
+    for reader in (parse_draft, parse_answer):
+        assert sum(_accepts(reader, one) for one in seeds.values()) >= 1
+
+
 def _accepts(reader: Callable[[bytes], object], data: bytes) -> bool:
     try:
         reader(data)
-    except RunError:
+    except (RunError, UpdateError):
         return False
     return True
 
@@ -291,11 +323,11 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     assert archive.read_bytes() == b"kept"
 
 
-@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run", "order"])
+@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run", "order", "proposal"])
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history run order; do\n" in loop
+    assert "\nfor check in strict_json ledger history run order proposal; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")

@@ -1,0 +1,288 @@
+{
+  "$defs": {
+    "anchor": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "tier": {
+          "enum": [
+            "author_clock",
+            "same_host_hub_sequence",
+            "isolated_internal_anchor",
+            "external_independent"
+          ]
+        }
+      },
+      "required": [
+        "reference_sha256",
+        "tier"
+      ],
+      "type": "object"
+    },
+    "answer": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_reference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/anchor"
+            }
+          ]
+        },
+        "artifact_identity": {
+          "$ref": "#/$defs/artifact_identity"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "owner_role_id": {
+          "$ref": "#/$defs/role"
+        },
+        "proposal_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "record": {
+          "const": "answer"
+        },
+        "schema_id": {
+          "const": "probantia.model_update.v1"
+        }
+      },
+      "required": [
+        "anchor_reference",
+        "artifact_identity",
+        "decision",
+        "owner_role_id",
+        "proposal_sha256",
+        "record",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "artifact_identity": {
+      "additionalProperties": false,
+      "properties": {
+        "author_role_id": {
+          "$ref": "#/$defs/role"
+        },
+        "producer_commit_sha": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$",
+          "type": "string"
+        },
+        "producer_distribution": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$",
+          "type": "string"
+        },
+        "producer_version": {
+          "not": {
+            "pattern": "\\n"
+          },
+          "pattern": "^[0-9][0-9a-z.!+-]{0,63}$",
+          "type": "string"
+        },
+        "schema_id": {
+          "const": "probantia_admission.record_identity.v1"
+        }
+      },
+      "required": [
+        "author_role_id",
+        "producer_commit_sha",
+        "producer_distribution",
+        "producer_version",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "draft": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_reference": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/anchor"
+            }
+          ]
+        },
+        "artifact_identity": {
+          "$ref": "#/$defs/artifact_identity"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "model_version": {
+          "$ref": "#/$defs/text"
+        },
+        "record": {
+          "const": "draft"
+        },
+        "schema_id": {
+          "const": "probantia.model_update.v1"
+        },
+        "validity_window_change": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "anchor_reference",
+        "artifact_identity",
+        "effects",
+        "model",
+        "model_version",
+        "record",
+        "schema_id",
+        "validity_window_change"
+      ],
+      "type": "object"
+    },
+    "effect": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_reference": {
+          "enum": [
+            "simulator",
+            "physical"
+          ]
+        },
+        "claimed_strength": {
+          "enum": [
+            "feasibility",
+            "internal_development",
+            "development_comparison",
+            "prospective_single_vendor",
+            "prospective_confirmed"
+          ]
+        },
+        "estimand": {
+          "$ref": "#/$defs/estimand"
+        },
+        "quantity": {
+          "$ref": "#/$defs/text"
+        },
+        "receipt_sha256s": {
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "claimed_reference",
+        "claimed_strength",
+        "estimand",
+        "quantity",
+        "receipt_sha256s",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "estimand": {
+      "additionalProperties": false,
+      "properties": {
+        "fixed_coordinates": {
+          "items": {
+            "$ref": "#/$defs/fixed_coordinate"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "nuisance_coordinates": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "fixed_coordinates",
+        "nuisance_coordinates",
+        "target",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "fixed_coordinate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "value": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "role": {
+      "not": {
+        "pattern": "\\n"
+      },
+      "pattern": "^role-[a-z0-9]{2,16}$",
+      "type": "string"
+    },
+    "text": {
+      "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u001c\\u001d\\u001e\\u001f\\u0020\\u0085\\u00a0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]",
+      "type": "string"
+    }
+  },
+  "$id": "probantia.model_update.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What somebody proposes to the owner of a model, or what the owner answers. Every array is a set. Rules beyond this schema, enforced by probantia.model_update when the records are made: each named receipt was handed over, admits its evidence, is not withdrawn and allows the claimed strength about the claimed reference; each quantity stands in one effect and each coordinate in one place of an estimand; the role that proposed does not answer. A document has at most 1048576 bytes.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/draft"
+    },
+    {
+      "$ref": "#/$defs/answer"
+    }
+  ],
+  "title": "Proposed change of a model, or the answer to it"
+}

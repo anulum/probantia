@@ -43,7 +43,7 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The nine record schemas this repository plans to own and byte-host, in contract order.
+#: The record schemas this repository plans to own and byte-host: nine in contract order, then the draft of a proposal.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.cycle_state.v1",
     "probantia.experiment_request.v1",
@@ -54,6 +54,7 @@ PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.run_order.v1",
     "probantia.replication_bundle.v1",
     "probantia.replay_capsule.v1",
+    "probantia.model_update.v1",
 )
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
@@ -135,6 +136,33 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "installed_harnesses",
         ],
         "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "model-update-proposals",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_model_update.py",
+                "tests/test_update_command.py",
+                "tests/test_update_json.py",
+            ],
+            "validation_anchor": "model-update-proposals",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.model_update",
+        "public_entry_points": [
+            "Answer",
+            "Draft",
+            "Effect",
+            "Estimand",
+            "Fault",
+            "FixedCoordinate",
+            "expected_effect",
+            "proposal_faults",
+            "propose",
+            "record_answer",
+        ],
+        "schema_ids_qualified": ["probantia.model_update.v1"],
     },
     {
         "capability_id": "run-check",

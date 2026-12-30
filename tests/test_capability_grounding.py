@@ -10,8 +10,10 @@
 from __future__ import annotations
 
 import copy
+import io
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -26,9 +28,14 @@ from capability_grounding import (
     module_interface,
 )
 from check_repository_metadata import CAPABILITIES
+from probantia.command import main
 from repository_policy import InventoryIssue
 
 ROOT = Path(__file__).resolve().parents[1]
+NUMBERS = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty"
+).split()
 MODULE = '''"""A module."""
 
 __all__ = ["Alpha", "beta"]
@@ -233,3 +240,35 @@ def test_git_that_cannot_start_is_unavailable(tree: Path) -> None:
     assert capability_grounding.tracked_files(tree / "absent") == InventoryIssue(
         "git", "git_query_unavailable", 3
     )
+
+
+@pytest.mark.parametrize(
+    ("page", "sentence"),
+    [
+        ("README.md", r"with (\w+) implemented capabilities"),
+        ("ARCHITECTURE.md", r"records their (\w+) capabilities"),
+        ("docs/tutorials/first-report.md", r"holds: (\w+) capabilities"),
+    ],
+)
+def test_a_page_counts_the_capabilities(page: str, sentence: str) -> None:
+    """Hold the number word of a page against the declared capabilities."""
+    words = re.findall(sentence, (ROOT / page).read_text(encoding="utf-8"))
+    assert [NUMBERS.index(word) for word in words] == [len(CAPABILITIES)]
+
+
+@pytest.mark.parametrize(
+    ("page", "sentence"),
+    [
+        ("docs/api/command.md", r"Its (\w+) subcommand groups are (.*):"),
+        ("docs/ARCHITECTURE.md", r"The command stands above its (groups) (.*?)\. "),
+    ],
+)
+def test_a_page_names_every_group_of_the_command(page: str, sentence: str) -> None:
+    """Hold the groups that a page lists, and their number, against the usage of the command."""
+    usage = io.StringIO()
+    assert main(["--help"], output=usage) == 0
+    groups = re.findall(r"^  (\w+)  ", usage.getvalue(), re.MULTILINE)
+    assert len(groups) > 1
+    ((count, names),) = re.findall(sentence, (ROOT / page).read_text(encoding="utf-8"))
+    assert re.findall(r"`(\w+)`", names) == groups
+    assert count in ("groups", NUMBERS[len(groups)])
