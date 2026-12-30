@@ -100,7 +100,7 @@ The first event of an author, a domain owner or the owner fixes who holds that r
 
 The frame of an event is `none` before there is one, `new` when the event brings it, `drafted` for the newest version, `frozen` for the frozen one, and `awaited` for the one of the act that a blocker is about.
 
-| Act | Not while these stand | Frame | Waited for | Overdue as | Window goes on | Owner's word names | Kept apart from |
+| [Act](#who-may-take-which-act) | Not while these stand | Frame | Waited for | Overdue as | Window goes on | Owner's word names | Kept apart from |
 |---|---|---|---|---|---|---|---|
 | `propose_hypothesis` | `hypothesis` | `none` | yes | — | no | — | — |
 | `draft_frame` | `opening` | `new` | until `frame` | — | no | — | — |
@@ -138,7 +138,7 @@ The frame of an event is `none` before there is one, `new` when the event brings
 
 An event cites exactly the kinds of records in the fourth column, one of each. Forecasts and spend entries can be several.
 
-| Act | Outcome | Also needs | Cites | Leaves | Ends | Counts as | Failure state | Repaired by | States |
+| [Act](#who-may-take-which-act) | Outcome | Also needs | Cites | Leaves | Ends | Counts as | Failure state | Repaired by | States |
 |---|---|---|---|---|---|---|---|---|---|
 | `propose_hypothesis` | `recorded` | — | `hypothesis` | `hypothesis` | — | taken | — | — | — |
 | `draft_frame` | `recorded` | — | `frame` | `frame` | `domain_review`, `domain_clearance`, `second_vendor_review`, `second_vendor_clearance` | taken | — | — | — |
