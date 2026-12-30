@@ -1,16 +1,27 @@
 # Probantia
 
-> Architecture and repository foundation for running the scientific discovery cycle under explicit authority
+> The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling
 
 ## Documentation
 
 - [Overview](./)
 - [Group and project map](ecosystem/)
+- [Steps of a cycle](cycle-steps/)
 - [Architecture](ARCHITECTURE/)
 - [Validation tooling](validation-tooling/)
 - [Command reference](api/command/)
+- [Cycle reference](api/cycle/)
+- [Event reference](api/events/)
+- [Dry cycle reference](api/dry-cycle/)
+- [Run reference](api/run/)
+- [Spend reference](api/spend/)
+- [Collectors reference](api/spend-collectors/)
 - [Describe reference](api/describe/)
 - [Tutorial](tutorials/first-report/)
+- [Cycle tutorial](tutorials/follow-a-cycle/)
+- [Run tutorial](tutorials/record-a-run/)
+- [Start-a-run tutorial](tutorials/start-a-run/)
+- [Spend tutorial](tutorials/account-for-spend/)
 - [Package description](package/)
 - [Data and authority boundaries](THREAT_MODEL/)
 - [Repository boundary](adr/0001-repository-boundary/)

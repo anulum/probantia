@@ -1,0 +1,1463 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/tutorials/follow-a-cycle/">
+      
+      
+        <link rel="prev" href="../first-report/">
+      
+      
+        <link rel="next" href="../record-a-run/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Cycle tutorial - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#follow-a-cycle" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cycle tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Begin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repair-what-a-reviewer-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repair what a reviewer refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#let-a-window-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let a window pass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-history-in-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the history in a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#go-through-every-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Go through every state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-function-does-not-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the function does not know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-for-spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Begin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a refusal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repair-what-a-reviewer-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repair what a reviewer refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#let-a-window-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let a window pass
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-history-in-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the history in a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#go-through-every-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Go through every state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-function-does-not-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the function does not know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — cycle tutorial
+-->
+
+<h1 id="follow-a-cycle">Follow a cycle</h1>
+<p>This page takes about ten minutes. It follows an invented discovery cycle from its first event: what may come next, why an event is refused, how a refusal is repaired and what happens when nobody answers. The checks run every example on this page and compare its output.</p>
+<p>The <a href="../../cycle-steps/">steps of a cycle</a> are listed on a page of their own. This figure shows them at a glance:</p>
+<p><img alt="The sixteen steps of a discovery cycle, each with its window, its acts in the colour of the authority that may take them, and its failure states." src="../../assets/probantia_cycle_steps.svg" /></p>
+<h2 id="begin">Begin</h2>
+<p><code>cycle_state</code> takes the events of a cycle and the time for which you ask. Without any event the cycle waits for a hypothesis, which an agent may propose.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.cycle import cycle_state
+&gt;&gt;&gt; state = cycle_state([], &quot;2026-03-02T08:00:00Z&quot;)
+&gt;&gt;&gt; [(act.step, act.act, act.authority) for act in state.next_acts]
+[(1, 'propose_hypothesis', 'agent')]
+
+</code></pre>
+<p>In real use each event comes from the party that acted. Here <code>synthetic_event</code> makes them up: it takes the history, the act, its outcome and a time, and returns the event that would follow.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from datetime import UTC, datetime, timedelta
+&gt;&gt;&gt; from probantia.synthetic import synthetic_event
+&gt;&gt;&gt; start = datetime(2026, 3, 2, 8, tzinfo=UTC)
+&gt;&gt;&gt; history = []
+&gt;&gt;&gt; def take(hour, act, outcome):
+...     event = synthetic_event(history, act, outcome, start + timedelta(hours=hour))
+...     history.append(event)
+&gt;&gt;&gt; take(0, &quot;propose_hypothesis&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; take(1, &quot;draft_frame&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; state = cycle_state(history, &quot;2026-03-02T10:00:00Z&quot;)
+&gt;&gt;&gt; state.current_step, state.completed_steps
+(3, (1, 2))
+&gt;&gt;&gt; [(act.act, act.role, act.due) for act in state.next_acts if act.awaited]
+[('domain_review', 'domain_owner', '2026-03-04T09:00:00Z'), ('second_vendor_review', 'second_vendor_reviewer', '2026-03-04T09:00:00Z')]
+
+</code></pre>
+<p>Two reviewers have to answer within 48 hours.</p>
+<h2 id="see-a-refusal">See a refusal</h2>
+<p>The owner cannot freeze the protocol before the reviews. The function does not raise an exception. It returns the refusal with every reason and with what is missing.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; early = synthetic_event(history, &quot;freeze_protocol&quot;, &quot;given&quot;, start + timedelta(hours=2))
+&gt;&gt;&gt; refusal = cycle_state([*history, early], &quot;2026-03-02T10:00:00Z&quot;)
+&gt;&gt;&gt; refusal.sequence, refusal.reasons
+(3, ('record_missing',))
+&gt;&gt;&gt; refusal.missing
+('domain_clearance', 'second_vendor_clearance')
+
+</code></pre>
+<p>The refused event is not part of the cycle. The history still has two events.</p>
+<h2 id="repair-what-a-reviewer-refused">Repair what a reviewer refused</h2>
+<p>The domain asks for changes. That answer is an event like any other and stays on record. The state names the acts that can repair it.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; take(3, &quot;domain_review&quot;, &quot;changes_requested&quot;)
+&gt;&gt;&gt; state = cycle_state(history, &quot;2026-03-02T11:00:00Z&quot;)
+&gt;&gt;&gt; [(open.sequence, open.outcome, open.repaired_by) for open in state.refusals]
+[(3, 'changes_requested', ('draft_frame',))]
+
+</code></pre>
+<p>A new version of the frame repairs it, and its event says so. Both reviews begin again.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; take(5, &quot;draft_frame&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; history[-1].repairs
+(3,)
+&gt;&gt;&gt; state = cycle_state(history, &quot;2026-03-02T13:00:00Z&quot;)
+&gt;&gt;&gt; state.refusals, state.current_step
+((), 3)
+&gt;&gt;&gt; state.meanings[2].outcome
+'changes_requested'
+
+</code></pre>
+<h2 id="let-a-window-pass">Let a window pass</h2>
+<p>The domain clears the new version, and the other reviewer is silent. After 48 hours the review is overdue.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; take(6, &quot;domain_review&quot;, &quot;clear&quot;)
+&gt;&gt;&gt; state = cycle_state(history, &quot;2026-03-05T08:00:00Z&quot;)
+&gt;&gt;&gt; state.overdue
+('second_vendor_review',)
+&gt;&gt;&gt; [failure.state for failure in state.failures]
+['frame_review_overdue']
+
+</code></pre>
+<p>Silence is never a state: somebody has to be told. The cycle runner raises a blocker, and the state says who comes next if that does not help.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; take(72, &quot;raise_blocker&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; [blocker] = cycle_state(history, &quot;2026-03-05T08:00:00Z&quot;).blockers
+&gt;&gt;&gt; blocker.act, blocker.reached, blocker.next_stop
+('second_vendor_review', ('awaited_party',), 'group_manager')
+
+</code></pre>
+<p>The answer closes the blocker. The failure state stays on record.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; take(73, &quot;second_vendor_review&quot;, &quot;clear&quot;)
+&gt;&gt;&gt; state = cycle_state(history, &quot;2026-03-05T09:00:00Z&quot;)
+&gt;&gt;&gt; state.blockers, [failure.state for failure in state.failures]
+((), ['frame_review_overdue'])
+&gt;&gt;&gt; [(act.act, act.authority) for act in state.next_acts if act.awaited]
+[('freeze_protocol', 'owner')]
+
+</code></pre>
+<h2 id="keep-the-history-in-a-file">Keep the history in a file</h2>
+<p><code>write_events</code> gives the canonical bytes of a history, and <code>read_events</code> reads them back strictly. The digest of these bytes identifies the history.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.event_json import history_sha256, read_events, write_events
+&gt;&gt;&gt; data = write_events(history)
+&gt;&gt;&gt; read_events(data) == tuple(history)
+True
+&gt;&gt;&gt; state.history_sha256 == history_sha256(history)
+True
+
+</code></pre>
+<p>Written into a file, the same history can be asked from a shell. The command exits with 0 for a legal history, 5 for a refused event and 2 for a file without valid events:</p>
+<pre><code class="language-text">probantia cycle state events.json 2026-03-05T09:00:00Z
+</code></pre>
+<h2 id="go-through-every-state">Go through every state</h2>
+<p>The dry cycle goes through 13 invented cycles and reports whether every step, failure state, refusal and repair was reached.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.dry_cycle import dry_cycle
+&gt;&gt;&gt; result = dry_cycle()
+&gt;&gt;&gt; result.complete, result.missing, result.cycles
+(True, (), 13)
+
+</code></pre>
+<h2 id="what-the-function-does-not-know">What the function does not know</h2>
+<p>Every digest on this page is invented, and the function did not notice. It checks who acts, with which authority, in which order and on which frame. It does not open a record, verify who wrote an event or start anything. Another part of the package <a href="../start-a-run/">starts a run</a> when the events allow it. When the loop is finished, it will take the steps that need no person by itself, and other packages will check the records.</p>
+<p>The <a href="../../api/cycle/">cycle reference</a>, the <a href="../../api/events/">event reference</a> and the <a href="../../api/dry-cycle/">dry cycle reference</a> list every value and code.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

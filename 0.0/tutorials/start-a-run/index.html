@@ -1,0 +1,1493 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/tutorials/start-a-run/">
+      
+      
+        <link rel="prev" href="../record-a-run/">
+      
+      
+        <link rel="next" href="../account-for-spend/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Start-a-run tutorial - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#start-a-run" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Start-a-run tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../follow-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-a-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install a harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write the order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-the-cycle-to-the-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring the cycle to the start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#give-the-end-back-to-the-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Give the end back to the cycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-for-spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-a-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install a harness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write the order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bring-the-cycle-to-the-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring the cycle to the start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#give-the-end-back-to-the-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Give the end back to the cycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — tutorial: start a run
+-->
+
+<h1 id="start-a-run">Start a run</h1>
+<p>This page takes a quarter of an hour. It orders a run of a small program, starts it through a harness when the events of a cycle allow it, and gives the records of the run back to the cycle. The checks run every example on this page and compare its output.</p>
+<h2 id="install-a-harness">Install a harness</h2>
+<p>A harness is the part of an installed package that starts a program and holds it to its bounds. Its package names it in its metadata, in the entry point group <code>probantia.harnesses</code>. This page writes a small package into a folder of its own, as an installer would. Its harness only waits for the program. A harness for an experiment also takes the network away and measures the output.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import os
+&gt;&gt;&gt; import sys
+&gt;&gt;&gt; import tempfile
+&gt;&gt;&gt; from pathlib import Path
+&gt;&gt;&gt; place = tempfile.TemporaryDirectory()
+&gt;&gt;&gt; site = Path(place.name, &quot;site&quot;)
+&gt;&gt;&gt; metadata = site / &quot;steps-1.0.dist-info&quot;
+&gt;&gt;&gt; metadata.mkdir(parents=True)
+&gt;&gt;&gt; _ = (site / &quot;steps.py&quot;).write_text('''
+... import subprocess
+... from types import SimpleNamespace
+...
+... def start(frame, frame_sha256, command, *, folder, seconds, output_bytes, environment, release):
+...     ended = subprocess.run(command, cwd=folder, env=environment, capture_output=True)
+...     return SimpleNamespace(
+...         ending=&quot;exited&quot;, code=ended.returncode, stdout=ended.stdout, stderr=ended.stderr
+...     )
+... ''')
+&gt;&gt;&gt; _ = (metadata / &quot;METADATA&quot;).write_text(&quot;Metadata-Version: 2.4\nName: steps\nVersion: 1.0\n&quot;)
+&gt;&gt;&gt; _ = (metadata / &quot;entry_points.txt&quot;).write_text(&quot;[probantia.harnesses]\nplain-step = steps:start\n&quot;)
+
+</code></pre>
+<p>This process and those that it starts have to find the folder.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; paths_before = os.environ.get(&quot;PYTHONPATH&quot;)
+&gt;&gt;&gt; sys.path.insert(0, str(site))
+&gt;&gt;&gt; os.environ[&quot;PYTHONPATH&quot;] = os.pathsep.join(filter(None, sys.path))
+
+</code></pre>
+<p>The command lists what is installed. It reads the metadata and loads none of the packages.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import io
+&gt;&gt;&gt; import json
+&gt;&gt;&gt; from probantia.command import main
+&gt;&gt;&gt; def probantia(*arguments):
+...     output = io.StringIO()
+...     code = main([&quot;run&quot;, *map(str, arguments)], output=output)
+...     return code, json.loads(output.getvalue())
+&gt;&gt;&gt; code, report = probantia(&quot;harnesses&quot;)
+&gt;&gt;&gt; [one for one in report[&quot;harnesses&quot;] if one[&quot;package&quot;] == &quot;steps&quot;]
+[{'name': 'plain-step', 'package': 'steps', 'target': 'steps:start', 'version': '1.0'}]
+
+</code></pre>
+<h2 id="write-the-order">Write the order</h2>
+<p>The program adds the numbers of a file. It, the numbers and the frozen frame lie in three folders.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; reads = {name: Path(place.name, name) for name in (&quot;data&quot;, &quot;protocol&quot;, &quot;tools&quot;)}
+&gt;&gt;&gt; for folder in reads.values():
+...     folder.mkdir()
+&gt;&gt;&gt; program = reads[&quot;tools&quot;] / &quot;add&quot;
+&gt;&gt;&gt; _ = program.write_text('#!/bin/sh\necho $(($(paste -sd+ &quot;$1&quot;))) &gt; sum.txt\n')
+&gt;&gt;&gt; program.chmod(0o755)
+&gt;&gt;&gt; _ = (reads[&quot;data&quot;] / &quot;numbers&quot;).write_text(&quot;19\n23\n&quot;)
+&gt;&gt;&gt; _ = (reads[&quot;protocol&quot;] / &quot;frame.json&quot;).write_text('{&quot;question&quot;: &quot;what is the sum?&quot;}\n')
+
+</code></pre>
+<p>The order says what is to be started and where everything lies. It names every folder that the program reads. A folder that it leaves out is not in the record of the run.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; order = Path(place.name, &quot;order.json&quot;)
+&gt;&gt;&gt; _ = order.write_text(json.dumps({
+...     &quot;schema_id&quot;: &quot;probantia.run_order.v1&quot;,
+...     &quot;attempt_id&quot;: &quot;add-1&quot;,
+...     &quot;command&quot;: [str(program), str(reads[&quot;data&quot;] / &quot;numbers&quot;)],
+...     &quot;environment&quot;: [{&quot;name&quot;: &quot;PATH&quot;, &quot;value&quot;: &quot;/usr/bin:/bin&quot;}],
+...     &quot;bounds&quot;: {&quot;seconds&quot;: 600, &quot;output_bytes&quot;: 4096},
+...     &quot;expected_files&quot;: [&quot;sum.txt&quot;],
+...     &quot;need&quot;: {&quot;processors&quot;: 1, &quot;memory_bytes&quot;: 16777216, &quot;free_bytes&quot;: 0, &quot;root_filesystem&quot;: True},
+...     &quot;harness&quot;: &quot;plain-step&quot;,
+...     &quot;host&quot;: &quot;host-a&quot;,
+...     &quot;reads&quot;: [{&quot;name&quot;: name, &quot;path&quot;: str(path)} for name, path in reads.items()],
+...     &quot;frame&quot;: {&quot;folder&quot;: &quot;protocol&quot;, &quot;path&quot;: &quot;frame.json&quot;},
+...     &quot;release&quot;: None,
+... }))
+
+</code></pre>
+<h2 id="bring-the-cycle-to-the-start">Bring the cycle to the start</h2>
+<p>Nothing starts without a cycle that waits for it. In real use each event comes from the party that acted. Here <code>synthetic_event</code> makes them up, as in the <a href="../follow-a-cycle/">cycle tutorial</a>. Only the digest of the frame is that of the file above.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import hashlib
+&gt;&gt;&gt; from dataclasses import replace
+&gt;&gt;&gt; from datetime import UTC, datetime
+&gt;&gt;&gt; from probantia.event_json import write_events
+&gt;&gt;&gt; from probantia.events import Citation
+&gt;&gt;&gt; from probantia.synthetic import synthetic_event
+&gt;&gt;&gt; frame = hashlib.sha256((reads[&quot;protocol&quot;] / &quot;frame.json&quot;).read_bytes()).hexdigest()
+&gt;&gt;&gt; events, history = Path(place.name, &quot;events.json&quot;), []
+&gt;&gt;&gt; def record(act, outcome, **changes):
+...     event = synthetic_event(history, act, outcome, datetime.now(UTC))
+...     history.append(replace(event, **changes))
+...     _ = events.write_bytes(write_events(history))
+&gt;&gt;&gt; record(&quot;propose_hypothesis&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; record(&quot;draft_frame&quot;, &quot;recorded&quot;, frame_sha256=frame, records=(Citation(&quot;frame&quot;, frame),))
+&gt;&gt;&gt; record(&quot;domain_review&quot;, &quot;clear&quot;)
+&gt;&gt;&gt; record(&quot;second_vendor_review&quot;, &quot;clear&quot;)
+&gt;&gt;&gt; record(&quot;freeze_protocol&quot;, &quot;given&quot;)
+&gt;&gt;&gt; record(&quot;register_forecasts&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; record(&quot;request_execution&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; record(&quot;decide_request&quot;, &quot;accepted&quot;)
+&gt;&gt;&gt; record(&quot;request_compute&quot;, &quot;recorded&quot;)
+&gt;&gt;&gt; record(&quot;grant_compute&quot;, &quot;given&quot;)
+
+</code></pre>
+<h2 id="open-the-run">Open the run</h2>
+<p><code>open</code> stores the first document of the run: the plan, the images of the three folders and what the machine offers. It starts nothing. Its report holds the event that has to be recorded now.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; run = Path(place.name, &quot;run&quot;)
+&gt;&gt;&gt; code, report = probantia(&quot;open&quot;, order, events, run)
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(0, 'opened')
+&gt;&gt;&gt; opened = report[&quot;event&quot;]
+&gt;&gt;&gt; opened[&quot;act&quot;], opened[&quot;outcome&quot;], [one[&quot;kind&quot;] for one in opened[&quot;records&quot;]]
+('start_run', 'recorded', ['pre_execution_witness'])
+
+</code></pre>
+<p>As long as the start is not on record, the program cannot be started.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; probantia(&quot;start&quot;, order, events, run)
+(2, {'code': 'not_awaited', 'detail': 'the cycle does not wait for finish_run', 'status': 'refused'})
+
+</code></pre>
+<h2 id="start-it">Start it</h2>
+<p>Whoever keeps the events records the start. Then <code>start</code> compares the machine, the harness and the folders with the first document, starts the program and waits for its end.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; def take(event):
+...     cited = tuple(Citation(one[&quot;kind&quot;], one[&quot;sha256&quot;]) for one in event[&quot;records&quot;])
+...     record(event[&quot;act&quot;], event[&quot;outcome&quot;], records=cited)
+&gt;&gt;&gt; take(opened)
+&gt;&gt;&gt; code, report = probantia(&quot;start&quot;, order, events, run)
+&gt;&gt;&gt; code, report[&quot;status&quot;], report[&quot;run&quot;][&quot;end&quot;][&quot;ending&quot;], report[&quot;run&quot;][&quot;end&quot;][&quot;code&quot;]
+(0, 'complete', 'exited', 0)
+&gt;&gt;&gt; (run / &quot;output&quot; / &quot;files&quot; / &quot;sum.txt&quot;).read_text()
+'42\n'
+&gt;&gt;&gt; sorted(path.name for path in (run / &quot;output&quot;).iterdir())
+['files', 'stderr', 'stdout']
+
+</code></pre>
+<p>The files of the program lie in <code>files</code>, beside what it wrote to its two outputs. A run is started once:</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; code, report[&quot;event&quot;][&quot;act&quot;], [one[&quot;kind&quot;] for one in report[&quot;event&quot;][&quot;records&quot;]]
+(0, 'finish_run', ['final_image_witness', 'run_manifest', 'spend_entry'])
+&gt;&gt;&gt; probantia(&quot;start&quot;, order, events, run)[1][&quot;code&quot;]
+'already_started'
+
+</code></pre>
+<h2 id="give-the-end-back-to-the-cycle">Give the end back to the cycle</h2>
+<p>The event of the end cites the three documents. With it, the cycle goes on, and the digest of the manifest is kept outside the run.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.cycle import cycle_state
+&gt;&gt;&gt; take(report[&quot;event&quot;])
+&gt;&gt;&gt; now = datetime.now(UTC).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;)
+&gt;&gt;&gt; state = cycle_state(history, now)
+&gt;&gt;&gt; [act.act for act in state.next_acts if act.awaited]
+['open_outcomes']
+&gt;&gt;&gt; [kept] = [one[&quot;sha256&quot;] for one in report[&quot;event&quot;][&quot;records&quot;] if one[&quot;kind&quot;] == &quot;run_manifest&quot;]
+&gt;&gt;&gt; code, report = probantia(&quot;check&quot;, run, kept)
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(0, 'sound')
+
+</code></pre>
+<p>When the launcher itself is ended, the run stays open. <code>probantia run close ORDER EVENTS FOLDER</code> then closes it, as soon as the harness is gone. What nobody saw is written down as <code>unobserved</code>, and what the attempt used as not collected.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; sys.path.remove(str(site))
+&gt;&gt;&gt; _ = os.environ.pop(&quot;PYTHONPATH&quot;)
+&gt;&gt;&gt; if paths_before is not None:
+...     os.environ[&quot;PYTHONPATH&quot;] = paths_before
+&gt;&gt;&gt; place.cleanup()
+
+</code></pre>
+<p>The <a href="../../api/run/">run reference</a> lists every member of an order and every refusal, and says what the launcher does not see.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1500 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/tutorials/account-for-spend/">
+      
+      
+        <link rel="prev" href="../start-a-run/">
+      
+      
+        <link rel="next" href="../../package/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Spend tutorial - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#account-for-what-the-attempts-used" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spend tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../follow-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#count-from-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count from a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measure-a-child-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measure a child process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-the-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write the entries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#put-them-into-a-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put them into a ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#close-the-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Close the gap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#count-from-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Count from a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measure-a-child-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measure a child process
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-the-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write the entries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#put-them-into-a-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put them into a ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#close-the-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Close the gap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — spend tutorial
+-->
+
+<h1 id="account-for-what-the-attempts-used">Account for what the attempts used</h1>
+<p>This page takes a quarter of an hour. It reads the use of two attempts from real sources, puts them into a ledger, checks the ledger with the command and shows what the check finds. The checks run every example on this page and compare its output.</p>
+<h2 id="count-from-a-file">Count from a file</h2>
+<p>Another program has written one line for each answer of an agent. The first attempt had two answers, and the second attempt failed after one. The third line belongs to the second attempt and lacks its count.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import json
+&gt;&gt;&gt; import tempfile
+&gt;&gt;&gt; from pathlib import Path
+&gt;&gt;&gt; folder = tempfile.TemporaryDirectory()
+&gt;&gt;&gt; usage = Path(folder.name, &quot;usage.jsonl&quot;)
+&gt;&gt;&gt; lines = [
+...     {&quot;at&quot;: &quot;2026-12-27T09:01:00Z&quot;, &quot;run&quot;: &quot;run-1&quot;, &quot;use&quot;: {&quot;out&quot;: 900}, &quot;text&quot;: &quot;First answer.&quot;},
+...     {&quot;at&quot;: &quot;2026-12-27T09:02:00Z&quot;, &quot;run&quot;: &quot;run-1&quot;, &quot;use&quot;: {&quot;out&quot;: 350}, &quot;text&quot;: &quot;Second answer.&quot;},
+...     {&quot;at&quot;: &quot;2026-12-27T09:03:00Z&quot;, &quot;run&quot;: &quot;run-2&quot;, &quot;use&quot;: {}, &quot;text&quot;: &quot;Broken off.&quot;},
+... ]
+&gt;&gt;&gt; with usage.open(&quot;w&quot;, encoding=&quot;utf-8&quot;) as stream:
+...     for line in lines:
+...         print(json.dumps(line), file=stream)
+
+</code></pre>
+<p>The collector is told where the members are. It returns the sum of the first attempt, and none of the text.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.spend_entry import Interval
+&gt;&gt;&gt; from probantia.spend_sources import Scope, SourceShape, sum_usage_counts
+&gt;&gt;&gt; shape = SourceShape(time=(&quot;at&quot;,), time_form=&quot;iso_text&quot;, attempt=(&quot;run&quot;,))
+&gt;&gt;&gt; hour = Interval(&quot;2026-12-27T09:00:00Z&quot;, &quot;2026-12-27T10:00:00Z&quot;)
+&gt;&gt;&gt; def tokens(run):
+...     scope = Scope(run, hour, &quot;agent-records&quot;)
+...     return sum_usage_counts(usage, shape, scope, {&quot;output_tokens&quot;: (&quot;use&quot;, &quot;out&quot;)})
+&gt;&gt;&gt; [(item.component, str(item.quantity), item.unit) for item in tokens(&quot;run-1&quot;).measured]
+[('output_tokens', '1250', 'token')]
+
+</code></pre>
+<p>The record of the second attempt has no count, so there is a gap and no zero.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; tokens(&quot;run-2&quot;).measured
+()
+&gt;&gt;&gt; [(item.component, item.reason) for item in tokens(&quot;run-2&quot;).missing]
+[('output_tokens', 'not_recorded')]
+
+</code></pre>
+<h2 id="measure-a-child-process">Measure a child process</h2>
+<p>The meter waits for a child process and returns what the kernel counted. It says as well what it cannot measure.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import subprocess
+&gt;&gt;&gt; import sys
+&gt;&gt;&gt; from probantia.spend_meter import finish_child, host_moment
+&gt;&gt;&gt; started = host_moment()
+&gt;&gt;&gt; process = subprocess.Popen([sys.executable, &quot;-c&quot;, &quot;sum(range(10**6))&quot;])
+&gt;&gt;&gt; child = finish_child(process, started, &quot;host-a&quot;)
+&gt;&gt;&gt; child.exit_code
+0
+&gt;&gt;&gt; [item.unit for item in child.reading.measured if item.component == &quot;processor_time&quot;]
+['second']
+&gt;&gt;&gt; [item.component for item in child.reading.missing if item.reason == &quot;no_meter&quot;]
+['accelerator_time', 'energy']
+
+</code></pre>
+<p>The rest of this page needs numbers that are the same on every machine. It therefore goes on with tokens and money.</p>
+<h2 id="write-the-entries">Write the entries</h2>
+<p>Each attempt gets one entry, the failed one as well. An invoice states 1.20 euros for the first attempt, and the invoice for the second one has not come yet.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from decimal import Decimal
+&gt;&gt;&gt; from probantia.spend_entry import Entry, Measurement, Missing
+&gt;&gt;&gt; request = &quot;5f&quot; * 32
+&gt;&gt;&gt; def cost(quantity):
+...     return Measurement(&quot;cost&quot;, &quot;invoice&quot;, Decimal(quantity), &quot;EUR&quot;, &quot;invoice_line&quot;, hour)
+&gt;&gt;&gt; first = Entry(&quot;run-1&quot;, &quot;completed&quot;, request, (*tokens(&quot;run-1&quot;).measured, cost(&quot;1.20&quot;)), ())
+&gt;&gt;&gt; open_cost = Missing(&quot;cost&quot;, &quot;invoice&quot;, &quot;no_record&quot;)
+&gt;&gt;&gt; second = Entry(&quot;run-2&quot;, &quot;failed&quot;, request, (), (*tokens(&quot;run-2&quot;).missing, open_cost))
+
+</code></pre>
+<h2 id="put-them-into-a-ledger">Put them into a ledger</h2>
+<p>The ledger names both attempts, the components with their units, and a budget of two euros.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.spend_ledger import Attempt, Component, Ledger, Limit
+&gt;&gt;&gt; from probantia.spend_record import ledger_bytes
+&gt;&gt;&gt; ledger = Ledger(
+...     request_sha256=request,
+...     components=(
+...         Component(&quot;cost&quot;, &quot;money&quot;, &quot;EUR&quot;),
+...         Component(&quot;output_tokens&quot;, &quot;count&quot;, &quot;token&quot;),
+...     ),
+...     roster=(Attempt(&quot;run-1&quot;, &quot;completed&quot;), Attempt(&quot;run-2&quot;, &quot;failed&quot;)),
+...     entries=(first, second),
+...     budget=(Limit(&quot;cost&quot;, Decimal(2), &quot;EUR&quot;),),
+... )
+&gt;&gt;&gt; path = Path(folder.name, &quot;ledger.json&quot;)
+&gt;&gt;&gt; path.write_bytes(ledger_bytes(ledger)) &gt; 0
+True
+
+</code></pre>
+<h2 id="check-it">Check it</h2>
+<p><code>main</code> takes the arguments of the command and returns its exit code. In a shell the same check is <code>probantia spend check ledger.json</code>.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import io
+&gt;&gt;&gt; from probantia.command import main
+&gt;&gt;&gt; def check():
+...     stream = io.StringIO()
+...     code = main([&quot;spend&quot;, &quot;check&quot;, str(path)], output=stream)
+...     return code, json.loads(stream.getvalue())
+&gt;&gt;&gt; code, report = check()
+&gt;&gt;&gt; code, report[&quot;status&quot;], report[&quot;findings&quot;]
+(0, 'consistent', [])
+&gt;&gt;&gt; report[&quot;account&quot;][&quot;totals&quot;][0]
+{'complete': False, 'component': 'cost', 'quantity': '1.2', 'unit': 'EUR'}
+&gt;&gt;&gt; report[&quot;account&quot;][&quot;budget&quot;][0][&quot;disposition&quot;]
+'undecided'
+&gt;&gt;&gt; [(item[&quot;attempt_id&quot;], item[&quot;component&quot;], item[&quot;reason&quot;]) for item in report[&quot;missing&quot;]]
+[('run-2', 'cost', 'no_record'), ('run-2', 'output_tokens', 'not_recorded')]
+
+</code></pre>
+<p>Nothing disagrees, and still nobody can say whether the budget was kept: a part of the cost is missing, and the total says so.</p>
+<h2 id="close-the-gap">Close the gap</h2>
+<p>The second invoice comes to 0.70 euros. With it, the cost is complete and within the budget.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from dataclasses import replace
+&gt;&gt;&gt; second = Entry(&quot;run-2&quot;, &quot;failed&quot;, request, (cost(&quot;0.70&quot;),), tokens(&quot;run-2&quot;).missing)
+&gt;&gt;&gt; ledger = replace(ledger, entries=(first, second))
+&gt;&gt;&gt; path.write_bytes(ledger_bytes(ledger)) &gt; 0
+True
+&gt;&gt;&gt; code, report = check()
+&gt;&gt;&gt; report[&quot;account&quot;][&quot;totals&quot;][0]
+{'complete': True, 'component': 'cost', 'quantity': '1.9', 'unit': 'EUR'}
+&gt;&gt;&gt; report[&quot;account&quot;][&quot;budget&quot;][0][&quot;disposition&quot;]
+'within'
+
+</code></pre>
+<h2 id="see-a-difference">See a difference</h2>
+<p>Somebody states an account in which the costs of the two attempts are exchanged. Its total is right, and it is refused all the same, at both places.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; from probantia.spend import account
+&gt;&gt;&gt; from probantia.spend_ledger import Account, AttemptAmounts
+&gt;&gt;&gt; derived = account(ledger)
+&gt;&gt;&gt; one, two = derived.attempts
+&gt;&gt;&gt; exchanged = Account(
+...     attempts=(
+...         AttemptAmounts(one.attempt, (two.amounts[0], one.amounts[1])),
+...         AttemptAmounts(two.attempt, (one.amounts[0], two.amounts[1])),
+...     ),
+...     totals=derived.totals,
+...     budget=derived.budget,
+... )
+&gt;&gt;&gt; path.write_bytes(ledger_bytes(replace(ledger, statement=exchanged))) &gt; 0
+True
+&gt;&gt;&gt; code, report = check()
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(5, 'different')
+&gt;&gt;&gt; for finding in report[&quot;findings&quot;]:
+...     print(finding[&quot;attempt_id&quot;], finding[&quot;component&quot;], finding[&quot;code&quot;])
+run-1 cost stated_quantity_differs
+run-2 cost stated_quantity_differs
+&gt;&gt;&gt; folder.cleanup()
+
+</code></pre>
+<p>The <a href="../../api/spend/">spend reference</a> lists every finding and every reason, and the <a href="../../api/spend-collectors/">collectors reference</a> says what each collector leaves out.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

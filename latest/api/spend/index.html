@@ -1,0 +1,6412 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/api/spend/">
+      
+      
+        <link rel="prev" href="../run/">
+      
+      
+        <link rel="next" href="../spend-collectors/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Spend reference - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spend-entries-and-the-spend-ledger" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spend reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-entry-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an entry says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-account-is-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the account is derived
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-something-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why something is refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documents-and-digests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documents and digests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.entry_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entry_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.entry_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entry_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.ledger_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ledger_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.ledger_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ledger_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.parse_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.parse_ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.read_ledger_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_ledger_file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#account-and-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Account and findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.Finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-an-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of an entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Entry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Entry.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interval
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Interval.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measurement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Measurement.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Missing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Missing.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.OwnerRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OwnerRecord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OwnerRecord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.OwnerRecord.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Reading.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-a-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of a ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Account.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Amount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amount
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Amount">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Amount.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Attempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Attempt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Attempt.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.AttemptAmounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AttemptAmounts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AttemptAmounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.AttemptAmounts.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Component.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ledger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ledger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Ledger.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Limit.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.LimitResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LimitResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LimitResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.LimitResult.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_error
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_error.SpendError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpendError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SpendError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_error.SpendError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_command
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_command.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/follow-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/start-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/account-for-spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-entry-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an entry says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-account-is-derived" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the account is derived
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-something-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why something is refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documents-and-digests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documents and digests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.entry_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entry_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.entry_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entry_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.ledger_bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ledger_bytes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.ledger_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ledger_sha256
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.parse_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.parse_ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_record.read_ledger_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_ledger_file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#account-and-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Account and findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.Finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        account
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend.findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-an-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of an entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_entry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Entry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Entry.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interval
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Interval.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measurement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Measurement.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Missing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Missing.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.OwnerRecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OwnerRecord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OwnerRecord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.OwnerRecord.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_entry.Reading.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#values-of-a-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values of a ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_ledger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Account.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Amount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amount
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Amount">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Amount.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Attempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Attempt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Attempt.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.AttemptAmounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AttemptAmounts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AttemptAmounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.AttemptAmounts.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Component.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ledger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ledger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Ledger.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.Limit.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.LimitResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LimitResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LimitResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_ledger.LimitResult.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refusals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refusals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_error
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_error.SpendError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpendError
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SpendError">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.spend_error.SpendError.__str__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __str__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spend_command
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.spend_command.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — spend reference
+-->
+
+<h1 id="spend-entries-and-the-spend-ledger">Spend entries and the spend ledger</h1>
+<p>A spend entry states what one attempt used. A ledger holds the entries of every attempt of one request, the failed, the refused and the abandoned ones included. The package derives the account from the entries and compares a stated account with it. It measures no value of a domain and pays nothing.</p>
+<pre><code class="language-text">probantia spend check LEDGER
+</code></pre>
+<p>The command reads one ledger file, changes no file and prints one JSON report.</p>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Status in the report</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>consistent</code></td>
+<td>Nothing disagrees. An incomplete total or an exceeded budget is no disagreement; the report states both.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>refused</code></td>
+<td>The file holds no valid ledger, or the path names no regular file.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>unavailable</code></td>
+<td>The file cannot be read. The code is also 3 when a report with exit code 0 cannot be written.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>invalid_invocation</code></td>
+<td>The arguments are not those of the usage.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>different</code></td>
+<td>At least one finding stands in the report.</td>
+</tr>
+</tbody>
+</table>
+<p>The report has the derived <code>account</code> in the form in which a ledger states one, the <code>methods</code> behind each component, everything that is <code>missing</code> with its reason, and the <code>findings</code>. It names the ledger by two digests: <code>ledger_sha256</code> for what the ledger says, and <code>full_byte_sha256</code> for the bytes of the file.</p>
+<p>The <a href="../../tutorials/account-for-spend/">tutorial</a> builds a ledger step by step.</p>
+<h2 id="what-an-entry-says">What an entry says</h2>
+<p>An entry names the attempt, how the attempt ended, and the SHA-256 of the request. It then lists what was measured and what is missing.</p>
+<ul>
+<li>A <strong>measurement</strong> has a component, a source, an exact quantity, a unit, the word of its method and an interval. One source states one quantity for a component.</li>
+<li>A <strong>gap</strong> has a component, a source and a reason. What nobody measured is never written as zero, and a zero says that zero was measured.</li>
+<li>A cost that another owner has on record is not repeated. The gap has the reason <code>held_by_another_owner</code> and names the record by its digest.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>When it applies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contradictory_records</code></td>
+<td>Records with one identity state different quantities.</td>
+</tr>
+<tr>
+<td><code>held_by_another_owner</code></td>
+<td>Another owner states the cost in a record of its own.</td>
+</tr>
+<tr>
+<td><code>no_meter</code></td>
+<td>Nothing measures the component there.</td>
+</tr>
+<tr>
+<td><code>no_record</code></td>
+<td>The source holds no record of the attempt.</td>
+</tr>
+<tr>
+<td><code>not_attributed</code></td>
+<td>A record may belong to the attempt and does not say enough.</td>
+</tr>
+<tr>
+<td><code>not_collected</code></td>
+<td>A source exists and nobody has read it.</td>
+</tr>
+<tr>
+<td><code>not_recorded</code></td>
+<td>A record of the attempt lacks the quantity.</td>
+</tr>
+<tr>
+<td><code>not_separable</code></td>
+<td>The quantity cannot be told apart from another one.</td>
+</tr>
+<tr>
+<td><code>source_unavailable</code></td>
+<td>The source could not be read.</td>
+</tr>
+</tbody>
+</table>
+<p>A quantity is a decimal text with one spelling: <code>12.5</code>, never <code>12.50</code>, <code>1.25E1</code> or a JSON number. It is not negative, and it has at most 30 digits before the point and 30 after it. A refund is therefore no measurement. An interval starts and ends at a whole second in UTC, and its end is the first second that is no longer part of it.</p>
+<h2 id="how-the-account-is-derived">How the account is derived</h2>
+<ul>
+<li><strong>Every attempt of the roster</strong> has its amounts, also one without an entry.</li>
+<li><strong>An entry counts</strong> when it is the only one of an attempt of the roster under the request of the ledger. When an entry does not count, no total is complete.</li>
+<li><strong>A component has one kind and one unit.</strong> The kinds <code>count</code>, <code>amount</code> and <code>money</code> are added up. Of a <code>peak</code>, the largest value counts. A count is a whole number, and the unit of money is one currency.</li>
+<li><strong>Nothing is converted.</strong> A measurement in another unit or currency is left out, the amount is not complete, and the finding <code>unit_differs</code> says so.</li>
+<li><strong>An amount is complete</strong> when something was measured, all of it could be added and nothing is missing. An amount of which nothing was measured has the quantity <code>null</code>.</li>
+<li><strong>The budget</strong> follows from the totals. A known part above the limit has <code>exceeded</code> it, whatever else is missing. A complete total up to the limit is <code>within</code> it. Everything else is <code>undecided</code>.</li>
+</ul>
+<p>Sums are exact. A stated account is compared attempt by attempt and component by component, because two amounts that were exchanged leave the total as it was.</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What disagrees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amount_not_stated</code></td>
+<td>The stated account lacks an amount.</td>
+</tr>
+<tr>
+<td><code>attempt_not_in_roster</code></td>
+<td>An entry belongs to an attempt that the roster does not name.</td>
+</tr>
+<tr>
+<td><code>attempt_not_stated</code></td>
+<td>The stated account lacks an attempt.</td>
+</tr>
+<tr>
+<td><code>attempt_with_several_entries</code></td>
+<td>An attempt has more than one entry. None of them counts.</td>
+</tr>
+<tr>
+<td><code>attempt_without_entry</code></td>
+<td>An attempt of the roster has no entry.</td>
+</tr>
+<tr>
+<td><code>component_not_declared</code></td>
+<td>An entry or a limit names a component that the ledger does not declare.</td>
+</tr>
+<tr>
+<td><code>component_not_stated</code></td>
+<td>An entry says nothing about a declared component.</td>
+</tr>
+<tr>
+<td><code>count_not_whole</code></td>
+<td>A count has a fraction.</td>
+</tr>
+<tr>
+<td><code>entry_of_another_request</code></td>
+<td>An entry names another request.</td>
+</tr>
+<tr>
+<td><code>limit_not_stated</code></td>
+<td>The stated account lacks a limit.</td>
+</tr>
+<tr>
+<td><code>stated_amount_unknown</code></td>
+<td>The stated account has an amount of an undeclared component.</td>
+</tr>
+<tr>
+<td><code>stated_attempt_unknown</code></td>
+<td>The stated account has an attempt that the roster does not name.</td>
+</tr>
+<tr>
+<td><code>stated_completeness_differs</code></td>
+<td>An amount is called complete and is not, or the reverse.</td>
+</tr>
+<tr>
+<td><code>stated_disposition_differs</code></td>
+<td>The stated word about a limit is not the derived one.</td>
+</tr>
+<tr>
+<td><code>stated_limit_differs</code></td>
+<td>A stated limit has another quantity or unit.</td>
+</tr>
+<tr>
+<td><code>stated_limit_unknown</code></td>
+<td>The stated account has a limit that the budget lacks.</td>
+</tr>
+<tr>
+<td><code>stated_quantity_differs</code></td>
+<td>A stated quantity is not the derived one.</td>
+</tr>
+<tr>
+<td><code>stated_state_differs</code></td>
+<td>An attempt ended otherwise than stated.</td>
+</tr>
+<tr>
+<td><code>stated_unit_differs</code></td>
+<td>A stated amount has another unit.</td>
+</tr>
+<tr>
+<td><code>terminal_state_differs</code></td>
+<td>The entry and the roster say differently how the attempt ended.</td>
+</tr>
+<tr>
+<td><code>unit_differs</code></td>
+<td>A measurement or a limit has another unit than the component.</td>
+</tr>
+</tbody>
+</table>
+<p>A finding names its attempt and its component. The attempt is empty for a total or a limit, and the component is empty when the whole attempt is meant.</p>
+<h2 id="the-document">The document</h2>
+<p>The JSON Schema <code>probantia.spend_entry.v1</code> describes both documents, and their member <code>record</code> says <code>entry</code> or <code>ledger</code>. An entry in a ledger is a whole entry document, so it has one digest there and alone. The arrays are sets: their order says nothing, and the digest does not depend on it.</p>
+<p>A document has at most 16 MiB. It is strict JSON in which every member is required, none is repeated and no other is allowed. A refusal names the place and the rule, and never what stands at the place.</p>
+<h2 id="why-something-is-refused">Why something is refused</h2>
+<p>Every module of the spend accounting refuses with one of these codes. The first refusal ends the reading.</p>
+<table>
+<thead>
+<tr>
+<th>Refusal</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte_order_mark</code></td>
+<td>The document starts with a byte order mark.</td>
+</tr>
+<tr>
+<td><code>child_unavailable</code></td>
+<td>The process is no child of the caller, or it was collected before.</td>
+</tr>
+<tr>
+<td><code>document_too_large</code></td>
+<td>The document has more than 16 MiB.</td>
+</tr>
+<tr>
+<td><code>duplicate_key</code></td>
+<td>An object of the document has a member twice.</td>
+</tr>
+<tr>
+<td><code>duplicate_member</code></td>
+<td>A set names one thing twice, such as an attempt in the roster.</td>
+</tr>
+<tr>
+<td><code>empty_set</code></td>
+<td>A set that needs a member has none.</td>
+</tr>
+<tr>
+<td><code>field_state_mismatch</code></td>
+<td>Two members do not go together, such as the kind <code>money</code> with a unit that is no currency.</td>
+</tr>
+<tr>
+<td><code>file_unavailable</code></td>
+<td>The file cannot be opened or read. The command exits with 3.</td>
+</tr>
+<tr>
+<td><code>float_not_allowed</code></td>
+<td>The document has a number with a point or an exponent. Exact quantities are texts.</td>
+</tr>
+<tr>
+<td><code>integer_out_of_range</code></td>
+<td>An integer is beyond 2⁵³ − 1 on either side.</td>
+</tr>
+<tr>
+<td><code>invalid_unicode</code></td>
+<td>A text holds half of a surrogate pair.</td>
+</tr>
+<tr>
+<td><code>invalid_value</code></td>
+<td>A text or a quantity breaks the rule of its member.</td>
+</tr>
+<tr>
+<td><code>line_not_an_object</code></td>
+<td>A line of a source is no JSON object.</td>
+</tr>
+<tr>
+<td><code>line_too_long</code></td>
+<td>A line of a source has more than 16 MiB.</td>
+</tr>
+<tr>
+<td><code>member_of_another_form</code></td>
+<td>A named member of a source line has another form.</td>
+</tr>
+<tr>
+<td><code>missing_field</code></td>
+<td>An object of the document lacks a member.</td>
+</tr>
+<tr>
+<td><code>nesting_too_deep</code></td>
+<td>The document has more than 64 levels.</td>
+</tr>
+<tr>
+<td><code>non_finite_number</code></td>
+<td>The document has a number that is not finite.</td>
+</tr>
+<tr>
+<td><code>not_json</code></td>
+<td>The document, or a line of a source, is not one strict JSON value.</td>
+</tr>
+<tr>
+<td><code>not_regular_file</code></td>
+<td>The path names a symbolic link, a folder, a pipe, a socket or a device.</td>
+</tr>
+<tr>
+<td><code>not_utf8</code></td>
+<td>The document is not UTF-8.</td>
+</tr>
+<tr>
+<td><code>source_too_large</code></td>
+<td>A source has more bytes than the caller allows.</td>
+</tr>
+<tr>
+<td><code>unexpected_field</code></td>
+<td>An object of the document has a member that its schema does not name.</td>
+</tr>
+<tr>
+<td><code>unsupported_value</code></td>
+<td>A value without a JSON form was to be written. No document and no source causes it.</td>
+</tr>
+<tr>
+<td><code>wrong_schema</code></td>
+<td>The document has another schema, or an entry stands where a ledger is expected.</td>
+</tr>
+<tr>
+<td><code>wrong_type</code></td>
+<td>A member of the document has another type.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The roster comes with the ledger. That it names every attempt is not checked, and cannot be from the ledger alone.</li>
+<li>A currency is three capital letters. Whether such a currency exists is not checked.</li>
+<li>An entry says what its author measured. No digest of the source stands in it, and no signature is checked.</li>
+<li>The labels of sources and owners are public words. Whether one betrays a person is not checked.</li>
+</ul>
+<h2 id="documents-and-digests">Documents and digests</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend_record"></a>
+    <div class="doc doc-contents first">
+
+        <p>Read and write entries and ledgers as strict JSON, and name each by its SHA-256.</p>
+<p>Both documents have the schema <code>probantia.spend_entry.v1</code>, and their member <code>record</code> says which
+one it is. An entry in a ledger is a whole entry document, so it has the same digest there and
+alone. Their arrays are sets: two documents that differ only in the order or the layout of the
+same statements have one digest. The bytes of a file are another matter, and a reader who keeps
+them names them by their own digest.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">probantia.spend_entry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entry</span><span class="p">,</span> <span class="n">Missing</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span> <span class="o">=</span> <span class="n">Entry</span><span class="p">(</span><span class="s2">"run-7"</span><span class="p">,</span> <span class="s2">"abandoned"</span><span class="p">,</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="p">(),</span> <span class="p">(</span><span class="n">Missing</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"invoice"</span><span class="p">,</span> <span class="s2">"no_record"</span><span class="p">),))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_entry</span><span class="p">(</span><span class="n">entry_bytes</span><span class="p">(</span><span class="n">entry</span><span class="p">))</span> <span class="o">==</span> <span class="n">entry</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_entry</span><span class="p">(</span><span class="sa">b</span><span class="s2">"[]"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia.spend_error.SpendError</span>: <span class="n">wrong_type: entry must be an object</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.entry_bytes" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">entry_bytes</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">Entry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the canonical bytes of an entry.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>entry</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Entry
+
+
+  
+      dataclass
+   (probantia.spend_entry.Entry)" href="#probantia.spend_entry.Entry">Entry</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The entry.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>RFC 8785 bytes in which each set is in the order of the canonical bytes of its members.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.entry_sha256" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">entry_sha256</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">Entry</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the identity of an entry.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>entry</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Entry
+
+
+  
+      dataclass
+   (probantia.spend_entry.Entry)" href="#probantia.spend_entry.Entry">Entry</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The entry.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of its canonical bytes, in lowercase hexadecimal.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.ledger_bytes" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ledger_bytes</span><span class="p">(</span><span class="n">ledger</span><span class="p">:</span> <span class="n">Ledger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the canonical bytes of a ledger.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ledger</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>RFC 8785 bytes in which each set is in the order of the canonical bytes of its members.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.ledger_sha256" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ledger_sha256</span><span class="p">(</span><span class="n">ledger</span><span class="p">:</span> <span class="n">Ledger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the identity of a ledger.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ledger</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of its canonical bytes, in lowercase hexadecimal.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.parse_entry" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parse_entry</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Entry</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read one entry document.</p>
+<p>:class:<code>~probantia.spend_error.SpendError</code> refuses bytes that are no strict JSON of at most
+<code>MAX_DOCUMENT_BYTES</code> bytes, and a value that is no entry.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bytes of the document.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Entry
+
+
+  
+      dataclass
+   (probantia.spend_entry.Entry)" href="#probantia.spend_entry.Entry">Entry</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The entry.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.parse_ledger" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">parse_ledger</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ledger</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read one ledger document.</p>
+<p>:class:<code>~probantia.spend_error.SpendError</code> refuses bytes that are no strict JSON of at most
+<code>MAX_DOCUMENT_BYTES</code> bytes, and a value that is no ledger.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The bytes of the document.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger. Whether its entries and its statement agree is another question, which
+:func:<code>probantia.spend.findings</code> answers.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_record.read_ledger_file" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">read_ledger_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Ledger</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read a ledger from a file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>path</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A regular file. A symbolic link is refused.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a>, <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger and the SHA-256 of the bytes of the file.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>file_unavailable</code> or <code>not_regular_file</code> for the path, and the refusals of
+:func:<code>parse_ledger</code> for the content.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="account-and-findings">Account and findings</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend"></a>
+    <div class="doc doc-contents first">
+
+        <p>Derive the account of a ledger from its entries, and report what does not agree.</p>
+<p>An amount is known only as far as it was measured. When a part is missing, the amount says that it
+is not complete, and when nothing was measured it has no quantity: it is never zero for want of a
+measurement. The budget follows from the totals alone. A known part above the limit exceeds it,
+whatever else is missing; a complete total up to the limit is within it; everything else is
+undecided. A stated account is compared line by line, because equal totals can hide entries that
+were exchanged.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">probantia.spend_entry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entry</span><span class="p">,</span> <span class="n">Interval</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">,</span> <span class="n">Missing</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">probantia.spend_ledger</span><span class="w"> </span><span class="kn">import</span> <span class="n">Attempt</span><span class="p">,</span> <span class="n">Component</span><span class="p">,</span> <span class="n">Ledger</span><span class="p">,</span> <span class="n">Limit</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hour</span> <span class="o">=</span> <span class="n">Interval</span><span class="p">(</span><span class="s2">"2026-12-27T09:00:00Z"</span><span class="p">,</span> <span class="s2">"2026-12-27T10:00:00Z"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cost</span> <span class="o">=</span> <span class="n">Measurement</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"invoice"</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"4.10"</span><span class="p">),</span> <span class="s2">"EUR"</span><span class="p">,</span> <span class="s2">"invoice_line"</span><span class="p">,</span> <span class="n">hour</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ledger</span> <span class="o">=</span> <span class="n">Ledger</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">request_sha256</span><span class="o">=</span><span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="n">Component</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"money"</span><span class="p">,</span> <span class="s2">"EUR"</span><span class="p">),),</span>
+<span class="gp">... </span>    <span class="n">roster</span><span class="o">=</span><span class="p">(</span><span class="n">Attempt</span><span class="p">(</span><span class="s2">"run-1"</span><span class="p">,</span> <span class="s2">"completed"</span><span class="p">),</span> <span class="n">Attempt</span><span class="p">(</span><span class="s2">"run-2"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">)),</span>
+<span class="gp">... </span>    <span class="n">entries</span><span class="o">=</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">Entry</span><span class="p">(</span><span class="s2">"run-1"</span><span class="p">,</span> <span class="s2">"completed"</span><span class="p">,</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="p">(</span><span class="n">cost</span><span class="p">,),</span> <span class="p">()),</span>
+<span class="gp">... </span>        <span class="n">Entry</span><span class="p">(</span><span class="s2">"run-2"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">,</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="p">(),</span> <span class="p">(</span><span class="n">Missing</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"invoice"</span><span class="p">,</span> <span class="s2">"no_record"</span><span class="p">),)),</span>
+<span class="gp">... </span>    <span class="p">),</span>
+<span class="gp">... </span>    <span class="n">budget</span><span class="o">=</span><span class="p">(</span><span class="n">Limit</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s2">"EUR"</span><span class="p">),),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">account</span><span class="p">(</span><span class="n">ledger</span><span class="p">)</span><span class="o">.</span><span class="n">totals</span>
+<span class="go">(Amount(component='cost', quantity=Decimal('4.1'), unit='EUR', complete=False),)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">account</span><span class="p">(</span><span class="n">ledger</span><span class="p">)</span><span class="o">.</span><span class="n">budget</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">disposition</span>
+<span class="go">'undecided'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">findings</span><span class="p">(</span><span class="n">ledger</span><span class="p">)</span>
+<span class="go">()</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend.Finding" class="doc doc-heading">
+            <code>Finding</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One thing in a ledger that does not agree.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend.Finding.attempt_id">attempt_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The attempt it concerns, or an empty text for the totals and the budget.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend.Finding.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The component it concerns, or an empty text for the whole attempt.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend.Finding.code">code</span></code></td>
+            <td>
+                  <code><span title="probantia.spend.FindingCode">FindingCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What does not agree.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend.account" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">account</span><span class="p">(</span><span class="n">ledger</span><span class="p">:</span> <span class="n">Ledger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Account</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Derive the amounts of every attempt, the totals and the budget from the entries.</p>
+<p>Every attempt of the roster has its amounts, also one without an entry. An entry counts when it
+is the only one for an attempt of the roster under the request of the ledger. An entry that
+does not count leaves every total incomplete, because what it states was used somewhere.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ledger</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger. Its stated account is not read.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Account
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Account)" href="#probantia.spend_ledger.Account">Account</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The derived account.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend.findings" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">findings</span><span class="p">(</span><span class="n">ledger</span><span class="p">:</span> <span class="n">Ledger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Finding</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Report everything in a ledger that does not agree.</p>
+<p>The entries are compared with the roster, the request and the components, and a stated account
+with the one that :func:<code>account</code> derives. A missing measurement with its reason, an incomplete
+total and an exceeded budget are no findings: the ledger states them as they are.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ledger</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Ledger
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Ledger)" href="#probantia.spend_ledger.Ledger">Ledger</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The ledger.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Finding
+
+
+  
+      dataclass
+   (probantia.spend.Finding)" href="#probantia.spend.Finding">Finding</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Each finding once, ordered by attempt, component and code.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="values-of-an-entry">Values of an entry</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend_entry"></a>
+    <div class="doc doc-contents first">
+
+        <p>State what one attempt used: what was measured, and what is missing and why.</p>
+<p>Every value checks itself when it is made and cannot be changed afterwards. A quantity is an exact
+decimal with its unit, the word of its method and the interval in which it was measured. What
+nobody measured is stated as missing, with a reason. It is never written as zero.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">hour</span> <span class="o">=</span> <span class="n">Interval</span><span class="p">(</span><span class="s2">"2026-12-27T09:00:00Z"</span><span class="p">,</span> <span class="s2">"2026-12-27T10:00:00Z"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">time</span> <span class="o">=</span> <span class="n">Measurement</span><span class="p">(</span><span class="s2">"processor_time"</span><span class="p">,</span> <span class="s2">"host-a"</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"12.50"</span><span class="p">),</span> <span class="s2">"second"</span><span class="p">,</span> <span class="s2">"child_usage"</span><span class="p">,</span> <span class="n">hour</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">time</span><span class="o">.</span><span class="n">quantity</span>
+<span class="go">Decimal('12.5')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span> <span class="o">=</span> <span class="n">Entry</span><span class="p">(</span><span class="s2">"run-7"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">,</span> <span class="s2">"0"</span> <span class="o">*</span> <span class="mi">64</span><span class="p">,</span> <span class="p">(</span><span class="n">time</span><span class="p">,),</span> <span class="p">(</span><span class="n">Missing</span><span class="p">(</span><span class="s2">"energy"</span><span class="p">,</span> <span class="s2">"host-a"</span><span class="p">,</span> <span class="s2">"no_meter"</span><span class="p">),))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">missing</span><span class="o">.</span><span class="n">reason</span> <span class="k">for</span> <span class="n">missing</span> <span class="ow">in</span> <span class="n">entry</span><span class="o">.</span><span class="n">missing</span><span class="p">]</span>
+<span class="go">['no_meter']</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.Entry" class="doc doc-heading">
+            <code>Entry</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What one attempt used, whether it was completed or not.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Entry.attempt_id">attempt_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The identity of the attempt.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Entry.terminal_state">terminal_state</span></code></td>
+            <td>
+                  <code><span title="probantia.spend_entry.TerminalState">TerminalState</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How the attempt ended, one word of <code>TERMINAL_STATES</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Entry.request_sha256">request_sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of the request that the attempt belongs to.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Entry.measured">measured</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Measurement
+
+
+  
+      dataclass
+   (probantia.spend_entry.Measurement)" href="#probantia.spend_entry.Measurement">Measurement</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The quantities, at most one for each component and source.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Entry.missing">missing</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Missing
+
+
+  
+      dataclass
+   (probantia.spend_entry.Missing)" href="#probantia.spend_entry.Missing">Missing</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What was not measured, and why.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, a statement stands twice, or the entry states nothing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.Entry.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each word and order both sets.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.Interval" class="doc doc-heading">
+            <code>Interval</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The time from one whole second up to, and without, another one.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Interval.started_utc">started_utc</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The first second, such as <code>2026-12-27T09:00:00Z</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Interval.ended_utc">ended_utc</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The first second after the interval, which must be later.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text is no such time, or the interval does not end after its start.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.Interval.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Refuse a text that is no time, and an interval without a second.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.Measurement" class="doc doc-heading">
+            <code>Measurement</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One quantity that a source measured.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What was used, such as <code>output_tokens</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A public label of the meter or record, such as <code>host-a</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.quantity">quantity</span></code></td>
+            <td>
+                  <code><span title="decimal.Decimal">Decimal</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The exact amount, not negative. A zero says that zero was measured.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.unit">unit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The unit in lowercase, such as <code>second</code>, or a currency such as <code>EUR</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.method">method</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The word of the method.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Measurement.interval">interval</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Interval
+
+
+  
+      dataclass
+   (probantia.spend_entry.Interval)" href="#probantia.spend_entry.Interval">Interval</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The time over which the source was read.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, or the quantity is negative, not exact or too long.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.Measurement.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each text and keep the quantity in its one spelling.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.Missing" class="doc doc-heading">
+            <code>Missing</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A component, or a part of it, that a source did not measure.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Missing.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What was not measured.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Missing.source">source</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A public label of the meter or record that should have measured it.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Missing.reason">reason</span></code></td>
+            <td>
+                  <code><span title="probantia.spend_entry.MissingReason">MissingReason</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One word of <code>MISSING_REASONS</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Missing.owner_record">owner_record</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OwnerRecord
+
+
+  
+      dataclass
+   (probantia.spend_entry.OwnerRecord)" href="#probantia.spend_entry.OwnerRecord">OwnerRecord</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The record that holds the cost, for the reason <code>held_by_another_owner</code> and no other. The
+cost itself is not repeated here.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, or the record does not agree with the reason.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.Missing.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each word, and that another owner's cost names the record.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.OwnerRecord" class="doc doc-heading">
+            <code>OwnerRecord</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A record in which another owner states a cost.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.OwnerRecord.owner">owner</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A public label of the owner.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.OwnerRecord.sha256">sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of the record, in lowercase hexadecimal.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.OwnerRecord.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check the label and the digest.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_entry.Reading" class="doc doc-heading">
+            <code>Reading</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What one collector found in a source.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Reading.measured">measured</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Measurement
+
+
+  
+      dataclass
+   (probantia.spend_entry.Measurement)" href="#probantia.spend_entry.Measurement">Measurement</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The quantities, at most one for each component and source.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_entry.Reading.missing">missing</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Missing
+
+
+  
+      dataclass
+   (probantia.spend_entry.Missing)" href="#probantia.spend_entry.Missing">Missing</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the source does not hold, and why.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a quantity or a reason stands twice for one component and source.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_entry.Reading.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Order both sets, so that their first order makes no difference.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="values-of-a-ledger">Values of a ledger</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend_ledger"></a>
+    <div class="doc doc-contents first">
+
+        <p>State the spend of all attempts of one request, with its budget and a stated account.</p>
+<p>The roster names every attempt that was made, and the components say what is accounted for and in
+which unit. The entries say what each attempt used. A ledger may carry an account that someone
+stated; :mod:<code>probantia.spend</code> derives the account from the entries and compares the two.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">Component</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"money"</span><span class="p">,</span> <span class="s2">"EUR"</span><span class="p">)</span><span class="o">.</span><span class="n">unit</span>
+<span class="go">'EUR'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Component</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"money"</span><span class="p">,</span> <span class="s2">"euro"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">probantia.spend_error.SpendError</span>: <span class="n">field_state_mismatch: unit of money must be a currency, and only of money</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Account" class="doc doc-heading">
+            <code>Account</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The amounts of every attempt, their totals and what the budget says.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Account.attempts">attempts</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="AttemptAmounts
+
+
+  
+      dataclass
+   (probantia.spend_ledger.AttemptAmounts)" href="#probantia.spend_ledger.AttemptAmounts">AttemptAmounts</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The amounts of each attempt.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Account.totals">totals</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Amount
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Amount)" href="#probantia.spend_ledger.Amount">Amount</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One amount for each component, over all attempts.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Account.budget">budget</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="LimitResult
+
+
+  
+      dataclass
+   (probantia.spend_ledger.LimitResult)" href="#probantia.spend_ledger.LimitResult">LimitResult</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One result for each limit.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When an attempt or a component stands twice.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Account.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Order each set, so that its first order makes no difference.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Amount" class="doc doc-heading">
+            <code>Amount</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The part of a component that is known, and whether it is all of it.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Amount.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The component.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Amount.quantity">quantity</span></code></td>
+            <td>
+                  <code><span title="decimal.Decimal">Decimal</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The sum or the peak of what was measured, or <code>None</code> when nothing was.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Amount.unit">unit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The unit of the component.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Amount.complete">complete</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>False</code> when something is missing, so that the true amount may be larger.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, the quantity is negative, not exact or too long, or an
+amount without a quantity is called complete.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Amount.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each text, and that nothing measured is never called complete.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Attempt" class="doc doc-heading">
+            <code>Attempt</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>An attempt that was made, as the roster names it.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Attempt.attempt_id">attempt_id</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The identity of the attempt.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Attempt.terminal_state">terminal_state</span></code></td>
+            <td>
+                  <code><span title="probantia.spend_entry.TerminalState">TerminalState</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How the attempt ended.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Attempt.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check the identity and the state.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.AttemptAmounts" class="doc doc-heading">
+            <code>AttemptAmounts</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The amounts of one attempt.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.AttemptAmounts.attempt">attempt</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Attempt
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Attempt)" href="#probantia.spend_ledger.Attempt">Attempt</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The attempt with its state.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.AttemptAmounts.amounts">amounts</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Amount
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Amount)" href="#probantia.spend_ledger.Amount">Amount</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One amount for each component.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a component stands twice.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.AttemptAmounts.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Order the amounts, so that their first order makes no difference.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Component" class="doc doc-heading">
+            <code>Component</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Something that is accounted for.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Component.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The name that measurements use.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Component.kind">kind</span></code></td>
+            <td>
+                  <code><span title="probantia.spend_ledger.Kind">Kind</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>count</code> for whole numbers that are added, <code>amount</code> for other quantities that are added,
+<code>money</code> for one currency, and <code>peak</code> for a quantity of which the largest value counts.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Component.unit">unit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The one unit in which the component is added up. Nothing is converted.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, or a unit is a currency where the kind is not money.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Component.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each word, and that money and a currency go together.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Ledger" class="doc doc-heading">
+            <code>Ledger</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The entries of one request with its roster, its components and its budget.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.request_sha256">request_sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The SHA-256 of the request.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.components">components</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Component
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Component)" href="#probantia.spend_ledger.Component">Component</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What is accounted for, at least one component.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.roster">roster</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Attempt
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Attempt)" href="#probantia.spend_ledger.Attempt">Attempt</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every attempt that was made, at least one, whatever its end was.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.entries">entries</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Entry
+
+
+  
+      dataclass
+   (probantia.spend_entry.Entry)" href="#probantia.spend_entry.Entry">Entry</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What the attempts used. An entry that is missing, stands twice or belongs elsewhere is
+kept, because it is a difference to report and no fault of the form.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.budget">budget</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Limit
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Limit)" href="#probantia.spend_ledger.Limit">Limit</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The limits, at most one for each component.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Ledger.statement">statement</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Account
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Account)" href="#probantia.spend_ledger.Account">Account</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The account that somebody stated, or <code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the digest has another form, a component, an attempt or a limit stands twice, or
+there is no component or no attempt.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Ledger.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check the digest and order each set except the entries, which may repeat.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.Limit" class="doc doc-heading">
+            <code>Limit</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The most that a budget allows of one component, over all attempts.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Limit.component">component</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The component.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Limit.quantity">quantity</span></code></td>
+            <td>
+                  <code><span title="decimal.Decimal">Decimal</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The largest total that is still within the budget.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.Limit.unit">unit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The unit of the limit.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When a text has another form, or the quantity is negative, not exact or too long.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.Limit.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check each text and keep the quantity in its one spelling.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_ledger.LimitResult" class="doc doc-heading">
+            <code>LimitResult</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What one limit of the budget says about the total.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.LimitResult.limit">limit</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Limit
+
+
+  
+      dataclass
+   (probantia.spend_ledger.Limit)" href="#probantia.spend_ledger.Limit">Limit</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The limit.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.spend_ledger.LimitResult.disposition">disposition</span></code></td>
+            <td>
+                  <code><span title="probantia.spend_ledger.Disposition">Disposition</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>within</code>, <code>exceeded</code>, or <code>undecided</code> when something is missing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SpendError (probantia.spend_error.SpendError)" href="#probantia.spend_error.SpendError">SpendError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the disposition is another word.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_ledger.LimitResult.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check the word.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="refusals">Refusals</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend_error"></a>
+    <div class="doc doc-contents first">
+
+        <p>The one refusal of the modules that account for the spend of attempts.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">error</span> <span class="o">=</span> <span class="n">SpendError</span><span class="p">(</span><span class="s2">"missing_field"</span><span class="p">,</span> <span class="s2">"entry lacks attempt_id"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+<span class="go">'missing_field: entry lacks attempt_id'</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.spend_error.SpendError" class="doc doc-heading">
+            <code>SpendError</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>Refusal of a document, a value, a source or a child process.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code</code>
+            </td>
+            <td>
+                  <code><span title="probantia.spend_error.SpendCode">SpendCode</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stable refusal code.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>detail</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The place and the rule. It never repeats what stands at the place.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="probantia.spend_error.SpendError.__str__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__str__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the code and the detail in one line.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="command">Command</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="probantia.spend_command"></a>
+    <div class="doc doc-contents first">
+
+        <p>Check a ledger file and print its account.</p>
+<p>.. code-block:: text</p>
+<pre><code>probantia spend check LEDGER
+</code></pre>
+<p>The report holds the account that the entries give, in the form in which a ledger states one, the
+methods behind each component, everything that is missing with its reason, and the findings. The
+command changes no file.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"check"</span><span class="p">])</span>
+<span class="go">{"code": "invalid_arguments", "status": "invalid_invocation"}</span>
+<span class="go">4</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.spend_command.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n">TextIO</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the spend command and print one JSON report.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>argv</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>check LEDGER</code>; the process arguments when omitted. <code>--help</code>, alone or after
+<code>check</code>, prints the usage.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output</code>
+            </td>
+            <td>
+                  <code><span title="typing.TextIO">TextIO</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Report destination, defaulting to standard output.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Zero for a ledger in which everything agrees and 5 for one with differences. 2 when the
+file holds no valid ledger, 3 when it cannot be read and 4 for an invalid invocation. A
+report that cannot be written turns a lower code into 3. Help exits zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
