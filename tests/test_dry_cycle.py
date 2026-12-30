@@ -17,6 +17,7 @@ import pytest
 from cycle_documents import (
     ADMITTED,
     ALLOWED,
+    COMPARED,
     FROZEN,
     REGISTERED,
     REVIEWED,
@@ -30,7 +31,14 @@ from cycle_documents import (
     until,
 )
 from probantia.dry_cycle import DRY_SCENARIOS, DryCycle, dry_cycle
-from probantia.events import BlockerTerms, DeclaredWindow
+from probantia.events import (
+    AdmissionTerms,
+    BlockerTerms,
+    Ceiling,
+    DeclaredWindow,
+    Event,
+    ReportTerms,
+)
 from probantia.steps import ActName
 from probantia.synthetic import synthetic_event, synthetic_freeze, synthetic_party
 from published_pages import table
@@ -154,6 +162,25 @@ def test_a_made_up_message_about_the_owner_goes_to_the_owner() -> None:
     message = synthetic_event(history, "raise_blocker", "recorded", at)
     assert message.terms == BlockerTerms("grant_compute", "owner")
     legal((*history, message))
+
+
+def test_a_made_up_report_repeats_the_ceiling_that_was_admitted() -> None:
+    """State another ceiling than the usual one after its admission, and the usual one before any."""
+    lower = Ceiling(reference="simulator", strength="feasibility")
+
+    def lowered(event: Event) -> Event:
+        assert isinstance(event.terms, AdmissionTerms)
+        assert event.terms.ceiling != lower
+        return replace(event, terms=replace(event.terms, ceiling=lower))
+
+    admitted = attempt(grow((), *COMPARED), "decide_admission", "admitted", lowered)
+    later = START + timedelta(days=9)
+    report = synthetic_event(admitted, "assemble_report", "recorded", later)
+    assert report.terms == ReportTerms(ceiling=lower)
+    legal((*admitted, report))
+    early = synthetic_event((), "assemble_report", "recorded", START)
+    usual = Ceiling(reference="simulator", strength="development_comparison")
+    assert early.terms == ReportTerms(ceiling=usual)
 
 
 def test_the_made_up_word_names_what_the_act_is_about() -> None:
