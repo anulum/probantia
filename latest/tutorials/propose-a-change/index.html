@@ -1,0 +1,1582 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/tutorials/propose-a-change/">
+      
+      
+        <link rel="prev" href="../ask-an-experiment/">
+      
+      
+        <link rel="next" href="../account-for-spend/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Proposal tutorial - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#propose-a-change-of-a-model" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proposal tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is proved
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../follow-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#have-a-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Have a receipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write a draft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-claim-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a claim refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#store-the-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Store the proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-for-spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
+        
+          
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#have-a-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Have a receipt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#write-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write a draft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-a-claim-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See a claim refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#store-the-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Store the proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — proposal tutorial
+-->
+
+<h1 id="propose-a-change-of-a-model">Propose a change of a model</h1>
+<p>This page takes ten minutes. It takes the receipt of admitted evidence, drafts a change of a model that rests on it, sees one claim refused, stores the proposal and records the answer of the owner. The checks run every example on this page and compare its output.</p>
+<h2 id="have-a-receipt">Have a receipt</h2>
+<p>A gate of Probantia Admission has admitted the comparison of a simulator with its data. Its receipt says how far a claim may go: it may speak about the simulator, and it may call the evidence a comparison during development.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import json
+&gt;&gt;&gt; import tempfile
+&gt;&gt;&gt; from pathlib import Path
+&gt;&gt;&gt; from probantia_admission.payload import AdmissionReceipt, Ceiling
+&gt;&gt;&gt; from probantia_admission.record import ArtifactIdentity, Node, record_sha256, store_record
+&gt;&gt;&gt; folder = tempfile.TemporaryDirectory()
+&gt;&gt;&gt; place = Path(folder.name)
+&gt;&gt;&gt; gate = ArtifactIdentity(&quot;example-gate&quot;, &quot;1.0.0&quot;, &quot;a&quot; * 40, &quot;role-gate&quot;)
+&gt;&gt;&gt; receipt = Node(gate, AdmissionReceipt(
+...     submission_sha256=&quot;1&quot; * 64,
+...     decided_utc=&quot;2026-12-28T09:00:00Z&quot;,
+...     admission_status=&quot;admitted&quot;,
+...     pending_reason=None,
+...     ground=None,
+...     affected_sha256s=None,
+...     ceiling=Ceiling(&quot;simulator&quot;, &quot;development_comparison&quot;),
+...     verified_digests=(),
+...     attested_digests=(),
+...     outward_verifiable=False,
+...     trust_policy_sha256=&quot;2&quot; * 64,
+... ))
+&gt;&gt;&gt; _ = store_record(receipt, place / &quot;receipt.json&quot;)
+
+</code></pre>
+<h2 id="write-a-draft">Write a draft</h2>
+<p>The draft expects one effect. It says what was estimated, which coordinate was held at which value and which one stayed unknown.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; identity = {
+...     &quot;producer_distribution&quot;: &quot;example-seeker&quot;,
+...     &quot;producer_version&quot;: &quot;1.0.0&quot;,
+...     &quot;producer_commit_sha&quot;: &quot;b&quot; * 40,
+...     &quot;author_role_id&quot;: &quot;role-seeker&quot;,
+...     &quot;schema_id&quot;: &quot;probantia_admission.record_identity.v1&quot;,
+... }
+&gt;&gt;&gt; effect = {
+...     &quot;quantity&quot;: &quot;damping rate&quot;,
+...     &quot;statement&quot;: &quot;It rises by 3 to 5 percent.&quot;,
+...     &quot;claimed_reference&quot;: &quot;simulator&quot;,
+...     &quot;claimed_strength&quot;: &quot;prospective_confirmed&quot;,
+...     &quot;receipt_sha256s&quot;: [record_sha256(receipt)],
+...     &quot;estimand&quot;: {
+...         &quot;target&quot;: &quot;shear coefficient&quot;,
+...         &quot;unit&quot;: &quot;1/s&quot;,
+...         &quot;nuisance_coordinates&quot;: [&quot;density&quot;],
+...         &quot;fixed_coordinates&quot;: [{&quot;name&quot;: &quot;field&quot;, &quot;value&quot;: &quot;2 T&quot;}],
+...     },
+... }
+&gt;&gt;&gt; draft = {
+...     &quot;schema_id&quot;: &quot;probantia.model_update.v1&quot;,
+...     &quot;record&quot;: &quot;draft&quot;,
+...     &quot;artifact_identity&quot;: identity,
+...     &quot;anchor_reference&quot;: None,
+...     &quot;model&quot;: &quot;edge transport&quot;,
+...     &quot;model_version&quot;: &quot;2.1&quot;,
+...     &quot;validity_window_change&quot;: &quot;None.&quot;,
+...     &quot;effects&quot;: [effect],
+... }
+
+</code></pre>
+<p>A small function runs the command as a shell would and returns the exit code and the report.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import io
+&gt;&gt;&gt; from probantia.command import main
+&gt;&gt;&gt; def run(*arguments):
+...     stream = io.StringIO()
+...     code = main([&quot;proposal&quot;, *map(str, arguments)], output=stream)
+...     return code, json.loads(stream.getvalue())
+
+</code></pre>
+<h2 id="see-a-claim-refused">See a claim refused</h2>
+<p>The draft calls the evidence confirmed. The receipt allows a comparison during development only, so the command refuses and names the quantity.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; _ = (place / &quot;draft.json&quot;).write_text(json.dumps(draft))
+&gt;&gt;&gt; code, report = run(&quot;check&quot;, place / &quot;draft.json&quot;, place / &quot;receipt.json&quot;)
+&gt;&gt;&gt; code, report[&quot;status&quot;], [(one[&quot;code&quot;], one[&quot;quantity&quot;]) for one in report[&quot;faults&quot;]]
+(5, 'refused', [('strength_exceeded', 'damping rate')])
+
+</code></pre>
+<p>Lower the claim to what the receipt allows, and it is carried. The report shows the text that the proposal will have.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; effect[&quot;claimed_strength&quot;] = &quot;development_comparison&quot;
+&gt;&gt;&gt; _ = (place / &quot;draft.json&quot;).write_text(json.dumps(draft))
+&gt;&gt;&gt; code, report = run(&quot;check&quot;, place / &quot;draft.json&quot;, place / &quot;receipt.json&quot;)
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(0, 'carried')
+&gt;&gt;&gt; print(&quot;\n&quot;.join(report[&quot;expected_effect&quot;].splitlines()[:3]))
+&quot;damping rate&quot;: &quot;It rises by 3 to 5 percent.&quot;
+  estimated: &quot;shear coefficient&quot; in &quot;1/s&quot;; fixed: &quot;field&quot; at &quot;2 T&quot;; unknown: &quot;density&quot;
+  claimed: development_comparison, simulator
+
+</code></pre>
+<h2 id="store-the-proposal">Store the proposal</h2>
+<p>The proposal and its edge to the receipt become two files, each named by the SHA-256 of its record. The same command finds them when it runs again.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; records = place / &quot;records&quot;
+&gt;&gt;&gt; records.mkdir()
+&gt;&gt;&gt; code, report = run(&quot;write&quot;, place / &quot;draft.json&quot;, records, place / &quot;receipt.json&quot;)
+&gt;&gt;&gt; code, report[&quot;status&quot;], len(list(records.iterdir()))
+(0, 'stored', 2)
+&gt;&gt;&gt; proposal = report[&quot;node&quot;][&quot;sha256&quot;]
+&gt;&gt;&gt; code, report = run(&quot;write&quot;, place / &quot;draft.json&quot;, records, place / &quot;receipt.json&quot;)
+&gt;&gt;&gt; code, report[&quot;node&quot;][&quot;written&quot;]
+(0, False)
+
+</code></pre>
+<h2 id="record-the-answer">Record the answer</h2>
+<p>The owner of the model answers. The role that proposed cannot do it.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; answer = {
+...     &quot;schema_id&quot;: &quot;probantia.model_update.v1&quot;,
+...     &quot;record&quot;: &quot;answer&quot;,
+...     &quot;artifact_identity&quot;: identity,
+...     &quot;anchor_reference&quot;: None,
+...     &quot;proposal_sha256&quot;: proposal,
+...     &quot;decision&quot;: &quot;rejected&quot;,
+...     &quot;owner_role_id&quot;: &quot;role-seeker&quot;,
+... }
+&gt;&gt;&gt; asked = records / f&quot;{proposal}.json&quot;
+&gt;&gt;&gt; _ = (place / &quot;answer.json&quot;).write_text(json.dumps(answer))
+&gt;&gt;&gt; code, report = run(&quot;answer&quot;, place / &quot;answer.json&quot;, records, asked)
+&gt;&gt;&gt; code, report[&quot;code&quot;]
+(5, 'own_proposal')
+
+</code></pre>
+<p>The owner rejects the proposal, and nobody can accept it afterwards. The earlier decision is handed over with the proposal.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; answer |= {&quot;owner_role_id&quot;: &quot;role-owner&quot;}
+&gt;&gt;&gt; answer[&quot;artifact_identity&quot;] = identity | {&quot;author_role_id&quot;: &quot;role-owner&quot;}
+&gt;&gt;&gt; _ = (place / &quot;answer.json&quot;).write_text(json.dumps(answer))
+&gt;&gt;&gt; code, report = run(&quot;answer&quot;, place / &quot;answer.json&quot;, records, asked)
+&gt;&gt;&gt; code, report[&quot;status&quot;]
+(0, 'stored')
+&gt;&gt;&gt; decided = records / f&quot;{report['node']['sha256']}.json&quot;
+&gt;&gt;&gt; _ = (place / &quot;answer.json&quot;).write_text(json.dumps(answer | {&quot;decision&quot;: &quot;accepted&quot;}))
+&gt;&gt;&gt; code, report = run(&quot;answer&quot;, place / &quot;answer.json&quot;, records, asked, decided)
+&gt;&gt;&gt; code, report[&quot;code&quot;]
+(5, 'answered_already')
+&gt;&gt;&gt; folder.cleanup()
+
+</code></pre>
+<p>The <a href="../../api/proposal/">proposal reference</a> lists every refusal and says what the command cannot decide.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

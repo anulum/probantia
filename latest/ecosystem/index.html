@@ -699,6 +699,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/run/" class="md-nav__link">
         
   
@@ -942,6 +996,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -1058,10 +1166,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -1079,8 +1187,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1604,8 +1712,8 @@ runs in five moves:</p>
 <li><strong>reviewers</strong> who need to see why a claim carries the strength it does;</li>
 <li><strong>operators of an agent fleet</strong> who need the fleet itself measured.</li>
 </ul>
-<p><em>Last reviewed: 2026-12-06. Status describes each repository's documented delivery boundary, checked against the
-live public services on 2026-12-06. It is not a qualification of any scientific result.</em></p>
+<p><em>Last reviewed: 2026-12-30. Status describes each repository's documented delivery boundary, checked against the
+live public services on 2026-12-30. It is not a qualification of any scientific result.</em></p>
 <p><strong>In one sentence:</strong> the group never owns a domain model, simulator or oracle. It owns the rules and records that let
 evidence from those domains be admitted, compared, synthesised and traced, with every claim's strength <strong>computed, not
 asserted</strong>.</p>
@@ -1704,26 +1812,26 @@ asserted</strong>.</p>
 <li><a href="../assets/sdae_partner_slide.png">Where your team fits — PNG</a> (<a href="../assets/sdae_partner_slide.svg">SVG</a>).</li>
 </ul>
 <h2 id="programme-overview">Programme overview</h2>
-<p><img alt="The seven repositories of the group with their responsibilities and status. Arrows show the dependency direction the architecture fixes; none is declared yet. The dashed arrows mark validators that the registry's CI will run without an import." src="../assets/sdae_group_map.svg" /></p>
-<p>Seven repositories, each with one responsibility. The architecture fixes how they will depend on each other: one
-way only, and only through pinned releases, never through a sibling's source tree. <strong>None of these dependencies is
-declared yet.</strong> Today every repository's dependency list is empty, and no repository imports a sibling. The
-arrows and the imports column below show the design:</p>
+<p><img alt="The seven repositories of the group with their responsibilities and status. Solid arrows show what a repository imports today, dashed arrows what it will import by design, and dotted arrows the validators that the registry's CI will run without an import." src="../assets/sdae_group_map.svg" /></p>
+<p>Seven repositories, each with one responsibility. They depend on each other one way only, and only through pinned
+releases, never through a sibling's source tree.</p>
+<p><strong>Imported today:</strong> Probantia, Probantia Experiments and Probantia Registry each declare Probantia Admission 0.1.0 from
+the Python Package Index. They use its record model and its adapter interface.</p>
+<p><strong>By design, not declared yet:</strong></p>
 <ul>
-<li><strong>Probantia Admission</strong> will import nothing from the group. Every other repository will build on its record model
-  and its gates.</li>
-<li><strong>Congruentia Benchmark</strong> and <strong>Probantia Laboratory Bridge</strong> will import only Probantia Admission.</li>
-<li><strong>Probantia</strong>, <strong>Probantia Experiments</strong> and <strong>Probantia Agent Calibration</strong> will import both of those.</li>
-<li><strong>Probantia Registry</strong> holds data. It will import none of the group's code; its CI will run the validators of
-  Probantia Admission and Congruentia Benchmark against every record.</li>
+<li><strong>Congruentia Benchmark</strong>, <strong>Probantia Laboratory Bridge</strong> and <strong>Probantia Agent Calibration</strong> will import Probantia
+  Admission.</li>
+<li><strong>Probantia</strong>, <strong>Probantia Experiments</strong> and <strong>Probantia Agent Calibration</strong> will import Congruentia Benchmark.</li>
+<li><strong>Probantia Registry</strong>'s CI will run the validators of both against every record that the repository holds.</li>
 </ul>
+<p><strong>Probantia Admission</strong> imports nothing from the group.</p>
 <table>
 <thead>
 <tr>
 <th>Repository</th>
 <th>Responsibility</th>
-<th>Imports (by design)</th>
-<th>Status (2026-12-06)</th>
+<th>Imports</th>
+<th>Status (2026-12-30)</th>
 </tr>
 </thead>
 <tbody>
@@ -1731,42 +1839,42 @@ arrows and the imports column below show the design:</p>
 <td><a id="probantia-admission"></a><a href="https://github.com/anulum/probantia-admission"><strong>PROBANTIA-ADMISSION</strong></a></td>
 <td>Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors</td>
 <td>none of the group's repositories</td>
-<td>Foundation; build plan reviewed; foundation release 0.0.1</td>
+<td>Implemented; record model, ordered gates, claim ceilings, receipts and the experiment interface, computational prototype; release 0.1.0 on PyPI</td>
 </tr>
 <tr>
 <td><a id="congruentia-benchmark"></a><a href="https://github.com/anulum/congruentia-benchmark"><strong>CONGRUENTIA-BENCHMARK</strong></a></td>
 <td>Cross-domain benchmark case and report format; reference validator; loss fixtures; units-and-windows catalogue; claim-synthesis reducer</td>
-<td>Probantia Admission</td>
-<td>Implemented; first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.1 on PyPI</td>
+<td>by design Probantia Admission</td>
+<td>Implemented; first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.2 on PyPI</td>
 </tr>
 <tr>
 <td><a id="probantia"></a><a href="https://github.com/anulum/probantia"><strong>PROBANTIA</strong></a></td>
 <td>The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules</td>
-<td>Probantia Admission, Congruentia Benchmark</td>
-<td>Foundation; autonomy ladder reviewed cross-vendor; foundation release 0.0.1</td>
+<td>Probantia Admission; by design also Congruentia Benchmark</td>
+<td>Implemented; the cycle as a function of its events, the launcher and the record of a run, spend, installed experiments and proposed model changes, computational prototype; foundation release 0.0.1</td>
 </tr>
 <tr>
 <td><a id="probantia-experiments"></a><a href="https://github.com/anulum/probantia-experiments"><strong>PROBANTIA-EXPERIMENTS</strong></a></td>
 <td>Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers</td>
-<td>Probantia Admission, Congruentia Benchmark</td>
-<td>Foundation; foundation release 0.0.1</td>
+<td>Probantia Admission; by design also Congruentia Benchmark</td>
+<td>Implemented; the experiment harness, the improvement score and the frozen study, computational prototype; foundation release 0.0.1</td>
 </tr>
 <tr>
 <td><a id="probantia-registry"></a><a href="https://github.com/anulum/probantia-registry"><strong>PROBANTIA-REGISTRY</strong></a></td>
 <td>The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection</td>
-<td>Probantia Admission, Congruentia Benchmark (in CI)</td>
-<td>Foundation; foundation release 0.0.1</td>
+<td>Probantia Admission; by design the validators of Probantia Admission and Congruentia Benchmark in CI</td>
+<td>Implemented; the store of records with its checks, the questions to it and the order of a registration and an opening, computational prototype; foundation release 0.0.1</td>
 </tr>
 <tr>
 <td><a id="probantia-agent-calibration"></a><a href="https://github.com/anulum/probantia-agent-calibration"><strong>PROBANTIA-AGENT-CALIBRATION</strong></a></td>
 <td>The agent fleet measured as a scientific instrument: forecast bindings, cohorts, calibration reports, playbooks, reviewer independence</td>
-<td>Probantia Admission, Congruentia Benchmark</td>
+<td>by design Probantia Admission, Congruentia Benchmark</td>
 <td>Foundation; foundation release 0.0.1</td>
 </tr>
 <tr>
 <td><a id="probantia-laboratory-bridge"></a><a href="https://github.com/anulum/probantia-laboratory-bridge"><strong>PROBANTIA-LABORATORY-BRIDGE</strong></a></td>
 <td>Read-only bridge to partner laboratories: requests out; manifests, verdict references and receipts back; typed unavailability; the action boundary</td>
-<td>Probantia Admission</td>
+<td>by design Probantia Admission</td>
 <td>Foundation; foundation release 0.0.1</td>
 </tr>
 </tbody>
@@ -1780,23 +1888,23 @@ arrows and the imports column below show the design:</p>
     R[&quot;Probantia Registry&lt;br/&gt;record graph (data)&quot;]
     G[&quot;Probantia Agent Calibration&quot;]
     L[&quot;Probantia Laboratory Bridge&quot;]
-    B --&gt; A
     P --&gt; A
-    P --&gt; B
     E --&gt; A
-    E --&gt; B
-    R -. &quot;validators in CI&quot; .-&gt; A
+    R --&gt; A
+    B -. &quot;by design&quot; .-&gt; A
+    G -. &quot;by design&quot; .-&gt; A
+    L -. &quot;by design&quot; .-&gt; A
+    P -. &quot;by design&quot; .-&gt; B
+    E -. &quot;by design&quot; .-&gt; B
+    G -. &quot;by design&quot; .-&gt; B
     R -. &quot;validators in CI&quot; .-&gt; B
-    G --&gt; A
-    G --&gt; B
-    L --&gt; A
-    P -. &quot;loads adapters by entry point&lt;br/&gt;(never imports them)&quot; .-&gt; E
+    P -. &quot;finds experiments by entry point&lt;br/&gt;(never imports them)&quot; .-&gt; E
 </code></pre>
-<p>Arrows point from a repository to what it will import once the dependency is declared. Dotted arrows are not
-imports:</p>
+<p>Solid arrows point from a repository to what it imports today. Dotted arrows are no imports yet, or never:</p>
 <ul>
-<li>the registry's CI will run the validators;</li>
-<li>the cycle will discover experiment adapters through the protocol that Probantia Admission defines.</li>
+<li>what a repository will import once the dependency is declared;</li>
+<li>the validators that the registry's CI will run;</li>
+<li>the experiments that the cycle finds by their entry point, through the protocol that Probantia Admission defines.</li>
 </ul>
 <h2 id="processes-and-interfaces">Processes and interfaces</h2>
 <h3 id="the-discovery-cycle">The discovery cycle</h3>
@@ -1969,7 +2077,7 @@ is this group's purpose.</p>
 <thead>
 <tr>
 <th>Repository</th>
-<th>Today (2026-12-06)</th>
+<th>Today (2026-12-30)</th>
 <th>Target</th>
 <th>What settles the move</th>
 </tr>
@@ -1977,9 +2085,9 @@ is this group's purpose.</p>
 <tbody>
 <tr>
 <td>Probantia Admission</td>
-<td>Foundation</td>
+<td>Implemented</td>
 <td>A released admission engine whose gates and ceilings are qualified against shared conformance vectors</td>
-<td>Implemented record model and gates; mutation-tested rules; cross-vendor review; local release</td>
+<td>Conformance vectors agreed with the domains; review by a second vendor; a first submission from a domain</td>
 </tr>
 <tr>
 <td>Congruentia Benchmark</td>
@@ -1989,21 +2097,21 @@ is this group's purpose.</p>
 </tr>
 <tr>
 <td>Probantia</td>
-<td>Foundation</td>
+<td>Implemented</td>
 <td>A discovery cycle that closes real experiments end to end, with explicit authority</td>
-<td>Dry cycle reaching every state; two closed simulator cycles</td>
+<td>A loop that takes the next step by itself; two closed simulator cycles</td>
 </tr>
 <tr>
 <td>Probantia Experiments</td>
-<td>Foundation</td>
+<td>Implemented</td>
 <td>One adapter per experiment, each with planted challenges</td>
-<td>First adapter passing the existing checks through the protocol</td>
+<td>First adapter of a named experiment passing the existing checks through the protocol; planted challenges</td>
 </tr>
 <tr>
 <td>Probantia Registry</td>
-<td>Foundation</td>
+<td>Implemented</td>
 <td>A machine-checked record graph with a public projection per audience</td>
-<td>Append-only CI; the joint withdrawal test; the sealed projection read by the Studio Hub</td>
+<td>The CI job that checks a store of real records; the joint withdrawal test; the sealed projection read by the Studio Hub</td>
 </tr>
 <tr>
 <td>Probantia Agent Calibration</td>
@@ -2027,16 +2135,19 @@ date.</p>
 <li><strong>The first capability</strong> in Congruentia Benchmark: done on 2026-12-04. The units-and-windows catalogue verifier
    keeps each domain's statements verbatim and refuses a record that restates a row instead of citing it.</li>
 <li><strong>Record model and admission</strong> in Probantia Admission: the canonical form, the observation basis, ordered gates,
-   ceilings and receipts.</li>
+   ceilings and receipts. A prototype of all of them is released since 2026-12-30 as version 0.1.0.</li>
 <li><strong>Benchmark validator and synthesis reducer</strong> in Congruentia Benchmark, against the databank's own decisions.</li>
-<li><strong>The discovery cycle</strong> in Probantia, together with the first experiment adapter.</li>
-<li><strong>The registry's validators and queries</strong>, then the joint withdrawal test and the public projection.</li>
+<li><strong>The discovery cycle</strong> in Probantia, together with the first experiment adapter. The cycle decides from its events,
+   starts a run and asks an installed experiment. A loop that takes the steps by itself and the adapter of a named
+   experiment are open.</li>
+<li><strong>The registry's validators and queries</strong>, then the joint withdrawal test and the public projection. The store, its
+   checks and the queries exist as prototypes; the test and the projection are open.</li>
 <li><strong>Two closed cycles.</strong> Then calibration of the fleet, and the laboratory bridge with its first partner.</li>
 </ol>
 <p>Each step is a complete change: code, tests at full statement and branch coverage, documentation and evidence
 together.</p>
 <h2 id="delivery-status">Delivery status</h2>
-<p><img alt="What each repository has published and registered on 2026-12-06, checked against the live services. Open circles are planned steps." src="../assets/sdae_delivery_status_2026.svg" /></p>
+<p><img alt="What each repository has published and registered on 2026-12-30, checked against the live services. Open circles are planned steps." src="../assets/sdae_delivery_status_2026.svg" /></p>
 <p>Every repository's foundation is published, and two public checks back it:</p>
 <ul>
 <li><strong>REUSE.</strong> Each repository is registered with the REUSE API. The service's check of the current <code>main</code> reports it
@@ -2083,10 +2194,10 @@ together.</p>
 </table>
 <p>Each repository's README carries both badges, each linked to its evidence page.</p>
 <p>Every repository's releases are archived on Zenodo, each with a DOI, and its README shows the concept DOI as a badge.
-The six Probantia repositories have published the foundation release 0.0.1, a source archive without a package.
-Congruentia Benchmark publishes its package on PyPI, release 0.1.1, each file reproducible from the tagged tree and
-attested by the repository's publication workflow. Package publication of the six Probantia repositories is
-planned. Each step needs its own gate and the owner's word.</p>
+Two packages are on the Python Package Index: Probantia Admission 0.1.0 and Congruentia Benchmark 0.1.2, each file
+reproducible from the tagged tree and attested by the repository's publication workflow. The other five repositories have
+published the foundation release 0.0.1, a source archive without a package. Publication of their packages is planned. Each
+step needs its own gate and the owner's word.</p>
 <h2 id="one-repository-standard">One repository standard</h2>
 <p><img alt="The three stages of the repository standard, Foundation, Package and Release, and what each stage carries." src="../assets/sdae_repository_standard.svg" /></p>
 <p>Every repository of the group is built to one enterprise standard, so whoever knows one finds everything in the same

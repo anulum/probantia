@@ -383,6 +383,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-of-a-changed-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposals of a changed model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spend-accounting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -568,6 +590,60 @@
     
   
     Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
   
 
     
@@ -830,6 +906,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -946,10 +1076,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -967,8 +1097,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1280,6 +1410,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-of-a-changed-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposals of a changed model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spend-accounting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1386,6 +1538,14 @@ PROBANTIA — repository foundation
 <p><strong>Everything is compared again.</strong> The machine, the kernel, the harness and the images of the folders at the start must be those of the opening.</p>
 <p><strong>One launcher at a time.</strong> The folder of a run is locked by the launcher and by the process of the harness. A run can therefore be closed by somebody else only when both are gone.</p>
 <p><strong>Isolation is the work of the harness.</strong> The launcher bounds the time of the harness, ends its group of processes and measures what they used. It takes nothing away from the program.</p>
+<h2 id="installed-experiments">Installed experiments</h2>
+<p><strong>Found, never imported.</strong> A package that holds an experiment names it in the entry point group <code>probantia.experiments</code>. Finding it reads metadata and runs nothing of the package. A name in two packages is refused, because a guess would ask the wrong one.</p>
+<p><strong>Asked, then trusted with its own field only.</strong> An experiment answers about whole folders in its own words: accepted or refused, what became of every planned unit, one outcome, and whether two folders agree. The check of Probantia Admission asks everything twice over copies. Only answers that passed it are printed.</p>
+<p><strong>A broken experiment says nothing.</strong> An experiment that raises an exception, changes its answer or writes into the files has a fault. That is never reported as a refusal of the files.</p>
+<h2 id="proposals-of-a-changed-model">Proposals of a changed model</h2>
+<p><strong>Held against the receipts.</strong> A draft names its effects, and each effect the receipts behind it. The check compares what is claimed with what each receipt allows, and lists every fault.</p>
+<p><strong>Two records, two roles.</strong> The proposal and the answer are nodes of Probantia Admission, stored under their digests with their edges. The role that proposed cannot answer.</p>
+<p><strong>No model is changed.</strong> The owner of the model decides, and changes it outside this package.</p>
 <h2 id="spend-accounting">Spend accounting</h2>
 <p><strong>One entry for each attempt.</strong> An entry names its attempt, how the attempt ended and the request. It belongs to them by these names, never because its content is equal.</p>
 <p><strong>Measured or missing.</strong> Each component of an entry is a quantity with its source, unit, method and interval, or a gap with a reason. A cost that another owner has on record is named by the digest of that record and not repeated.</p>
@@ -1393,7 +1553,7 @@ PROBANTIA — repository foundation
 <p><strong>Sets.</strong> The arrays of a document are sets. In the canonical bytes, whose SHA-256 is the identity of an entry or a ledger, they stand in the ascending order of their members' canonical bytes.</p>
 <p><strong>Content stays outside.</strong> A collector is given the names of the members it may read. It returns numbers and words of closed lists, and its refusals name a line by its number.</p>
 <h2 id="layers">Layers</h2>
-<p>The command stands above its groups <code>cycle</code>, <code>describe</code>, <code>run</code> and <code>spend</code>. Below the group <code>run</code> stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. The import check of the repository holds this order.</p>
+<p>The command stands above its groups <code>cycle</code>, <code>describe</code>, <code>experiment</code>, <code>proposal</code>, <code>run</code> and <code>spend</code>. Below the group <code>run</code> stands the launcher, which uses the cycle, the record of a run and the meter of the accounting. The experiment group stands above the caller of experiments, which rests on Probantia Admission. The proposal group stands above the reader of its two documents, and this above the check of a draft against its receipts, which rests on Probantia Admission too. In the cycle, the dry cycle stands above the made-up events, and these above the function. Below the function lie its judgement of one event, the state it hands out, the events and the table of steps. In the record of a run, the writer, the check and the call of a harness do not import one another. Below them stand the files of a stored run, the documents as JSON, the offer of the machine and the images of folders. Both use the spend entry, and never the reverse. In the accounting, the account, the documents, the collectors and the meter do not import one another. Below them stand the readers of documents and lines, the values of a ledger and of an entry, and their rules. All three stand on the strict JSON reader and on one way to open a regular file. Harnesses and experiments are found by one reader of entry points. The import check of the repository holds this order, and refuses an import of the package that holds the group's experiments.</p>
 <h2 id="intended-domain-boundaries">Intended domain boundaries</h2>
 <table>
 <thead>
@@ -1443,7 +1603,7 @@ PROBANTIA — repository foundation
 </table>
 <h2 id="isolation">Isolation</h2>
 <ul>
-<li><strong>Dependency inversion.</strong> Experiments implement the adapter protocol from Probantia Admission and register through an entry point, and so do harnesses. This repository never imports them. A harness is loaded by its name in a process of its own.</li>
+<li><strong>Dependency inversion.</strong> Experiments implement the adapter protocol from Probantia Admission and register in the entry point group <code>probantia.experiments</code>, and harnesses in <code>probantia.harnesses</code>. This repository never imports them. A harness is loaded by its name in a process of its own.</li>
 <li><strong>No domain code.</strong> Domain systems are reached by requests and their outputs arrive as data.</li>
 <li><strong>Dependencies.</strong> A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.</li>
 </ul>
@@ -1458,8 +1618,9 @@ PROBANTIA — repository foundation
 <li><code>probantia.run_order.v1</code></li>
 <li><code>probantia.replication_bundle.v1</code></li>
 <li><code>probantia.replay_capsule.v1</code></li>
+<li><code>probantia.model_update.v1</code></li>
 </ul>
-<p><code>probantia.stage_transition.v1</code>, <code>probantia.spend_entry.v1</code>, <code>probantia.run_record.v1</code> and <code>probantia.run_order.v1</code> are implemented as prototypes, hosted in <code>schemas/</code> and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, and the fourth is the order from which one is started. The other five are planned identifiers. None of the nine is registered.</p>
+<p><code>probantia.stage_transition.v1</code>, <code>probantia.spend_entry.v1</code>, <code>probantia.run_record.v1</code>, <code>probantia.run_order.v1</code> and <code>probantia.model_update.v1</code> are implemented as prototypes, hosted in <code>schemas/</code> and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, the fourth is the order from which one is started, and the fifth covers the draft of a proposed change of a model and the answer to it. The other five are planned identifiers. None of the ten is registered.</p>
 <p>Read <a href="../validation-tooling/">validation tooling</a> for the executable repository interfaces.</p>
 
 

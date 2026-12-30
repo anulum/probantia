@@ -521,6 +521,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../run/" class="md-nav__link">
         
   
@@ -764,6 +818,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -880,10 +988,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -901,8 +1009,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1230,10 +1338,16 @@ PROBANTIA — command reference
 -->
 
 <h1 id="the-probantia-command">The probantia command</h1>
-<p>The package installs one command, named after the project. Its four subcommand groups are <code>cycle</code>, <code>describe</code>, <code>run</code> and <code>spend</code>:</p>
+<p>The package installs one command, named after the project. Its six subcommand groups are <code>cycle</code>, <code>describe</code>, <code>experiment</code>, <code>proposal</code>, <code>run</code> and <code>spend</code>:</p>
 <pre><code class="language-text">probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 probantia describe
+probantia experiment list
+probantia experiment ask NAME FOLDER
+probantia experiment compare NAME FIRST SECOND
+probantia proposal check DRAFT RECORD...
+probantia proposal write DRAFT FOLDER RECORD...
+probantia proposal answer ANSWER FOLDER PROPOSAL [DECISION...]
 probantia run harnesses
 probantia run open ORDER EVENTS FOLDER
 probantia run start ORDER EVENTS FOLDER
@@ -1242,7 +1356,7 @@ probantia run check FOLDER [MANIFEST_SHA256]
 probantia spend check LEDGER
 probantia --help
 </code></pre>
-<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event is refused, a dry cycle misses something, a run was not admitted, not complete or is not sound, or a ledger has differences. The codes 4 and 5 stay when their report cannot be written. A missing or unknown group is an invalid invocation. See the <a href="../cycle/">cycle reference</a>, the <a href="../describe/">describe reference</a>, the <a href="../run/">run reference</a> and the <a href="../spend/">spend reference</a> for the groups.</p>
+<p>Everything after the group name goes unchanged to that group, which prints one JSON report, or its usage for <code>--help</code>, and chooses the exit code: 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event or a folder is refused, two folders do not agree, a dry cycle misses something, a run was not admitted, not complete or is not sound, a proposal or its answer is refused, or a ledger has differences. The codes 4 and 5 stay when their report cannot be written. A missing or unknown group is an invalid invocation. See the <a href="../cycle/">cycle reference</a>, the <a href="../describe/">describe reference</a>, the <a href="../experiments/">experiments reference</a>, the <a href="../proposal/">proposal reference</a>, the <a href="../run/">run reference</a> and the <a href="../spend/">spend reference</a> for the groups.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1253,12 +1367,18 @@ probantia --help
     <div class="doc doc-contents first">
 
         <p>Run the <code>probantia</code> command: one entry point, one subcommand group per part.</p>
-<p>The command carries the project's name. Its groups are <code>cycle</code>, <code>describe</code>, <code>run</code> and
-<code>spend</code>:</p>
+<p>The command carries the project's name. Its groups are <code>cycle</code>, <code>describe</code>, <code>experiment</code>,
+<code>proposal</code>, <code>run</code> and <code>spend</code>:</p>
 <p>.. code-block:: text</p>
 <pre><code>probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 probantia describe
+probantia experiment list
+probantia experiment ask NAME FOLDER
+probantia experiment compare NAME FIRST SECOND
+probantia proposal check DRAFT RECORD...
+probantia proposal write DRAFT FOLDER RECORD...
+probantia proposal answer ANSWER FOLDER PROPOSAL [DECISION...]
 probantia run harnesses
 probantia run open ORDER EVENTS FOLDER
 probantia run start ORDER EVENTS FOLDER
@@ -1268,6 +1388,7 @@ probantia spend check LEDGER
 </code></pre>
 <p>Everything after the group name goes unchanged to the group's own entry point,
 :func:<code>probantia.cycle_command.main</code>, :func:<code>probantia.describe.main</code>,
+:func:<code>probantia.experiment_command.main</code>, :func:<code>probantia.update_command.main</code>,
 :func:<code>probantia.run_command.main</code> or :func:<code>probantia.spend_command.main</code>. That entry point writes
 the report and chooses the exit code.</p>
 

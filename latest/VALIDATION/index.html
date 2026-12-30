@@ -439,6 +439,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/run/" class="md-nav__link">
         
   
@@ -682,6 +736,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -800,10 +908,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" checked>
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -821,8 +929,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1194,6 +1302,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-update-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model update proposals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spend-accounting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1390,6 +1520,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-update-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model update proposals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#spend-accounting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1571,6 +1723,31 @@ PROBANTIA — repository foundation
 <li>every order of the same statements has one digest;</li>
 <li>only a regular file is read, up to its limit.</li>
 </ul>
+<h2 id="installed-experiments">Installed experiments</h2>
+<p>The caller of <code>probantia.experiments</code>, run as <code>probantia experiment</code> through <code>probantia.experiment_command</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_experiments.py</code>, <code>tests/test_experiment_command.py</code>):</p>
+<ul>
+<li>packages that lie in a folder as an installer leaves them are found by their metadata, by name and package, and none of their code is loaded by that;</li>
+<li>a name that nobody has and a name in two packages are refused, each with its own code;</li>
+<li>the report of an accepted folder is compared member by member with one written by hand, with the digest of every file and the counts of the units;</li>
+<li>a refused folder has a ground, no outcome and no counts; an experiment that breaks or cannot be loaded has faults and no answer;</li>
+<li>two folders are compared in the order given, and each outcome has its own exit code;</li>
+<li>what the experiment prints does not reach the report, and the files stay as they were.</li>
+</ul>
+<p>The import check refuses a module that imports the package with the group's experiments, and a test plants such an import.</p>
+<p><strong>Limits.</strong> The experiment of the tests is invented. No actual study has been asked. The report names the package and its version as the metadata state them, and does not compare the installed files with the released ones.</p>
+<h2 id="model-update-proposals">Model update proposals</h2>
+<p>The drafts, proposals and answers of <code>probantia.model_update</code> and <code>probantia.update_json</code>, run as <code>probantia proposal</code> through <code>probantia.update_command</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_model_update.py</code>, <code>tests/test_update_json.py</code>, <code>tests/test_update_command.py</code>):</p>
+<ul>
+<li>every fault has a draft and records that cause it and no other fault, and <code>check</code> lists several faults at once in one order, whatever the order of the arguments;</li>
+<li>every pair of a claimed and an allowed strength and reference is decided as the order of the strengths says;</li>
+<li>the text of a proposal is compared with one written by hand, and a text with quotation marks and line feeds adds no line to it;</li>
+<li>the reader and the hosted JSON Schema give one answer to a missing member, an unknown member and a value of another type at every place, and to each listed breach of a rule;</li>
+<li>the stored records are read back and hold their edges by the rules of Probantia Admission; a repeated command writes nothing, a file under the name of a record is never replaced, and a refused proposal or answer stores nothing;</li>
+<li>a deferred proposal can be answered again, an accepted or rejected one never, and the role that proposed cannot answer.</li>
+</ul>
+<p><strong>Limits.</strong> The receipts, models and roles of the tests are invented. No proposal for an actual model has been made. The command cannot see whether a receipt was issued by a gate, whether a role is who it says, or whether a withdrawal was left out, and it says nothing about the precision of an estimate.</p>
 <h2 id="spend-accounting">Spend accounting</h2>
 <p>The account and the findings of <code>probantia.spend</code>, run as <code>probantia spend check</code> through <code>probantia.spend_command</code>.</p>
 <p><strong>What its tests establish</strong> (<code>tests/test_spend.py</code>, <code>tests/test_spend_command.py</code>, <code>tests/test_spend_properties.py</code>):</p>

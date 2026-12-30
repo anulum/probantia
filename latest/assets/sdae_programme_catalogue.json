@@ -112,24 +112,24 @@
       "title": "Silence is never a state"
     }
   ],
-  "edition": "2026-12-06",
+  "edition": "2026-12-30",
   "group": "Scientific Discovery and Experimentation",
   "repositories": [
     {
-      "import_status": "design",
+      "declared_imports": [],
       "imports": [],
       "key": "PROBANTIA-ADMISSION",
       "name": "Probantia Admission",
       "responsibility": "Record identity and canonical form; ordered admission gates; computed claim ceilings; receipts; the experiment adapter protocol; golden vectors",
-      "settles": "Implemented record model and gates; mutation-tested rules; cross-vendor review; local release",
+      "settles": "Conformance vectors agreed with the domains; review by a second vendor; a first submission from a domain",
       "short": "records, gates, ceilings",
-      "status": "Foundation",
-      "status_detail": "build plan reviewed; foundation release 0.0.1",
+      "status": "Implemented",
+      "status_detail": "record model, ordered gates, claim ceilings, receipts and the experiment interface, computational prototype; release 0.1.0 on PyPI",
       "target": "A released admission engine whose gates and ceilings are qualified against shared conformance vectors",
       "url": "https://github.com/anulum/probantia-admission"
     },
     {
-      "import_status": "design",
+      "declared_imports": [],
       "imports": [
         "PROBANTIA-ADMISSION"
       ],
@@ -139,12 +139,14 @@
       "settles": "Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer",
       "short": "format, catalogue, synthesis",
       "status": "Implemented",
-      "status_detail": "first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.1 on PyPI",
+      "status_detail": "first capability: the units-and-windows catalogue verifier, computational prototype; release 0.1.2 on PyPI",
       "target": "A cross-domain benchmark specification with a reference validator, adopted by the domains",
       "url": "https://github.com/anulum/congruentia-benchmark"
     },
     {
-      "import_status": "design",
+      "declared_imports": [
+        "PROBANTIA-ADMISSION"
+      ],
       "imports": [
         "PROBANTIA-ADMISSION",
         "CONGRUENTIA-BENCHMARK"
@@ -152,15 +154,17 @@
       "key": "PROBANTIA",
       "name": "Probantia",
       "responsibility": "The discovery cycle: state machine under the autonomy ladder, experiment requests, routed blockers, run-journal client, stage launcher, spend accounting, replication bundles, replay capsules",
-      "settles": "Dry cycle reaching every state; two closed simulator cycles",
+      "settles": "A loop that takes the next step by itself; two closed simulator cycles",
       "short": "discovery cycle",
-      "status": "Foundation",
-      "status_detail": "autonomy ladder reviewed cross-vendor; foundation release 0.0.1",
+      "status": "Implemented",
+      "status_detail": "the cycle as a function of its events, the launcher and the record of a run, spend, installed experiments and proposed model changes, computational prototype; foundation release 0.0.1",
       "target": "A discovery cycle that closes real experiments end to end, with explicit authority",
       "url": "https://github.com/anulum/probantia"
     },
     {
-      "import_status": "design",
+      "declared_imports": [
+        "PROBANTIA-ADMISSION"
+      ],
       "imports": [
         "PROBANTIA-ADMISSION",
         "CONGRUENTIA-BENCHMARK"
@@ -168,23 +172,27 @@
       "key": "PROBANTIA-EXPERIMENTS",
       "name": "Probantia Experiments",
       "responsibility": "Discovery-side experiment adapters: inspectors that never recompute domain decisions, planted challenges, intake validators, independent scorers",
-      "settles": "First adapter passing the existing checks through the protocol",
+      "settles": "First adapter of a named experiment passing the existing checks through the protocol; planted challenges",
       "short": "adapters, inspectors",
-      "status": "Foundation",
-      "status_detail": "foundation release 0.0.1",
+      "status": "Implemented",
+      "status_detail": "the experiment harness, the improvement score and the frozen study, computational prototype; foundation release 0.0.1",
       "target": "One adapter per experiment, each with planted challenges",
       "url": "https://github.com/anulum/probantia-experiments"
     },
     {
-      "import_status": "design",
-      "imports": [],
+      "declared_imports": [
+        "PROBANTIA-ADMISSION"
+      ],
+      "imports": [
+        "PROBANTIA-ADMISSION"
+      ],
       "key": "PROBANTIA-REGISTRY",
       "name": "Probantia Registry",
       "responsibility": "The append-only, content-addressed record graph; signed dispositions; intake provenance; rosters; the generated public projection",
-      "settles": "Append-only CI; the joint withdrawal test; the sealed projection read by the Studio Hub",
+      "settles": "The CI job that checks a store of real records; the joint withdrawal test; the sealed projection read by the Studio Hub",
       "short": "record graph (data)",
-      "status": "Foundation",
-      "status_detail": "foundation release 0.0.1",
+      "status": "Implemented",
+      "status_detail": "the store of records with its checks, the questions to it and the order of a registration and an opening, computational prototype; foundation release 0.0.1",
       "target": "A machine-checked record graph with a public projection per audience",
       "url": "https://github.com/anulum/probantia-registry",
       "validated_by": [
@@ -193,7 +201,7 @@
       ]
     },
     {
-      "import_status": "design",
+      "declared_imports": [],
       "imports": [
         "PROBANTIA-ADMISSION",
         "CONGRUENTIA-BENCHMARK"
@@ -209,7 +217,7 @@
       "url": "https://github.com/anulum/probantia-agent-calibration"
     },
     {
-      "import_status": "design",
+      "declared_imports": [],
       "imports": [
         "PROBANTIA-ADMISSION"
       ],
@@ -264,5 +272,5 @@
       ]
     }
   ],
-  "schema": "probantia.programme_catalogue.v1"
+  "schema": "probantia.programme_catalogue.v2"
 }

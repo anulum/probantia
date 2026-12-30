@@ -449,6 +449,60 @@
   
   
     <li class="md-nav__item">
+      <a href="api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="api/run/" class="md-nav__link">
         
   
@@ -692,6 +746,60 @@
   
   
     <li class="md-nav__item">
+      <a href="tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -808,10 +916,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -829,8 +937,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1117,10 +1225,10 @@ PROBANTIA — repository foundation
 -->
 
 <h1 id="probantia">Probantia</h1>
-<p>Probantia is being built to run the scientific discovery cycle with an agent fleet, asking for human authority exactly where the rules require it: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. Its current executable surface is the package <code>probantia</code>, whose command says from recorded events in which step a cycle is and who may act next, starts a run that these events allow, checks a stored run against its own documents and adds up what attempts used, and repository validation tooling. It starts no program without a recorded start, sends no request and does not check who wrote an event.</p>
+<p>Probantia is being built to run the scientific discovery cycle with an agent fleet, asking for human authority exactly where the rules require it: cycle state machine, autonomy ladder, experiment requests, spend accounting and replay capsules. Its current executable surface is the package <code>probantia</code>, whose command says from recorded events in which step a cycle is and who may act next, starts a run that these events allow, checks a stored run against its own documents, asks an installed experiment about folders of files, holds a proposed change of a model against the receipts of its evidence and adds up what attempts used, and repository validation tooling. It starts no program without a recorded start, sends no request and does not check who wrote an event.</p>
 <p>Silence is never a state, and only the admission states a claim ceiling. The <a href="cycle-steps/">steps of a cycle</a> are listed with every act, window and failure state, and <a href="api/cycle/"><code>cycle state</code></a> applies them to a file of events.</p>
 <p>Probantia is part of the <strong>Scientific Discovery and Experimentation</strong> group (SCIENTIFIC-DISCOVERY-AND-EXPERIMENTATION). The <a href="https://github.com/anulum/probantia/blob/main/docs/ecosystem.md">group and project map</a> shows the group's seven repositories, their dependencies and where this repository sits.</p>
-<p>Read the <a href="tutorials/first-report/">tutorial</a>, the <a href="tutorials/follow-a-cycle/">cycle tutorial</a>, the <a href="tutorials/record-a-run/">run tutorial</a>, the <a href="tutorials/start-a-run/">start-a-run tutorial</a>, the <a href="tutorials/account-for-spend/">spend tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
+<p>Read the <a href="tutorials/first-report/">tutorial</a>, the <a href="tutorials/follow-a-cycle/">cycle tutorial</a>, the <a href="tutorials/record-a-run/">run tutorial</a>, the <a href="tutorials/start-a-run/">start-a-run tutorial</a>, the <a href="tutorials/ask-an-experiment/">experiment tutorial</a>, the <a href="tutorials/propose-a-change/">proposal tutorial</a>, the <a href="tutorials/account-for-spend/">spend tutorial</a>, <a href="ARCHITECTURE/">Architecture</a>, <a href="validation-tooling/">validation tooling</a>, <a href="THREAT_MODEL/">data boundaries</a> and the <a href="adr/0001-repository-boundary/">repository boundary decision</a>.</p>
 
 
 

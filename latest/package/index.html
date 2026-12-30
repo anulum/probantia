@@ -441,6 +441,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/run/" class="md-nav__link">
         
   
@@ -684,6 +738,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -810,10 +918,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -831,8 +939,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1119,17 +1227,19 @@ PROBANTIA — package description
 -->
 
 <h1 id="probantia">Probantia</h1>
-<p>Probantia is being built to run the scientific discovery cycle with an agent fleet, under explicit authority. This package is a prototype. It holds the sixteen steps of the cycle, decides from recorded events in which step a cycle is, who may act next and why an event is refused, starts a run that these events allow, writes it down before its start and after its end, and accounts for what the attempts of a request used.</p>
+<p>Probantia is being built to run the scientific discovery cycle with an agent fleet, under explicit authority. This package is a prototype. It holds the sixteen steps of the cycle, decides from recorded events in which step a cycle is, who may act next and why an event is refused, starts a run that these events allow, writes it down before its start and after its end, asks an installed experiment about folders of files, accounts for what the attempts of a request used, and holds a proposed change of a model against the receipts of its evidence.</p>
 <ul>
 <li>The command <code>probantia cycle state EVENTS NOW</code> reads a file of events and prints the state of the cycle at that time.</li>
 <li>The command <code>probantia cycle dry</code> goes through invented cycles until every step, failure state, refusal and repair has been reached.</li>
 <li>The commands <code>probantia run open</code>, <code>run start</code> and <code>run close</code> take an order, the events of a cycle and a folder. They open a run, start its program through an installed harness once the start is on record, and close it. <code>probantia run harnesses</code> lists the harnesses. The module <code>probantia.run_launch</code> offers the same to a program.</li>
 <li>The command <code>probantia run check FOLDER</code> compares a stored run with its own documents and names everything that was altered, that is missing or that was added. The module <code>probantia.run_folder</code> writes the documents of a run that somebody else starts.</li>
+<li>The command <code>probantia experiment list</code> prints the experiments that installed packages name in the entry point group <code>probantia.experiments</code>. <code>probantia experiment ask NAME FOLDER</code> says whether one accepts the files of a folder and what it finds in them, and <code>probantia experiment compare NAME FIRST SECOND</code> whether two folders agree.</li>
+<li>The command <code>probantia proposal check DRAFT RECORD...</code> says whether the receipts of admitted evidence carry a proposed change of a model, and names every fault. <code>probantia proposal write</code> stores the proposal and <code>probantia proposal answer</code> the answer of the model's owner. The module <code>probantia.model_update</code> offers the same to a program.</li>
 <li>The command <code>probantia spend check LEDGER</code> derives the account of a ledger from its entries, compares a stated account with it and lists everything that is missing. The modules <code>probantia.spend_record</code> and <code>probantia.spend</code> offer the same to a program.</li>
 <li><code>probantia.spend_sources</code> counts messages and sums token counts in files of other programs, and <code>probantia.spend_meter</code> measures a finished child process on Linux.</li>
 <li>The command <code>probantia describe</code> prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.</li>
-<li>Each command prints one JSON report and exits 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event is refused, the dry cycle misses something, a run was not admitted, not complete or is not sound, or a ledger has differences.</li>
-<li>The package ships the JSON Schemas <code>probantia.stage_transition.v1</code>, the form of one event, <code>probantia.run_order.v1</code>, the order of a run, <code>probantia.run_record.v1</code>, its documents, and <code>probantia.spend_entry.v1</code>. The other five planned record schemas are declarations, and none of the nine is registered.</li>
+<li>Each command prints one JSON report and exits 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event or a folder is refused, two folders do not agree, the dry cycle misses something, a run was not admitted, not complete or is not sound, a proposal or its answer is refused, or a ledger has differences.</li>
+<li>The package ships the JSON Schemas <code>probantia.stage_transition.v1</code>, the form of one event, <code>probantia.run_order.v1</code>, the order of a run, <code>probantia.run_record.v1</code>, its documents, <code>probantia.spend_entry.v1</code>, and <code>probantia.model_update.v1</code>, the draft of a proposal and the answer to one. The other five planned record schemas are declarations, and none of the ten is registered.</li>
 </ul>
 <p>The package starts no program without a recorded start, sends no request and does not check who wrote an event. When the loop is finished, it will take the steps that need no person by itself. The package makes no claim about any scientific result. Source, documentation, the validation gates and the archived releases are in the repository at <a href="https://github.com/anulum/probantia">https://github.com/anulum/probantia</a>. The licence is AGPL-3.0-or-later; a commercial licence is available.</p>
 

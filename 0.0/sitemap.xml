@@ -57,6 +57,14 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://anulum.github.io/probantia/0.0/api/experiments/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://anulum.github.io/probantia/0.0/api/proposal/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://anulum.github.io/probantia/0.0/api/run/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -73,11 +81,19 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://anulum.github.io/probantia/0.0/tutorials/ask-an-experiment/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://anulum.github.io/probantia/0.0/tutorials/first-report/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://anulum.github.io/probantia/0.0/tutorials/follow-a-cycle/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://anulum.github.io/probantia/0.0/tutorials/propose-a-change/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>

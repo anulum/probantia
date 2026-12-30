@@ -441,6 +441,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/run/" class="md-nav__link">
         
   
@@ -684,6 +738,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -831,6 +939,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-of-a-changed-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposals of a changed model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ledgers-and-sources-of-spend" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -924,10 +1054,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -945,8 +1075,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1247,6 +1377,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installed-experiments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installed experiments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposals-of-a-changed-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposals of a changed model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ledgers-and-sources-of-spend" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1335,6 +1487,14 @@ PROBANTIA — repository foundation
 <p><strong>Agreement, not origin.</strong> The documents of a run are not signed. Whoever can write into the folder can replace the whole run by another one that agrees with itself. The digest of the manifest has to be kept elsewhere to show it.</p>
 <p><strong>What the witness does not see.</strong> It compares the folders that the caller names, once before and once after the program. It does not watch the program.</p>
 <p><strong>Commands can betray.</strong> The command and its variables are stored as they are, and so are the names of files. That no secret stands in them is left to the caller.</p>
+<h2 id="installed-experiments">Installed experiments</h2>
+<p><strong>An experiment is a program, not data.</strong> <code>probantia experiment ask</code> and <code>compare</code> load it into their own process, where it has the rights of whoever runs the command. Install only a package whose code you would run yourself. It gets copies of the folders, which protects the originals from a mistake and not from an attack. <code>probantia experiment list</code> runs nothing of a package.</p>
+<p><strong>Its output stays apart.</strong> What an experiment prints from Python goes to standard error. A process that it starts can still write to standard output, and then the report is not the only text there.</p>
+<h2 id="proposals-of-a-changed-model">Proposals of a changed model</h2>
+<p><strong>A record is data.</strong> The command reads the draft, the receipts and the earlier decisions that it is given. A refusal names the rule, the quantity and the subject, and <code>check</code> prints the text of the proposal, which holds what its author wrote.</p>
+<p><strong>A receipt is believed.</strong> The command holds a receipt to the form of its record and to its digest. Whether a gate really issued it is decided by whoever checks the store of the gate. A role is a name that nobody proves here.</p>
+<p><strong>What was not handed over is not seen.</strong> A withdrawal that the caller leaves out cannot stop a proposal. The records of the store have to be read as a whole for that.</p>
+<p><strong>No text passes for a condition.</strong> What an author wrote stands in quotation marks in the proposal, with every quotation mark and line feed of its own escaped.</p>
 <h2 id="ledgers-and-sources-of-spend">Ledgers and sources of spend</h2>
 <p><strong>A document is data.</strong> The spend command reads the file it is given and carries nothing of its content into a refusal, which names the rule and the place.</p>
 <p><strong>What was said stays in the source.</strong> The collectors read files that also hold messages. They read the members that the caller names, and return numbers and words of closed lists. A refusal is raised anew without the frames that held the line, so neither its text, its chain nor its traceback repeats the line.</p>

@@ -3640,6 +3640,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#measure.draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        draft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#measure.first_value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3816,6 +3827,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fuzz_checks.check_proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fuzz_checks.check_run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3875,6 +3897,17 @@
     <span class="md-ellipsis">
       
         require_one_reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_plain_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_plain_text
       
     </span>
   </a>
@@ -4329,6 +4362,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/run/" class="md-nav__link">
         
   
@@ -4572,6 +4659,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorials/ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorials/account-for-spend/" class="md-nav__link">
         
   
@@ -4688,10 +4829,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
             
   
   
@@ -4709,8 +4850,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -8252,6 +8393,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#measure.draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        draft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#measure.first_value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8428,6 +8580,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fuzz_checks.check_proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fuzz_checks.check_run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8487,6 +8650,17 @@
     <span class="md-ellipsis">
       
         require_one_reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuzz_checks.require_plain_text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        require_plain_text
       
     </span>
   </a>
@@ -12904,7 +13078,7 @@ default one. Other vectors are returned unchanged.</p>
 <p>requirements-dev.in and its hash lock requirements-dev.txt are what every environment is built from. Two exports serve other installers: the dependency group <code>dev</code> in pyproject.toml, which names the same direct inputs, and pylock.dev.toml, the same selection as a PEP 751 lock. <code>tests/test_development_lock_export.py</code> refuses an export with another project, version or file than the hash lock admits.</p>
 <h2 id="development-dependency-alignment">Development dependency alignment</h2>
 <p>Development installation uses requirements-dev.txt both as the runtime lock and as isolated build constraints. This selects the hash-locked poetry-core backend for REUSE source builds. An isolated build with an incorrect backend artifact hash must refuse, even if the backend version matches. Cached installation and a fresh source build remain distinct evidence; neither proves bit-for-bit reproducibility of every installed payload.</p>
-<p>Run make dependencies or .venv/bin/python tools/check_dependency_alignment.py --root . --json. The check first selects dependency-provenance.json by a digest in maintained source. That receipt records all 43 direct development inputs, the complete 160-package reachable graph, original artifact identifiers and hashes, original installed METADATA digests, raw requirements, active extras and licence declarations. Each selected original artifact hash occurs in its package's actual lock block. The selected graph's active version requirements and extras closure were evaluated independently of the runtime checker. REUSE's selected source archive and locally built wheel metadata are recorded separately. There are no domain runtime dependencies.</p>
+<p>Run make dependencies or .venv/bin/python tools/check_dependency_alignment.py --root . --json. The check first selects dependency-provenance.json by a digest in maintained source. That receipt records all 44 direct inputs, the complete 161-package reachable graph, original artifact identifiers and hashes, original installed METADATA digests, raw requirements, active extras and licence declarations. Each selected original artifact hash occurs in its package's actual lock block. The selected graph's active version requirements and extras closure were evaluated independently of the runtime checker. REUSE's selected source archive and locally built wheel metadata are recorded separately. One of the direct inputs, <code>probantia-admission</code>, is what the package needs at run time.</p>
 <p>The command compares selected direct/hash locks, rejection-test lock, hooks, Make configuration, Python settings, native provenance and workflow inputs with maintained digests. It checks the actual executing interpreter, requires a virtual environment, compares every installed METADATA file, refuses unselected distribution metadata and requires the selected console files to exist and be executable. It also runs the read-only native-file verifier. Each input read is bounded to two MiB; the actual site-directory scan is bounded to 4096 entries. Source and metadata links, missing inputs and unsupported changes refuse with located fixed diagnostics. Received metadata cannot choose another path, policy, executable or error message.</p>
 <p>Its report uses gate dependency_alignment and scope selected_tooling_inputs_and_installed_metadata, with the same 4&gt;3&gt;2&gt;0 precedence. It performs no installation, network request or subprocess. Matching installed metadata does not prove every installed payload byte or command behaviour. This check does not grant vulnerability, hosted workflow, numerical or whole-foundation qualification. The workflow files and remaining workflow commands are still being integrated. The dedicated tests install the actual lock offline through uv into a disposable hard-linked environment, run uv's independent graph check, and exercise real API/CLI/file/environment refusals.</p>
 
@@ -13338,7 +13512,7 @@ MiB. No input field can select policy, a command or a metadata location.</p>
 <details class="note" open>
   <summary>Notes</summary>
   <p>The receipt is selected by a digest compiled into maintained source before
-it is decoded. Its complete 160-package graph, active version constraints,
+it is decoded. Its complete 161-package graph, active version constraints,
 extras closure, licences and source-artifact lock membership were checked
 when selecting the source. Runtime compares every original METADATA byte.
 It also requires the selected interpreter and executable console
@@ -17709,7 +17883,7 @@ target, links that point outside it and special files are refused by the <code>d
     </div>
 
 </div><h2 id="runtime-dependencies">Runtime dependencies</h2>
-<p>A package that this one needs at run time is declared in <code>pyproject.toml</code> with the versions that it accepts, the lowest one included. Other forms are refused, because the metadata, the package SBOM and the installation check would not carry them: an extra, an environment marker, a direct address and an optional dependency. <code>pylock.dev.toml</code> must pin each one to exactly one wheel for every platform from the Python Package Index, in a version inside the declared range. <code>make runtime-wheels</code> downloads these wheels into <code>.tool-cache/runtime-wheels</code> and compares each with its pinned digest; the targets that install the built wheel do this first. The descriptor names the same packages. This package needs none today, so the list is empty and nothing is downloaded.</p>
+<p>A package that this one needs at run time is declared in <code>pyproject.toml</code> with the versions that it accepts, the lowest one included. Other forms are refused, because the metadata, the package SBOM and the installation check would not carry them: an extra, an environment marker, a direct address and an optional dependency. <code>pylock.dev.toml</code> must pin each one to exactly one wheel for every platform from the Python Package Index, in a version inside the declared range. <code>make runtime-wheels</code> downloads these wheels into <code>.tool-cache/runtime-wheels</code> and compares each with its pinned digest; the targets that install the built wheel do this first. The descriptor names the same packages. This package needs <code>probantia-admission</code>, whose adapter interface connects an installed experiment.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -20470,6 +20644,22 @@ environment. A focused invocation cannot clear complete scaffold acceptance.</p>
                   <code>None</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reasons</code>
+            </td>
+            <td>
+                  <code>tuple of str</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What a report of one of our own checks refuses, as <code>path: code</code>, at most twenty.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -20778,7 +20968,7 @@ refusal. Completed native output is bounded to one MiB per stream.</p>
 <details class="note" open>
   <summary>Notes</summary>
   <p>Logs are temporary files in the checkout's cache; no child text reaches the
-caller. The single process launcher, command_runner.run_child, waits for its
+caller but the paths and codes that a checked report of our own refuses. The single process launcher, command_runner.run_child, waits for its
 direct child, including its timeout cleanup. Each launched tool remains responsible for its own descendants.
 This does not attest descendant cleanup or a system-wide resource ceiling.</p>
 </details>
@@ -27633,7 +27823,8 @@ bytes. The two are not equivalent: the strict reader also refuses duplicate name
 deep nesting, and the canonical writer orders names by UTF-16 code unit. The account of a ledger also holds every field
 to its rules and keeps each gap, where the standard library only adds up the costs. The state of a cycle applies every
 rule to every event, where the standard library only counts them. The reader of a witness holds each path of an image to its
-rules and compares the bytes with the one form, where the standard library only reads them. The pair shows what those checks cost; it is no
+rules and compares the bytes with the one form, where the standard library only reads them. The reader of a
+draft holds every member to its rules and finds what is named twice, where the standard library only reads it. The pair shows what those checks cost; it is no
 comparison of products.</p>
 <p>The report records the command, the processors the process may use, the load, the frequency governor, the hardware and the
 versions. It states <code>isolated: false</code>: neither a hosted runner nor a shared workstation keeps other work away. A
@@ -27849,6 +28040,78 @@ figure from one report is valid for that report only.</p>
             <td>
               <div class="doc-md-description">
                 <p>An object with a list of records of names, integers, flags and short text.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="measure.draft" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">draft</span><span class="p">(</span><span class="n">effects</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the canonical bytes of the draft of a proposal, the same on every machine.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>effects</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The number of expected effects, each with one receipt and one held coordinate.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A valid draft.</p>
               </div>
             </td>
           </tr>
@@ -28978,6 +29241,79 @@ refusal of the form that the package itself wrote.</p>
 <div class="doc doc-object doc-function">
 
 
+<h2 id="fuzz_checks.check_proposal" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_proposal</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Require a document to be refused by name, or to be one draft or one answer in every layout.</p>
+<p>Any other exception passes through, so the engine reports it as a finding.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="bytes">bytes</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One document, of any content.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When the canonical bytes of the document are read as another draft or answer.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="fuzz_checks.check_run" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">check_run</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
 
@@ -29438,6 +29774,83 @@ are refused on their own or do not each have a meaning.</p>
             <td>
               <div class="doc-md-description">
                 <p>When two readers accept the same bytes, or a document is written back in another form.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="fuzz_checks.require_plain_text" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">require_plain_text</span><span class="p">(</span><span class="n">draft</span><span class="p">:</span> <span class="n">Draft</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Require the text of a proposal to have four lines for each effect, whatever its author wrote.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>draft</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Draft
+
+
+  
+      dataclass
+   (probantia.model_update.Draft)" href="../api/proposal/#probantia.model_update.Draft">Draft</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An accepted draft.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="AssertionError">AssertionError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>When something in the draft adds a line to the text or takes one away.</p>
               </div>
             </td>
           </tr>
