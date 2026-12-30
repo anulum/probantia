@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import replace
 from datetime import datetime, timedelta
+from functools import cache
 from pathlib import Path
 
 from hypothesis import given, settings
@@ -52,8 +53,17 @@ from probantia.steps import ACTS, PLACES, ActName
 from probantia.synthetic import synthetic_event, synthetic_party
 
 set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
-#: No example database: a failure prints the example, and nothing depends on an earlier run.
-PROFILE = settings(database=None, deadline=None, max_examples=40)
+#: No example database: a failure prints the example, and nothing depends on an earlier run. The
+#: time only stops an example that hangs; Hypothesis derives from it how long inputs may take too.
+PROFILE = settings(database=None, deadline=timedelta(minutes=2), max_examples=40)
+
+
+@cache
+def _grown(moves: tuple[Move, ...]) -> tuple[Event, ...]:
+    """Grow a starting history when it is first drawn, once for all examples."""
+    return grow((), *moves)
+
+
 #: Histories from which a random walk can start, so that it also reaches the late steps. They grow
 #: when an example is drawn, so that a fault of the package fails a test and not its collection.
 STARTS: st.SearchStrategy[tuple[Event, ...]] = st.sampled_from(
@@ -68,7 +78,7 @@ STARTS: st.SearchStrategy[tuple[Event, ...]] = st.sampled_from(
         ADMITTED,
         REPORTED,
     )
-).map(lambda moves: grow((), *moves))
+).map(_grown)
 MOVES: tuple[Move, ...] = tuple(
     (act.name, outcome.name) for act in ACTS.values() for outcome in act.outcomes
 )
@@ -210,8 +220,8 @@ def _walk(draw: st.DrawFn, history: tuple[Event, ...], steps: int) -> tuple[Even
         if state.overdue:
             offered.add("raise_blocker")
         act = draw(st.sampled_from(sorted(offered)))
-        possible = [name for name, _ in _results(act, history, at)]
-        event = dict(_results(act, history, at))[draw(st.sampled_from(sorted(possible)))]
+        possible = dict(_results(act, history, at))
+        event = possible[draw(st.sampled_from(sorted(possible)))]
         history = (*history, _at_places(event, draw(st.integers(0, 2))))
     return history
 
