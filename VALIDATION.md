@@ -175,6 +175,8 @@ The numbers of `probantia.spend_meter` for a finished child process.
 - **Cycles.** A dry cycle on synthetic records shows reachability, not a scientific result.
 - **Workflows.** A static workflow policy check is not hosted execution.
 
+**Proved statements.** Nine statements about the canonical form, integers, exit codes and the packaged descriptor are proved with Lean, and the tests compare the package with the proved functions on 274 cases. The page `docs/proofs.md` names each statement and what stays outside.
+
 **The maintained repository controls do not establish:**
 
 - domain correctness;

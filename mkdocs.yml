@@ -35,6 +35,7 @@ nav:
   - Spend reference: api/spend.md
   - Collectors reference: api/spend-collectors.md
   - Describe reference: api/describe.md
+  - What is proved: proofs.md
   - Tutorial: tutorials/first-report.md
   - Cycle tutorial: tutorials/follow-a-cycle.md
   - Run tutorial: tutorials/record-a-run.md
