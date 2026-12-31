@@ -418,13 +418,16 @@ def test_many_recorders_of_one_event_record_it_once(folder: Path) -> None:
     assert [errors for (_, errors), _ in ended] == [""] * 8
     said = [json.loads(output) for (output, _), _ in ended]
     assert [one["status"] for one in said].count("recorded") == 1
-    for one, (_, code) in zip(said, ended, strict=True):
-        if one["status"] == "refused":
-            assert (code, one["refusal"]["reasons"][0]) == (5, "already_recorded")
-        elif one["status"] == "unavailable":
-            assert (code, one["code"]) == (3, "still_recording")
-        else:
-            assert (code, one["status"]) == (0, "recorded")
+    # Whoever comes too late finds the event there already, or the folder still held by another.
+    reasons = {
+        (code, one["status"], *one.get("refusal", {"reasons": [one.get("code")]})["reasons"][:1])
+        for one, (_, code) in zip(said, ended, strict=True)
+    }
+    assert reasons <= {
+        (0, "recorded", None),
+        (3, "unavailable", "still_recording"),
+        (5, "refused", "already_recorded"),
+    }
     assert len(read_cycle(folder).events) == 1
 
 

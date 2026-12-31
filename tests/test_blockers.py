@@ -65,8 +65,9 @@ def test_every_message_that_is_due_is_one_that_the_table_allows(
     history: tuple[Event, ...] = ()
     at = START
     for _ in range(data.draw(st.integers(1, 12))):
+        offered = {one.act for one in legal(history).next_acts}
+        act, outcome = data.draw(st.sampled_from([one for one in MOVES if one[0] in offered]))
         at += timedelta(hours=data.draw(st.integers(1, 80)))
-        act, outcome = data.draw(st.sampled_from(MOVES))
         longer = (*history, synthetic_event(history, act, outcome, at))
         history = longer if isinstance(cycle_state(longer, text(at)), CycleState) else history
         while True:

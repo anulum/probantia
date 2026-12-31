@@ -14,12 +14,12 @@ import hashlib
 import json
 import os
 from collections.abc import Mapping
+from itertools import takewhile
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-import plain_programs
 from cycle_documents import ENGINE, FRAME, KEEPER, RUNNER, WHOLE, WRITER, Document, digest, party
 from launches import Launch, install, launch, measure_children
 from probantia.cycle_folder import Recorded, add_event, open_cycle
@@ -48,6 +48,8 @@ OFFERED = (
     "two_records",
     "absent",
 )
+#: What the package installs: a module that takes every program from the file of these tests.
+SOURCE = b"from plain_programs import *\n"
 #: The messengers of the same package.
 MESSENGERS = ("tell", "tell_with_one_receipt", "tell_nobody", "tell_a_number", "tell_nowhere")
 #: The digest of the archive from which the package was installed, as its installer says.
@@ -80,11 +82,10 @@ def install_programs(
     The metadata are those that an installer writes for an archive: the digest of the archive and
     that of every file. The path of the module is returned.
     """
-    module = package.replace("-", "_")
+    module = f"installed_{package.replace('-', '_')}"
     site.mkdir(parents=True, exist_ok=True)
-    source = Path(plain_programs.__file__).read_bytes()
-    (site / f"{module}.py").write_bytes(source)
-    metadata = site / f"{module}-1.0.dist-info"
+    (site / f"{module}.py").write_bytes(SOURCE)
+    metadata = site / f"{package.replace('-', '_')}-1.0.dist-info"
     metadata.mkdir()
     rows, told = (
         "".join(f"{name.replace('_', '-')} = {module}:{name}\n" for name in names)
@@ -97,7 +98,7 @@ def install_programs(
     if release is not None:
         origin = {"url": "file:///a.whl", "archive_info": {"hashes": {"sha256": release}}}
         files["direct_url.json"] = json.dumps(origin)
-    listed = {f"{module}.py": source}
+    listed = {f"{module}.py": SOURCE}
     for name, text in files.items():
         (metadata / name).write_text(text, encoding="utf-8")
         listed[f"{metadata.name}/{name}"] = text.encode()
@@ -157,9 +158,7 @@ class Laboratory:
 
     def lead(self, act: str, now: str, **changes: Any) -> None:
         """Record every event before an act; the changes are those of the freeze."""
-        for one in WHOLE:
-            if one["act"] == act:
-                return
+        for one in takewhile(lambda one: one["act"] != act, WHOLE):
             more = changes if one["act"] == "freeze_protocol" else {}
             self.give(one["act"], now, **more)
 

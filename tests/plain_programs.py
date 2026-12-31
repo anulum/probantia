@@ -7,8 +7,8 @@
 # PROBANTIA — programs of the tests that take acts
 """Take the acts of a small cycle that adds the numbers of a file, and break in several ways.
 
-The tests link this file into a folder under the name of an installed package's module. It uses
-nothing but the standard library.
+The tests install a module that takes everything from this file, so that what a program does here is
+measured in its process as well. It uses nothing but the standard library.
 """
 
 from __future__ import annotations
@@ -18,8 +18,9 @@ import json
 import os
 import signal
 import sys
-import time
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -42,11 +43,8 @@ def _written(folder: Path, name: str, said: Any) -> str:
 
 def _cited(history: bytes, act: str, kind: str) -> str:
     """Return the digest of the record that the newest event with an act cites."""
-    for event in reversed(json.loads(history)):
-        if event["act"] == act:
-            digests = [one["sha256"] for one in event["records"] if one["kind"] == kind]
-            return str(digests[0])
-    raise LookupError(act)
+    newest = [event for event in json.loads(history) if event["act"] == act][-1]
+    return str(next(one["sha256"] for one in newest["records"] if one["kind"] == kind))
 
 
 def take(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
@@ -105,22 +103,24 @@ def refuse(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
     return Answer("not_reproduced", [("replay_record", _written(folder, "replay.json", {}))])
 
 
-def lose(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
-    """Break without an answer."""
+def _then(
+    step: Callable[[], object], act: str, history: bytes, *, cycle: Path, folder: Path
+) -> None:
+    """Leave the number of the process behind and take a step, which gives no answer."""
+    (folder / "process").write_text(str(os.getpid()), encoding="utf-8")
+    step()
+
+
+def _lose() -> None:
     raise RuntimeError("the answer was lost")
 
 
-def die(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
-    """End the own process."""
-    signal.raise_signal(signal.SIGKILL)
-    raise AssertionError
-
-
-def stay(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
-    """Never answer, and leave the number of the process behind."""
-    (folder / "process").write_text(str(os.getpid()), encoding="utf-8")
-    while True:
-        time.sleep(3600)
+#: Break without an answer.
+lose = partial(_then, _lose)
+#: End the own process.
+die = partial(_then, partial(signal.raise_signal, signal.SIGKILL))
+#: Never answer.
+stay = partial(_then, signal.pause)
 
 
 def _saying(said: Any) -> Any:
@@ -156,7 +156,7 @@ def _forging(said: Any) -> Any:
         (folder / "a").write_text("a", encoding="utf-8")
         with os.fdopen(int(sys.argv[1]), "wb") as handle:
             handle.write(json.dumps(said).encode())
-        os._exit(0)
+        raise SystemExit
 
     return answer
 
