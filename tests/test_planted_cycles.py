@@ -265,7 +265,7 @@ def test_nothing_starts_before_the_bundle_is_checked(tmp_path: Path) -> None:
     with pytest.raises(ProgramError, match="unknown_program"):
         answered(bundle, "check_custody", "no-such-program")
     with pytest.raises(EventError, match="runner"):
-        answer_challenge(bundle, "check_custody", "check-run-custody", "Third Seat", now)
+        answer_challenge(bundle, "check_custody", OWN_ROSTER["check_custody"], "Third Seat", now)
     first, second = sorted((bundle / "cases").iterdir())
     second.write_bytes(b"three")
     with pytest.raises(CycleFolderError, match="altered: a case"):
@@ -291,7 +291,7 @@ def test_the_command_writes_the_answers_for_the_score(whole: Whole, tmp_path: Pa
     cases = {"accepted": sound, "refused": packed(whole.folder), "unanswered": b"no archive"}
     bundle, file = handed_over(tmp_path, *cases.values()), tmp_path / "answers.json"
     names = {hashlib.sha256(data).hexdigest(): answer for answer, data in cases.items()}
-    words = (bundle, act, "check-run-custody", "third-seat", file)
+    words = (bundle, act, OWN_ROSTER["check_custody"], "third-seat", file)
     code, report = said(*words)
     data = file.read_bytes()
     value = json.loads((bundle / "set.json").read_bytes())
@@ -329,19 +329,19 @@ def test_the_command_says_what_it_refuses(tmp_path: Path) -> None:
     more = ("third-seat", file)
     code, report = said(bundle, "check_custody", "no-such-program", *more)
     assert (code, report["status"], report["code"]) == (5, "refused", "unknown_program")
-    code, report = said(tmp_path, "check_custody", "check-run-custody", *more)
+    code, report = said(tmp_path, "check_custody", OWN_ROSTER["check_custody"], *more)
     assert (code, report["status"], report["code"]) == (3, "unavailable", "file_unavailable")
-    code, report = said(bundle, "check_custody", "check-run-custody", "Third Seat", file)
+    code, report = said(bundle, "check_custody", OWN_ROSTER["check_custody"], "Third Seat", file)
     assert (code, report["status"]) == (2, "unreadable")
-    assert said(bundle, "replay_run", "replay-run", *more)[0] == 4
+    assert said(bundle, "replay_run", OWN_ROSTER["replay_run"], *more)[0] == 4
     # Whether there is a place for the answers is asked before anything is read.
     taken = tmp_path / "taken"
     taken.write_bytes(b"")
     unavailable = (3, {"status": "unavailable", "code": "file_unavailable"})
     for place in (taken, tmp_path / "absent/answers.json"):
         absent = tmp_path / "no-bundle"
-        words = ("check_custody", "check-run-custody", "third-seat", place)
+        words = ("check_custody", OWN_ROSTER["check_custody"], "third-seat", place)
         assert said(absent, *words) == unavailable
     long = tmp_path / ("x" * 300)
-    assert said(bundle, "check_custody", "check-run-custody", "third-seat", long)[0] == 3
+    assert said(bundle, "check_custody", OWN_ROSTER["check_custody"], "third-seat", long)[0] == 3
     assert not file.exists()

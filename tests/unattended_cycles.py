@@ -57,15 +57,19 @@ OFFERED = (
 SOURCE = b"from plain_programs import *\n"
 #: The messengers of the same package.
 MESSENGERS = ("tell", "tell_with_one_receipt", "tell_nobody", "tell_a_number", "tell_nowhere")
-#: The programs of the package under test, by the names of its entry points.
+#: The programs of the package under test, under names of their own: where that package is installed, it
+#: offers them itself, and a name that two packages offer is refused.
 OWN = {
-    "open-run-output": "open_run_output",
-    "check-run-custody": "check_run_custody",
-    "replay-run": "replay_run",
-    "compare-with-experiment": "compare_with_experiment",
-    "decide-by-gates": "decide_by_gates",
-    "report-within-ceiling": "report_within_ceiling",
-    "hold-report-to-receipt": "hold_report_to_receipt",
+    f"own-{name.replace('_', '-')}": name
+    for name in (
+        "open_run_output",
+        "check_run_custody",
+        "replay_run",
+        "compare_with_experiment",
+        "decide_by_gates",
+        "report_within_ceiling",
+        "hold_report_to_receipt",
+    )
 }
 OWN_SOURCE = """from probantia.admission_program import decide_by_gates
 from probantia.report_programs import hold_report_to_receipt, report_within_ceiling
@@ -224,13 +228,13 @@ class Laboratory:
 assert set(PROGRAM_ACTS) < set(PARTIES)
 #: A roster that leaves the acts after the run to the programs of the tested package.
 OWN_ROSTER = dict.fromkeys(PARTIES, "take") | {
-    "open_outcomes": "open-run-output",
-    "check_custody": "check-run-custody",
-    "replay_run": "replay-run",
-    "compare_replay": "compare-with-experiment",
-    "decide_admission": "decide-by-gates",
-    "assemble_report": "report-within-ceiling",
-    "decide_report": "hold-report-to-receipt",
+    "open_outcomes": "own-open-run-output",
+    "check_custody": "own-check-run-custody",
+    "replay_run": "own-replay-run",
+    "compare_replay": "own-compare-with-experiment",
+    "decide_admission": "own-decide-by-gates",
+    "assemble_report": "own-report-within-ceiling",
+    "decide_report": "own-hold-report-to-receipt",
 }
 #: A program that weighs: it always gives the same table, and another one its own number.
 WEIGHS = """#!/bin/sh
