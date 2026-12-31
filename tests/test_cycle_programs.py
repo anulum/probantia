@@ -20,11 +20,20 @@ from typing import Any
 import pytest
 
 from probantia.act_programs import NoAnswerError
+from probantia.cycle_folder import read_cycle
 from probantia.events import Citation, Event, FreezeTerms, Party
 from probantia.steps import ActName, Evidence
 from unattended_cycles import lead_whole_cycle, terms
 from weighings import SCORER
 from whole_cycles import PROGRAMS, Whole, copy_of
+
+
+def test_the_programs_lead_a_study_to_the_decision_about_its_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lead the whole cycle in a test, so that a program that breaks it fails here and in no fixture."""
+    last = read_cycle(lead_whole_cycle(tmp_path, monkeypatch).folder).events[-1]
+    assert (last.act, last.outcome) == ("decide_report", "admissible")
 
 
 @pytest.fixture(scope="module")

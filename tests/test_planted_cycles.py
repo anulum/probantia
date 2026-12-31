@@ -334,6 +334,14 @@ def test_the_command_says_what_it_refuses(tmp_path: Path) -> None:
     code, report = said(bundle, "check_custody", "check-run-custody", "Third Seat", file)
     assert (code, report["status"]) == (2, "unreadable")
     assert said(bundle, "replay_run", "replay-run", *more)[0] == 4
+    # Whether there is a place for the answers is asked before anything is read.
+    taken = tmp_path / "taken"
+    taken.write_bytes(b"")
+    unavailable = (3, {"status": "unavailable", "code": "file_unavailable"})
+    for place in (taken, tmp_path / "absent/answers.json"):
+        absent = tmp_path / "no-bundle"
+        words = ("check_custody", "check-run-custody", "third-seat", place)
+        assert said(absent, *words) == unavailable
     long = tmp_path / ("x" * 300)
     assert said(bundle, "check_custody", "check-run-custody", "third-seat", long)[0] == 3
     assert not file.exists()

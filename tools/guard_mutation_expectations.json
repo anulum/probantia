@@ -595,7 +595,8 @@
       ],
       "path": "src/probantia/cycle_command.py",
       "tests": [
-        "tests/test_cycle_command.py"
+        "tests/test_cycle_command.py",
+        "tests/test_planted_cycles.py"
       ]
     },
     {

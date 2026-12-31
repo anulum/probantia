@@ -98,9 +98,13 @@ class Weighings:
 
 
 class Scored(Weighings):
-    """The same experiment, frozen with a scorer that somebody can read."""
+    """The same experiment, frozen a second time and with a scorer that somebody can read."""
 
-    declaration = replace(DECLARATION, scorer_sha256=hashlib.sha256(SCORER).hexdigest())
+    declaration = replace(
+        DECLARATION,
+        freeze_sha256s=("9" * 64, *DECLARATION.freeze_sha256s),
+        scorer_sha256=hashlib.sha256(SCORER).hexdigest(),
+    )
 
 
 class Talks(Weighings):
