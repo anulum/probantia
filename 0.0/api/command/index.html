@@ -494,6 +494,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../unattended-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unattended steps reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../dry-cycle/" class="md-nav__link">
         
   
@@ -764,6 +791,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/keep-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folder tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/close-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole-cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/record-a-run/" class="md-nav__link">
         
   
@@ -988,10 +1069,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
         
           
-          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
             
   
   
@@ -1009,8 +1090,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_27">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_30">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1339,7 +1420,10 @@ PROBANTIA — command reference
 
 <h1 id="the-probantia-command">The probantia command</h1>
 <p>The package installs one command, named after the project. Its six subcommand groups are <code>cycle</code>, <code>describe</code>, <code>experiment</code>, <code>proposal</code>, <code>run</code> and <code>spend</code>:</p>
-<pre><code class="language-text">probantia cycle state EVENTS NOW
+<pre><code class="language-text">probantia cycle open FOLDER CYCLE
+probantia cycle record FOLDER EVENT
+probantia cycle advance FOLDER ROSTER
+probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 probantia describe
 probantia experiment list

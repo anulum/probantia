@@ -1,0 +1,2064 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The sixteen steps of a scientific discovery cycle under explicit authority and the accounting of what its attempts used, with repository validation tooling">
+      
+      
+      
+        <link rel="canonical" href="https://anulum.github.io/probantia/0.0/tutorials/close-a-cycle/">
+      
+      
+        <link rel="prev" href="../keep-a-cycle/">
+      
+      
+        <link rel="next" href="../record-a-run/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/anulum_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Whole-cycle tutorial - Probantia</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="tdm-reservation" content="1"><style>.md-copyright{color:var(--md-footer-fg-color--light)}.md-typeset a{text-decoration:underline}.md-typeset pre>code{white-space:pre-wrap;overflow-wrap:anywhere}:root,[data-md-color-scheme=default]{--md-code-hl-comment-color:#5c6670;--md-code-hl-generic-color:#5c6670;--md-code-hl-operator-color:#5c6670;--md-code-hl-punctuation-color:#5c6670;--md-code-hl-variable-color:#5c6670}</style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#close-a-cycle" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Probantia" class="md-header__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Probantia
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Whole-cycle tutorial
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Probantia" class="md-nav__button md-logo" aria-label="Probantia" data-md-component="logo">
+      
+  <img src="../../assets/anulum_logo.png" alt="logo">
+
+    </a>
+    Probantia
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecosystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group and project map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cycle-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steps of a cycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../validation-tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation tooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/unattended-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unattended steps reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/dry-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dry cycle reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/spend-collectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collectors reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/describe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Describe reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is proved
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../follow-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keep-a-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Folder tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole-cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Whole-cycle tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-question-to-the-word-of-the-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the question to the word of the owner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#let-the-cycle-go-on-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let the cycle go on by itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-cycle-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this cycle does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-a-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-a-run tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ask-an-experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../propose-a-change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../account-for-spend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spend tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../THREAT_MODEL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and authority boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0001-repository-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        
+          
+          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution and support
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_30">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribution and support
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributor conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GOVERNANCE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MAINTAINERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SUPPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting a concern
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-question-to-the-word-of-the-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the question to the word of the owner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#let-the-cycle-go-on-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let the cycle go on by itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-cycle-does-not-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this cycle does not show
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+PROBANTIA — tutorial
+-->
+
+<h1 id="close-a-cycle">Close a cycle</h1>
+<p>This page takes about twenty minutes. A small study goes from the hypothesis to the decision about its report. Whatever needs a person is written by hand: the study, the two reviews, the words of the owner and the verdict of the domain. The rest is taken by the launcher and by seven small programs, and one of them calls the gates of Probantia Admission. The people are invented; the files, the run, the replay and the receipt are real. The checks run every example on this page and compare its output.</p>
+<h2 id="the-question">The question</h2>
+<p>A ball falls from a tower. The formula says when it lands, and a program that goes forward in steps of a millisecond should agree. That is a claim about the program and not about a ball, and the receipt will say so.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import hashlib
+&gt;&gt;&gt; import io
+&gt;&gt;&gt; import json
+&gt;&gt;&gt; import math
+&gt;&gt;&gt; import os
+&gt;&gt;&gt; import sys
+&gt;&gt;&gt; import tempfile
+&gt;&gt;&gt; from pathlib import Path
+&gt;&gt;&gt; from probantia.command import main
+&gt;&gt;&gt; place = tempfile.TemporaryDirectory()
+&gt;&gt;&gt; here = Path(place.name)
+&gt;&gt;&gt; def cycle(*arguments):
+...     output = io.StringIO()
+...     code = main([&quot;cycle&quot;, *map(str, arguments)], output=output)
+...     return code, json.loads(output.getvalue())
+&gt;&gt;&gt; tools, protocol, desk = here / &quot;tools&quot;, here / &quot;protocol&quot;, here / &quot;desk&quot;
+&gt;&gt;&gt; for folder in (tools, protocol, desk):
+...     folder.mkdir()
+
+</code></pre>
+<p>The simulation keeps to whole micrometres, so it gives the same bytes wherever it runs.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; simulation = tools / &quot;fall&quot;
+&gt;&gt;&gt; _ = simulation.write_text(f'''#!{sys.executable}
+... with open(&quot;times.csv&quot;, &quot;w&quot;) as table:
+...     print(&quot;height_m,time_ms&quot;, file=table)
+...     for height in (5, 20, 45):
+...         left, speed, time = height * 10**6, 0, 0
+...         while left &gt; 0:
+...             speed += 9807
+...             left -= speed // 1000
+...             time += 1
+...         print(height, time, sep=&quot;,&quot;, file=table)
+... ''')
+&gt;&gt;&gt; simulation.chmod(0o755)
+&gt;&gt;&gt; frame = {
+...     &quot;claim&quot;: &quot;The simulated times differ from the formula by at most three milliseconds.&quot;,
+...     &quot;heights_m&quot;: [5, 20, 45],
+...     &quot;tolerance_ms&quot;: 3,
+... }
+&gt;&gt;&gt; _ = (protocol / &quot;frame.json&quot;).write_text(json.dumps(frame))
+
+</code></pre>
+<h2 id="the-programs">The programs</h2>
+<p>Besides the start and the end of the run, seven acts of this cycle belong to a program or an agent. Each function takes one of them. It reads the cycle, writes its files into the folder that it was given, and names them.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; source = '''
+... import hashlib
+... import json
+... import subprocess
+... from pathlib import Path
+... from types import SimpleNamespace
+...
+... from probantia_admission.receipts import admit
+... from probantia_admission.record import ArtifactIdentity, project_record, store_record
+...
+...
+... def answer(folder, outcome, kind, content, terms=None):
+...     (folder / kind).write_text(json.dumps(content, indent=1))
+...     return SimpleNamespace(outcome=outcome, records=[(kind, kind)], terms=terms)
+...
+...
+... def cited(cycle, history, act, kind):
+...     events = [one for one in json.loads(history) if one[&quot;act&quot;] == act]
+...     [sha256] = [one[&quot;sha256&quot;] for one in events[-1][&quot;records&quot;] if one[&quot;kind&quot;] == kind]
+...     return cycle / &quot;records&quot; / sha256
+...
+...
+... def produced(cycle):
+...     [table] = (cycle / &quot;runs&quot;).glob(&quot;*/output/files/times.csv&quot;)
+...     return table.read_bytes()
+...
+...
+... def digest(data):
+...     return hashlib.sha256(data).hexdigest()
+...
+...
+... def open_outcomes(act, history, *, cycle, folder):
+...     return answer(folder, &quot;opened&quot;, &quot;opening_record&quot;, {&quot;times.csv&quot;: digest(produced(cycle))})
+...
+...
+... def check_custody(act, history, *, cycle, folder):
+...     opened = json.loads(cited(cycle, history, &quot;open_outcomes&quot;, &quot;opening_record&quot;).read_text())
+...     image = cited(cycle, history, &quot;finish_run&quot;, &quot;final_image_witness&quot;).read_text()
+...     same = opened[&quot;times.csv&quot;] == digest(produced(cycle)) and opened[&quot;times.csv&quot;] in image
+...     return answer(folder, &quot;recorded&quot;, &quot;custody_check&quot;, {&quot;output_as_in_the_witness&quot;: same})
+...
+...
+... def replay_run(act, history, *, cycle, folder):
+...     before = cited(cycle, history, &quot;start_run&quot;, &quot;pre_execution_witness&quot;).read_text()
+...     subprocess.run(json.loads(before)[&quot;plan&quot;][&quot;command&quot;], cwd=folder, check=True)
+...     return SimpleNamespace(
+...         outcome=&quot;recorded&quot;, records=[(&quot;replay_output&quot;, &quot;times.csv&quot;)], terms=None
+...     )
+...
+...
+... def compare_replay(act, history, *, cycle, folder):
+...     same = cited(cycle, history, &quot;replay_run&quot;, &quot;replay_output&quot;).read_bytes() == produced(cycle)
+...     outcome = &quot;reproduced&quot; if same else &quot;not_reproduced&quot;
+...     return answer(folder, outcome, &quot;replay_record&quot;, {&quot;same_bytes&quot;: same})
+... '''
+
+</code></pre>
+<p>The next one asks the ten gates whether the verdict of the domain may be used as evidence. It lays the files side by side, states how the study was run, and keeps the receipt. The study has no custody envelope, its only clock is that of the recorder, and the submission says both.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; source += '''
+...
+... USE = {
+...     &quot;derivative_scope&quot;: &quot;none&quot;,
+...     &quot;permitted_use&quot;: &quot;evaluation&quot;,
+...     &quot;audience&quot;: &quot;internal&quot;,
+...     &quot;purpose&quot;: &quot;check of a simulation&quot;,
+... }
+... GATE = ArtifactIdentity(&quot;fall-study&quot;, &quot;1.0&quot;, &quot;0&quot; * 40, &quot;role-gate&quot;)
+...
+...
+... def decide_admission(act, history, *, cycle, folder):
+...     events = json.loads(history)
+...     freeze = next(one for one in events if one[&quot;act&quot;] == &quot;freeze_protocol&quot;)
+...     files = {
+...         &quot;verdict&quot;: cited(cycle, history, &quot;give_verdict&quot;, &quot;domain_verdict&quot;),
+...         &quot;word&quot;: cited(cycle, history, &quot;freeze_protocol&quot;, &quot;freeze_record&quot;),
+...         &quot;witness&quot;: cited(cycle, history, &quot;finish_run&quot;, &quot;final_image_witness&quot;),
+...         &quot;scorer&quot;: cycle / &quot;records&quot; / freeze[&quot;terms&quot;][&quot;software_sha256s&quot;][0],
+...     }
+...     for name, path in files.items():
+...         (folder / name).write_bytes(path.read_bytes())
+...     sha256 = {name: digest(path.read_bytes()) for name, path in files.items()}
+...
+...     def record(kind, name, payload):
+...         identity = {
+...             &quot;schema_id&quot;: &quot;probantia_admission.record_identity.v1&quot;,
+...             &quot;producer_distribution&quot;: &quot;fall-study&quot;,
+...             &quot;producer_version&quot;: &quot;1.0&quot;,
+...             &quot;producer_commit_sha&quot;: &quot;0&quot; * 40,
+...             &quot;author_role_id&quot;: &quot;role-domain&quot;,
+...         }
+...         said = {&quot;artifact_identity&quot;: identity, &quot;node_kind&quot;: kind, &quot;payload&quot;: payload}
+...         store_record(project_record(json.dumps(said).encode()).record, folder / name)
+...         return name
+...
+...     def listed(name, role):
+...         return {
+...             &quot;name&quot;: name,
+...             &quot;role&quot;: role,
+...             &quot;sha256&quot;: sha256[name],
+...             &quot;file&quot;: name,
+...             &quot;attestation&quot;: None,
+...             &quot;attempt_id&quot;: &quot;fall-1&quot; if role == &quot;evidence&quot; else None,
+...             &quot;carries_target_data&quot;: False,
+...             &quot;signed_statement&quot;: &quot;none&quot;,
+...         }
+...
+...     found = json.loads((folder / &quot;verdict&quot;).read_text())
+...     heights = len(found[&quot;differences_ms&quot;])
+...     grant = {&quot;artifact_sha256&quot;: sha256[&quot;verdict&quot;], &quot;approving_reference&quot;: sha256[&quot;word&quot;], **USE}
+...     evaluation = {
+...         &quot;scorer_sha256&quot;: sha256[&quot;scorer&quot;],
+...         &quot;metric&quot;: &quot;greatest difference in milliseconds&quot;,
+...         &quot;result_sha256&quot;: sha256[&quot;verdict&quot;],
+...         &quot;evaluator_role_id&quot;: &quot;role-domain&quot;,
+...     }
+...     submission = {
+...         &quot;schema_id&quot;: &quot;probantia_admission.submission.v1&quot;,
+...         &quot;attempt_id&quot;: &quot;fall-1&quot;,
+...         &quot;artifacts&quot;: [
+...             listed(&quot;verdict&quot;, &quot;evidence&quot;),
+...             listed(&quot;witness&quot;, &quot;counts&quot;),
+...             listed(&quot;word&quot;, &quot;approval&quot;),
+...             listed(&quot;scorer&quot;, &quot;scorer&quot;),
+...         ],
+...         &quot;subject&quot;: record(&quot;evaluation_ref&quot;, &quot;evaluation.json&quot;, evaluation),
+...         &quot;grants&quot;: [record(&quot;rights_grant&quot;, &quot;grant.json&quot;, grant)],
+...         &quot;dispositions&quot;: [],
+...         &quot;repairs&quot;: None,
+...         &quot;envelope&quot;: {&quot;state&quot;: &quot;no_envelope&quot;, &quot;sha256&quot;: None, &quot;older_anchor&quot;: None},
+...         &quot;requested_use&quot;: USE,
+...         &quot;cohort&quot;: {
+...             &quot;record_sha256&quot;: sha256[&quot;witness&quot;],
+...             &quot;enrolled&quot;: heights,
+...             &quot;observed&quot;: heights,
+...             &quot;missing_acquisition&quot;: 0,
+...             &quot;candidate_abstained&quot;: 0,
+...             &quot;excluded_by_protocol&quot;: 0,
+...             &quot;scored_zero&quot;: 0,
+...             &quot;paired&quot;: heights,
+...             &quot;without_reason&quot;: 0,
+...         },
+...         &quot;submitted_as&quot;: &quot;original&quot;,
+...         &quot;scorer_sha256&quot;: sha256[&quot;scorer&quot;],
+...         &quot;frozen_scorer_sha256&quot;: sha256[&quot;scorer&quot;],
+...         &quot;replay&quot;: None,
+...         &quot;procedure&quot;: {
+...             &quot;reference&quot;: &quot;simulator&quot;,
+...             &quot;openings&quot;: {
+...                 &quot;sealed_until_after_registration&quot;: heights,
+...                 &quot;opened_before_registration&quot;: 0,
+...                 &quot;missing&quot;: 0,
+...             },
+...             &quot;anchor_tier&quot;: &quot;author_clock&quot;,
+...             &quot;chronology_order&quot;: &quot;resolved&quot;,
+...             &quot;evaluator&quot;: &quot;distinct_vendor&quot;,
+...             &quot;custodian&quot;: &quot;distinct_seat_same_vendor&quot;,
+...         },
+...     }
+...     (folder / &quot;submission.json&quot;).write_text(json.dumps(submission))
+...     (folder / &quot;receipts&quot;).mkdir()
+...     at = events[-1][&quot;recorded_utc&quot;]
+...     stored = admit(
+...         folder / &quot;submission.json&quot;, at, folder / &quot;word&quot;, folder / &quot;receipts&quot;, GATE
+...     )
+...     [receipt] = (folder / &quot;receipts&quot;).glob(&quot;*.receipt.json&quot;)
+...     payload = json.loads(receipt.read_text())[&quot;payload&quot;]
+...     if payload[&quot;admission_status&quot;] != &quot;admitted&quot;:
+...         return answer(folder, &quot;refused&quot;, &quot;admission_receipt&quot;, payload)
+...     owner = {&quot;role&quot;: &quot;domain_owner&quot;, &quot;party&quot;: freeze[&quot;terms&quot;][&quot;domain_owner&quot;]}
+...     terms = {&quot;ceiling&quot;: payload[&quot;ceiling&quot;], &quot;rights_authority&quot;: owner}
+...     return SimpleNamespace(
+...         outcome=&quot;admitted&quot;,
+...         records=[(&quot;admission_receipt&quot;, str(receipt.relative_to(folder)))],
+...         terms=terms,
+...     )
+... '''
+
+</code></pre>
+<p>The last two write the report and hold it against the receipt.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; source += '''
+...
+... def assemble_report(act, history, *, cycle, folder):
+...     admitted = [one for one in json.loads(history) if one[&quot;act&quot;] == &quot;decide_admission&quot;][-1]
+...     receipt = admitted[&quot;records&quot;][0][&quot;sha256&quot;]
+...     found = json.loads(cited(cycle, history, &quot;give_verdict&quot;, &quot;domain_verdict&quot;).read_text())
+...     ceiling = admitted[&quot;terms&quot;][&quot;ceiling&quot;]
+...     said = {&quot;receipt&quot;: receipt, &quot;ceiling&quot;: ceiling, **found}
+...     return answer(folder, &quot;recorded&quot;, &quot;report&quot;, said, {&quot;ceiling&quot;: ceiling})
+...
+...
+... def decide_report(act, history, *, cycle, folder):
+...     report = json.loads(cited(cycle, history, &quot;assemble_report&quot;, &quot;report&quot;).read_text())
+...     receipt = json.loads((cycle / &quot;records&quot; / report[&quot;receipt&quot;]).read_text())[&quot;payload&quot;]
+...     same = report[&quot;ceiling&quot;] == receipt[&quot;ceiling&quot;]
+...     outcome = &quot;admissible&quot; if same else &quot;strength_overreach&quot;
+...     return answer(folder, outcome, &quot;report_decision&quot;, {&quot;ceiling_of_the_receipt&quot;: same})
+... '''
+
+</code></pre>
+<h2 id="install-them">Install them</h2>
+<p>In practice the programs come in an archive, and the installer lays the files and notes the digest of the archive. Here both are written by hand, so that nothing has to be built. The package also brings the harness that starts the simulation.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; source += '''
+...
+... def start(frame, frame_sha256, command, *, folder, seconds, output_bytes, environment, release):
+...     ended = subprocess.run(command, cwd=folder, env=environment, capture_output=True)
+...     return SimpleNamespace(
+...         ending=&quot;exited&quot;, code=ended.returncode, stdout=ended.stdout, stderr=ended.stderr
+...     )
+... '''
+&gt;&gt;&gt; import base64
+&gt;&gt;&gt; acts = [
+...     &quot;open_outcomes&quot;, &quot;check_custody&quot;, &quot;replay_run&quot;, &quot;compare_replay&quot;,
+...     &quot;decide_admission&quot;, &quot;assemble_report&quot;, &quot;decide_report&quot;,
+... ]
+&gt;&gt;&gt; release = hashlib.sha256(source.encode()).hexdigest()
+&gt;&gt;&gt; origin = {&quot;url&quot;: &quot;file:///fall_study.whl&quot;, &quot;archive_info&quot;: {&quot;hashes&quot;: {&quot;sha256&quot;: release}}}
+&gt;&gt;&gt; offered = &quot;&quot;.join(f&quot;{act.replace('_', '-')} = fall_study:{act}\n&quot; for act in acts)
+&gt;&gt;&gt; files = {
+...     &quot;fall_study.py&quot;: source,
+...     &quot;fall_study-1.0.dist-info/METADATA&quot;: &quot;Metadata-Version: 2.4\nName: fall-study\nVersion: 1.0\n&quot;,
+...     &quot;fall_study-1.0.dist-info/direct_url.json&quot;: json.dumps(origin),
+...     &quot;fall_study-1.0.dist-info/entry_points.txt&quot;:
+...         f&quot;[probantia.acts]\n{offered}[probantia.harnesses]\nfall = fall_study:start\n&quot;,
+... }
+&gt;&gt;&gt; site = here / &quot;site&quot;
+&gt;&gt;&gt; (site / &quot;fall_study-1.0.dist-info&quot;).mkdir(parents=True)
+&gt;&gt;&gt; listed = &quot;&quot;
+&gt;&gt;&gt; for name, text in files.items():
+...     _ = (site / name).write_text(text)
+...     short = base64.urlsafe_b64encode(hashlib.sha256(text.encode()).digest()).rstrip(b&quot;=&quot;)
+...     listed += f&quot;{name},sha256={short.decode()},{len(text.encode())}\n&quot;
+&gt;&gt;&gt; _ = (site / &quot;fall_study-1.0.dist-info/RECORD&quot;).write_text(listed)
+&gt;&gt;&gt; paths_before = os.environ.get(&quot;PYTHONPATH&quot;)
+&gt;&gt;&gt; sys.path.insert(0, str(site))
+&gt;&gt;&gt; os.environ[&quot;PYTHONPATH&quot;] = os.pathsep.join(filter(None, sys.path))
+
+</code></pre>
+<h2 id="from-the-question-to-the-word-of-the-owner">From the question to the word of the owner</h2>
+<p>Everything up to the start of the run is a decision or a promise, so somebody hands it over. <code>say</code> writes the event beside the files that it names and records it.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; cycle(&quot;open&quot;, here / &quot;cycle&quot;, &quot;fall-1&quot;)
+(0, {'cycle': 'fall-1', 'status': 'opened'})
+&gt;&gt;&gt; people = {
+...     &quot;author&quot;: (&quot;ada&quot;, &quot;vendor-a&quot;), &quot;domain_owner&quot;: (&quot;mechanics-desk&quot;, &quot;vendor-b&quot;),
+...     &quot;second_vendor_reviewer&quot;: (&quot;second-reader&quot;, &quot;vendor-c&quot;), &quot;owner&quot;: (&quot;owner&quot;, None),
+...     &quot;manager&quot;: (&quot;lead&quot;, &quot;vendor-a&quot;), &quot;agent&quot;: (&quot;helper&quot;, &quot;vendor-a&quot;),
+...     &quot;executor&quot;: (&quot;runner&quot;, &quot;vendor-a&quot;), &quot;custodian&quot;: (&quot;keeper&quot;, &quot;vendor-b&quot;),
+...     &quot;evaluator&quot;: (&quot;mechanics-desk&quot;, &quot;vendor-b&quot;),
+... }
+&gt;&gt;&gt; party = {role: {&quot;name&quot;: name, &quot;vendor&quot;: vendor} for role, (name, vendor) in people.items()}
+&gt;&gt;&gt; def say(act, outcome, role, authority, framed=True, word=None, terms=None, **records):
+...     for kind, content in records.items():
+...         _ = (desk / kind).write_text(content)
+...     event = {
+...         &quot;schema_id&quot;: &quot;probantia.stage_transition.v1&quot;,
+...         &quot;act&quot;: act,
+...         &quot;outcome&quot;: outcome,
+...         &quot;actor&quot;: {&quot;party&quot;: party[role], &quot;role&quot;: role, &quot;authority&quot;: authority},
+...         &quot;frame_sha256&quot;: {&quot;$file&quot;: &quot;frame&quot;} if framed else None,
+...         &quot;records&quot;: [{&quot;kind&quot;: kind, &quot;sha256&quot;: {&quot;$file&quot;: kind}} for kind in records],
+...         &quot;repairs&quot;: [],
+...         &quot;word&quot;: word,
+...         &quot;terms&quot;: terms,
+...     }
+...     _ = (desk / &quot;event.json&quot;).write_text(json.dumps(event))
+...     code, report = cycle(&quot;record&quot;, here / &quot;cycle&quot;, desk / &quot;event.json&quot;)
+...     return report[&quot;status&quot;] if code == 0 else report
+&gt;&gt;&gt; say(&quot;propose_hypothesis&quot;, &quot;recorded&quot;, &quot;agent&quot;, &quot;agent&quot;, False, hypothesis=frame[&quot;claim&quot;])
+'recorded'
+&gt;&gt;&gt; frozen = (protocol / &quot;frame.json&quot;).read_text()
+&gt;&gt;&gt; say(&quot;draft_frame&quot;, &quot;recorded&quot;, &quot;author&quot;, &quot;agent&quot;, frame=frozen)
+'recorded'
+&gt;&gt;&gt; say(&quot;domain_review&quot;, &quot;clear&quot;, &quot;domain_owner&quot;, &quot;named_peer&quot;, frame_verdict=&quot;The formula fits.&quot;)
+'recorded'
+&gt;&gt;&gt; say(
+...     &quot;second_vendor_review&quot;, &quot;clear&quot;, &quot;second_vendor_reviewer&quot;, &quot;named_peer&quot;,
+...     frame_verdict=&quot;Three milliseconds are more than the step.&quot;,
+... )
+'recorded'
+
+</code></pre>
+<p>The owner freezes the frame. The freeze names the software that scores, the parties, and the program for each of the four acts that a program decides. Here it is one release for all four. For three of them it cites a challenge in which this release noticed planted defects; the digest of that score is invented. For the admission it cites none.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; score = '''
+... import csv
+... import json
+... import sys
+...
+... forecast = json.load(open(sys.argv[1]))
+... rows = list(csv.DictReader(open(sys.argv[2])))
+... print(json.dumps({&quot;differences_ms&quot;: [
+...     abs(int(row[&quot;time_ms&quot;]) - forecast[row[&quot;height_m&quot;]]) for row in rows
+... ]}))
+... '''
+&gt;&gt;&gt; _ = (desk / &quot;score.py&quot;).write_text(score)
+&gt;&gt;&gt; shown = {
+...     &quot;score_sha256&quot;: hashlib.sha256(b&quot;the score of the challenge&quot;).hexdigest(),
+...     &quot;subject_sha256&quot;: release,
+...     &quot;outcome&quot;: &quot;held&quot;,
+...     &quot;separate_runner&quot;: True,
+... }
+&gt;&gt;&gt; vouched = {&quot;check_custody&quot;: shown, &quot;compare_replay&quot;: shown, &quot;decide_report&quot;: shown}
+&gt;&gt;&gt; freeze = {
+...     &quot;software_sha256s&quot;: [{&quot;$file&quot;: &quot;score.py&quot;}],
+...     **{role: party[role] for role in (
+...         &quot;author&quot;, &quot;domain_owner&quot;, &quot;executor&quot;, &quot;custodian&quot;, &quot;evaluator&quot;
+...     )},
+...     &quot;windows&quot;: [{&quot;step&quot;: 8, &quot;hours&quot;: 1}],
+...     &quot;programs&quot;: [
+...         {&quot;act&quot;: act, &quot;distribution_sha256&quot;: release, &quot;challenge&quot;: vouched.get(act)}
+...         for act in (&quot;check_custody&quot;, &quot;compare_replay&quot;, &quot;decide_admission&quot;, &quot;decide_report&quot;)
+...     ],
+... }
+&gt;&gt;&gt; def word(act, text):
+...     _ = (desk / &quot;word&quot;).write_text(text)
+...     return {
+...         &quot;act&quot;: act, &quot;subject_sha256&quot;: {&quot;$file&quot;: &quot;frame&quot;}, &quot;record_sha256&quot;: {&quot;$file&quot;: &quot;word&quot;}
+...     }
+&gt;&gt;&gt; say(
+...     &quot;freeze_protocol&quot;, &quot;given&quot;, &quot;owner&quot;, &quot;owner&quot;, terms=freeze,
+...     word=word(&quot;freeze_protocol&quot;, &quot;I freeze this frame.&quot;),
+...     freeze_record=&quot;Frozen as reviewed. The verdict may be used for this evaluation.&quot;,
+... )
+'recorded'
+
+</code></pre>
+<p>Then come the forecast, the request to the domain and the grant of the computer.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; forecast = {str(m): round(1000 * math.sqrt(2 * m / 9.807)) for m in frame[&quot;heights_m&quot;]}
+&gt;&gt;&gt; say(
+...     &quot;register_forecasts&quot;, &quot;recorded&quot;, &quot;author&quot;, &quot;agent&quot;,
+...     forecast=json.dumps(forecast), registration_anchor=&quot;Registered before the run.&quot;,
+... )
+'recorded'
+&gt;&gt;&gt; say(
+...     &quot;request_execution&quot;, &quot;recorded&quot;, &quot;agent&quot;, &quot;agent&quot;, terms={&quot;place&quot;: &quot;own_compute&quot;},
+...     execution_request=&quot;Please let us run the simulation once.&quot;,
+... )
+'recorded'
+&gt;&gt;&gt; say(
+...     &quot;decide_request&quot;, &quot;accepted&quot;, &quot;domain_owner&quot;, &quot;named_peer&quot;,
+...     domain_decision=&quot;Accepted, once.&quot;,
+... )
+'recorded'
+&gt;&gt;&gt; say(&quot;request_compute&quot;, &quot;recorded&quot;, &quot;manager&quot;, &quot;agent&quot;, compute_request=&quot;One second.&quot;)
+'recorded'
+&gt;&gt;&gt; say(
+...     &quot;grant_compute&quot;, &quot;given&quot;, &quot;owner&quot;, &quot;owner&quot;,
+...     word=word(&quot;grant_compute&quot;, &quot;One second is granted.&quot;),
+... )
+'recorded'
+
+</code></pre>
+<h2 id="let-the-cycle-go-on-by-itself">Let the cycle go on by itself</h2>
+<p>The order says how the simulation is started, and the roster who acts from here on.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; _ = (here / &quot;order.json&quot;).write_text(json.dumps({
+...     &quot;schema_id&quot;: &quot;probantia.run_order.v1&quot;,
+...     &quot;attempt_id&quot;: &quot;fall-1&quot;,
+...     &quot;command&quot;: [str(simulation)],
+...     &quot;environment&quot;: [{&quot;name&quot;: &quot;PATH&quot;, &quot;value&quot;: &quot;/usr/bin:/bin&quot;}],
+...     &quot;bounds&quot;: {&quot;seconds&quot;: 600, &quot;output_bytes&quot;: 4096},
+...     &quot;expected_files&quot;: [&quot;times.csv&quot;],
+...     &quot;need&quot;: {&quot;processors&quot;: 1, &quot;memory_bytes&quot;: 16777216, &quot;free_bytes&quot;: 0, &quot;root_filesystem&quot;: True},
+...     &quot;harness&quot;: &quot;fall&quot;,
+...     &quot;host&quot;: &quot;host-a&quot;,
+...     &quot;reads&quot;: [
+...         {&quot;name&quot;: &quot;protocol&quot;, &quot;path&quot;: str(protocol)}, {&quot;name&quot;: &quot;tools&quot;, &quot;path&quot;: str(tools)}
+...     ],
+...     &quot;frame&quot;: {&quot;folder&quot;: &quot;protocol&quot;, &quot;path&quot;: &quot;frame.json&quot;},
+...     &quot;release&quot;: None,
+... }))
+&gt;&gt;&gt; gate = {&quot;name&quot;: &quot;gate-keeper&quot;, &quot;vendor&quot;: None}
+&gt;&gt;&gt; acting = {
+...     &quot;open_outcomes&quot;: party[&quot;custodian&quot;], &quot;check_custody&quot;: party[&quot;custodian&quot;],
+...     &quot;replay_run&quot;: party[&quot;agent&quot;], &quot;assemble_report&quot;: party[&quot;agent&quot;],
+... }
+&gt;&gt;&gt; _ = (here / &quot;roster.json&quot;).write_text(json.dumps({
+...     &quot;schema_id&quot;: &quot;probantia.cycle_roster.v1&quot;,
+...     &quot;programs&quot;: [
+...         {
+...             &quot;act&quot;: act, &quot;program&quot;: act.replace(&quot;_&quot;, &quot;-&quot;),
+...             &quot;party&quot;: acting.get(act, gate), &quot;seconds&quot;: 600,
+...         }
+...         for act in acts
+...     ],
+...     &quot;run&quot;: {&quot;order&quot;: str(here / &quot;order.json&quot;), &quot;executor&quot;: party[&quot;executor&quot;]},
+...     &quot;messenger&quot;: None,
+... }))
+&gt;&gt;&gt; def go_on():
+...     code, report = cycle(&quot;advance&quot;, here / &quot;cycle&quot;, here / &quot;roster.json&quot;)
+...     for one in report[&quot;taken&quot;]:
+...         print(one[&quot;sequence&quot;], one[&quot;act&quot;], one[&quot;outcome&quot;], one[&quot;effect&quot;])
+...     waits = [(one[&quot;act&quot;], one[&quot;authority&quot;]) for one in report[&quot;waits_for&quot;]]
+...     return code, report[&quot;stopped&quot;], waits
+&gt;&gt;&gt; go_on()
+11 start_run recorded taken
+12 finish_run complete taken
+13 open_outcomes opened taken
+(0, None, [('give_verdict', 'named_peer')])
+
+</code></pre>
+<p>The simulation has run, and its table is open. Only the domain can say what it means. It scores the forecast with the frozen program, and the verdict is its own.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; import subprocess
+&gt;&gt;&gt; [table] = (here / &quot;cycle&quot; / &quot;runs&quot;).glob(&quot;*/output/files/times.csv&quot;)
+&gt;&gt;&gt; print(table.read_text(), end=&quot;&quot;)
+height_m,time_ms
+5,1010
+20,2020
+45,3029
+&gt;&gt;&gt; verdict = subprocess.run(
+...     [sys.executable, desk / &quot;score.py&quot;, desk / &quot;forecast&quot;, table],
+...     check=True, capture_output=True, text=True,
+... ).stdout
+&gt;&gt;&gt; print(verdict, end=&quot;&quot;)
+{&quot;differences_ms&quot;: [0, 0, 0]}
+&gt;&gt;&gt; say(&quot;give_verdict&quot;, &quot;recorded&quot;, &quot;domain_owner&quot;, &quot;named_peer&quot;, domain_verdict=verdict)
+'recorded'
+&gt;&gt;&gt; go_on()
+15 check_custody recorded taken
+16 replay_run recorded taken
+17 compare_replay reproduced taken
+18 decide_admission admitted taken
+(0, None, [('confirm_admission', 'named_peer')])
+
+</code></pre>
+<p>The first three answers counted at once, because a challenge vouches for them. For the admission none does, so a person of another vendor confirms the receipt before a report may rest on it. The receipt says how much the study can carry:</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; def newest(act, kind):
+...     history = [json.loads(one.read_text()) for one in sorted(
+...         (here / &quot;cycle&quot; / &quot;events&quot;).iterdir())]
+...     [event] = [one for one in history if one[&quot;act&quot;] == act]
+...     [sha256] = [one[&quot;sha256&quot;] for one in event[&quot;records&quot;] if one[&quot;kind&quot;] == kind]
+...     return json.loads((here / &quot;cycle&quot; / &quot;records&quot; / sha256).read_text())
+&gt;&gt;&gt; receipt = newest(&quot;decide_admission&quot;, &quot;admission_receipt&quot;)[&quot;payload&quot;]
+&gt;&gt;&gt; receipt[&quot;admission_status&quot;], receipt[&quot;ceiling&quot;]
+('admitted', {'reference': 'simulator', 'strength': 'internal_development'})
+&gt;&gt;&gt; say(
+...     &quot;confirm_admission&quot;, &quot;confirmed&quot;, &quot;second_vendor_reviewer&quot;, &quot;named_peer&quot;,
+...     confirmation=&quot;The gates were asked about these files.&quot;,
+... )
+'recorded'
+&gt;&gt;&gt; go_on()
+20 assemble_report recorded taken
+21 decide_report admissible taken
+(0, None, [])
+&gt;&gt;&gt; report = newest(&quot;assemble_report&quot;, &quot;report&quot;)
+&gt;&gt;&gt; report[&quot;differences_ms&quot;], report[&quot;ceiling&quot;][&quot;strength&quot;]
+([0, 0, 0], 'internal_development')
+
+</code></pre>
+<p>The gates admitted the study with the weakest ceiling but one, <code>internal_development</code>, for a comparison inside a project. Nobody but the recorder can say when the forecast was registered. An anchor that the author cannot rewrite would allow a stronger claim about the same numbers.</p>
+<p>The cycle now waits for nobody. A change of a model can be proposed and the release decided, but no window runs for either.</p>
+<pre><code class="language-pycon">&gt;&gt;&gt; code, report = cycle(&quot;state&quot;, here / &quot;cycle&quot;, &quot;2999-01-01T00:00:00Z&quot;)
+&gt;&gt;&gt; code, report[&quot;state&quot;][&quot;completed_steps&quot;]
+(0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14])
+&gt;&gt;&gt; sorted({one[&quot;act&quot;] for one in report[&quot;state&quot;][&quot;next_acts&quot;] if one[&quot;step&quot;] &gt; 14})
+['decide_release', 'propose_model_update']
+&gt;&gt;&gt; sys.path.remove(str(site))
+&gt;&gt;&gt; if paths_before is None:
+...     del os.environ[&quot;PYTHONPATH&quot;]
+... else:
+...     os.environ[&quot;PYTHONPATH&quot;] = paths_before
+&gt;&gt;&gt; place.cleanup()
+
+</code></pre>
+<h2 id="what-this-cycle-does-not-show">What this cycle does not show</h2>
+<ul>
+<li><strong>The people are invented.</strong> One person can write all these events, because nothing is signed yet. The folder shows what was recorded and not who did it.</li>
+<li><strong>The challenge is invented too.</strong> A real one plants defects in files like these and counts what the program notices.</li>
+<li><strong>The programs are short.</strong> <code>check_custody</code> compares one file with one witness, and <code>compare_replay</code> asks for the same bytes. A study with more needs more.</li>
+<li><strong>It proves nothing about a falling ball.</strong> The receipt says <code>simulator</code>, and the report cannot say more.</li>
+</ul>
+<p>The <a href="../keep-a-cycle/">folder tutorial</a> shows the same commands one by one, the <a href="../../api/unattended-steps/">reference of the unattended steps</a> every way in which the loop can stop, and <a href="../../cycle-steps/">the steps</a> who may do what.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
