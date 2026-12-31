@@ -95,7 +95,7 @@ jobs:
   validation:
     name: Repository checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       report-id: ${{ steps.checks-upload.outputs.artifact-id }}
     env:

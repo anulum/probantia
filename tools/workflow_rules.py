@@ -349,7 +349,7 @@ CI_JOBS: dict[str, dict[str, object]] = {
     "validation": {
         "name": "Repository checks",
         "runs-on": "ubuntu-24.04",
-        "timeout-minutes": 60,
+        "timeout-minutes": 90,
         "outputs": {"report-id": _expression("steps.checks-upload.outputs.artifact-id")},
         "env": _job_environment("correctness"),
         "steps": [

@@ -8,5 +8,6 @@ Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — changelog entry
 -->
 
-A hosted job is stopped only when it hangs: every job now has an hour and the fuzzing job ninety minutes, in place of two
-to forty-five minutes. The workflow policy still refuses a job without a limit of its own.
+A hosted job is stopped only when it hangs: every job now has an hour, and the fuzzing and the checks of the repository
+ninety minutes, in place of two to forty-five minutes. The workflow policy still refuses a job without a limit of its
+own.
