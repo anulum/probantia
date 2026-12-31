@@ -163,4 +163,4 @@ This change kept the form, so the folder alone cannot show it. The digest of the
 
 ```
 
-The [cycle reference](../api/cycle.md) and the [reference of the unattended steps](../api/unattended-steps.md) list every code. [Start a run](start-a-run.md) shows the order of a run, which a roster can name as well.
+The [cycle reference](../api/cycle.md) and the [reference of the unattended steps](../api/unattended-steps.md) list every code. [Start a run](start-a-run.md) shows the order of a run, which a roster can name as well, and [close a cycle](close-a-cycle.md) goes through a whole study.

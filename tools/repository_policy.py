@@ -375,6 +375,7 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "docs/api/run.md",
         "docs/tutorials/start-a-run.md",
         "docs/api/unattended-steps.md",
+        "docs/tutorials/close-a-cycle.md",
         "docs/tutorials/keep-a-cycle.md",
         "schemas/probantia.cycle_roster.v1.schema.json",
         "schemas/probantia.cycle_roster.v1.schema.json.license",

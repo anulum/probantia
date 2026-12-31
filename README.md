@@ -71,7 +71,7 @@ Some steps belong to a program or an agent. The package can take these by itself
 probantia cycle advance cycle roster.json
 ```
 
-The roster names an installed program for each act that an agent or a program may take, and the order of the run. The command takes one awaited step after the other, records each, and stops as soon as the cycle waits for a named peer or the owner, or something is not as it should be. A program that decides must be exactly the release that the freeze names. See the [tutorial](docs/tutorials/keep-a-cycle.md) and the [reference of the unattended steps](docs/api/unattended-steps.md). When the loop is finished, it will also tell a party that its window has passed.
+The roster names an installed program for each act that an agent or a program may take, and the order of the run. The command takes one awaited step after the other, records each, and stops as soon as the cycle waits for a named peer or the owner, or something is not as it should be. A program that decides must be exactly the release that the freeze names. See the [tutorial](docs/tutorials/keep-a-cycle.md) and the [reference of the unattended steps](docs/api/unattended-steps.md). [Close a cycle](docs/tutorials/close-a-cycle.md) takes a small simulated study from the hypothesis to the decision about its report. When the loop is finished, it will also tell a party that its window has passed.
 
 ## Starting a run
 

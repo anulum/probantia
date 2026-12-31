@@ -99,7 +99,9 @@ The loop is `probantia.advance`, run as `probantia cycle advance`.
 - a loop that is ended while the program of the run is at work is continued by the next call, with the same run;
 - a run that was closed and not recorded is recorded and not repeated.
 
-**Limits.** The programs are small ones made for the tests. Nobody is told about a window that has passed.
+- the tutorial of a whole cycle, `docs/tutorials/close-a-cycle.md`, is run as a test: a small simulated study goes from the hypothesis to the decision about its report, through a real run, a real replay and the gates of Probantia Admission.
+
+**Limits.** The programs are small ones made for the tests and the tutorial. Nobody is told about a window that has passed.
 
 ## Run order
 

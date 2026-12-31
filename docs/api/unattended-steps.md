@@ -39,7 +39,7 @@ A package offers a program in its metadata:
 exact-comparison = "comparisons.exact:take"
 ```
 
-It is a function that takes one act and says how it ended. [`probantia.act_programs`](#finding-the-programs) states its arguments and its answer. It is called in a process of its own, whose working folder is new and empty, and it is ended after its time with everything that it has started in its session. It can read the history, the files of cited records and the output of the runs. The files that it names in its answer are kept with the cycle, and the event cites their digests.
+It is a function that takes one act and says how it ended. [`probantia.act_programs`](#finding-the-programs) states its arguments and its answer. It is called in a process of its own, whose working folder is new and empty, and it is ended after its time with everything that it has started in its session. It can read the history, the files of cited records and the output of the runs. The [whole-cycle tutorial](../tutorials/close-a-cycle.md) has seven such programs. The files that it names in its answer are kept with the cycle, and the event cites their digests.
 
 **Which program may decide.** Four acts are decided by a program: `check_custody`, `compare_replay`, `decide_admission` and `decide_report`. For these the freeze names one program by the digest of its distribution. The loop takes such an act only when the installed package came from exactly this archive and all its files are as they were installed. It reads both from what the installer wrote into the metadata of the package. An installer writes the digest of an archive that was named by its path or address, and none for a package from an index, so install such a program from its file:
 
