@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import ast
 from collections.abc import Iterable, Mapping, MutableMapping
 from dataclasses import FrozenInstanceError
 from pathlib import Path
@@ -275,6 +276,26 @@ def _shown_window(window: Window) -> str:
     return named.get(window.hours, f"{window.hours} hours")
 
 
+def _given_by(node: ast.expr) -> set[str]:
+    """Return the texts that an expression can give: its own, or those of both ways of a condition."""
+    if isinstance(node, ast.IfExp):
+        return _given_by(node.body) | _given_by(node.orelse)
+    return {node.value} if isinstance(node, ast.Constant) and isinstance(node.value, str) else set()
+
+
+def printed_statuses() -> set[str]:
+    """Return every status that the command of a cycle prints, as its own code has them."""
+    found: set[str] = set()
+    for node in ast.walk(ast.parse(Path(cycle_command.__file__).read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Dict):
+            for key, value in zip(node.keys, node.values, strict=True):
+                if isinstance(key, ast.Constant) and key.value == "status":
+                    found |= _given_by(value)
+        elif isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "status":
+            found |= _given_by(node.value)
+    return found
+
+
 def test_the_reference_names_every_status_and_every_code() -> None:
     """Keep the tables of the two reference pages equal to the words of the package."""
     codes = [
@@ -283,10 +304,13 @@ def test_the_reference_names_every_status_and_every_code() -> None:
         for code in get_args(getattr(part, "__value__", part))
     ]
     assert first_column("api/events.md", "Code") == codes
+    # The end of a call that takes steps by itself stands on the page of these steps.
+    elsewhere = {"waiting", "stopped"}
+    page = (DOCS / "api/unattended-steps.md").read_text(encoding="utf-8")
+    assert all(f"| `{status}` |" in page for status in elsewhere)
     statuses = first_column("api/cycle.md", "Status")
-    source = Path(cycle_command.__file__).read_text(encoding="utf-8")
-    assert all(f'"{status}"' in source for status in statuses)
-    assert len(statuses) == len(set(statuses)) == 7
+    assert len(statuses) == len(set(statuses))
+    assert {*statuses} == printed_statuses() - elsewhere | {"invalid_invocation"}
 
 
 def test_nothing_can_change_the_table() -> None:
