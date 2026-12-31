@@ -12,9 +12,9 @@ covers, and takes it: the launcher starts and closes a run, and an installed pro
 left to an agent or a program. Each act becomes one event, which the table allows or refuses like
 any other. The loop has no say in whether the answer of a program counts at once or is provisional.
 
-It stops where the roster covers nothing, at the first act that was refused or has failed, and at
-everything that is not as it should be. It never gives the owner's word, answers for a named peer,
-confirms an answer or sends a message.
+When nothing is left that the roster covers, an installed messenger tells whoever let a window
+pass. The loop stops at the first act that was refused or has failed, and at everything that is not
+as it should be. It never gives the owner's word, answers for a named peer or confirms an answer.
 
 Examples
 --------
@@ -28,6 +28,7 @@ import hashlib
 import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import cast
 
@@ -36,6 +37,7 @@ from probantia._closed_object import plain
 from probantia._run_store import AFTER, BEFORE, MANIFEST, OUTPUT, SPEND, read_document
 from probantia._strict_json import JsonValue, StrictJsonError, parse_strict
 from probantia.act_programs import ProgramError, distribution_sha256, find_program
+from probantia.blockers import Message, due_message, find_messenger
 from probantia.cycle import cycle_state
 from probantia.cycle_folder import (
     CycleFolderError,
@@ -47,7 +49,7 @@ from probantia.cycle_folder import (
 )
 from probantia.event_json import write_events
 from probantia.events import EVENT_SCHEMA_ID, Event, EventError, FreezeTerms, Party
-from probantia.roster import OrderedRun, Performer, Roster
+from probantia.roster import Messenger, OrderedRun, Performer, Roster
 from probantia.run_error import RunError
 from probantia.run_json import parse_manifest
 from probantia.run_launch import (
@@ -57,8 +59,8 @@ from probantia.run_launch import (
     start_ordered_run,
 )
 from probantia.run_order import RunOrder, parse_order
-from probantia.state import CycleState, Effect, NextAct, Refusal
-from probantia.steps import ACTS, PROGRAM_ACTS, ActName, OutcomeName
+from probantia.state import CycleState, Effect, Refusal
+from probantia.steps import ACTS, PROGRAM_ACTS, ActName, Authority, OutcomeName, Role
 
 __all__ = ["Advance", "Stopped", "Taken", "advance"]
 
@@ -69,7 +71,7 @@ _MAX_ANSWER_BYTES = 65_536
 
 @dataclass(frozen=True, slots=True)
 class Taken:
-    """One act that was taken, as the event says it, with the program that took it.
+    """One act that was taken, as the event says it, with the program or messenger that took it.
 
     ``program`` is None for the launcher.
     """
@@ -204,6 +206,16 @@ def _answer(data: bytes) -> tuple[JsonValue, list[tuple[str, str]], JsonValue]:
     raise _StopError("no_answer", "the answer of the program has another form")
 
 
+def _workplace(folder: Path, stored: StoredCycle) -> tuple[Path, Path]:
+    """Make a folder for one call of a program, with an empty one for what it leaves."""
+    parent = folder / _WORK
+    parent.mkdir(exist_ok=True)
+    work = _free_folder(parent, len(stored.events) + 1)
+    output = work / OUTPUT
+    output.mkdir(parents=True)
+    return work, output
+
+
 def _performed(folder: Path, stored: StoredCycle, performer: Performer) -> _Done:
     """Let the installed program take the act in a process of its own."""
     program = find_program(performer.program)
@@ -211,11 +223,7 @@ def _performed(folder: Path, stored: StoredCycle, performer: Performer) -> _Done
         installed = distribution_sha256(program)
         if installed != _named_in_the_freeze(stored.events, performer.act):
             raise _StopError("another_program", "the freeze names another release for this act")
-    parent = folder / _WORK
-    parent.mkdir(exist_ok=True)
-    work = _free_folder(parent, len(stored.events) + 1)
-    output = work / OUTPUT
-    output.mkdir(parents=True)
+    work, output = _workplace(folder, stored)
     history = work / "history.json"
     history.write_bytes(write_events(stored.events))
     call = {
@@ -240,6 +248,52 @@ def _performed(folder: Path, stored: StoredCycle, performer: Performer) -> _Done
     return _Done(outcome, records, files, terms, performer.party, performer.program)
 
 
+def _receipt(data: bytes) -> str:
+    """Return the path in the answer of a messenger."""
+    try:
+        said = parse_strict(data, max_bytes=_MAX_ANSWER_BYTES)
+    except StrictJsonError:
+        raise _StopError("no_answer", "the messenger gave no receipt") from None
+    match said:
+        case {"receipt": str(path)}:
+            return path
+        case _:
+            raise _StopError("no_answer", "the messenger gave no receipt")
+
+
+def _told(folder: Path, stored: StoredCycle, messenger: Messenger, message: Message) -> _Done:
+    """Let the installed messenger deliver a message in a process of its own."""
+    program = find_messenger(messenger.program)
+    work, output = _workplace(folder, stored)
+    data = message.as_bytes()
+    letter = work / "message.json"
+    letter.write_bytes(data)
+    call = {
+        "name": program.name,
+        "target": program.target,
+        "message": str(letter.absolute()),
+        "to": message.to,
+        "party": plain(message.wait.party),
+        "folder": str(output.absolute()),
+    }
+    answer, _ = call_child(
+        "_tell_process",
+        json.dumps(call).encode(),
+        seconds=messenger.seconds,
+        held=(),
+        host="cycle",
+        limit=_MAX_ANSWER_BYTES,
+    )
+    files: dict[str, bytes] = {}
+    records = [("delivery_receipt", keep_file(output, _receipt(answer), files))]
+    if not message.told_before:
+        sha256 = hashlib.sha256(data).hexdigest()
+        files[sha256] = data
+        records.append(("blocker_record", sha256))
+    terms: JsonValue = {"awaited": message.wait.act, "to": message.to}
+    return _Done("recorded", records, files, terms, messenger.party, messenger.program)
+
+
 def _taken(folder: Path, stored: StoredCycle, roster: Roster, act: ActName) -> _Done:
     """Take one covered act, by a program or by the launcher."""
     performer = roster.performer(act)
@@ -249,74 +303,89 @@ def _taken(folder: Path, stored: StoredCycle, roster: Roster, act: ActName) -> _
     return step(folder, stored, cast(OrderedRun, roster.run))  # covered, so the run is there
 
 
-def _frame(act: ActName, state: CycleState, done: _Done) -> str | None:
-    """Return the digest of the frame that the event has to name.
+@dataclass(frozen=True, slots=True)
+class _Due:
+    """What the loop does next: the act, who takes it, the act whose frame it names, and how."""
 
-    No act that a roster can cover is about a drafted frame.
-    """
+    act: ActName
+    role: Role
+    authority: Authority
+    about: ActName
+    take: Callable[[], _Done]
+
+
+def _frame(act: ActName, state: CycleState, done: _Done) -> str | None:
+    """Return the digest of the frame that an event about an act has to name."""
     match ACTS[act].frame:
         case "none":
             return None
         case "new":
             return next((sha256 for kind, sha256 in done.records if kind == "frame"), None)
+        case "drafted":
+            return state.frame_sha256
         case _:
             return state.frozen_sha256
 
 
-def _event(offer: NextAct, state: CycleState, done: _Done) -> dict[str, JsonValue]:
+def _event(due: _Due, state: CycleState, done: _Done) -> dict[str, JsonValue]:
     """Return what the event of a taken act says."""
     return {
         "schema_id": EVENT_SCHEMA_ID,
-        "act": offer.act,
+        "act": due.act,
         "outcome": done.outcome,
         "actor": {
             "party": plain(done.party),
-            "role": offer.role,
-            "authority": offer.authority,
+            "role": due.role,
+            "authority": due.authority,
         },
-        "frame_sha256": _frame(offer.act, state, done),
+        "frame_sha256": _frame(due.about, state, done),
         "records": [{"kind": kind, "sha256": sha256} for kind, sha256 in done.records],
-        "repairs": [one.sequence for one in state.refusals if offer.act in one.repaired_by],
+        "repairs": [one.sequence for one in state.refusals if due.act in one.repaired_by],
         "word": None,
         "terms": done.terms,
     }
 
 
-def _next(state: CycleState, roster: Roster) -> NextAct | None:
-    """Return the first act for which the cycle waits and which needs nobody."""
-    return next(
-        (
-            one
-            for one in state.next_acts
-            if one.awaited and one.authority in ("agent", "machine") and roster.covers(one.act)
-        ),
-        None,
-    )
+def _next(folder: Path, stored: StoredCycle, state: CycleState, roster: Roster) -> _Due | None:
+    """Return the first awaited act that needs nobody, or else the message that is due."""
+    for one in state.next_acts:
+        if one.awaited and one.authority in ("agent", "machine") and roster.covers(one.act):
+            take = partial(_taken, folder, stored, roster, one.act)
+            return _Due(one.act, one.role, one.authority, one.act, take)
+    messenger = roster.messenger
+    if messenger is None:
+        return None
+    message = due_message(state, stored.events, messenger.hours)
+    if message is None:
+        return None
+    act: ActName = "hand_on_blocker" if message.told_before else "raise_blocker"
+    tell = partial(_told, folder, stored, messenger, message)
+    return _Due(act, "cycle_runner", "machine", message.wait.act, tell)
 
 
 def _step(
     folder: Path, roster: Roster, clock: Callable[[], str]
 ) -> tuple[CycleState, Taken | Stopped | None]:
-    """Take the next covered act and return the state after it."""
+    """Do what is due next and return the state after it."""
     stored = read_cycle(folder)
     state = cycle_state(stored.events, clock())
     if isinstance(state, Refusal):
         raise CycleFolderError("altered", f"event {state.sequence} may not follow the others")
-    offer = _next(state, roster)
-    if offer is None:
+    due = _next(folder, stored, state, roster)
+    if due is None:
         return state, None
     try:
-        done = _taken(folder, stored, roster, offer.act)
-        answer = add_event(folder, _event(offer, state, done), done.files, clock())
+        done = due.take()
+        answer = add_event(folder, _event(due, state, done), done.files, clock())
     except (_StopError, CycleFolderError, EventError, ProgramError, RunError) as error:
-        return state, Stopped(offer.act, error.code, error.detail)
+        return state, Stopped(due.act, error.code, error.detail)
     except OSError:
-        return state, Stopped(offer.act, "unavailable", "a file or a process cannot be made")
+        return state, Stopped(due.act, "unavailable", "a file or a process cannot be made")
     if isinstance(answer, Refusal):
         reasons = ", ".join(answer.reasons)
-        return state, Stopped(offer.act, "refused_by_the_table", reasons)
+        return state, Stopped(due.act, "refused_by_the_table", reasons)
     meaning = answer.state.meanings[-1]
-    taken = Taken(meaning.sequence, offer.act, meaning.outcome, meaning.effect, done.program)
+    taken = Taken(meaning.sequence, due.act, meaning.outcome, meaning.effect, done.program)
     return answer.state, taken
 
 
@@ -348,7 +417,7 @@ def advance(folder: Path, roster: Roster, clock: Callable[[], str]) -> Advance:
         state, found = _step(folder, roster, clock)
         if isinstance(found, Taken):
             taken.append(found)
-            if found.effect == "taken":
+            if found.effect in ("taken", "told"):
                 continue
             found = Stopped(found.act, "not_taken", f"the act was {found.effect}")
         return Advance(tuple(taken), found, state)

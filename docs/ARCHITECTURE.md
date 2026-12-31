@@ -42,6 +42,8 @@ Foundation qualification is in progress.
 
 **Programs in their own processes.** A program is found by its entry point and never imported by the loop. It gets the history and the records, works in an empty folder and answers once. Everything that it leaves is an input that the table judges.
 
+**A message is a step too.** When nobody took an awaited act in time, a function says from the same events who has to be told. An installed messenger delivers the message and gives a receipt, and the event cites both. It knows the addresses; the cycle knows names.
+
 **The freeze decides who may decide.** For the four deciding acts the loop compares the installed release with the one in the freeze. What the answer is worth then follows from the table.
 
 ## The record of a run
@@ -116,7 +118,7 @@ The command stands above its groups `cycle`, `describe`, `experiment`, `proposal
 
 ## Isolation
 
-- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register in the entry point group `probantia.experiments`, and harnesses in `probantia.harnesses`. This repository never imports them. A harness is loaded by its name in a process of its own.
+- **Dependency inversion.** Experiments implement the adapter protocol from Probantia Admission and register in the entry point group `probantia.experiments`, harnesses in `probantia.harnesses`, programs that take an act in `probantia.acts` and messengers in `probantia.messengers`. This repository never imports them. All but the experiments are loaded by their name in a process of their own.
 - **No domain code.** Domain systems are reached by requests and their outputs arrive as data.
 - **Dependencies.** A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.
 
@@ -132,7 +134,8 @@ The command stands above its groups `cycle`, `describe`, `experiment`, `proposal
 - `probantia.replication_bundle.v1`
 - `probantia.replay_capsule.v1`
 - `probantia.model_update.v1`
+- `probantia.cycle_roster.v1`
 
-`probantia.stage_transition.v1`, `probantia.cycle_roster.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1`, `probantia.run_order.v1` and `probantia.model_update.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, the fourth is the order from which one is started, and the fifth covers the draft of a proposed change of a model and the answer to it. The other five are planned identifiers. None of the eleven is registered.
+`probantia.stage_transition.v1`, `probantia.cycle_roster.v1`, `probantia.blocker.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1`, `probantia.run_order.v1` and `probantia.model_update.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. They are the form of one event; the roster that says who acts without a person; the message about a window that has passed; the entry of one attempt with the ledger that holds entries; the three documents of a run; the order from which one is started; and the draft of a proposed change of a model with the answer to it. The other four are planned identifiers. None of the eleven is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

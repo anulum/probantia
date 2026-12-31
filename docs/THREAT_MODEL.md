@@ -40,6 +40,8 @@ Foundation qualification is in progress.
 
 **A program has the rights of the loop.** Every installed package can offer one, and the loop calls only those that the roster names. For a deciding act it compares the archive and the files with what the installer wrote. Whoever can change the installed package can also change the notes of the installer. The other packages that it uses are not compared. A program that decides belongs into an environment that nobody else can write to.
 
+**A receipt is believed.** A messenger that delivers nothing can still give one. The loop sees only that each receipt is a new one. The addresses lie with the messenger and never in the cycle.
+
 **An answer is data.** It has a bounded length and one form, and the event that comes from it is judged like any other. A program that breaks, that is ended or that says anything else leaves no event.
 
 ## Stored runs

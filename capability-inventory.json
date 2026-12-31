@@ -23,6 +23,29 @@
       "schema_ids_qualified": []
     },
     {
+      "capability_id": "blocker-messages",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_blockers.py",
+          "tests/test_blocker_form.py",
+          "tests/test_advance.py"
+        ],
+        "validation_anchor": "blocker-messages"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.blockers",
+      "public_entry_points": [
+        "Message",
+        "Tell",
+        "due_message",
+        "find_messenger"
+      ],
+      "schema_ids_qualified": [
+        "probantia.blocker.v1"
+      ]
+    },
+    {
       "capability_id": "child-process-meter",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -77,6 +100,7 @@
       "maturity": "computational_prototype",
       "module": "probantia.roster",
       "public_entry_points": [
+        "Messenger",
         "OrderedRun",
         "Performer",
         "Roster",
@@ -375,6 +399,7 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia.blocker.v1",
     "probantia.cycle_roster.v1",
     "probantia.model_update.v1",
     "probantia.run_order.v1",
@@ -385,6 +410,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "df2b11cc3609e1cc60647fecf282b403e7e7c3a525d65b34d5235fda8c0ff7f5"
+    "sha256": "5e912c9150bd558405d6c3f586b343a458d0150b580488352381bb297dc8f3e6"
   }
 }

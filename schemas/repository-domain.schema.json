@@ -147,6 +147,7 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia.blocker.v1",
         "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
         "probantia.run_order.v1",

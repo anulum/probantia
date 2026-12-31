@@ -158,13 +158,17 @@ def find_program(name: str) -> ActProgram:
     ActProgram
         The program.
 
-    Raises
-    ------
-    ProgramError
-        ``unknown_program`` when no package offers the name, and ``ambiguous_program`` when more
-        than one does. Which of them is meant is never guessed.
+    Notes
+    -----
+    :class:`ProgramError` is raised with ``unknown_program`` when no package offers the name, and
+    with ``ambiguous_program`` when more than one does. Which of them is meant is never guessed.
     """
-    found = [one for one in installed_programs() if one.name == name]
+    return program_of(ACTS_GROUP, name)
+
+
+def program_of(group: str, name: str) -> ActProgram:
+    """Return the one program of a name that a package offers in an entry point group."""
+    found = [ActProgram(*one) for one in offered(group) if one[0] == name]
     if not found:
         raise ProgramError("unknown_program", "no installed package offers it")
     if len(found) > 1:

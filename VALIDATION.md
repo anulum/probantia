@@ -14,9 +14,9 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Not qualified here:**
 
-- any schema of a cycle state, request, blocker, bundle or capsule;
+- any schema of a cycle state, request, bundle or capsule;
 - what a program does while it runs, beyond the folders that its run names;
-- any request, blocker, bundle or capsule;
+- any request, bundle or capsule;
 - any program that takes an act of a real cycle;
 - any discovery cycle that was run.
 
@@ -62,6 +62,19 @@ Programs that take an act are found and identified by `probantia.act_programs`.
 
 **Limits.** The notes of the installer are believed. No package of an index was installed in these tests.
 
+## Blocker messages
+
+Whether somebody has to be told that a window has passed is decided by `probantia.blockers`.
+
+**What its tests establish** (`tests/test_blockers.py`, `tests/test_blocker_form.py`, and `tests/test_advance.py` with installed messengers):
+
+- in drawn cycles with long silences, every message that is due gives an event that the table allows, and no overdue act is left without one;
+- a silent peer, its group manager and the recorder are told in this order, once each, with the declared hours between them; the owner is told at once about the owner's own act, and never about that of a peer;
+- a message is compared with one written by hand, and every drawn one has the form of the hosted JSON Schema;
+- a messenger that breaks, gives no path, or gives a receipt for the second time leaves no event.
+
+**Limits.** The messengers of the tests write a file. No message went over a network.
+
 ## Cycle folder
 
 The history of a cycle is kept by `probantia.cycle_folder`, run as `probantia cycle open` and `probantia cycle record`.
@@ -101,7 +114,7 @@ The loop is `probantia.advance`, run as `probantia cycle advance`.
 
 - the tutorial of a whole cycle, `docs/tutorials/close-a-cycle.md`, is run as a test: a small simulated study goes from the hypothesis to the decision about its report, through a real run, a real replay and the gates of Probantia Admission.
 
-**Limits.** The programs are small ones made for the tests and the tutorial. Nobody is told about a window that has passed.
+**Limits.** The programs are small ones made for the tests and the tutorial.
 
 ## Run order
 

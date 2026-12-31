@@ -84,6 +84,22 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": [],
     },
     {
+        "capability_id": "blocker-messages",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": [
+                "tests/test_blockers.py",
+                "tests/test_blocker_form.py",
+                "tests/test_advance.py",
+            ],
+            "validation_anchor": "blocker-messages",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.blockers",
+        "public_entry_points": ["Message", "Tell", "due_message", "find_messenger"],
+        "schema_ids_qualified": ["probantia.blocker.v1"],
+    },
+    {
         "capability_id": "child-process-meter",
         "evidence": {
             "coverage_scope": "src/probantia",
@@ -131,6 +147,7 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "maturity": "computational_prototype",
         "module": "probantia.roster",
         "public_entry_points": [
+            "Messenger",
             "OrderedRun",
             "Performer",
             "Roster",

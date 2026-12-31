@@ -38,6 +38,7 @@ CONCEPT_DOI = "10.5281/zenodo.24905877"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
 CAPABILITIES = (
     "act-programs",
+    "blocker-messages",
     "child-process-meter",
     "cycle-folder",
     "cycle-roster",
@@ -56,6 +57,7 @@ CAPABILITIES = (
     "unattended-steps",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia.blocker.v1",
     "probantia.cycle_roster.v1",
     "probantia.model_update.v1",
     "probantia.run_order.v1",
@@ -68,7 +70,7 @@ MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
     "Prototype: this package keeps the events of a discovery cycle, says from them in which step it "
     "is and who may act next, takes the steps that need no person with the programs that a roster "
-    "names, starts a run that these events allow through an installed harness, writes down "
+    "names, has a messenger tell whoever lets a window pass, starts a run that these events allow through an installed harness, writes down "
     "and checks runs, asks an installed experiment about folders of files, adds up what attempts used, "
     "measures finished child processes, and holds a proposed change of a model against the receipts of "
     "its evidence. It does not check who wrote an event, and makes no claim."

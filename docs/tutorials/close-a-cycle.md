@@ -475,6 +475,7 @@ The order says how the simulation is started, and the roster who acts from here 
 ...         for act in acts
 ...     ],
 ...     "run": {"order": str(here / "order.json"), "executor": party["executor"]},
+...     "messenger": None,
 ... }))
 >>> def go_on():
 ...     code, report = cycle("advance", here / "cycle", here / "roster.json")

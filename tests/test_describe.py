@@ -41,6 +41,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
         "act-programs",
+        "blocker-messages",
         "child-process-meter",
         "cycle-folder",
         "cycle-roster",
@@ -60,6 +61,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia.blocker.v1",
         "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
         "probantia.run_order.v1",

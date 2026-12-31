@@ -4,6 +4,38 @@
       "pattern": "^/[^\\u0000]*(?![\\s\\S])",
       "type": "string"
     },
+    "messenger": {
+      "additionalProperties": false,
+      "properties": {
+        "hours": {
+          "description": "After how many hours without the act the next stop is told.",
+          "maximum": 8784,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "party": {
+          "$ref": "#/$defs/party",
+          "description": "In whose name the messenger acts."
+        },
+        "program": {
+          "$ref": "#/$defs/name",
+          "description": "The name of an entry point of the group probantia.messengers."
+        },
+        "seconds": {
+          "description": "How long one delivery may take.",
+          "maximum": 86400,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hours",
+        "party",
+        "program",
+        "seconds"
+      ],
+      "type": "object"
+    },
     "name": {
       "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])",
       "type": "string"
@@ -99,6 +131,17 @@
   "additionalProperties": false,
   "description": "Who acts in one cycle, on one machine, without a person.",
   "properties": {
+    "messenger": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/messenger"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Who tells a party that its window has passed, or null."
+    },
     "programs": {
       "description": "At most one program for an act.",
       "items": {
@@ -122,6 +165,7 @@
     }
   },
   "required": [
+    "messenger",
     "programs",
     "run",
     "schema_id"

@@ -5,7 +5,7 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — who acts without a person
-"""Read who may act in a cycle without a person: a program for an act, and the order of the run.
+"""Read who may act in a cycle without a person: programs, the order of the run and a messenger.
 
 A roster belongs to one cycle and one machine. It is written by hand, and any layout of its JSON
 is taken. It can name a program only for an act that the table leaves to an agent or a program. The
@@ -31,7 +31,7 @@ from probantia.event_json import OPAQUE_NAME, read_party
 from probantia.events import EventError, Party
 from probantia.steps import ACTS, ActName, Authority, Role
 
-__all__ = ["OrderedRun", "Performer", "Roster", "covered_acts", "parse_roster"]
+__all__ = ["Messenger", "OrderedRun", "Performer", "Roster", "covered_acts", "parse_roster"]
 
 #: The name of the form of a roster.
 ROSTER_SCHEMA_ID = "probantia.cycle_roster.v1"
@@ -39,10 +39,12 @@ ROSTER_SCHEMA_ID = "probantia.cycle_roster.v1"
 MAX_ROSTER_BYTES = 1024 * 1024
 #: The most seconds that a program may have for one act: a day.
 MAX_ACT_SECONDS = 86_400
+#: The most hours between two messages about one act: a year.
+MAX_WAIT_HOURS = 8_784
 _UNATTENDED: tuple[Authority, ...] = ("agent", "machine")
 #: The acts of the launcher, which starts the program of a run and closes it.
 RUN_ACTS: tuple[ActName, ...] = ("start_run", "finish_run")
-#: The acts of the stall rule need a messenger, and this package has none.
+#: The acts of the stall rule belong to the messenger of a roster.
 _WITHOUT_A_STEP = tuple(name for name, act in ACTS.items() if act.step == 0)
 
 
@@ -81,11 +83,28 @@ class OrderedRun:
 
 
 @dataclass(frozen=True, slots=True)
+class Messenger:
+    """Who tells a party that its window has passed.
+
+    ``hours`` is how long the cycle waits after one message before it tells the next stop.
+    """
+
+    program: str
+    party: Party
+    seconds: int
+    hours: int
+
+
+@dataclass(frozen=True, slots=True)
 class Roster:
-    """Everybody who acts in a cycle without a person; ``run`` is None when nobody starts one."""
+    """Everybody who acts in a cycle without a person.
+
+    ``run`` is None when nobody starts one, and ``messenger`` when nobody is to be told anything.
+    """
 
     performers: tuple[Performer, ...]
     run: OrderedRun | None
+    messenger: Messenger | None
 
     def performer(self, act: ActName) -> Performer | None:
         """Return who takes an act, or None."""
@@ -115,6 +134,18 @@ def _run(value: JsonValue, where: str) -> OrderedRun:
     return run
 
 
+def _messenger(value: JsonValue, where: str) -> Messenger:
+    entry = Members(value, where)
+    messenger = Messenger(
+        program=entry.part("program", lambda name, at: matching(name, at, OPAQUE_NAME)),
+        party=entry.part("party", read_party),
+        seconds=entry.number("seconds", 1, MAX_ACT_SECONDS),
+        hours=entry.number("hours", 1, MAX_WAIT_HOURS),
+    )
+    entry.close()
+    return messenger
+
+
 def _path(value: JsonValue, where: str) -> Path:
     if not isinstance(value, str) or not value.startswith("/") or "\0" in value:
         raise EventError("invalid_value", f"{where} is no absolute path")
@@ -132,7 +163,7 @@ def parse_roster(data: bytes) -> Roster:
     Returns
     -------
     Roster
-        The programs in the order of the document, and the order of the run.
+        The programs in the order of the document, the order of the run and the messenger.
 
     Raises
     ------
@@ -150,7 +181,8 @@ def parse_roster(data: bytes) -> Roster:
     listed = entry.part("programs", array)
     performers = tuple(_performer(one, f"roster.programs[{at}]") for at, one in enumerate(listed))
     run = entry.maybe("run", _run)
+    messenger = entry.maybe("messenger", _messenger)
     entry.close()
     if len({one.act for one in performers}) != len(performers):
         raise EventError("duplicate_member", "roster.programs names an act twice")
-    return Roster(performers, run)
+    return Roster(performers, run, messenger)

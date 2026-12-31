@@ -50,7 +50,13 @@ def test_a_roster_covers_agents_and_programs_only() -> None:
 
 
 ENTRY = {"act": "replay_run", "program": "take", "party": party("repeater"), "seconds": 60}
-ROSTER = {"schema_id": "probantia.cycle_roster.v1", "programs": [ENTRY], "run": None}
+ROSTER = {
+    "schema_id": "probantia.cycle_roster.v1",
+    "programs": [ENTRY],
+    "run": None,
+    "messenger": None,
+}
+LETTERS = {"program": "tell", "party": party("postman"), "seconds": 60, "hours": 24}
 
 
 @pytest.mark.parametrize(
@@ -73,6 +79,13 @@ ROSTER = {"schema_id": "probantia.cycle_roster.v1", "programs": [ENTRY], "run": 
         ({"run": {"order": "/a\0b", "executor": party("runner")}}, "invalid_value"),
         ({"run": {"order": "/order.json"}}, "missing_field"),
         ({"run": {"order": "/a", "executor": party("runner"), "more": 1}}, "unexpected_field"),
+        ({"messenger": "tell"}, "wrong_type"),
+        ({"messenger": {**LETTERS, "program": "Tell"}}, "invalid_value"),
+        ({"messenger": {**LETTERS, "seconds": 0}}, "invalid_value"),
+        ({"messenger": {**LETTERS, "seconds": 86_401}}, "invalid_value"),
+        ({"messenger": {**LETTERS, "hours": 0}}, "invalid_value"),
+        ({"messenger": {**LETTERS, "hours": 8_785}}, "invalid_value"),
+        ({"messenger": {**LETTERS, "to": "owner"}}, "unexpected_field"),
     ],
 )
 def test_what_is_wrong_with_a_roster_has_a_code(change: dict[str, Any], code: str) -> None:
@@ -85,10 +98,13 @@ def test_what_is_wrong_with_a_roster_has_a_code(change: dict[str, Any], code: st
     assert VALIDATOR.is_valid(document) == (code == "duplicate_member")
 
 
-@pytest.mark.parametrize("place", [(), ("programs", 0), ("programs", 0, "party"), ("run",)])
+@pytest.mark.parametrize(
+    "place", [(), ("programs", 0), ("programs", 0, "party"), ("run",), ("messenger",)]
+)
 def test_both_require_every_member(place: tuple[str | int, ...]) -> None:
     """Refuse a roster without any one of its members, in the reader and in the schema."""
-    whole = {**ROSTER, "run": {"order": "/order.json", "executor": party("runner")}}
+    run = {"order": "/order.json", "executor": party("runner")}
+    whole = {**ROSTER, "run": run, "messenger": LETTERS}
     assert VALIDATOR.is_valid(whole)
     inner: Any = whole
     for step in place:

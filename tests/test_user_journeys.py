@@ -286,6 +286,7 @@ def test_an_agent_installs_a_program_and_the_cycle_goes_on(
             }
         ],
         "run": None,
+        "messenger": None,
     }
     (tmp_path / "roster.json").write_text(json.dumps(roster), encoding="utf-8")
     [module] = Path(variables["HOME"], "environment/lib").glob("python3.*/site-packages/custody.py")

@@ -155,3 +155,25 @@ def forge(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
 
 #: An outcome that no answer has room for.
 long = _saying({"outcome": "x" * 70_000, "records": []})
+
+
+def tell(message: bytes, *, to: str, party: Any, folder: Path) -> str:
+    """Keep the message with its address as the receipt."""
+    assert Path.cwd() == folder
+    said = {"to": to, "party": party, "message": json.loads(message)}
+    return _written(folder, "receipt.json", said)
+
+
+def tell_with_one_receipt(message: bytes, *, to: str, party: Any, folder: Path) -> str:
+    """Give the same receipt for every message."""
+    return _written(folder, "receipt.json", "delivered")
+
+
+def tell_nobody(message: bytes, *, to: str, party: Any, folder: Path) -> str:
+    """Break without a receipt."""
+    raise RuntimeError("nobody was told")
+
+
+def tell_a_number(message: bytes, *, to: str, party: Any, folder: Path) -> Any:
+    """Give a receipt of another form."""
+    return 7

@@ -16,7 +16,7 @@ Many acts of a cycle belong to a program or to an agent: the start of a run, the
 probantia cycle advance FOLDER ROSTER
 ```
 
-The command reads the history, finds the first act for which the cycle waits and which the roster covers, takes it and records one event. The table allows or refuses that event like any other. Then it begins again. It never gives the owner's word, answers for a named peer, confirms an answer or sends a message.
+The command reads the history, finds the first act for which the cycle waits and which the roster covers, takes it and records one event. The table allows or refuses that event like any other. Then it begins again. When no such act is left, it has a messenger tell whoever let a window pass. It never gives the owner's word, answers for a named peer or confirms an answer.
 
 ## Who acts
 
@@ -27,8 +27,9 @@ A roster says who acts in this cycle, on this machine, without a person. It is o
 | `schema_id` | `probantia.cycle_roster.v1`. |
 | `programs` | For each covered act the `act`, the name of an installed `program`, the `party` in whose name it acts, and the `seconds` that it may take, at most a day. |
 | `run` | The absolute path of the `order` of the run and the `executor`, or null when no run is started here. |
+| `messenger` | The name of an installed `program` that delivers messages, the `party` in whose name it does, the `seconds` for one delivery, and the `hours` after which the next stop is told. Null when nobody is to be told. |
 
-A roster can name a program only for an act that the [table](../cycle-steps.md#who-may-take-which-act) leaves to an agent or a program. The role and the authority follow from the table. `start_run` and `finish_run` are taken by the launcher with the [order](run.md#what-an-order-says) of the run. The three acts of the cycle runner need a messenger with a receipt of delivery. The package has none, so an overdue window is reported and nobody is told.
+A roster can name a program only for an act that the [table](../cycle-steps.md#who-may-take-which-act) leaves to an agent or a program. The role and the authority follow from the table. `start_run` and `finish_run` are taken by the launcher with the [order](run.md#what-an-order-says) of the run. The messages of the cycle runner belong to the messenger, and a failed challenge is reported with `cycle record`.
 
 ## What a program does
 
@@ -49,6 +50,31 @@ python -m pip install ./comparisons-1.0-py3-none-any.whl
 
 Whether the answer counts at once or waits for a [confirmation](../cycle-steps.md#when-a-program-decides) follows from the freeze. The loop has no say in it.
 
+## Telling a party that its window has passed
+
+Silence is never a state. When nobody took an awaited act in time, the loop raises a blocker, and after more hours of silence it hands the blocker on to the next stop of the [route](../cycle-steps.md#when-a-window-passes): the awaited party, its group manager, the recorder. An act of the owner goes to the owner at once.
+
+A package offers a messenger in its metadata:
+
+```toml
+[project.entry-points."probantia.messengers"]
+post = "letters.post:tell"
+```
+
+It gets a message, the stop and the awaited party, delivers the message in its own way and names a file with the receipt. The addresses are its own: the cycle knows names only. The message is one JSON document of the schema `probantia.blocker.v1`:
+
+| Member | Holds |
+| --- | --- |
+| `schema_id` | `probantia.blocker.v1`. |
+| `cycle`, `history_sha256`, `written_utc` | The cycle, the digest of the events from which the message follows, and the time for which it was decided. |
+| `act`, `step`, `role`, `authority`, `party` | The act that nobody took, and who has to take it. `party` is null when nobody holds the role yet. |
+| `since`, `due` | Since when the cycle waits, and when the window ended. |
+| `to`, `told_before` | Who is told now, and who was told already. |
+
+The event cites the receipt, and the first message as well. A receipt that was cited before is refused by the table, so a messenger cannot repeat an old one. Each stop is told once.
+
+The owner is not told about the act of a named peer. That needs the record of a deadlock between groups, which somebody has to write; `cycle record` takes it with the event.
+
 ## How the loop ends
 
 | Exit code | Status in the report | Meaning |
@@ -64,7 +90,7 @@ Whether the answer counts at once or waits for a [confirmation](../cycle-steps.m
 | Code in `stopped` | Meaning |
 | --- | --- |
 | `another_program` | The freeze names another release for this act. |
-| `no_answer` | The program broke, took too long, or gave an answer of another form. |
+| `no_answer` | The program or the messenger broke, took too long, or gave an answer of another form. |
 | `no_run` | No run in the folder has the witness that the recorded start cites. |
 | `not_admitted` | The machine does not suffice for the run. |
 | `not_taken` | The act was recorded as refused or failed. |
@@ -85,6 +111,7 @@ An event is recorded whole or not at all. The runs lie in `runs` and the working
 - It compares the package of a deciding program, and not the other packages that this one uses.
 - It gives a program no walls. A program has the rights of whoever starts the loop.
 - It believes the installer, and it believes whoever may write into the folder of the cycle.
+- It believes the receipt of a messenger.
 - It plans nothing. It takes what the table offers next.
 
 ## Taking the steps
@@ -98,3 +125,7 @@ An event is recorded whole or not at all. The runs lie in `runs` and the working
 ## Finding the programs
 
 ::: probantia.act_programs
+
+## Writing a message
+
+::: probantia.blockers

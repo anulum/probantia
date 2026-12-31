@@ -113,6 +113,7 @@ The roster says which program takes which act, in whose name, and how long it ma
 ...         }
 ...     ],
 ...     "run": None,
+...     "messenger": None,
 ... }
 >>> _ = (here / "roster.json").write_text(json.dumps(roster))
 >>> code, report = cycle("advance", here / "cycle", here / "roster.json")

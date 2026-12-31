@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -374,6 +374,67 @@ def test_a_run_that_is_closed_already_is_only_recorded(laboratory: Laboratory) -
     lost = go_on(laboratory)
     assert lost.stopped is not None
     assert (lost.taken, lost.stopped.act, lost.stopped.code) == ((), "finish_run", "no_run")
+
+
+@pytest.fixture
+def silent(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Laboratory:
+    """Return a cycle that waits for two reviews."""
+    made = Laboratory(tmp_path, monkeypatch)
+    for act in ("propose_hypothesis", "draft_frame"):
+        made.give(act, NOW)
+    return made
+
+
+def wait(laboratory: Laboratory, hours: int, messenger: str) -> Advance:
+    """Let the loop look at the cycle some hours after the frame was drafted."""
+    at = datetime.fromisoformat(NOW) + timedelta(hours=hours)
+    roster = laboratory.roster({}, run=False, messenger=messenger)
+    who = parse_roster(json.dumps(roster).encode())
+    return advance(laboratory.folder, who, lambda: at.strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+
+def test_whoever_lets_a_window_pass_is_told(silent: Laboratory) -> None:
+    """Deliver each message once, keep its receipt, and hand it on after a day of silence."""
+    told = {hours: wait(silent, hours, "tell") for hours in (48, 49, 50, 73, 97, 200)}
+    assert all(one.stopped is None for one in told.values())
+    said = {hours: [(one.act, one.effect) for one in done.taken] for hours, done in told.items()}
+    first, more = [("raise_blocker", "told")] * 2, [("hand_on_blocker", "told")] * 2
+    assert said == {48: [], 49: first, 50: [], 73: more, 97: more, 200: []}
+    assert {one.program for done in told.values() for one in done.taken} == {"tell"}
+    stored = read_cycle(silent.folder)
+    receipts = []
+    for event in stored.events[2:]:
+        kept = {
+            one.kind: json.loads((silent.folder / "records" / one.sha256).read_bytes())
+            for one in event.records
+        }
+        receipt = kept.pop("delivery_receipt")
+        assert receipt["to"] == receipt["message"]["to"]
+        assert kept in ({}, {"blocker_record": receipt["message"]})
+        receipts.append((receipt["message"]["act"], receipt["to"], len(kept)))
+    both = ("domain_review", "second_vendor_review")
+    stops = (("awaited_party", 1), ("group_manager", 0), ("recorder", 0))
+    assert receipts == [(act, stop, record) for stop, record in stops for act in both]
+
+
+@pytest.mark.parametrize(
+    ("messenger", "code", "told"),
+    [
+        ("tell-nobody", "no_answer", 0),
+        ("tell-nowhere", "no_answer", 0),
+        ("tell-a-number", "no_answer", 0),
+        ("no-such-messenger", "unknown_program", 0),
+        ("tell-with-one-receipt", "refused_by_the_table", 1),
+    ],
+)
+def test_a_message_without_a_receipt_of_its_own_was_not_delivered(
+    silent: Laboratory, messenger: str, code: str, told: int
+) -> None:
+    """Record no message that nobody confirms, and stop there."""
+    done = wait(silent, 49, messenger)
+    assert done.stopped is not None
+    assert (done.stopped.act, done.stopped.code) == ("raise_blocker", code)
+    assert len(read_cycle(silent.folder).events) == 2 + told == 2 + len(done.taken)
 
 
 def test_nothing_is_taken_that_the_roster_does_not_cover(laboratory: Laboratory) -> None:

@@ -277,7 +277,7 @@ is this group's purpose.
 | --- | --- | --- | --- |
 | Probantia Admission | Implemented | A released admission engine whose gates and ceilings are qualified against shared conformance vectors | Conformance vectors agreed with the domains; review by a second vendor; a first submission from a domain |
 | Congruentia Benchmark | Implemented | A cross-domain benchmark specification with a reference validator, adopted by the domains | Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer |
-| Probantia | Implemented | A discovery cycle that closes real experiments end to end, with explicit authority | Messages to the parties for whom a cycle waits; two closed simulator cycles |
+| Probantia | Implemented | A discovery cycle that closes real experiments end to end, with explicit authority | Requests to a domain; two closed simulator cycles |
 | Probantia Experiments | Implemented | One adapter per experiment, each with planted challenges | First adapter of a named experiment passing the existing checks through the protocol; planted challenges |
 | Probantia Registry | Implemented | A machine-checked record graph with a public projection per audience | The CI job that checks a store of real records; the joint withdrawal test; the sealed projection read by the Studio Hub |
 | Probantia Agent Calibration | Foundation | Calibration of the fleet on admitted outcomes, round after round | Two measured rounds after closed cycles |

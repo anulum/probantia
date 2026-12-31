@@ -100,6 +100,7 @@ API_MODULES = frozenset(
         "guard_mutation",
         "probantia.act_programs",
         "probantia.advance",
+        "probantia.blockers",
         "probantia.cycle",
         "probantia.cycle_command",
         "probantia.cycle_folder",

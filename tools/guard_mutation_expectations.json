@@ -1199,11 +1199,6 @@
       "decisions": 5,
       "guards": [
         {
-          "count": 2,
-          "function": "find_program",
-          "kind": "raise"
-        },
-        {
           "count": 1,
           "function": "_is_as_installed",
           "kind": "continue"
@@ -1216,6 +1211,11 @@
         {
           "count": 1,
           "function": "distribution_sha256",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "program_of",
           "kind": "raise"
         }
       ],
@@ -1266,6 +1266,11 @@
           "count": 1,
           "function": "advance",
           "kind": "continue"
+        },
+        {
+          "count": 3,
+          "function": "_next",
+          "kind": "return"
         }
       ],
       "path": "src/probantia/advance.py",
@@ -1350,6 +1355,28 @@
       "tests": [
         "tests/test_roster_form.py",
         "tests/test_advance.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [],
+      "path": "src/probantia/_tell_process.py",
+      "tests": [
+        "tests/test_advance.py"
+      ]
+    },
+    {
+      "decisions": 12,
+      "guards": [
+        {
+          "count": 1,
+          "function": "due_message",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/blockers.py",
+      "tests": [
+        "tests/test_blockers.py"
       ]
     }
   ]

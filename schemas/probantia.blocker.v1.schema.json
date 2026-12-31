@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "party": {
+      "additionalProperties": false,
+      "description": "A party with the vendor that provides it, or null when that is not known.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "vendor"
+      ],
+      "type": "object"
+    },
+    "time": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "$id": "probantia.blocker.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Tell somebody that nobody took an awaited act before its window ended.",
+  "properties": {
+    "act": {
+      "description": "The act that nobody took.",
+      "enum": [
+        "propose_hypothesis",
+        "draft_frame",
+        "domain_review",
+        "second_vendor_review",
+        "freeze_protocol",
+        "register_forecasts",
+        "request_execution",
+        "decide_request",
+        "request_compute",
+        "grant_compute",
+        "approve_physical_part",
+        "start_run",
+        "finish_run",
+        "open_outcomes",
+        "give_verdict",
+        "check_custody",
+        "confirm_custody",
+        "replay_run",
+        "compare_replay",
+        "confirm_comparison",
+        "decide_admission",
+        "confirm_admission",
+        "keep_record",
+        "assemble_report",
+        "decide_report",
+        "confirm_report",
+        "decide_model_update",
+        "publish"
+      ]
+    },
+    "authority": {
+      "enum": [
+        "machine",
+        "agent",
+        "named_peer",
+        "owner"
+      ]
+    },
+    "cycle": {
+      "$ref": "#/$defs/name"
+    },
+    "due": {
+      "$ref": "#/$defs/time",
+      "description": "When the window ended."
+    },
+    "history_sha256": {
+      "description": "The digest of the events from which the message follows.",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "party": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/party"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The party that holds the role, or null when none does yet."
+    },
+    "role": {
+      "enum": [
+        "agent",
+        "author",
+        "executor",
+        "custodian",
+        "evaluator",
+        "domain_owner",
+        "second_vendor_reviewer",
+        "confirmer",
+        "manager",
+        "owner",
+        "facility_owner",
+        "producer",
+        "replayer",
+        "comparator",
+        "admission_engine",
+        "report_gate",
+        "cycle_runner"
+      ]
+    },
+    "schema_id": {
+      "const": "probantia.blocker.v1"
+    },
+    "since": {
+      "$ref": "#/$defs/time"
+    },
+    "step": {
+      "maximum": 16,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "to": {
+      "description": "Who is told now.",
+      "enum": [
+        "awaited_party",
+        "group_manager",
+        "recorder",
+        "owner"
+      ]
+    },
+    "told_before": {
+      "description": "Who was told already, in order.",
+      "items": {
+        "enum": [
+          "awaited_party",
+          "group_manager",
+          "recorder"
+        ]
+      },
+      "maxItems": 3,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "written_utc": {
+      "$ref": "#/$defs/time"
+    }
+  },
+  "required": [
+    "act",
+    "authority",
+    "cycle",
+    "due",
+    "history_sha256",
+    "party",
+    "role",
+    "schema_id",
+    "since",
+    "step",
+    "to",
+    "told_before",
+    "written_utc"
+  ],
+  "title": "Message about a window that has passed",
+  "type": "object"
+}

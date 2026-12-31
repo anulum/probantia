@@ -272,12 +272,13 @@ ROSTER = {
         for act in covered_acts()
     ],
     "run": {"order": "/order.json", "executor": party("runner")},
+    "messenger": {"program": "any", "party": party("postman"), "seconds": 60, "hours": 24},
 }
 
 
 def test_a_roster_is_read_in_any_layout() -> None:
     """Accept a roster as it is written by hand, and pass over what is refused by name."""
-    for document in (ROSTER, changed(ROSTER, ("run",), None), changed(ROSTER, ("run",), 1)):
+    for document in (ROSTER, changed(ROSTER, ("run",), None), changed(ROSTER, ("messenger",), 1)):
         check_roster(json.dumps(document, indent=3).encode())
     for data in (b"", b"[]", b"{", b"\xff"):
         check_roster(data)

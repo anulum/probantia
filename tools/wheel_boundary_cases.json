@@ -11,6 +11,7 @@
       "report": {
         "capabilities": [
           "act-programs",
+          "blocker-messages",
           "child-process-meter",
           "cycle-folder",
           "cycle-roster",
@@ -60,7 +61,7 @@
       ],
       "exit": 2,
       "files": {
-        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [\n  {\n   \"act\": \"draft_frame\",\n   \"program\": \"plain-draft\",\n   \"party\": {\n    \"name\": \"drafter\",\n    \"vendor\": null\n   },\n   \"seconds\": 60\n  }\n ],\n \"run\": null\n}\n"
+        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [\n  {\n   \"act\": \"draft_frame\",\n   \"program\": \"plain-draft\",\n   \"party\": {\n    \"name\": \"drafter\",\n    \"vendor\": null\n   },\n   \"seconds\": 60\n  }\n ],\n \"run\": null,\n \"messenger\": null\n}\n"
       },
       "name": "cycle-advance-no-cycle",
       "report": {
@@ -79,7 +80,7 @@
       ],
       "exit": 2,
       "files": {
-        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [],\n \"run\": {\n  \"order\": \"/orders/first.json\",\n  \"executor\": {\n   \"name\": \"runner\",\n   \"vendor\": \"vendor-one\"\n  }\n }\n}\n"
+        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [],\n \"run\": {\n  \"order\": \"/orders/first.json\",\n  \"executor\": {\n   \"name\": \"runner\",\n   \"vendor\": \"vendor-one\"\n  }\n },\n \"messenger\": {\n  \"program\": \"plain-post\",\n  \"party\": {\n   \"name\": \"postman\",\n   \"vendor\": null\n  },\n  \"seconds\": 60,\n  \"hours\": 24\n }\n}\n"
       },
       "name": "cycle-advance-absent-folder",
       "report": {

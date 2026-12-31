@@ -45,6 +45,8 @@ OFFERED = (
     "forge",
     "absent",
 )
+#: The messengers of the same package.
+MESSENGERS = ("tell", "tell_with_one_receipt", "tell_nobody", "tell_a_number", "tell_nowhere")
 #: The digest of the archive from which the package was installed, as its installer says.
 RELEASE = digest("the wheel of plain programs")
 #: Who takes which act in the hand-written cycle, but for the launcher.
@@ -80,10 +82,13 @@ def install_programs(
     (site / f"{module}.py").write_bytes(source)
     metadata = site / f"{module}-1.0.dist-info"
     metadata.mkdir()
-    rows = "".join(f"{name.replace('_', '-')} = {module}:{name}\n" for name in offered)
+    rows, told = (
+        "".join(f"{name.replace('_', '-')} = {module}:{name}\n" for name in names)
+        for names in (offered, MESSENGERS)
+    )
     files = {
         "METADATA": f"Metadata-Version: 2.4\nName: {package}\nVersion: 1.0\n",
-        "entry_points.txt": f"[probantia.acts]\n{rows}",
+        "entry_points.txt": f"[probantia.acts]\n{rows}[probantia.messengers]\n{told}",
     }
     if release is not None:
         origin = {"url": "file:///a.whl", "archive_info": {"hashes": {"sha256": release}}}
@@ -146,8 +151,15 @@ class Laboratory:
             more = changes if one["act"] == "freeze_protocol" else {}
             self.give(one["act"], now, **more)
 
-    def roster(self, programs: Mapping[str, str] | None = None, *, run: bool = True) -> Document:
-        """Return a roster; without a choice the same program takes every act."""
+    def roster(
+        self,
+        programs: Mapping[str, str] | None = None,
+        *,
+        run: bool = True,
+        messenger: str | None = None,
+    ) -> Document:
+        """Return a roster; without a choice the same program takes every act and nobody is told."""
+        letters = {"program": messenger, "party": party("postman"), "seconds": 600, "hours": 24}
         chosen = dict.fromkeys(PARTIES, "take") if programs is None else programs
         return {
             "schema_id": ROSTER_SCHEMA_ID,
@@ -156,6 +168,7 @@ class Laboratory:
                 for act, name in chosen.items()
             ],
             "run": {"order": str(self.order), "executor": RUNNER} if run else None,
+            "messenger": letters if messenger else None,
         }
 
 
