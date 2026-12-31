@@ -283,6 +283,23 @@ def test_every_fault_is_reported_in_the_order_of_the_rules() -> None:
     assert caught.value.code == "receipt_missing"
 
 
+def test_the_faults_of_one_rule_follow_the_quantities_and_not_the_receipts() -> None:
+    """Give the first quantity the receipt with the greater digest, and list this quantity first."""
+    low, high = sorted((FIRST, SECOND))
+    receipts = {TIME: high, RATE: low}
+    draft = replace(
+        _draft(),
+        effects=tuple(
+            replace(one, claimed_reference="physical", receipt_sha256s=(receipts[one.quantity],))
+            for one in _draft().effects
+        ),
+    )
+    assert proposal_faults(draft, EVIDENCE) == (
+        Fault("other_reference", TIME, high),
+        Fault("other_reference", RATE, low),
+    )
+
+
 def test_a_receipt_carries_again_when_the_role_that_withdrew_it_restored_it() -> None:
     """Follow the rule of the gates for a withdrawal and its restoration."""
     restored = disposition(FIRST, "restored", "2026-12-28T11:00:00Z")
