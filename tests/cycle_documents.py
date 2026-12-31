@@ -200,6 +200,15 @@ def changed(document: Document, place: tuple[str | int, ...], value: Any) -> Doc
     return result
 
 
+def draft(document: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of an event without what only the recorder knows."""
+    return {
+        name: copy.deepcopy(value)
+        for name, value in document.items()
+        if name not in ("cycle", "sequence", "recorded_utc")
+    }
+
+
 def encode(value: Any) -> bytes:
     """Write a value as JSON."""
     return json.dumps(value, ensure_ascii=False).encode()

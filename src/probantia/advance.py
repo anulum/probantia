@@ -124,11 +124,9 @@ class _Done:
 
 def _free_folder(parent: Path, sequence: int) -> Path:
     """Return a path for an attempt at the event with the number; an earlier one keeps its own."""
-    taken = {one.name for one in parent.iterdir()} if parent.exists() else set[str]()
-    attempt = 1
-    while f"{sequence:08}-{attempt}" in taken:
-        attempt += 1
-    return parent / f"{sequence:08}-{attempt}"
+    taken = {one.name for one in parent.iterdir()}
+    names = (f"{sequence:08}-{attempt}" for attempt in range(1, len(taken) + 2))
+    return parent / next(name for name in names if name not in taken)
 
 
 def _order(ordered: OrderedRun) -> RunOrder:

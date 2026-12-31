@@ -9,7 +9,6 @@
 
 from __future__ import annotations
 
-import copy
 import fcntl
 import hashlib
 import io
@@ -19,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +27,17 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from hypothesis.configuration import set_hypothesis_home_dir
 
-from cycle_documents import REPORTED, START, WHOLE, changed, encode, events, text, until
+from cycle_documents import (
+    REPORTED,
+    START,
+    WHOLE,
+    changed,
+    draft,
+    encode,
+    events,
+    text,
+    until,
+)
 from probantia.command import main
 from probantia.cycle import cycle_state
 from probantia.cycle_folder import (
@@ -64,15 +73,6 @@ sys.addaudithook(watch)
 from probantia.command import run
 sys.exit(run())
 """
-
-
-def draft(document: dict[str, Any]) -> dict[str, Any]:
-    """Return a copy of an event without what only the recorder knows."""
-    return {
-        name: copy.deepcopy(value)
-        for name, value in document.items()
-        if name not in ("cycle", "sequence", "recorded_utc")
-    }
 
 
 @pytest.fixture
@@ -241,6 +241,16 @@ def test_a_file_in_a_folder_below_the_event_is_kept(folder: Path) -> None:
     assert (folder / "records" / name).read_bytes() == b"The mode is damped."
 
 
+def test_a_file_of_the_greatest_size_is_kept(folder: Path) -> None:
+    """Take a file of exactly 16 MiB, of which one more byte is refused above."""
+    with folder.with_name("long.md").open("wb") as file:
+        file.truncate(MAX_HISTORY_BYTES)
+    document = changed(draft(WHOLE[0]), ("records", 0, "sha256"), {"$file": "long.md"})
+    assert isinstance(handed(folder, document, text(START)), Recorded)
+    [name] = read_cycle(folder).records
+    assert (folder / "records" / name).stat().st_size == MAX_HISTORY_BYTES
+
+
 def _gap(folder: Path) -> None:
     (folder / "events/00000002.json").unlink()
 
@@ -370,11 +380,12 @@ def test_a_cycle_gets_a_new_folder_and_a_plain_name(tmp_path: Path) -> None:
         assert stopped.value.code == code
 
 
-def test_only_one_recorder_adds_at_a_time(folder: Path) -> None:
-    """Refuse a second recorder as long as the first one holds the cycle, and read all the same."""
+@pytest.mark.parametrize("hold", [fcntl.LOCK_EX, fcntl.LOCK_SH])
+def test_only_one_recorder_adds_at_a_time(folder: Path, hold: int) -> None:
+    """Refuse a recorder as long as anybody else holds the cycle, and read all the same."""
     descriptor = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        fcntl.flock(descriptor, hold)
         with pytest.raises(CycleFolderError) as refused:
             handed(folder, draft(WHOLE[0]), text(START))
         assert refused.value.code == "still_recording"
@@ -442,39 +453,6 @@ def test_a_folder_that_takes_no_file_is_unavailable(folder: Path) -> None:
         (folder / "events").chmod(0o700)
     assert refused.value.code == "unavailable"
     assert read_cycle(folder).events == ()
-
-
-def test_the_command_records_with_its_own_clock(tmp_path: Path) -> None:
-    """Open, record and ask from the command line, and tell each end by its exit code."""
-    folder, path = tmp_path / "cycle", tmp_path / "event.json"
-    assert run("open", folder, CYCLE) == (0, {"status": "opened", "cycle": CYCLE})
-    code, report = run("open", folder, CYCLE)
-    assert (code, report["status"], report["code"]) == (2, "unreadable", "already_there")
-    code, report = run("open", tmp_path / "other", "An Example")
-    assert (code, report["status"], report["code"]) == (2, "unreadable", "invalid_value")
-    path.write_text(json.dumps(draft(WHOLE[0])))
-    before = datetime.now(UTC).replace(microsecond=0)
-    code, report = run("record", folder, path)
-    after = datetime.now(UTC)
-    assert (code, report["status"]) == (0, "recorded")
-    assert before <= datetime.fromisoformat(report["event"]["recorded_utc"]) <= after
-    [event] = read_cycle(folder).events
-    assert report["event"] == event_value(event)
-    assert report["state"]["current_step"] == 2
-    code, report = run("record", folder, path)
-    assert (code, report["status"]) == (5, "refused")
-    assert report["refusal"]["reasons"] == ["already_recorded", "record_used_before"]
-    path.unlink()
-    code, report = run("record", folder, path)
-    assert (code, report["status"], report["code"]) == (3, "unavailable", "file_unavailable")
-    now = text(datetime.now(UTC) + timedelta(hours=1))
-    code, report = run("state", folder, now)
-    assert (code, report["state"]["history_sha256"]) == (0, history_sha256([event]))
-    (folder / "events/notes.txt").write_text("Look here first.")
-    code, report = run("state", folder, now)
-    assert (code, report["status"], report["code"]) == (2, "unreadable", "unexpected_entry")
-    for wrong in (["open", folder], ["record", folder], ["record", folder, path, "now"]):
-        assert run(*wrong)[0] == 4
 
 
 def test_a_link_to_a_cycle_is_no_file_of_events(folder: Path) -> None:

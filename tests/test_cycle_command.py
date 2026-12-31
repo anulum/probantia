@@ -15,27 +15,44 @@ import os
 import socket
 import subprocess
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 import probantia
-from cycle_documents import WHOLE, changed, encode, until
+from cycle_documents import WHOLE, changed, draft, encode, party, text, until
 from probantia.command import main
 from probantia.cycle_command import main as cycle
+from probantia.cycle_folder import read_cycle
 from probantia.dry_cycle import DRY_SCENARIOS
-from probantia.event_json import MAX_HISTORY_BYTES, history_sha256, read_events
+from probantia.event_json import MAX_HISTORY_BYTES, event_value, history_sha256, read_events
+from probantia.roster import ROSTER_SCHEMA_ID
 
 NOW = "2026-03-20T08:00:00Z"
+NAME = "example-cycle"
+#: A program that nobody has installed.
+PERFORMER = {
+    "act": "propose_hypothesis",
+    "program": "nobody",
+    "party": party("helper"),
+    "seconds": 60,
+}
 INVALID = {"code": "invalid_arguments", "status": "invalid_invocation"}
 
 
-def _run(*arguments: str) -> tuple[int, dict[str, Any]]:
+def _run(*arguments: object) -> tuple[int, dict[str, Any]]:
     """Run the command in process and return its exit code and parsed report."""
     stream = io.StringIO()
-    code = main(["cycle", *arguments], output=stream)
+    code = main(["cycle", *map(str, arguments)], output=stream)
     return code, json.loads(stream.getvalue())
+
+
+def _draft(folder: Path, place: int) -> Path:
+    path = folder / "event.json"
+    path.write_bytes(encode(draft(WHOLE[place])))
+    return path
 
 
 def _file(folder: Path, documents: list[dict[str, Any]]) -> str:
@@ -214,3 +231,72 @@ def test_the_group_runs_in_a_process_of_its_own(tmp_path: Path) -> None:
         assert json.loads(completed.stdout)["status"]
         codes.append(completed.returncode)
     assert codes == [0, 5, 2, 3, 4]
+
+
+def test_the_command_records_with_its_own_clock(tmp_path: Path) -> None:
+    """Open, record and ask from the command line, and tell each end by its exit code."""
+    folder, path = tmp_path / "cycle", tmp_path / "event.json"
+    assert _run("open", folder, NAME) == (0, {"status": "opened", "cycle": NAME})
+    code, report = _run("open", folder, NAME)
+    assert (code, report["status"], report["code"]) == (2, "unreadable", "already_there")
+    code, report = _run("open", tmp_path / "other", "An Example")
+    assert (code, report["status"], report["code"]) == (2, "unreadable", "invalid_value")
+    _draft(tmp_path, 0)
+    before = datetime.now(UTC).replace(microsecond=0)
+    code, report = _run("record", folder, path)
+    after = datetime.now(UTC)
+    assert (code, report["status"]) == (0, "recorded")
+    assert before <= datetime.fromisoformat(report["event"]["recorded_utc"]) <= after
+    [event] = read_cycle(folder).events
+    assert report["event"] == event_value(event)
+    assert report["state"]["current_step"] == 2
+    code, report = _run("record", folder, path)
+    assert (code, report["status"]) == (5, "refused")
+    assert report["refusal"]["reasons"] == ["already_recorded", "record_used_before"]
+    path.unlink()
+    code, report = _run("record", folder, path)
+    assert (code, report["status"], report["code"]) == (3, "unavailable", "file_unavailable")
+    now = text(datetime.now(UTC) + timedelta(hours=1))
+    code, report = _run("state", folder, now)
+    assert (code, report["state"]["history_sha256"]) == (0, history_sha256([event]))
+    (folder / "events/notes.txt").write_text("Look here first.")
+    code, report = _run("state", folder, now)
+    assert (code, report["status"], report["code"]) == (2, "unreadable", "unexpected_entry")
+    for wrong in (["open", folder], ["record", folder], ["record", folder, path, "now"]):
+        assert _run(*wrong)[0] == 4
+
+
+def test_the_command_goes_on_with_what_needs_nobody(tmp_path: Path) -> None:
+    """Tell a cycle that waits from one that stopped, and name only the acts it waits for."""
+    folder, path = tmp_path / "cycle", tmp_path / "roster.json"
+    _run("open", folder, NAME)
+    roster: dict[str, Any] = {
+        "schema_id": ROSTER_SCHEMA_ID,
+        "programs": [],
+        "run": None,
+        "messenger": None,
+    }
+    path.write_bytes(encode(roster))
+    code, report = _run("advance", folder, path)
+    assert (code, report["status"], report["stopped"], report["taken"]) == (0, "waiting", None, [])
+    assert [one["act"] for one in report["waits_for"]] == ["propose_hypothesis"]
+    _run("record", folder, _draft(tmp_path, 0))
+    _run("record", folder, _draft(tmp_path, 1))
+    code, report = _run("advance", folder, path)
+    assert [one["act"] for one in report["waits_for"]] == ["domain_review", "second_vendor_review"]
+    # A new draft is possible, and nobody waits for it.
+    assert "draft_frame" in [one["act"] for one in report["state"]["next_acts"]]
+    path.write_bytes(encode({**roster, "programs": [PERFORMER]}))
+    _run("open", tmp_path / "second", NAME)
+    code, report = _run("advance", tmp_path / "second", path)
+    assert (code, report["status"], report["taken"]) == (5, "stopped", [])
+    assert (report["stopped"]["act"], report["stopped"]["code"]) == (
+        "propose_hypothesis",
+        "unknown_program",
+    )
+    path.write_text("{}")
+    code, report = _run("advance", folder, path)
+    assert (code, report["status"], report["code"]) == (2, "unreadable", "missing_field")
+    path.unlink()
+    code, report = _run("advance", folder, path)
+    assert (code, report["status"], report["code"]) == (3, "unavailable", "file_unavailable")

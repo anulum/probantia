@@ -32,11 +32,13 @@ from probantia.act_programs import (
 )
 from probantia.advance import Advance, advance
 from probantia.command import main
-from probantia.cycle_folder import CycleFolderError, read_cycle
+from probantia.cycle_folder import CycleFolderError, Recorded, add_event, read_cycle
 from probantia.roster import parse_roster
+from probantia.steps import PROGRAM_ACTS
 from unattended_cycles import OFFERED, PARTIES, RELEASE, Laboratory, install_programs
 
 NOW = "2026-03-02T09:00:00Z"
+NEXT_FRAME = "the next frame"
 AFTER_RUN = ("start_run", "finish_run", "open_outcomes")
 AFTER_VERDICT = (
     "check_custody",
@@ -65,6 +67,14 @@ def go_on(laboratory: Laboratory, roster: Any = None) -> Advance:
     """Let the loop take what it can."""
     who = parse_roster(json.dumps(roster or laboratory.roster()).encode())
     return advance(laboratory.folder, who, now)
+
+
+def draft_next(laboratory: Laboratory) -> None:
+    """Record that the author has drafted another frame, which changes nothing about the run."""
+    draft = laboratory.said("draft_frame")
+    draft["frame_sha256"] = digest(NEXT_FRAME)
+    draft["records"] = [{"kind": "frame", "sha256": digest(NEXT_FRAME)}]
+    assert isinstance(add_event(laboratory.folder, draft, {}, now()), Recorded)
 
 
 def acts(done: Advance) -> tuple[str, ...]:
@@ -127,21 +137,78 @@ def test_without_a_challenge_a_peer_confirms_each_answer(
     assert waits(done) == ["confirm_custody"]
 
 
+@pytest.mark.parametrize("act", PROGRAM_ACTS)
 def test_only_the_program_of_the_freeze_decides(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, act: str
 ) -> None:
-    """Take the acts that need no judgement, and stop at the first one of another release."""
+    """Take every act up to the one for which the freeze names another release, and stop there."""
     made = Laboratory(tmp_path, monkeypatch)
-    made.allow_run(now(), release=digest("another wheel"))
+    made.allow_run(now(), other=act)
     assert acts(go_on(made)) == AFTER_RUN
     made.give("give_verdict", now())
     done = go_on(made)
     assert done.stopped is not None
-    assert (done.taken, done.stopped.act, done.stopped.code) == (
-        (),
-        "check_custody",
+    assert (acts(done), done.stopped.act, done.stopped.code) == (
+        AFTER_VERDICT[: AFTER_VERDICT.index(act)],
+        act,
         "another_program",
     )
+
+
+def test_a_request_that_was_put_off_is_made_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Ask the domain once more without anybody, and name in the event what it repairs."""
+    made = Laboratory(tmp_path, monkeypatch)
+    made.lead("decide_request", now())
+    later = add_event(made.folder, made.said("decide_request") | {"outcome": "deferred"}, {}, now())
+    assert isinstance(later, Recorded)
+    done = go_on(made)
+    assert (acts(done), done.stopped, waits(done)) == (
+        ("request_execution",),
+        None,
+        ["decide_request"],
+    )
+    assert read_cycle(made.folder).events[-1].repairs == (later.event.sequence,)
+
+
+def test_a_frame_that_was_sent_back_waits_for_its_author(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Let nobody repeat by itself what a reviewer refused for good."""
+    made = Laboratory(tmp_path, monkeypatch)
+    drafted = go_on(made).state.frame_sha256
+    for act in ("domain_review", "second_vendor_review"):
+        refusal = {"outcome": "changes_requested", "frame_sha256": drafted}
+        assert isinstance(add_event(made.folder, made.said(act) | refusal, {}, now()), Recorded)
+    done = go_on(made)
+    assert (done.taken, done.stopped, waits(done)) == ((), None, [])
+    assert "draft_frame" in [one.act for one in done.state.next_acts]
+
+
+def test_a_refusal_that_an_act_does_not_repair_stays_open(laboratory: Laboratory) -> None:
+    """Start the allowed run while the next frame lies with its author, and close it all the same."""
+    draft_next(laboratory)
+    review = laboratory.said("domain_review")
+    review |= {"outcome": "changes_requested", "frame_sha256": digest(NEXT_FRAME)}
+    review["records"] = [{"kind": "frame_verdict", "sha256": digest("changes, please")}]
+    assert isinstance(add_event(laboratory.folder, review, {}, now()), Recorded)
+    done = go_on(laboratory)
+    assert (acts(done), done.stopped) == (AFTER_RUN, None)
+    assert [one.act for one in done.state.refusals] == ["domain_review"]
+    assert {event.repairs for event in read_cycle(laboratory.folder).events[-3:]} == {()}
+
+
+def test_a_frame_is_named_by_its_own_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Refuse the record that nobody asked for, and find no fault with the frame."""
+    made = Laboratory(tmp_path, monkeypatch)
+    chosen = {"propose_hypothesis": "take", "draft_frame": "two-records"}
+    done = go_on(made, made.roster(chosen))
+    assert acts(done) == ("propose_hypothesis",)
+    assert done.stopped is not None
+    assert (done.stopped.code, done.stopped.detail) == ("refused_by_the_table", "wrong_records")
 
 
 def test_a_program_that_was_changed_decides_nothing(laboratory: Laboratory) -> None:
@@ -203,6 +270,8 @@ def test_programs_are_found_by_their_one_name(
         ("absent", "no_answer"),
         ("long", "no_answer"),
         ("forge", "no_answer"),
+        ("forge-a-word", "no_answer"),
+        ("forge-a-triple", "no_answer"),
         ("number", "no_answer"),
         ("other-word", "invalid_value"),
         ("other-kind", "invalid_value"),
@@ -364,6 +433,8 @@ def test_a_run_that_is_closed_already_is_only_recorded(laboratory: Laboratory) -
     for name in ("00000001-1", "00000001-2"):
         (laboratory.folder / "runs" / name).mkdir()
     (laboratory.folder / "runs/00000001-2/before.json").write_text("{}")
+    # Meanwhile the author has drafted the next frame.
+    draft_next(laboratory)
     again = go_on(laboratory)
     assert acts(again) == ("finish_run", "open_outcomes")
     assert [one.outcome for one in again.taken] == [one.outcome for one in done.taken[1:]]

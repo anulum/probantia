@@ -57,6 +57,9 @@ def take(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
         return Answer("recorded", [("hypothesis", _written(folder, "idea.json", "It is 42."))])
     if act == "draft_frame":
         return Answer("recorded", [("frame", _written(folder, "frame.json", "Add them."))])
+    if act == "request_execution":
+        name = _written(folder, "request.json", "Please add them.")
+        return Answer("recorded", [("execution_request", name)], {"place": "own_compute"})
     if act == "open_outcomes":
         image = json.loads(
             (cycle / "records" / _cited(history, "finish_run", "final_image_witness")).read_bytes()
@@ -146,15 +149,34 @@ more_terms = _saying(
 )
 
 
-def forge(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
-    """Write another answer to the descriptor and end before the real one."""
-    with os.fdopen(int(sys.argv[1]), "wb") as handle:
-        handle.write(b'{"outcome": "recorded"}')
-    os._exit(0)
+def _forging(said: Any) -> Any:
+    """Return a program that writes another answer to the descriptor and ends before the real one."""
+
+    def answer(act: str, history: bytes, *, cycle: Path, folder: Path) -> Any:
+        (folder / "a").write_text("a", encoding="utf-8")
+        with os.fdopen(int(sys.argv[1]), "wb") as handle:
+            handle.write(json.dumps(said).encode())
+        os._exit(0)
+
+    return answer
+
+
+#: Answers of another form: no records, a text of two letters, and a pair with something more.
+forge = _forging({"outcome": "recorded"})
+forge_a_word = _forging({"outcome": "recorded", "records": ["ab"], "terms": None})
+forge_a_triple = _forging(
+    {"outcome": "recorded", "records": [["custody_check", "a", "b"]], "terms": None}
+)
 
 
 #: An outcome that no answer has room for.
 long = _saying({"outcome": "x" * 70_000, "records": []})
+
+
+def two_records(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Hand over a frame and, before it, something for which nobody asked."""
+    note, frame = _written(folder, "note.json", "Read this."), _written(folder, "frame.json", {})
+    return Answer("recorded", [("hypothesis", note), ("frame", frame)])
 
 
 def tell(message: bytes, *, to: str, party: Any, folder: Path) -> str:

@@ -43,6 +43,9 @@ OFFERED = (
     "more_terms",
     "long",
     "forge",
+    "forge_a_word",
+    "forge_a_triple",
+    "two_records",
     "absent",
 )
 #: The messengers of the same package.
@@ -53,6 +56,7 @@ RELEASE = digest("the wheel of plain programs")
 PARTIES = {
     "propose_hypothesis": party("helper"),
     "draft_frame": WRITER,
+    "request_execution": party("helper"),
     "open_outcomes": KEEPER,
     "check_custody": KEEPER,
     "replay_run": party("repeater"),
@@ -123,11 +127,15 @@ class Laboratory:
         self.folder = place / "cycle"
         open_cycle(self.folder, "example-cycle")
 
-    def said(self, act: str, *, release: str = RELEASE, vouched: bool = True) -> Document:
-        """Return the hand-written event of an act for this frame and this package."""
+    def said(self, act: str, *, other: str | None = None, vouched: bool = True) -> Document:
+        """Return the hand-written event of an act for this frame and this package.
+
+        The freeze names another release for the act ``other``.
+        """
         [found] = [one for one in WHOLE if one["act"] == act]
         event: Document = json.loads(json.dumps(found).replace(FRAME, self.launch.frame_sha256))
         for one in event["terms"]["programs"] if act == "freeze_protocol" else ():
+            release = digest("another wheel") if one["act"] == other else RELEASE
             one["distribution_sha256"] = release
             one["challenge"]["subject_sha256"] = release
             if not vouched:
@@ -145,8 +153,12 @@ class Laboratory:
 
     def allow_run(self, now: str, **changes: Any) -> None:
         """Record every event before the start of the run."""
+        self.lead("start_run", now, **changes)
+
+    def lead(self, act: str, now: str, **changes: Any) -> None:
+        """Record every event before an act; the changes are those of the freeze."""
         for one in WHOLE:
-            if one["act"] == "start_run":
+            if one["act"] == act:
                 return
             more = changes if one["act"] == "freeze_protocol" else {}
             self.give(one["act"], now, **more)

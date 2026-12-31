@@ -19,7 +19,7 @@ from jsonschema import Draft202012Validator
 
 from cycle_documents import party
 from probantia.events import EventError
-from probantia.roster import MAX_ROSTER_BYTES, covered_acts, parse_roster
+from probantia.roster import MAX_ROSTER_BYTES, ROSTER_SCHEMA_ID, covered_acts, parse_roster
 from probantia.steps import ACTS
 
 REVIEWED = Path(__file__).resolve().parents[1] / "schemas/probantia.cycle_roster.v1.schema.json"
@@ -119,6 +119,20 @@ def test_both_require_every_member(place: tuple[str | int, ...]) -> None:
         with pytest.raises(EventError) as refused:
             parse_roster(json.dumps(document).encode())
         assert refused.value.code == "missing_field"
+
+
+def test_a_program_acts_without_a_run_and_a_run_without_a_program() -> None:
+    """Cover each act by the member that names it, and by no other one."""
+    performer = {"act": "draft_frame", "program": "a", "party": party("writer"), "seconds": 1}
+    run = {"order": "/a/order.json", "executor": party("runner")}
+    for programs, order, covered in (
+        ([performer], None, {"draft_frame"}),
+        ([], run, {"start_run", "finish_run"}),
+        ([], None, set[str]()),
+    ):
+        document = {"schema_id": ROSTER_SCHEMA_ID, "programs": programs, "run": order}
+        roster = parse_roster(json.dumps({**document, "messenger": None}).encode())
+        assert {act for act in ACTS if roster.covers(act)} == covered
 
 
 def test_a_roster_is_strict_json_of_a_bounded_size() -> None:
