@@ -144,7 +144,7 @@ exhaustive = true
 layers = [
     "command",
     "cycle_command | describe | experiment_command | run_command | spend_command | update_command",
-    "update_json",
+    "planted_cycles | update_json",
     "advance | model_update | report_programs",
     "admission_program | run_programs",
     "_cycle_view",

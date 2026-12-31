@@ -56,7 +56,9 @@ __all__ = [
 #: The entry point group in which packages name their programs.
 ACTS_GROUP = "probantia.acts"
 
-type ProgramCode = Literal["ambiguous_program", "program_altered", "unknown_program"]
+type ProgramCode = Literal[
+    "ambiguous_program", "another_release", "program_altered", "unknown_program"
+]
 
 
 class ProgramError(ValueError):

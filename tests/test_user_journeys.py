@@ -321,6 +321,28 @@ def test_the_installed_package_brings_its_programs(
     assert found == [f"probantia {name} True" for name in sorted(named)]
 
 
+#: How a runner looks into a case: it unpacks the archive and names the cycle in it.
+UNPACK = """
+from pathlib import Path
+from probantia.cycle_folder import read_cycle
+from probantia.planted_cycles import unpack_cycle
+Path("unpacked").mkdir()
+unpack_cycle(Path("case.tar").read_bytes(), Path("unpacked"))
+print(read_cycle(Path("unpacked")).cycle)
+"""
+
+
+def test_a_planter_packs_a_cycle_and_a_runner_unpacks_it(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Pack a cycle with the line of the reference page and read it out of the archive again."""
+    _, variables, _ = installed
+    [line] = _printed_commands("docs/api/planted-cycles.md", "A case")
+    _run(["probantia", "cycle", "open", "CYCLE", "packed"], tmp_path, variables)
+    _run(["/bin/bash", "-c", line], tmp_path, variables)
+    assert _run(["python", "-I", "-c", UNPACK], tmp_path, variables).stdout == "packed\n"
+
+
 def test_an_accountant_finds_two_exchanged_amounts_in_a_ledger(
     installed: tuple[Path, dict[str, str], str], tmp_path: Path
 ) -> None:

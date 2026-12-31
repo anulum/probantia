@@ -29,6 +29,7 @@ from cycle_documents import events as read
 from fuzz_checks import (
     MAX_DOCUMENT_BYTES,
     answer_at_the_end,
+    check_archive,
     check_history,
     check_ledger,
     check_order,
@@ -37,10 +38,12 @@ from fuzz_checks import (
     check_run,
     check_strict_json,
     check_terms,
+    named_members,
     require_agreeing_answer,
     require_canonical_form,
     require_files_in_read_folders,
     require_folder_in_the_output,
+    require_nothing_else,
     require_one_reading,
     require_plain_text,
     require_same,
@@ -49,6 +52,7 @@ from fuzz_checks import (
     write_seeds,
 )
 from order_documents import BROKEN, ORDER, changed
+from probantia.planted_cycles import unpack_cycle
 from probantia.roster import covered_acts, parse_roster
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
@@ -313,6 +317,37 @@ def test_results_outside_of_the_output_are_a_finding() -> None:
             require_folder_in_the_output(replace(stated, results=path))
 
 
+def test_an_archive_stays_in_its_folder(tmp_path: Path) -> None:
+    """Pass over archives that are refused, and those with folders, files and devices."""
+    lines = (
+        b"5events\n0events/one\n0../two\n2link\n6pipe\n5/tmp/three\n0\xff\n\n0a\x00b\n5"
+        + b"x" * 300
+    )
+    for data in (
+        b"",
+        b"no archive",
+        lines,
+        *lines.split(b"\n"),
+        named_members(b"5events\n0events/one"),
+    ):
+        check_archive(data)
+    (tmp_path / "a").mkdir()
+    unpack_cycle(named_members(b"5events\n0events/one"), tmp_path / "a")
+    assert (tmp_path / "a/events/one").read_bytes() == b""
+
+
+@pytest.mark.parametrize(
+    ("name", "reason"), [("beside", "beside its folder"), ("cycle/a", "no file")]
+)
+def test_what_an_archive_may_not_make_is_a_finding(tmp_path: Path, name: str, reason: str) -> None:
+    """Report a file outside of the folder, and a link in it."""
+    (tmp_path / "cycle").mkdir()
+    require_nothing_else(tmp_path)
+    (tmp_path / name).symlink_to(tmp_path)
+    with pytest.raises(AssertionError, match=reason):
+        require_nothing_else(tmp_path)
+
+
 def test_a_draft_and_an_answer_are_read_in_any_layout() -> None:
     """Accept both documents as they are written by hand, and pass over what is refused by name."""
     broken = [changed(document, ("record",), "other") for document in DOCUMENTS.values()]
@@ -394,12 +429,16 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "check", ["strict_json", "ledger", "history", "roster", "terms", "run", "order", "proposal"]
+    "check",
+    ["strict_json", "ledger", "history", "roster", "terms", "run", "order", "proposal", "archive"],
 )
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history roster terms run order proposal; do\n" in loop
+    assert (
+        "\nfor check in strict_json ledger history roster terms run order proposal archive; do\n"
+        in loop
+    )
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")

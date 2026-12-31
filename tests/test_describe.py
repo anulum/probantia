@@ -50,6 +50,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "installed-experiments",
         "installed-harnesses",
         "model-update-proposals",
+        "planted-cycles",
         "report-programs",
         "run-check",
         "run-launch",

@@ -575,7 +575,7 @@
       ]
     },
     {
-      "decisions": 18,
+      "decisions": 21,
       "guards": [
         {
           "count": 1,
@@ -585,6 +585,11 @@
         {
           "count": 1,
           "function": "_record",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_answer",
           "kind": "return"
         }
       ],
@@ -1522,6 +1527,50 @@
       "path": "src/probantia/study_terms.py",
       "tests": [
         "tests/test_study_terms.py"
+      ]
+    },
+    {
+      "decisions": 9,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_lay",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_party",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_party",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_taken",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_taken",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_set",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "answer_challenge",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/planted_cycles.py",
+      "tests": [
+        "tests/test_planted_cycles.py"
       ]
     }
   ]

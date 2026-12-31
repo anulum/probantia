@@ -228,6 +228,8 @@ Four acts are decided by a program: the check of the custody, the comparison of 
 - it tested exactly this distribution;
 - neither the planter nor the realiser of the defects ran the program.
 
+[`probantia cycle answer`](api/planted-cycles.md) gives a program the cycles of such a challenge.
+
 **Without that the answer is provisional.** In place of the result stands an `unconfirmed` fact, and a named peer reads the answer: `confirm_custody`, `confirm_comparison`, `confirm_admission` or `confirm_report`. Confirmed, it comes into force with everything that it states. Refused, it is gone, and the act is taken again. A refusal by the program itself needs no confirmation, because nothing rests on it.
 
 **When a program misses planted defects during a cycle,** the cycle runner records `report_failed_challenge`. From then on nothing vouches for this program in this cycle. As long as nothing is admitted, what it decided becomes provisional again; what a peer had confirmed stays. After the admission no program takes anything back: a `doubt` stands on record, and the party that holds the rights either withdraws the record or keeps it with `keep_record`. When a withdrawn record is restored, what the program had decided is provisional too, and is confirmed before the next admission.

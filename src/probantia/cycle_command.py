@@ -12,12 +12,13 @@
     probantia cycle open FOLDER CYCLE
     probantia cycle record FOLDER EVENT
     probantia cycle advance FOLDER ROSTER
+    probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
     probantia cycle state EVENTS NOW
     probantia cycle dry [SCENARIO ...]
 
 ``EVENTS`` is a file with one JSON array of events, or the folder of a cycle, and ``NOW`` a time in
-whole seconds of UTC, such as ``2026-01-05T09:00:00Z``. Only ``record`` and ``advance`` read the
-clock, because an event gets its time from whoever records it.
+whole seconds of UTC, such as ``2026-01-05T09:00:00Z``. Only ``record``, ``advance`` and
+``answer`` read the clock, because an event gets its time from whoever records it.
 
 Examples
 --------
@@ -28,8 +29,11 @@ Examples
 
 from __future__ import annotations
 
+import hashlib
+import os
 import sys
-from collections.abc import Iterable, Sequence
+from collections import Counter
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TextIO
@@ -37,7 +41,9 @@ from typing import TextIO
 from probantia._closed_object import plain, utc_second
 from probantia._command_report import emit, invalid_invocation, report
 from probantia._history_file import read_history_file
+from probantia._new_files import store_new_file
 from probantia._strict_json import JsonValue
+from probantia.act_programs import ProgramError
 from probantia.advance import advance
 from probantia.cycle import cycle_state
 from probantia.cycle_folder import (
@@ -50,25 +56,33 @@ from probantia.cycle_folder import (
 from probantia.dry_cycle import DRY_SCENARIOS, dry_cycle
 from probantia.event_json import event_value, read_events
 from probantia.events import EventError
+from probantia.planted_cycles import PASSING, answer_challenge
 from probantia.roster import parse_roster
 from probantia.state import Refusal
+from probantia.steps import ActName
 
 __all__ = ["main"]
+
+#: The acts that a program decides, by their names.
+_DECIDED: Mapping[str, ActName] = {name: name for name in PASSING}
 
 _USAGE = (
     "usage: probantia cycle open FOLDER CYCLE\n"
     "       probantia cycle record FOLDER EVENT\n"
     "       probantia cycle advance FOLDER ROSTER\n"
+    "       probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE\n"
     "       probantia cycle state EVENTS NOW\n"
     "       probantia cycle dry [SCENARIO ...]\n"
     "open     make a folder that keeps the events of a new cycle\n"
     "record   add an event to the cycle in a folder when the table allows it\n"
     "advance  take the steps that need nobody, with the programs and the order of a roster\n"
+    "answer   give a program that decides an act the cases of a planted challenge\n"
     "state    print where the cycle of a folder or of a file of events stands at the time NOW\n"
     "dry      go through synthetic cycles until every step, failure and refusal was reached\n"
     f"scenarios: {', '.join(DRY_SCENARIOS)}\n"
-    "Exit 0 opened, recorded, legal or complete, 2 no valid events, 3 unavailable file,\n"
-    "4 invalid invocation, 5 an event is refused, a step stopped or the dry cycle is incomplete.\n"
+    "Exit 0 opened, recorded, answered, legal or complete, 2 no valid events or set,\n"
+    "3 unavailable file, 4 invalid invocation, 5 an event or a program is refused, a step stopped\n"
+    "or the dry cycle is incomplete.\n"
 )
 
 
@@ -85,9 +99,9 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
     Returns
     -------
     int
-        0 when the folder was opened, the event recorded, the history legal, the dry cycle complete
-        or nothing left to do without a person; 5 when an event is refused, a step stopped or the
-        dry cycle incomplete; 2 when a file or folder has a fault, 3 when it cannot be read or the
+        0 when the folder was opened, the event recorded, the history legal, the dry cycle complete,
+        every case of a challenge given to the program or nothing left to do without a person; 5
+        when an event or a program is refused, a step stopped or the dry cycle incomplete; 2 when a file or folder has a fault, 3 when it cannot be read or the
         report cannot be written, and 4 for an invalid invocation. Help exits zero.
     """
     stream = sys.stdout if output is None else output
@@ -100,6 +114,8 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
             return _record(stream, Path(folder), Path(event))
         case ["advance", folder, roster]:
             return _advance(stream, Path(folder), Path(roster))
+        case ["answer", bundle, act, program, runner, file] if act in _DECIDED:
+            return _answer(stream, Path(bundle), _DECIDED[act], program, runner, Path(file))
         case ["state", events, now]:
             return _state(stream, Path(events), now)
         case ["dry", *names] if set(names) <= set(DRY_SCENARIOS):
@@ -142,6 +158,37 @@ def _advance(output: TextIO, folder: Path, roster: Path) -> int:
     }
     stopped = done.stopped is not None
     return report(output, {"status": "stopped" if stopped else "waiting", **said}, 5 * stopped)
+
+
+def _answer(
+    output: TextIO, bundle: Path, act: ActName, program: str, runner: str, file: Path
+) -> int:
+    if os.path.lexists(file) or not file.parent.is_dir():
+        return report(output, {"status": "unavailable", "code": "file_unavailable"}, 3)
+    try:
+        answers = answer_challenge(bundle, act, program, runner, _clock)
+        document = answers.as_bytes()
+        store_new_file(file.parent, file.name, document)
+    except (CycleFolderError, EventError) as error:
+        return _unreadable(output, error)
+    except ProgramError as error:
+        return report(output, {"status": "refused", "code": error.code, "detail": error.detail}, 5)
+    except OSError:
+        return report(output, {"status": "unavailable", "code": "file_unavailable"}, 3)
+    given = Counter(one.answer for one in answers.cases)
+    unseen: list[JsonValue] = [
+        {"sha256": one.sha256, "reason": one.reason}
+        for one in answers.cases
+        if one.answer == "unanswered"
+    ]
+    said: dict[str, JsonValue] = {
+        "set_sha256": answers.set_sha256,
+        "answers_sha256": hashlib.sha256(document).hexdigest(),
+        "accepted": given["accepted"],
+        "refused": given["refused"],
+        "unanswered": unseen,
+    }
+    return report(output, {"status": "answered", **said}, 0)
 
 
 def _record(output: TextIO, folder: Path, event: Path) -> int:

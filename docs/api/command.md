@@ -16,6 +16,7 @@ The package installs one command, named after the project. Its six subcommand gr
 probantia cycle open FOLDER CYCLE
 probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
+probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 probantia describe

@@ -8,7 +8,7 @@
 # PROBANTIA — build of the fuzzers
 # Only this image holds the fuzzing engine, so the launchers are written here. They have no logic of their own: the
 # checks are tools/fuzz_checks.py, which the tests, the linters and the type checker read like every other tool.
-for check in strict_json ledger history roster terms run order proposal; do
+for check in strict_json ledger history roster terms run order proposal archive; do
   cat > "${SRC:?}/fuzz_$check.py" <<LAUNCHER
 import sys
 

@@ -16,6 +16,7 @@ The `cycle` group of the [`probantia` command](command.md) keeps the events of a
 probantia cycle open FOLDER CYCLE
 probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
+probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 ```
@@ -31,12 +32,13 @@ Each prints one JSON report. Its `status` and the exit code say how it ended:
 | --- | --- | --- |
 | `opened` | 0 | The folder is there and keeps no event yet. |
 | `recorded` | 0 | The event has joined the history. `event` holds it as it was stored, and `state` the state with it. |
+| `answered` | 0 | Every case of a [planted challenge](planted-cycles.md) was given to the program. |
 | `legal` | 0 | Every event was allowed. `state` holds the state of the cycle. |
 | `complete` | 0 | The dry cycle has reached everything. |
 | `unreadable` | 2 | The file or the folder holds no events in the strict form. `code` and `detail` name the fault and its place. |
 | `unavailable` | 3 | Something cannot be opened, read or stored, or another recorder holds the folder. |
 | `invalid_invocation` | 4 | The arguments are not those of the usage, or `NOW` is no time or lies before the last event. |
-| `refused` | 5 | An event may not follow the ones before it. `refusal` names it with every reason. |
+| `refused` | 5 | An event may not follow the ones before it; `refusal` names it with every reason. Or the program for a challenge is unknown, altered or another release; `code` says which. |
 | `incomplete` | 5 | The dry cycle has missed something. `missing` lists it. |
 
 When the report itself cannot be written, the exit code is 3 at least.

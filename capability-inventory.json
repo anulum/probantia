@@ -224,6 +224,25 @@
       ]
     },
     {
+      "capability_id": "planted-cycles",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_planted_cycles.py"
+        ],
+        "validation_anchor": "planted-cycles"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.planted_cycles",
+      "public_entry_points": [
+        "CaseAnswer",
+        "ChallengeAnswers",
+        "answer_challenge",
+        "unpack_cycle"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "report-programs",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -493,6 +512,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "9a41fee1e4300b2d15efc42c80a92c3ae8fc24c28323cd5075aa388e7c1cb71d"
+    "sha256": "d81cc1e31b952413a90278b17684ba3f4eea10b80481a5bfb258a533fb2d756b"
   }
 }

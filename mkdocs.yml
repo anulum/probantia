@@ -32,6 +32,7 @@ nav:
   - Event reference: api/events.md
   - Unattended steps reference: api/unattended-steps.md
   - Programs reference: api/cycle-programs.md
+  - Planted cycles reference: api/planted-cycles.md
   - Dry cycle reference: api/dry-cycle.md
   - Experiments reference: api/experiments.md
   - Proposal reference: api/proposal.md

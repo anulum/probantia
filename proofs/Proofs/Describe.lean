@@ -22,8 +22,8 @@ def maturity : String := "computational_prototype"
 /-- The implemented capabilities. -/
 def capabilities : List String := ["act-programs", "admission-program", "blocker-messages",
   "child-process-meter", "cycle-folder", "cycle-roster", "discovery-cycle", "installed-experiments",
-  "installed-harnesses", "model-update-proposals", "report-programs", "run-check", "run-launch", "run-order",
-  "run-programs", "run-record", "run-witnesses", "spend-accounting", "spend-collectors", "spend-record",
+  "installed-harnesses", "model-update-proposals", "planted-cycles", "report-programs", "run-check",
+  "run-launch", "run-order", "run-programs", "run-record", "run-witnesses", "spend-accounting", "spend-collectors", "spend-record",
   "study-terms", "unattended-steps"]
 
 /-- The schemas that these capabilities own. -/

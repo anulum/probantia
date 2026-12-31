@@ -47,6 +47,7 @@ CAPABILITIES = (
     "installed-experiments",
     "installed-harnesses",
     "model-update-proposals",
+    "planted-cycles",
     "report-programs",
     "run-check",
     "run-launch",

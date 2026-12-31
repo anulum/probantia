@@ -257,6 +257,23 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": ["probantia.model_update.v1"],
     },
     {
+        "capability_id": "planted-cycles",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_planted_cycles.py"],
+            "validation_anchor": "planted-cycles",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.planted_cycles",
+        "public_entry_points": [
+            "CaseAnswer",
+            "ChallengeAnswers",
+            "answer_challenge",
+            "unpack_cycle",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
         "capability_id": "report-programs",
         "evidence": {
             "coverage_scope": "src/probantia",

@@ -42,6 +42,8 @@ Foundation qualification is in progress.
 
 **The own programs are programs like any other.** They run in the loop's processes with its rights, and the freeze names their release. Whoever can write into the folder of the cycle can still replace a whole history by another legal one; the digests that they compare lie in the same folder.
 
+**A case of a challenge comes from somebody else.** Only folders and regular files are taken from its archive, and none outside the folder that was made for it. The tested program still reads what the case holds, with the rights of whoever runs the challenge.
+
 **A receipt is believed.** A messenger that delivers nothing can still give one. The loop sees only that each receipt is a new one. The addresses lie with the messenger and never in the cycle.
 
 **An answer is data.** It has a bounded length and one form, and the event that comes from it is judged like any other. A program that breaks, that is ended or that says anything else leaves no event.

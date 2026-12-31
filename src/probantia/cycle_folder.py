@@ -85,6 +85,7 @@ type FolderCode = Literal[
     "file_too_large",
     "file_unavailable",
     "invalid_reference",
+    "no_archive",
     "not_a_cycle",
     "not_regular_file",
     "path_outside",

@@ -14,18 +14,23 @@ The engine starts from the files of the wheel check, which hold sound ledgers, h
 from __future__ import annotations
 
 import contextlib
+import io
 import json
 import os
+import tarfile
 import zipfile
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from probantia._strict_json import JsonValue, StrictJsonError, canonical_bytes, parse_strict
 from probantia.cycle import cycle_state
+from probantia.cycle_folder import CycleFolderError
 from probantia.event_json import read_events, write_events
 from probantia.events import Event, EventError
 from probantia.model_update import Draft, expected_effect
+from probantia.planted_cycles import unpack_cycle
 from probantia.roster import Roster, covered_acts, parse_roster
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
@@ -377,6 +382,72 @@ def check_terms(data: bytes) -> None:
     require_folder_in_the_output(terms)
     again = parse_study_terms(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
     require_same(again, terms, "the terms of a study are read differently in another layout")
+
+
+def named_members(data: bytes) -> bytes:
+    """Return an archive with one empty member for each line, of its kind and its name.
+
+    Parameters
+    ----------
+    data : bytes
+        Lines whose first byte is the kind of a member and whose rest is its name.
+
+    Returns
+    -------
+    bytes
+        The archive. Its headers are sound, so the engine need not find their check sums.
+    """
+    made = io.BytesIO()
+    with tarfile.open(fileobj=made, mode="w", errors="surrogateescape") as archive:
+        for line in data.split(b"\n"):
+            member = tarfile.TarInfo(line[1:].decode("utf-8", "surrogateescape"))
+            member.type = line[:1] or tarfile.REGTYPE
+            archive.addfile(member)
+    return made.getvalue()
+
+
+def require_nothing_else(place: Path) -> None:
+    """Require a place to hold one folder ``cycle``, and that nothing but folders and files.
+
+    Parameters
+    ----------
+    place : Path
+        The folder in which the archive was unpacked into ``cycle``.
+
+    Raises
+    ------
+    AssertionError
+        When something was made beside the folder, or a link or a device in it.
+    """
+    if [one.name for one in place.iterdir()] != ["cycle"]:
+        raise AssertionError("an archive has made something beside its folder")
+    for one in place.rglob("*"):
+        if one.is_symlink() or not (one.is_dir() or one.is_file()):
+            raise AssertionError("an archive has made something that is no folder and no file")
+
+
+def check_archive(data: bytes) -> None:
+    """Require an archive to be refused by name, or to stay in the folder that was made for it.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        An archive, or lines that name the members of one.
+
+    Raises
+    ------
+    AssertionError
+        When something was made outside of the folder, or a link or a device in it.
+    """
+    for archive in (data, named_members(data)):
+        with TemporaryDirectory() as made:
+            place = Path(made)
+            (place / "cycle").mkdir()
+            with contextlib.suppress(CycleFolderError):
+                unpack_cycle(archive, place / "cycle")
+            require_nothing_else(place)
 
 
 def require_plain_text(draft: Draft) -> None:

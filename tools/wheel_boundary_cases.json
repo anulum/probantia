@@ -20,6 +20,7 @@
           "installed-experiments",
           "installed-harnesses",
           "model-update-proposals",
+          "planted-cycles",
           "report-programs",
           "run-check",
           "run-launch",
@@ -91,6 +92,26 @@
         "code": "not_a_cycle",
         "detail": "the folder has no cycle.json",
         "status": "unreadable"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "answer",
+        "bundle",
+        "check_custody",
+        "check-run-custody",
+        "third-seat",
+        "answers.json"
+      ],
+      "exit": 3,
+      "files": {},
+      "name": "cycle-answer-no-bundle",
+      "report": {
+        "code": "file_unavailable",
+        "detail": "the set cannot be read",
+        "status": "unavailable"
       }
     },
     {

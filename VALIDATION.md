@@ -151,6 +151,19 @@ The submission of a cycle is written and decided by `probantia.admission_program
 
 **Limits.** No envelope and no stronger anchor is known to this program.
 
+## Planted cycles
+
+A program that decides gets the cases of a planted challenge from `probantia.planted_cycles`.
+
+**What its tests establish** (`tests/test_planted_cycles.py`), with archives of a real cycle and the installed programs of this package:
+
+- for each of the four acts a sound cycle is accepted and a planted one refused, whether the program gives its refusal or ends;
+- an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, and a folder that is no cycle stay unanswered with the reason;
+- a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;
+- nothing is started when the set tests another release or a case has other bytes than its name.
+
+**Limits.** The planted defects of the tests were chosen by the author of the programs. They show that the command works and nothing about what the programs notice.
+
 ## Report programs
 
 The report and the decision about it are `probantia.report_programs`.

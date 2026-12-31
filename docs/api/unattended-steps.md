@@ -107,7 +107,7 @@ An event is recorded whole or not at all. The runs lie in `runs` and the working
 
 ## What the loop does not do
 
-- It does not check that a program says the truth. A planted challenge can show whether it notices defects.
+- It does not check that a program says the truth. A [planted challenge](planted-cycles.md) can show whether it notices defects.
 - It compares the package of a deciding program, and not the other packages that this one uses.
 - It gives a program no walls. A program has the rights of whoever starts the loop.
 - It believes the installer, and it believes whoever may write into the folder of the cycle.

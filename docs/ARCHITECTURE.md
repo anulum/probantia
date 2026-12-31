@@ -54,6 +54,8 @@ Foundation qualification is in progress.
 
 **The weakest true statement.** The recorder's clock is the only one here, and there is no custody envelope. The submission says so, and the gates compute the ceiling from that.
 
+**A challenge meets the same loop.** The cycles of a planted challenge are taken by the same code as every other cycle, so nothing about the call tells a program that it is tested.
+
 **No answer instead of a guess.** A program that finds something changed or missing ends with the reason. Its act then stays open, and a person looks.
 
 ## The record of a run

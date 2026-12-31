@@ -75,7 +75,7 @@ Two answers are refusals and are recorded: `not_reproduced`, also when the exper
 
 ## What is not shown
 
-- These programs are trusted no more than any other. Until somebody else has tried to fool them with a [planted challenge](../cycle-steps.md#when-a-program-decides), a peer confirms what they decide.
+- These programs are trusted no more than any other. Until somebody else has tried to fool them with a [planted challenge](planted-cycles.md), a peer confirms what they decide.
 - The programs that decide run on the machine of the loop, with its rights.
 - A withdrawal that happened elsewhere is not known to them.
 
