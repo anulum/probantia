@@ -620,6 +620,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/cycle-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programs reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/planted-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planted cycles reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/dry-cycle/" class="md-nav__link">
         
   
@@ -1168,10 +1222,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" >
         
           
-          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_32" id="__nav_32_label" tabindex="0">
             
   
   
@@ -1189,8 +1243,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_30">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_32">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3316,6 +3370,7 @@ PROBANTIA — the steps of a discovery cycle
 <li>it tested exactly this distribution;</li>
 <li>neither the planter nor the realiser of the defects ran the program.</li>
 </ul>
+<p><a href="../api/planted-cycles/"><code>probantia cycle answer</code></a> gives a program the cycles of such a challenge.</p>
 <p><strong>Without that the answer is provisional.</strong> In place of the result stands an <code>unconfirmed</code> fact, and a named peer reads the answer: <code>confirm_custody</code>, <code>confirm_comparison</code>, <code>confirm_admission</code> or <code>confirm_report</code>. Confirmed, it comes into force with everything that it states. Refused, it is gone, and the act is taken again. A refusal by the program itself needs no confirmation, because nothing rests on it.</p>
 <p><strong>When a program misses planted defects during a cycle,</strong> the cycle runner records <code>report_failed_challenge</code>. From then on nothing vouches for this program in this cycle. As long as nothing is admitted, what it decided becomes provisional again; what a peer had confirmed stays. After the admission no program takes anything back: a <code>doubt</code> stands on record, and the party that holds the rights either withdraws the record or keeps it with <code>keep_record</code>. When a withdrawn record is restored, what the program had decided is provisional too, and is confirmed before the next admission.</p>
 <p>No event makes a program trusted. Only a freeze names one, and the freeze is the owner's word.</p>
@@ -3508,7 +3563,7 @@ PROBANTIA — the steps of a discovery cycle
 </ul>
 <h2 id="what-this-does-not-do">What this does not do</h2>
 <p>The table says who has to act and in which order. The function that applies it starts nothing, writes to no registry, sends no message, checks no signature and opens no cited record: a digest is an opaque value, and whoever keeps the history vouches for it. The <a href="../api/run/">launcher</a> starts a program when the events allow it, and writes none of them.</p>
-<p>The <a href="../api/unattended-steps/">loop</a> takes the steps of this table that need no person, and has a messenger tell whoever let a window pass. When it is finished, it will also send the request to the domain and hand the cited records to the packages that check them.</p>
+<p>The <a href="../api/unattended-steps/">loop</a> takes the steps of this table that need no person, and has a messenger tell whoever let a window pass. The package has <a href="../api/cycle-programs/">programs</a> for the acts after a run. When the loop is finished, it will also send the request to the domain.</p>
 
 
 

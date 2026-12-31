@@ -835,6 +835,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../cycle-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programs reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planted-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planted cycles reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../dry-cycle/" class="md-nav__link">
         
   
@@ -1383,10 +1437,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" >
         
           
-          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_32" id="__nav_32_label" tabindex="0">
             
   
   
@@ -1404,8 +1458,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_30">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_32">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2051,6 +2105,7 @@ PROBANTIA — cycle reference
 <pre><code class="language-text">probantia cycle open FOLDER CYCLE
 probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
+probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 </code></pre>
@@ -2081,6 +2136,11 @@ probantia cycle dry [SCENARIO ...]
 <td>The event has joined the history. <code>event</code> holds it as it was stored, and <code>state</code> the state with it.</td>
 </tr>
 <tr>
+<td><code>answered</code></td>
+<td>0</td>
+<td>Every case of a <a href="../planted-cycles/">planted challenge</a> was given to the program.</td>
+</tr>
+<tr>
 <td><code>legal</code></td>
 <td>0</td>
 <td>Every event was allowed. <code>state</code> holds the state of the cycle.</td>
@@ -2108,7 +2168,7 @@ probantia cycle dry [SCENARIO ...]
 <tr>
 <td><code>refused</code></td>
 <td>5</td>
-<td>An event may not follow the ones before it. <code>refusal</code> names it with every reason.</td>
+<td>An event may not follow the ones before it; <code>refusal</code> names it with every reason. Or the program for a challenge is unknown, altered or another release; <code>code</code> says which.</td>
 </tr>
 <tr>
 <td><code>incomplete</code></td>
@@ -2141,7 +2201,7 @@ probantia cycle dry [SCENARIO ...]
 </tr>
 <tr>
 <td><code>records/</code></td>
-<td>The files of cited records, each named by its SHA-256, as far as they were given.</td>
+<td>The files of cited records, each named by its SHA-256, as far as they were given, and the order of each run that the loop has started.</td>
 </tr>
 <tr>
 <td><code>runs/</code>, <code>work/</code></td>
@@ -4917,12 +4977,13 @@ stated.</p>
 <pre><code>probantia cycle open FOLDER CYCLE
 probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
+probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
 probantia cycle dry [SCENARIO ...]
 </code></pre>
 <p><code>EVENTS</code> is a file with one JSON array of events, or the folder of a cycle, and <code>NOW</code> a time in
-whole seconds of UTC, such as <code>2026-01-05T09:00:00Z</code>. Only <code>record</code> and <code>advance</code> read the
-clock, because an event gets its time from whoever records it.</p>
+whole seconds of UTC, such as <code>2026-01-05T09:00:00Z</code>. Only <code>record</code>, <code>advance</code> and
+<code>answer</code> read the clock, because an event gets its time from whoever records it.</p>
 
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -5027,9 +5088,9 @@ clock, because an event gets its time from whoever records it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>0 when the folder was opened, the event recorded, the history legal, the dry cycle complete
-or nothing left to do without a person; 5 when an event is refused, a step stopped or the
-dry cycle incomplete; 2 when a file or folder has a fault, 3 when it cannot be read or the
+                <p>0 when the folder was opened, the event recorded, the history legal, the dry cycle complete,
+every case of a challenge given to the program or nothing left to do without a person; 5
+when an event or a program is refused, a step stopped or the dry cycle incomplete; 2 when a file or folder has a fault, 3 when it cannot be read or the
 report cannot be written, and 4 for an invalid invocation. Help exits zero.</p>
               </div>
             </td>

@@ -441,6 +441,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../cycle-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programs reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planted-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planted cycles reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../dry-cycle/" class="md-nav__link">
         
   
@@ -747,10 +801,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.run_launch.is_order_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_order_of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.run_launch.open_ordered_run" class="md-nav__link">
     <span class="md-ellipsis">
       
         open_ordered_run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.run_launch.repeat_ordered_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        repeat_ordered_run
       
     </span>
   </a>
@@ -2017,10 +2093,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" >
         
           
-          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_32" id="__nav_32_label" tabindex="0">
             
   
   
@@ -2038,8 +2114,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_30">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_32">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2472,10 +2548,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.run_launch.is_order_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_order_of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.run_launch.open_ordered_run" class="md-nav__link">
     <span class="md-ellipsis">
       
         open_ordered_run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.run_launch.repeat_ordered_run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        repeat_ordered_run
       
     </span>
   </a>
@@ -4155,6 +4253,104 @@ folder.</p>
 <div class="doc doc-object doc-function">
 
 
+<h2 id="probantia.run_launch.is_order_of" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">is_order_of</span><span class="p">(</span><span class="n">order</span><span class="p">:</span> <span class="n">RunOrder</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="n">Plan</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Say whether an order is the one after which a run was planned.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>order</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RunOrder
+
+
+  
+      dataclass
+   (probantia.run_order.RunOrder)" href="#probantia.run_order.RunOrder">RunOrder</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The order in question.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>plan</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Plan
+
+
+  
+      dataclass
+   (probantia.run_record.Plan)" href="#probantia.run_record.Plan">Plan</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The plan of a stored run.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the plan follows from the order, the frame and the harness of that run.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="probantia.run_launch.open_ordered_run" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">open_ordered_run</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">RunOrder</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Before</span></code>
 
@@ -4296,6 +4492,186 @@ frame, the refusals of :func:<code>probantia.harnesses.find_harness</code> and t
 <div class="doc doc-object doc-function">
 
 
+<h2 id="probantia.run_launch.repeat_ordered_run" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">repeat_ordered_run</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">RunOrder</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">Before</span><span class="p">,</span> <span class="n">request_sha256</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">patience</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_PATIENCE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Manifest</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the program of a stored run once more, in a folder of its own.</p>
+<p>The plan is that of the first run but for the name of the attempt, which ends with <code>.replay</code>.
+The harness and every folder that the program reads have to be as they were. The cycle is not
+asked whether it waits for a run: a replay is an act of its own, and whoever takes it asks.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>folder</code>
+            </td>
+            <td>
+                  <code><span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The folder of the replay. It must not exist, and the one above it must.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>order</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RunOrder
+
+
+  
+      dataclass
+   (probantia.run_order.RunOrder)" href="#probantia.run_order.RunOrder">RunOrder</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The order of the first run.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>first</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Before
+
+
+  
+      dataclass
+   (probantia.run_record.Before)" href="#probantia.run_record.Before">Before</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The witness of the first run.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>request_sha256</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the request under which the first run was started; what the replay used is
+accounted under it as well.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>patience</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many seconds the harness may go on after the bound of the program.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="probantia.run_launch._PATIENCE">_PATIENCE</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Manifest
+
+
+  
+      dataclass
+   (probantia.run_record.Manifest)" href="#probantia.run_record.Manifest">Manifest</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The document that closes the replay.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="RunError (probantia.run_error.RunError)" href="#probantia.run_error.RunError">RunError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>order_disagrees</code> when the order is not that of the first run, <code>reads_disagree</code> when a
+folder that the program reads is not as it was, and the refusals of
+:func:<code>start_ordered_run</code> that concern the harness, the machine and the folder.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h2 id="probantia.run_launch.start_ordered_run" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">start_ordered_run</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">order</span><span class="p">:</span> <span class="n">RunOrder</span><span class="p">,</span> <span class="n">history</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">patience</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">_PATIENCE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Manifest</span></code>
 
@@ -4305,6 +4681,13 @@ frame, the refusals of :func:<code>probantia.harnesses.find_harness</code> and t
     <div class="doc doc-contents ">
 
         <p>Start the program of an opened run, wait for its end and close the run.</p>
+<p>:class:<code>~probantia.run_error.RunError</code> refuses before anything is started: <code>not_a_folder</code>
+or <code>no_witness</code> when there is no opened run, <code>still_running</code> when another process has
+it, the refusals of the events, <code>start_not_recorded</code>, <code>order_disagrees</code>,
+<code>harness_disagrees</code>, <code>host_disagrees</code>, <code>not_admitted</code> and <code>reads_disagree</code> when
+something is not as it was at the opening, and <code>already_started</code>. Afterwards
+<code>unavailable</code> when the harness cannot be started or awaited or a document cannot be
+stored. :func:<code>close_ordered_run</code> can then close the run.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4414,34 +4797,6 @@ and the end of the program counts as one that nobody saw.</p>
             <td>
               <div class="doc-md-description">
                 <p>The document that closes the run.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><a class="autorefs autorefs-internal" title="RunError (probantia.run_error.RunError)" href="#probantia.run_error.RunError">RunError</a></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Before anything is started: <code>not_a_folder</code> or <code>no_witness</code> when there is no opened run,
-<code>still_running</code> when another process has it, the refusals of the events,
-<code>start_not_recorded</code>, <code>order_disagrees</code>, <code>harness_disagrees</code>, <code>host_disagrees</code>,
-<code>not_admitted</code> and <code>reads_disagree</code> when something is not as it was at the opening, and
-<code>already_started</code>. Afterwards <code>unavailable</code> when the harness cannot be started or
-awaited or a document cannot be stored. :func:<code>close_ordered_run</code> can then close the run.</p>
               </div>
             </td>
           </tr>

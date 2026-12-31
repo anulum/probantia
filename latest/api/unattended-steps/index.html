@@ -16,7 +16,7 @@
         <link rel="prev" href="../events/">
       
       
-        <link rel="next" href="../dry-cycle/">
+        <link rel="next" href="../cycle-programs/">
       
       
         
@@ -805,6 +805,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.act_programs.NoAnswerError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoAnswerError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.act_programs.ProgramError" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1008,6 +1019,60 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cycle-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programs reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planted-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planted cycles reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1567,10 +1632,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" >
         
           
-          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_32" id="__nav_32_label" tabindex="0">
             
   
   
@@ -1588,8 +1653,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_30">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_32">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2188,6 +2253,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.act_programs.NoAnswerError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoAnswerError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.act_programs.ProgramError" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2453,7 +2529,7 @@ PROBANTIA — unattended steps reference
 <pre><code class="language-toml">[project.entry-points.&quot;probantia.acts&quot;]
 exact-comparison = &quot;comparisons.exact:take&quot;
 </code></pre>
-<p>It is a function that takes one act and says how it ended. <a href="#finding-the-programs"><code>probantia.act_programs</code></a> states its arguments and its answer. It is called in a process of its own, whose working folder is new and empty, and it is ended after its time with everything that it has started in its session. It can read the history, the files of cited records and the output of the runs. The <a href="../../tutorials/close-a-cycle/">whole-cycle tutorial</a> has seven such programs. The files that it names in its answer are kept with the cycle, and the event cites their digests.</p>
+<p>It is a function that takes one act and says how it ended. <a href="#finding-the-programs"><code>probantia.act_programs</code></a> states its arguments and its answer. It is called in a process of its own, whose working folder is new and empty, and it is ended after its time with everything that it has started in its session. It can read the history, the files of cited records and the output of the runs. This package has <a href="../cycle-programs/">a program for each act after the run</a>. The <a href="../../tutorials/close-a-cycle/">whole-cycle tutorial</a> has seven such programs. The files that it names in its answer are kept with the cycle, and the event cites their digests.</p>
 <p><strong>Which program may decide.</strong> Four acts are decided by a program: <code>check_custody</code>, <code>compare_replay</code>, <code>decide_admission</code> and <code>decide_report</code>. For these the freeze names one program by the digest of its distribution. The loop takes such an act only when the installed package came from exactly this archive and all its files are as they were installed. It reads both from what the installer wrote into the metadata of the package. An installer writes the digest of an archive that was named by its path or address, and none for a package from an index, so install such a program from its file:</p>
 <pre><code class="language-text">python -m pip install ./comparisons-1.0-py3-none-any.whl
 </code></pre>
@@ -2586,7 +2662,7 @@ post = &quot;letters.post:tell&quot;
 <p>An event is recorded whole or not at all. The runs lie in <code>runs</code> and the working folders of the programs in <code>work</code>, both in the folder of the cycle; each attempt has its own, and none is removed. A run whose start is on record is found by its witness and closed by the next call. While its program is still at work, that call stops with <code>still_running</code>.</p>
 <h2 id="what-the-loop-does-not-do">What the loop does not do</h2>
 <ul>
-<li>It does not check that a program says the truth. A planted challenge can show whether it notices defects.</li>
+<li>It does not check that a program says the truth. A <a href="../planted-cycles/">planted challenge</a> can show whether it notices defects.</li>
 <li>It compares the package of a deciding program, and not the other packages that this one uses.</li>
 <li>It gives a program no walls. A program has the rights of whoever starts the loop.</li>
 <li>It believes the installer, and it believes whoever may write into the folder of the cycle.</li>
@@ -3554,6 +3630,39 @@ be held against the one that a freeze names.</p>
 
 
   </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.act_programs.NoAnswerError" class="doc doc-heading">
+            <code>NoAnswerError</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>A program of this package lacks something or found it changed, so it takes no act.</p>
+<p>The message says what it is. The process of the program ends with it, the loop records nothing
+and stops at the act.</p>
+
+
+
+
+
+
+
+
 
     </div>
 

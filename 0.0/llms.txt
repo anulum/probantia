@@ -13,6 +13,8 @@
 - [Cycle reference](api/cycle/)
 - [Event reference](api/events/)
 - [Unattended steps reference](api/unattended-steps/)
+- [Programs reference](api/cycle-programs/)
+- [Planted cycles reference](api/planted-cycles/)
 - [Dry cycle reference](api/dry-cycle/)
 - [Experiments reference](api/experiments/)
 - [Proposal reference](api/proposal/)

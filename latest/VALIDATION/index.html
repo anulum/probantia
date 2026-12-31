@@ -439,6 +439,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../api/cycle-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programs reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/planted-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planted cycles reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api/dry-cycle/" class="md-nav__link">
         
   
@@ -989,10 +1043,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_32" checked>
         
           
-          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_32" id="__nav_32_label" tabindex="0">
             
   
   
@@ -1010,8 +1064,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_30">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_32_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_32">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1361,6 +1415,61 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#study-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admission-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admission program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planted-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planted cycles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run-order" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1627,6 +1736,61 @@
     <span class="md-ellipsis">
       
         Unattended steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#study-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admission-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admission program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planted-cycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planted cycles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#report-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report programs
       
     </span>
   </a>
@@ -1902,7 +2066,53 @@ PROBANTIA — repository foundation
 <p>the tutorial of a whole cycle, <code>docs/tutorials/close-a-cycle.md</code>, is run as a test: a small simulated study goes from the hypothesis to the decision about its report, through a real run, a real replay and the gates of Probantia Admission.</p>
 </li>
 </ul>
-<p><strong>Limits.</strong> The programs are small ones made for the tests and the tutorial.</p>
+<p><strong>Limits.</strong> The programs are small ones made for the tests and the tutorial. Those of the package have the sections below.</p>
+<h2 id="study-terms">Study terms</h2>
+<p>What a study freezes for the programs of its cycle is read by <code>probantia.study_terms</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_study_terms.py</code>):</p>
+<ul>
+<li>each member is read as it stands, and each listed fault has its own code; the hosted JSON Schema refuses the same documents but for a path that is no plain one;</li>
+<li>every record that the programs write in a whole cycle has the form of the hosted schema, and none lacks a member or has one more.</li>
+</ul>
+<h2 id="run-programs">Run programs</h2>
+<p>The opening, the custody, the replay and its comparison are <code>probantia.run_programs</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_run_programs.py</code>, <code>tests/test_cycle_programs.py</code>), with real runs, a real harness and an installed experiment:</p>
+<ul>
+<li>the loop leads a study of which the programs know nothing but its terms from its run to the decision about its report;</li>
+<li>a replay whose numbers waver is not reproduced, and the record names what differs;</li>
+<li>each program gives the same answer when it is called once more on the same cycle;</li>
+<li>a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason.</li>
+</ul>
+<p><strong>Limits.</strong> The experiment of the tests compares a few weights. No cycle with real evidence was run.</p>
+<h2 id="admission-program">Admission program</h2>
+<p>The submission of a cycle is written and decided by <code>probantia.admission_program</code>.</p>
+<p><strong>What its tests establish</strong> (the same files):</p>
+<ul>
+<li>a sound cycle is admitted with the ceiling that follows from the recorder's clock, and the domain owner is the authority for a withdrawal;</li>
+<li>a comparison that differs is refused by the gates, and the receipt names the ground;</li>
+<li>without a registration before the run the labels count as open;</li>
+<li>another release, a scorer that the freeze does not name, refused results and a missing verdict end the program.</li>
+</ul>
+<p><strong>Limits.</strong> No envelope and no stronger anchor is known to this program.</p>
+<h2 id="planted-cycles">Planted cycles</h2>
+<p>A program that decides gets the cases of a planted challenge from <code>probantia.planted_cycles</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_planted_cycles.py</code>), with archives of a real cycle and the installed programs of this package:</p>
+<ul>
+<li>for each of the four acts a sound cycle is accepted and a planted one refused, whether the program gives its refusal or ends;</li>
+<li>an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, and a folder that is no cycle stay unanswered with the reason;</li>
+<li>a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;</li>
+<li>nothing is started when the set tests another release or a case has other bytes than its name.</li>
+</ul>
+<p><strong>Limits.</strong> The planted defects of the tests were chosen by the author of the programs. They show that the command works and nothing about what the programs notice.</p>
+<h2 id="report-programs">Report programs</h2>
+<p>The report and the decision about it are <code>probantia.report_programs</code>.</p>
+<p><strong>What its tests establish</strong> (the same files):</p>
+<ul>
+<li>a report that claims another reference, another strength or another use than was admitted is refused with the outcome of the table;</li>
+<li>a report with another count, or with more in it, ends the program;</li>
+<li>no report follows from evidence that was refused.</li>
+</ul>
+<p><strong>Limits.</strong> A withdrawal elsewhere is not known to the program.</p>
 <h2 id="run-order">Run order</h2>
 <p>The reader of <code>probantia.run_order</code>, for what somebody wants to start.</p>
 <p><strong>What its tests establish</strong> (<code>tests/test_run_order.py</code>):</p>
