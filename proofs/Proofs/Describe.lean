@@ -20,12 +20,13 @@ def repository : String := "PROBANTIA"
 def maturity : String := "computational_prototype"
 
 /-- The implemented capabilities. -/
-def capabilities : List String := ["child-process-meter", "discovery-cycle", "installed-experiments",
-  "installed-harnesses", "model-update-proposals", "run-check", "run-launch", "run-order", "run-record",
-  "run-witnesses", "spend-accounting", "spend-collectors", "spend-record"]
+def capabilities : List String := ["act-programs", "child-process-meter", "cycle-folder", "cycle-roster",
+  "discovery-cycle", "installed-experiments", "installed-harnesses", "model-update-proposals", "run-check",
+  "run-launch", "run-order", "run-record", "run-witnesses", "spend-accounting", "spend-collectors",
+  "spend-record", "unattended-steps"]
 
 /-- The schemas that these capabilities own. -/
-def qualified : List String := ["probantia.model_update.v1", "probantia.run_order.v1",
+def qualified : List String := ["probantia.cycle_roster.v1", "probantia.model_update.v1", "probantia.run_order.v1",
   "probantia.run_record.v1", "probantia.spend_entry.v1", "probantia.stage_transition.v1"]
 
 /-- What the report says about the repository. -/

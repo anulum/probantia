@@ -5,7 +5,7 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — journeys of a user, a peer system, a manager, a visitor and a contributor
-"""Follow five people from their first step to their last, with real commands, files, processes and HTTP.
+"""Follow six people from their first step to their last, with real commands, files, processes and HTTP.
 
 A journey takes its commands from the page the person reads, so the page and the behaviour cannot drift apart. Every step
 uses what the step before it left behind. Nothing comes from the network: files that the locked environment and the
@@ -14,6 +14,7 @@ checkout already hold take the place of the package index and of the tool downlo
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -21,7 +22,10 @@ import shutil
 import subprocess
 import sys
 import tomllib
+import zipfile
+from base64 import urlsafe_b64encode
 from collections.abc import Iterator
+from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -30,7 +34,7 @@ from urllib.request import urlopen
 
 import pytest
 
-from cycle_documents import changed, encode, until
+from cycle_documents import KEEPER, changed, until
 from project_environment import environment_executable
 from spend_documents import COSTS, account, ledger
 from spend_documents import encode as encode_ledger
@@ -174,26 +178,123 @@ def test_a_peer_system_checks_the_report_it_is_handed(
     assert json.loads(_run(peer, receiver, {}, expected=1).stdout) == ["planned_owned_schema_ids"]
 
 
-def test_a_manager_asks_where_a_cycle_stands(
+def _reported(
+    place: Path, variables: dict[str, str], line: str, expected: int = 0
+) -> dict[str, Any]:
+    """Run a line of a page in a folder and return the report that it prints."""
+    ended = _run(["/bin/bash", "-c", line], place, variables, expected=expected)
+    report: dict[str, Any] = json.loads(ended.stdout)
+    return report
+
+
+def _draft(document: dict[str, Any]) -> dict[str, Any]:
+    """Return an event as a party hands it over, without what only the recorder states."""
+    stated = ("cycle", "sequence", "recorded_utc")
+    return {name: value for name, value in document.items() if name not in stated}
+
+
+def test_a_manager_keeps_a_cycle_and_asks_where_it_stands(
     installed: tuple[Path, dict[str, str], str], tmp_path: Path
 ) -> None:
-    """Ask with the line of the README, learn that the owner's word is missing, get it, and ask again."""
+    """Record with the lines of the README, learn that the owner's word is missing, get it, and ask."""
     _, variables, _ = installed
-    [line] = _printed_commands("README.md", "Following a cycle")
+    opening, recording, asking = _printed_commands("README.md", "Following a cycle")
 
-    def asked(documents: list[dict[str, Any]], expected: int) -> dict[str, Any]:
-        (tmp_path / "events.json").write_bytes(encode(documents))
-        ended = _run(["/bin/bash", "-c", line], tmp_path, variables, expected=expected)
-        report: dict[str, Any] = json.loads(ended.stdout)
-        return report
+    step = partial(_reported, tmp_path, variables)
 
-    documents = until("freeze_protocol")
-    wordless = [*documents[:-1], changed(documents[-1], ("word",), None)]
-    refusal = asked(wordless, 5)["refusal"]
+    def record(document: dict[str, Any], expected: int = 0) -> dict[str, Any]:
+        (tmp_path / "event.json").write_text(json.dumps(_draft(document)), encoding="utf-8")
+        return step(recording, expected)
+
+    step(opening)
+    *before, freeze = until("freeze_protocol")
+    for document in before:
+        record(document)
+    refusal = record(changed(freeze, ("word",), None), 5)["refusal"]
     assert (refusal["act"], refusal["reasons"]) == ("freeze_protocol", ["owner_word_missing"])
-    state = asked(documents, 0)["state"]
-    assert (state["current_step"], state["completed_steps"]) == (5, [1, 2, 3, 4])
-    assert state["overdue"] == ["register_forecasts", "request_execution"]
+    kept = record(freeze)
+    report = step(asking)
+    assert (report["state"]["current_step"], report["state"]["completed_steps"]) == (
+        5,
+        [1, 2, 3, 4],
+    )
+    assert report["state"]["history_sha256"] == kept["state"]["history_sha256"]
+
+
+#: A program that takes the check of the custody, as another project would package it.
+PROGRAM = """
+from types import SimpleNamespace
+
+
+def take(act, history, *, cycle, folder):
+    (folder / "custody.txt").write_text("Every record has its digest.")
+    return SimpleNamespace(outcome="recorded", records=[("custody_check", "custody.txt")], terms=None)
+"""
+
+
+def _wheel(place: Path) -> Path:
+    """Pack the program into an archive that an installer takes."""
+    metadata = "custody-1.0.dist-info"
+    files = {
+        "custody.py": PROGRAM,
+        f"{metadata}/METADATA": "Metadata-Version: 2.4\nName: custody\nVersion: 1.0\n",
+        f"{metadata}/WHEEL": "Wheel-Version: 1.0\nGenerator: journey\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+        f"{metadata}/entry_points.txt": "[probantia.acts]\nplain-custody = custody:take\n",
+    }
+    listed = "".join(
+        f"{name},sha256={urlsafe_b64encode(hashlib.sha256(text.encode()).digest()).rstrip(b'=').decode()},{len(text)}\n"
+        for name, text in files.items()
+    )
+    archive = place / "custody-1.0-py3-none-any.whl"
+    with zipfile.ZipFile(archive, "w") as target:
+        for name, text in {**files, f"{metadata}/RECORD": f"{listed}{metadata}/RECORD,,\n"}.items():
+            target.writestr(name, text)
+    return archive
+
+
+def test_an_agent_installs_a_program_and_the_cycle_goes_on(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Install the program that the freeze names, see a changed one refused, repair it and go on."""
+    _, variables, _ = installed
+    opening, recording, _ = _printed_commands("README.md", "Following a cycle")
+    [advancing] = _printed_commands("README.md", "Taking the steps that need nobody")
+
+    step = partial(_reported, tmp_path, variables)
+
+    archive = _wheel(tmp_path)
+    release = hashlib.sha256(archive.read_bytes()).hexdigest()
+    install = f"python -m pip install --quiet --force-reinstall --no-deps ./{archive.name}"
+    _run(["/bin/bash", "-c", install], tmp_path, variables)
+    step(opening)
+    for document in until("give_verdict"):
+        for one in document["terms"]["programs"] if document["act"] == "freeze_protocol" else ():
+            if one["act"] == "check_custody":
+                document = json.loads(
+                    json.dumps(document).replace(one["distribution_sha256"], release)
+                )
+        (tmp_path / "event.json").write_text(json.dumps(_draft(document)), encoding="utf-8")
+        step(recording)
+    roster = {
+        "schema_id": "probantia.cycle_roster.v1",
+        "programs": [
+            {
+                "act": "check_custody",
+                "program": "plain-custody",
+                "party": KEEPER,
+                "seconds": 600,
+            }
+        ],
+        "run": None,
+    }
+    (tmp_path / "roster.json").write_text(json.dumps(roster), encoding="utf-8")
+    [module] = Path(variables["HOME"], "environment/lib").glob("python3.*/site-packages/custody.py")
+    module.write_text(PROGRAM.replace("Every", "Nearly every"), encoding="utf-8")
+    assert step(advancing, 5)["stopped"]["code"] == "program_altered"
+    _run(["/bin/bash", "-c", install], tmp_path, variables)
+    report = step(advancing)
+    assert [one["act"] for one in report["taken"]] == ["check_custody"]
+    assert [one["act"] for one in report["waits_for"]] == ["replay_run"]
 
 
 def test_an_accountant_finds_two_exchanged_amounts_in_a_ledger(

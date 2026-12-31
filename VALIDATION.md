@@ -16,7 +16,8 @@ This checkout's repository foundation is under qualification. Another repository
 
 - any schema of a cycle state, request, blocker, bundle or capsule;
 - what a program does while it runs, beyond the folders that its run names;
-- any loop, request or bundle;
+- any request, blocker, bundle or capsule;
+- any program that takes an act of a real cycle;
 - any discovery cycle that was run.
 
 ## Maintained scope
@@ -48,6 +49,57 @@ The cycle of steps is `probantia.cycle.cycle_state`, run as `probantia cycle sta
 - the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.
 
 **Limits.** All events of the tests are invented. The function takes an event as it is stated: who wrote it, and whether a cited record exists and says what it should, is not checked. A legal history is one whose order and authority were right, not one whose science was.
+
+## Act programs
+
+Programs that take an act are found and identified by `probantia.act_programs`.
+
+**What its tests establish** (`tests/test_advance.py`), with packages laid as an installer lays them:
+
+- a program is found by its one name, and two packages with one name are refused;
+- the digest of the archive is given only as long as every listed file is there and has its digest; a changed file and a missing one are noticed;
+- a package whose installer wrote no digest has none.
+
+**Limits.** The notes of the installer are believed. No package of an index was installed in these tests.
+
+## Cycle folder
+
+The history of a cycle is kept by `probantia.cycle_folder`, run as `probantia cycle open` and `probantia cycle record`.
+
+**What its tests establish** (`tests/test_cycle_folder.py`):
+
+- the whole hand-written cycle, recorded event by event, gives the same history and after each event the same state as the function gives for the file;
+- drawn acts after a part of a legal cycle are taken or refused as the function says, and a refused event leaves nothing;
+- a gap, a stranger, another layout, another place, another cycle, other bytes of a record and a link are each refused by name, and nothing is added to such a folder;
+- of eight processes with the same first event one records it;
+- a recorder that the system ends while it writes leaves no half event, and the next one goes on;
+- the recorded time is that of the recorder's clock, and an event that states a time is refused.
+
+**Limits.** Events that were taken from the end leave a shorter legal history; only the digest of the history shows it.
+
+## Cycle roster
+
+Who acts without a person is read by `probantia.roster`.
+
+**What its tests establish** (`tests/test_advance.py`, `tests/test_roster_form.py`):
+
+- a roster can name a program for every act of the table that an agent or a program may take, but for the launcher and the messages, and for no other;
+- the reader and the hosted JSON Schema refuse the same documents.
+
+## Unattended steps
+
+The loop is `probantia.advance`, run as `probantia cycle advance`.
+
+**What its tests establish** (`tests/test_advance.py`), with installed programs, real processes and a real run that adds two numbers:
+
+- once a run may start, the loop goes on to the report by itself, but for the verdict of the domain, when a challenge vouches for the programs; without one it stops at the first confirmation;
+- a program of another release, a changed one and a missing one decide nothing;
+- a program that breaks, ends its process, never ends, answers too long, in another form or with a file outside of its folder leaves no event;
+- a refusal of the table, a failed run and a replay that does not agree stop the loop, and what was recorded stays;
+- a loop that is ended while the program of the run is at work is continued by the next call, with the same run;
+- a run that was closed and not recorded is recorded and not repeated.
+
+**Limits.** The programs are small ones made for the tests. Nobody is told about a window that has passed.
 
 ## Run order
 

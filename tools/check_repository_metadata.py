@@ -55,6 +55,7 @@ PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.replication_bundle.v1",
     "probantia.replay_capsule.v1",
     "probantia.model_update.v1",
+    "probantia.cycle_roster.v1",
 )
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
@@ -62,6 +63,26 @@ MATURITY_ORDER = ("architecture_only", "computational_prototype")
 RUNTIME_DEPENDENCIES: tuple[str, ...] = ("probantia-admission",)
 #: The implemented capabilities, selected in source like every other descriptor field.
 CAPABILITIES: tuple[dict[str, object], ...] = (
+    {
+        "capability_id": "act-programs",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_advance.py"],
+            "validation_anchor": "act-programs",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.act_programs",
+        "public_entry_points": [
+            "ActAnswer",
+            "ActProgram",
+            "ProgramError",
+            "TakeAct",
+            "distribution_sha256",
+            "find_program",
+            "installed_programs",
+        ],
+        "schema_ids_qualified": [],
+    },
     {
         "capability_id": "child-process-meter",
         "evidence": {
@@ -79,6 +100,44 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "host_moment",
         ],
         "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "cycle-folder",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_cycle_folder.py"],
+            "validation_anchor": "cycle-folder",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.cycle_folder",
+        "public_entry_points": [
+            "CycleFolderError",
+            "Recorded",
+            "StoredCycle",
+            "add_event",
+            "open_cycle",
+            "read_cycle",
+            "record_event",
+        ],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "cycle-roster",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_advance.py", "tests/test_roster_form.py"],
+            "validation_anchor": "cycle-roster",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.roster",
+        "public_entry_points": [
+            "OrderedRun",
+            "Performer",
+            "Roster",
+            "covered_acts",
+            "parse_roster",
+        ],
+        "schema_ids_qualified": ["probantia.cycle_roster.v1"],
     },
     {
         "capability_id": "discovery-cycle",
@@ -309,6 +368,18 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "read_ledger_file",
         ],
         "schema_ids_qualified": ["probantia.spend_entry.v1"],
+    },
+    {
+        "capability_id": "unattended-steps",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_advance.py"],
+            "validation_anchor": "unattended-steps",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.advance",
+        "public_entry_points": ["Advance", "Stopped", "Taken", "advance"],
+        "schema_ids_qualified": [],
     },
 )
 #: Repository maturity follows from the capability inventory, never the reverse.

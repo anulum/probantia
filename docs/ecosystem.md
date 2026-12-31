@@ -273,11 +273,11 @@ is this group's purpose.
 
 ![Each repository today, the evidence that settles its next move, and its target.](assets/sdae_programme_trajectory.svg)
 
-| Repository | Today (2026-12-30) | Target | What settles the move |
+| Repository | Today (2026-12-31) | Target | What settles the move |
 | --- | --- | --- | --- |
 | Probantia Admission | Implemented | A released admission engine whose gates and ceilings are qualified against shared conformance vectors | Conformance vectors agreed with the domains; review by a second vendor; a first submission from a domain |
 | Congruentia Benchmark | Implemented | A cross-domain benchmark specification with a reference validator, adopted by the domains | Validator agreeing with the databank's own decisions; loss fixtures; synthesis reducer |
-| Probantia | Implemented | A discovery cycle that closes real experiments end to end, with explicit authority | A loop that takes the next step by itself; two closed simulator cycles |
+| Probantia | Implemented | A discovery cycle that closes real experiments end to end, with explicit authority | Messages to the parties for whom a cycle waits; two closed simulator cycles |
 | Probantia Experiments | Implemented | One adapter per experiment, each with planted challenges | First adapter of a named experiment passing the existing checks through the protocol; planted challenges |
 | Probantia Registry | Implemented | A machine-checked record graph with a public projection per audience | The CI job that checks a store of real records; the joint withdrawal test; the sealed projection read by the Studio Hub |
 | Probantia Agent Calibration | Foundation | Calibration of the fleet on admitted outcomes, round after round | Two measured rounds after closed cycles |
@@ -295,8 +295,8 @@ date.
    ceilings and receipts. A prototype of all of them is released since 2026-12-30 as version 0.1.0.
 4. **Benchmark validator and synthesis reducer** in Congruentia Benchmark, against the databank's own decisions.
 5. **The discovery cycle** in Probantia, together with the first experiment adapter. The cycle decides from its events,
-   starts a run and asks an installed experiment. A loop that takes the steps by itself and the adapter of a named
-   experiment are open.
+   takes the steps that need no person, starts a run and asks an installed experiment. The adapter of a named
+   experiment is open.
 6. **The registry's validators and queries**, then the joint withdrawal test and the public projection. The store, its
    checks and the queries exist as prototypes; the test and the projection are open.
 7. **Two closed cycles.** Then calibration of the fleet, and the laboratory bridge with its first partner.

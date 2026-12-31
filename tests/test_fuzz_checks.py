@@ -23,7 +23,7 @@ from types import CodeType, FunctionType
 import pytest
 
 from check_repository_metadata import RUNTIME_DEPENDENCIES
-from cycle_documents import WHOLE
+from cycle_documents import WHOLE, party
 from cycle_documents import encode as encode_events
 from cycle_documents import events as read
 from fuzz_checks import (
@@ -33,6 +33,7 @@ from fuzz_checks import (
     check_ledger,
     check_order,
     check_proposal,
+    check_roster,
     check_run,
     check_strict_json,
     require_agreeing_answer,
@@ -42,9 +43,11 @@ from fuzz_checks import (
     require_plain_text,
     require_same,
     require_same_account,
+    require_unattended,
     write_seeds,
 )
 from order_documents import BROKEN, ORDER, changed
+from probantia.roster import covered_acts, parse_roster
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
 from probantia.run_order import parse_order
@@ -261,6 +264,35 @@ def test_an_order_that_points_outside_is_a_finding() -> None:
         require_files_in_read_folders(outside)
 
 
+#: A roster with a program for every act that a program can have.
+ROSTER = {
+    "schema_id": "probantia.cycle_roster.v1",
+    "programs": [
+        {"act": act, "program": "any", "party": party("helper"), "seconds": 60}
+        for act in covered_acts()
+    ],
+    "run": {"order": "/order.json", "executor": party("runner")},
+}
+
+
+def test_a_roster_is_read_in_any_layout() -> None:
+    """Accept a roster as it is written by hand, and pass over what is refused by name."""
+    for document in (ROSTER, changed(ROSTER, ("run",), None), changed(ROSTER, ("run",), 1)):
+        check_roster(json.dumps(document, indent=3).encode())
+    for data in (b"", b"[]", b"{", b"\xff"):
+        check_roster(data)
+
+
+def test_a_program_that_would_act_for_a_person_is_a_finding() -> None:
+    """Report a roster whose program gives the owner's word, and one with two programs for an act."""
+    roster = parse_roster(json.dumps(ROSTER).encode())
+    require_unattended(roster)
+    [first, *_] = roster.performers
+    for more in (first, replace(first, act="freeze_protocol")):
+        with pytest.raises(AssertionError, match="must not act"):
+            require_unattended(replace(roster, performers=(*roster.performers, more)))
+
+
 def test_a_draft_and_an_answer_are_read_in_any_layout() -> None:
     """Accept both documents as they are written by hand, and pass over what is refused by name."""
     broken = [changed(document, ("record",), "other") for document in DOCUMENTS.values()]
@@ -295,7 +327,11 @@ def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
 
 @pytest.mark.parametrize(
     ("check", "comparison"),
-    [(check_ledger, require_same_account), (check_history, require_agreeing_answer)],
+    [
+        (check_ledger, require_same_account),
+        (check_history, require_agreeing_answer),
+        (check_roster, require_unattended),
+    ],
 )
 def test_the_engine_starts_from_sound_documents(
     seeds: dict[str, bytes], check: Callable[[bytes], None], comparison: FunctionType
@@ -336,18 +372,20 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
     assert archive.read_bytes() == b"kept"
 
 
-@pytest.mark.parametrize("check", ["strict_json", "ledger", "history", "run", "order", "proposal"])
+@pytest.mark.parametrize(
+    "check", ["strict_json", "ledger", "history", "roster", "run", "order", "proposal"]
+)
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history run order proposal; do\n" in loop
+    assert "\nfor check in strict_json ledger history roster run order proposal; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
 
 
 def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
-    """Run the last command of the build as it stands and find both archives under the names the engine expects."""
+    """Run the last command of the build as it stands and find the archives under the names the engine expects."""
     command = BUILD[BUILD.index("PYTHONPATH=src:tools python") :]
     environment = {
         "OUT": str(tmp_path),
@@ -355,6 +393,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    for check in ("ledger", "history"):
+    for check in ("ledger", "history", "roster"):
         with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
             assert "0.json" in stored.namelist()

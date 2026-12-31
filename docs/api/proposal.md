@@ -85,7 +85,7 @@ Only the owner of the model decides. An answer names the proposal by its SHA-256
 - Whether a role is who it says, and whether all dispositions and earlier decisions were handed over. That cannot be seen from the files.
 - How precisely the target was estimated, and whether the coordinates could be told apart. The report of the evidence has to say it.
 
-When the loop is finished, it will write the draft from the admitted report of a cycle, hand the proposal to the owner of the model, and wait for the answer in step 15. Today a person or an agent writes both documents.
+When the program for this step is finished, it will write the draft from the admitted report of a cycle and hand the proposal to the owner of the model. The loop will then wait for the answer in step 15. Today a person or an agent writes both documents.
 
 ::: probantia.model_update
 

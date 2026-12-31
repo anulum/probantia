@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "absolute_path": {
+      "pattern": "^/[^\\u0000]*(?![\\s\\S])",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "party": {
+      "additionalProperties": false,
+      "description": "A party with the vendor that provides it, or null when that is not known.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "vendor"
+      ],
+      "type": "object"
+    },
+    "program": {
+      "additionalProperties": false,
+      "properties": {
+        "act": {
+          "description": "An act that the table leaves to an agent or a program.",
+          "enum": [
+            "propose_hypothesis",
+            "draft_frame",
+            "register_forecasts",
+            "request_execution",
+            "request_compute",
+            "open_outcomes",
+            "check_custody",
+            "replay_run",
+            "compare_replay",
+            "decide_admission",
+            "assemble_report",
+            "decide_report",
+            "propose_model_update"
+          ]
+        },
+        "party": {
+          "$ref": "#/$defs/party",
+          "description": "In whose name the program acts."
+        },
+        "program": {
+          "$ref": "#/$defs/name",
+          "description": "The name of an entry point of the group probantia.acts."
+        },
+        "seconds": {
+          "description": "How long the program may take.",
+          "maximum": 86400,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "act",
+        "party",
+        "program",
+        "seconds"
+      ],
+      "type": "object"
+    },
+    "run": {
+      "additionalProperties": false,
+      "properties": {
+        "executor": {
+          "$ref": "#/$defs/party"
+        },
+        "order": {
+          "$ref": "#/$defs/absolute_path",
+          "description": "Where the order of the run lies."
+        }
+      },
+      "required": [
+        "executor",
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.cycle_roster.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Who acts in one cycle, on one machine, without a person.",
+  "properties": {
+    "programs": {
+      "description": "At most one program for an act.",
+      "items": {
+        "$ref": "#/$defs/program"
+      },
+      "type": "array"
+    },
+    "run": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/run"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The run that the launcher starts and closes, or null."
+    },
+    "schema_id": {
+      "const": "probantia.cycle_roster.v1"
+    }
+  },
+  "required": [
+    "programs",
+    "run",
+    "schema_id"
+  ],
+  "title": "Roster of a discovery cycle",
+  "type": "object"
+}

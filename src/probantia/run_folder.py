@@ -37,6 +37,7 @@ from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 
+from probantia._new_files import synchronise
 from probantia._run_store import (
     AFTER,
     BEFORE,
@@ -47,7 +48,6 @@ from probantia._run_store import (
     read_document,
     spend_agrees,
     store_document,
-    synchronise,
 )
 from probantia.folder_image import folder_image, image_differences
 from probantia.run_error import RunError

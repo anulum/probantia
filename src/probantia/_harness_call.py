@@ -10,23 +10,16 @@
 from __future__ import annotations
 
 import json
-import os
-import select
-import signal
-import subprocess  # nosec B404  # The one place of the package that starts a process.
-import sys
-import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from probantia._child_call import call_child
 from probantia._strict_json import JsonValue, StrictJsonError, parse_strict
 from probantia.run_error import RunError
 from probantia.run_record import CODES, Ending, Harness, Plan
 from probantia.spend_entry import Reading
-from probantia.spend_meter import finish_child, host_moment
 
 _MAX_ANSWER_BYTES = 4096
-_PROGRAM = "from probantia._harness_process import main; main()"
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,21 +53,6 @@ class HarnessCall:
         ).encode()
 
 
-def _await_end(process: int, seconds: int) -> None:
-    """Return when a child has ended, and at the latest after the given time."""
-    ended = os.pidfd_open(process)
-    late = os.timerfd_create(time.CLOCK_BOOTTIME, flags=os.TFD_CLOEXEC)
-    try:
-        os.timerfd_settime(late, initial=seconds)
-        waiting = select.poll()
-        waiting.register(ended, select.POLLIN)
-        waiting.register(late, select.POLLIN)
-        waiting.poll()
-    finally:
-        os.close(ended)
-        os.close(late)
-
-
 def _ending(answer: bytes) -> tuple[Ending, int | None]:
     """Return the end that an answer tells; what is no such answer means that nobody saw the end."""
     try:
@@ -103,28 +81,14 @@ def call_harness(
     package prints goes to the standard error of this process.
     """
     try:
-        with (
-            os.fdopen(os.memfd_create("call"), "w+b") as given,
-            os.fdopen(os.memfd_create("answer"), "w+b") as answer,
-        ):
-            given.write(call.document())
-            given.seek(0)
-            started = host_moment()
-            process = subprocess.Popen(  # nosec B603  # The package's own program; no shell.
-                [sys.executable, "-P", "-c", _PROGRAM, str(answer.fileno())],
-                stdin=given,
-                stdout=2,
-                pass_fds=(answer.fileno(), held),
-                start_new_session=True,
-            )
-            try:
-                _await_end(process.pid, call.plan.bounds.seconds + patience)
-            finally:
-                # The child is not collected yet, so the number still belongs to its group.
-                os.killpg(process.pid, signal.SIGKILL)
-                finished = finish_child(process, started, host)
-            answer.seek(0)
-            ending, code = _ending(answer.read(_MAX_ANSWER_BYTES + 1))
+        answer, reading = call_child(
+            "_harness_process",
+            call.document(),
+            seconds=call.plan.bounds.seconds + patience,
+            held=(held,),
+            host=host,
+            limit=_MAX_ANSWER_BYTES,
+        )
     except OSError:
         raise RunError("unavailable", "the harness cannot be started or awaited") from None
-    return ending, code, finished.reading
+    return *_ending(answer), reading

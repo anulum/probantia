@@ -10,7 +10,10 @@
       "name": "describe",
       "report": {
         "capabilities": [
+          "act-programs",
           "child-process-meter",
+          "cycle-folder",
+          "cycle-roster",
           "discovery-cycle",
           "installed-experiments",
           "installed-harnesses",
@@ -22,12 +25,86 @@
           "run-witnesses",
           "spend-accounting",
           "spend-collectors",
-          "spend-record"
+          "spend-record",
+          "unattended-steps"
         ],
         "claims": [],
         "evidence_maturity": "computational_prototype",
         "repository": "PROBANTIA",
         "status": "described"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "open",
+        "records",
+        "damping-1"
+      ],
+      "exit": 0,
+      "files": {},
+      "name": "cycle-open",
+      "report": {
+        "cycle": "damping-1",
+        "status": "opened"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "advance",
+        ".",
+        "roster.json"
+      ],
+      "exit": 2,
+      "files": {
+        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [\n  {\n   \"act\": \"draft_frame\",\n   \"program\": \"plain-draft\",\n   \"party\": {\n    \"name\": \"drafter\",\n    \"vendor\": null\n   },\n   \"seconds\": 60\n  }\n ],\n \"run\": null\n}\n"
+      },
+      "name": "cycle-advance-no-cycle",
+      "report": {
+        "code": "not_a_cycle",
+        "detail": "the folder has no cycle.json",
+        "status": "unreadable"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "advance",
+        "absent",
+        "roster.json"
+      ],
+      "exit": 2,
+      "files": {
+        "roster.json": "{\n \"schema_id\": \"probantia.cycle_roster.v1\",\n \"programs\": [],\n \"run\": {\n  \"order\": \"/orders/first.json\",\n  \"executor\": {\n   \"name\": \"runner\",\n   \"vendor\": \"vendor-one\"\n  }\n }\n}\n"
+      },
+      "name": "cycle-advance-absent-folder",
+      "report": {
+        "code": "not_a_cycle",
+        "detail": "the folder has no cycle.json",
+        "status": "unreadable"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "record",
+        ".",
+        "event.json"
+      ],
+      "exit": 2,
+      "files": {
+        "event.json": "{}\n"
+      },
+      "name": "cycle-record-no-event",
+      "report": {
+        "code": "not_a_cycle",
+        "detail": "the folder has no cycle.json",
+        "status": "unreadable"
       }
     },
     {

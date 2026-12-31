@@ -82,7 +82,8 @@
                 "probantia.run_order.v1",
                 "probantia.replication_bundle.v1",
                 "probantia.replay_capsule.v1",
-                "probantia.model_update.v1"
+                "probantia.model_update.v1",
+                "probantia.cycle_roster.v1"
               ]
             },
             "type": "array",
@@ -137,7 +138,8 @@
         "probantia.run_order.v1",
         "probantia.replication_bundle.v1",
         "probantia.replay_capsule.v1",
-        "probantia.model_update.v1"
+        "probantia.model_update.v1",
+        "probantia.cycle_roster.v1"
       ]
     },
     "public_remote": {
@@ -145,6 +147,7 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
         "probantia.run_order.v1",
         "probantia.run_record.v1",

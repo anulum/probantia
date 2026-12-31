@@ -93,7 +93,8 @@ __all__ = ["MAX_HISTORY_BYTES", "event_value", "history_sha256", "read_events", 
 #: The largest history that is read, in bytes.
 MAX_HISTORY_BYTES = 16 * 1024 * 1024
 
-_NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
+#: The form of an opaque name, of a cycle or of a party.
+OPAQUE_NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 _MAX_WINDOW_HOURS = 87_600
 _ACT_NAMES: tuple[ActName, ...] = tuple(ACTS)
 # The stall rule waits for the acts of the steps, never for its own.
@@ -224,14 +225,15 @@ def _terms(value: JsonValue, where: str, stated: Terms | None) -> EventTerms | N
 
 
 def _name(value: JsonValue, where: str) -> str:
-    return matching(value, where, _NAME)
+    return matching(value, where, OPAQUE_NAME)
 
 
 def _place(value: JsonValue, where: str) -> int:
     return number(value, where, 1, I_JSON_MAX)
 
 
-def _party(value: JsonValue, where: str) -> Party:
+def read_party(value: JsonValue, where: str) -> Party:
+    """Return a party with its name and its vendor."""
     entry = Members(value, where)
     party = Party(name=entry.part("name", _name), vendor=entry.maybe("vendor", _name))
     entry.close()
@@ -241,7 +243,7 @@ def _party(value: JsonValue, where: str) -> Party:
 def _actor(value: JsonValue, where: str) -> Actor:
     entry = Members(value, where)
     actor = Actor(
-        party=entry.part("party", _party),
+        party=entry.part("party", read_party),
         role=entry.choice("role", ROLES),
         authority=entry.choice("authority", AUTHORITIES),
     )
@@ -335,11 +337,11 @@ def _freeze(value: JsonValue, where: str) -> FreezeTerms:
     entry = Members(value, where)
     terms = FreezeTerms(
         software_sha256s=entry.set_of("software_sha256s", digest, minimum=1),
-        author=entry.part("author", _party),
-        domain_owner=entry.part("domain_owner", _party),
-        executor=entry.part("executor", _party),
-        custodian=entry.part("custodian", _party),
-        evaluator=entry.part("evaluator", _party),
+        author=entry.part("author", read_party),
+        domain_owner=entry.part("domain_owner", read_party),
+        executor=entry.part("executor", read_party),
+        custodian=entry.part("custodian", read_party),
+        evaluator=entry.part("evaluator", read_party),
         windows=_windows(entry, where),
         programs=_programs(entry, where),
     )
@@ -367,7 +369,7 @@ def _ceiling(value: JsonValue, where: str) -> Ceiling:
 def _rights_authority(value: JsonValue, where: str) -> RightsAuthority:
     entry = Members(value, where)
     authority = RightsAuthority(
-        role=entry.choice("role", _RIGHTS_ROLES), party=entry.part("party", _party)
+        role=entry.choice("role", _RIGHTS_ROLES), party=entry.part("party", read_party)
     )
     entry.close()
     return authority

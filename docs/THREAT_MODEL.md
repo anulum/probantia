@@ -32,6 +32,16 @@ Foundation qualification is in progress.
 
 **Orders are files of the user.** An order can name any program and any folder that the user can read. Nothing in it is run through a shell.
 
+## The folder of a cycle
+
+**The recorder believes its caller.** It checks what an event says and not who hands it over. Whoever may write into the folder can add an event in any name, and can replace the whole history by another legal one. Nothing is signed. Keep the digest of the history elsewhere.
+
+**Files of an event are received data.** A path leads only below the folder of the event, and no link on it is followed. The bytes are kept and never executed.
+
+**A program has the rights of the loop.** Every installed package can offer one, and the loop calls only those that the roster names. For a deciding act it compares the archive and the files with what the installer wrote. Whoever can change the installed package can also change the notes of the installer. The other packages that it uses are not compared. A program that decides belongs into an environment that nobody else can write to.
+
+**An answer is data.** It has a bounded length and one form, and the event that comes from it is judged like any other. A program that breaks, that is ended or that says anything else leaves no event.
+
 ## Stored runs
 
 **A stored run is data.** The check opens the files of the folder, and starts none of them. It follows no link and waits for no pipe.

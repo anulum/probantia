@@ -32,7 +32,7 @@ OWNER = "Miroslav Šotek <protoscience@anulum.li>"
 # A file keeps the end year of its last change, so every year from the first header on stays valid.
 FIRST_END_YEAR = 2026
 MAX_SOURCE_BYTES = 4_194_304
-MAX_TREE_ENTRIES = 512
+MAX_TREE_ENTRIES = 1024
 EXCLUDED = frozenset(
     {
         ".git",

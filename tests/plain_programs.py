@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# PROBANTIA — programs of the tests that take acts
+"""Take the acts of a small cycle that adds the numbers of a file, and break in several ways.
+
+The tests link this file into a folder under the name of an installed package's module. It uses
+nothing but the standard library.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import signal
+import sys
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+CEILING = {"reference": "simulator", "strength": "development_comparison"}
+
+
+@dataclass(frozen=True)
+class Answer:
+    """What a program says about its act."""
+
+    outcome: Any
+    records: Any
+    terms: Any = None
+
+
+def _written(folder: Path, name: str, said: Any) -> str:
+    (folder / name).write_text(json.dumps(said, sort_keys=True), encoding="utf-8")
+    return name
+
+
+def _cited(history: bytes, act: str, kind: str) -> str:
+    """Return the digest of the record that the newest event with an act cites."""
+    for event in reversed(json.loads(history)):
+        if event["act"] == act:
+            digests = [one["sha256"] for one in event["records"] if one["kind"] == kind]
+            return str(digests[0])
+    raise LookupError(act)
+
+
+def take(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Take any act of the small cycle."""
+    assert Path.cwd() == folder
+    assert not list(folder.iterdir())
+    if act == "propose_hypothesis":
+        return Answer("recorded", [("hypothesis", _written(folder, "idea.json", "It is 42."))])
+    if act == "draft_frame":
+        return Answer("recorded", [("frame", _written(folder, "frame.json", "Add them."))])
+    if act == "open_outcomes":
+        image = json.loads(
+            (cycle / "records" / _cited(history, "finish_run", "final_image_witness")).read_bytes()
+        )
+        return Answer(
+            "opened", [("opening_record", _written(folder, "opening.json", image["output"]))]
+        )
+    if act == "check_custody":
+        held = {
+            one.name: hashlib.sha256(one.read_bytes()).hexdigest()
+            for one in (cycle / "records").iterdir()
+        }
+        assert all(name == digest for name, digest in held.items())
+        return Answer(
+            "recorded", [("custody_check", _written(folder, "custody.json", sorted(held)))]
+        )
+    if act == "replay_run":
+        (folder / "sum.txt").write_text("42\n", encoding="utf-8")
+        return Answer("recorded", [("replay_output", "sum.txt")])
+    if act == "compare_replay":
+        again = (cycle / "records" / _cited(history, "replay_run", "replay_output")).read_text()
+        same = again == "42\n"
+        name = _written(folder, "replay.json", {"same": same})
+        return Answer("reproduced" if same else "not_reproduced", [("replay_record", name)])
+    if act == "decide_admission":
+        owner = next(
+            one["terms"]["domain_owner"]
+            for one in json.loads(history)
+            if one["act"] == "freeze_protocol"
+        )
+        terms = {"ceiling": CEILING, "rights_authority": {"role": "domain_owner", "party": owner}}
+        name = _written(folder, "receipt.json", {"admitted": True})
+        return Answer("admitted", [("admission_receipt", name)], terms)
+    if act == "assemble_report":
+        name = _written(folder, "report.json", {"sum": 42})
+        return Answer("recorded", [("report", name)], {"ceiling": CEILING})
+    assert act == "decide_report", act
+    return Answer("admissible", [("report_decision", _written(folder, "gate.json", {"in": True}))])
+
+
+def refuse(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Find that the replay did not reproduce the run."""
+    return Answer("not_reproduced", [("replay_record", _written(folder, "replay.json", {}))])
+
+
+def lose(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Break without an answer."""
+    raise RuntimeError("the answer was lost")
+
+
+def die(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """End the own process."""
+    signal.raise_signal(signal.SIGKILL)
+    raise AssertionError
+
+
+def stay(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Never answer, and leave the number of the process behind."""
+    (folder / "process").write_text(str(os.getpid()), encoding="utf-8")
+    while True:
+        time.sleep(3600)
+
+
+def _saying(said: Any) -> Any:
+    def answer(act: str, history: bytes, *, cycle: Path, folder: Path) -> Any:
+        for name, text in said.get("files", {}).items():
+            (folder / name).write_text(text, encoding="utf-8")
+        return Answer(said["outcome"], said["records"], said.get("terms"))
+
+    return answer
+
+
+#: Answers that are none, each wrong in one way.
+other_word = _saying({"outcome": "wonderful", "records": []})
+other_kind = _saying({"outcome": "recorded", "records": [("wish", "a")], "files": {"a": "a"}})
+no_file = _saying({"outcome": "recorded", "records": [("custody_check", "absent")]})
+outside = _saying({"outcome": "recorded", "records": [("custody_check", "../history.json")]})
+number = _saying({"outcome": "recorded", "records": [("custody_check", 7)]})
+no_record = _saying({"outcome": "recorded", "records": []})
+more_terms = _saying(
+    {
+        "outcome": "recorded",
+        "records": [("custody_check", "a")],
+        "files": {"a": "a"},
+        "terms": {"ceiling": CEILING},
+    }
+)
+
+
+def forge(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
+    """Write another answer to the descriptor and end before the real one."""
+    with os.fdopen(int(sys.argv[1]), "wb") as handle:
+        handle.write(b'{"outcome": "recorded"}')
+    os._exit(0)
+
+
+#: An outcome that no answer has room for.
+long = _saying({"outcome": "x" * 70_000, "records": []})

@@ -9,9 +9,9 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
+from probantia._new_files import store_new_file
 from probantia._regular_files import open_regular_file
 from probantia.folder_image import FolderImage, folder_image
 from probantia.run_error import RunError
@@ -26,7 +26,6 @@ SPEND = "spend.json"
 MANIFEST = "manifest.json"
 #: The documents of a run in the order in which they are written.
 DOCUMENTS = (BEFORE, AFTER, SPEND, MANIFEST)
-_FOLDER = os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC
 
 
 def image_or_refusal(folder: Path) -> FolderImage | Unreadable:
@@ -51,38 +50,10 @@ def read_document(folder: Path, name: str) -> bytes:
         raise RunError("unavailable", f"{name} cannot be read") from None
 
 
-def synchronise(folder: Path) -> None:
-    """Bring the names in a folder to the disk."""
-    descriptor = os.open(folder, _FOLDER)
-    try:
-        os.fsync(descriptor)
-    finally:
-        os.close(descriptor)
-
-
-def _link_new_file(folder: int, name: str, data: bytes) -> None:
-    unnamed = os.open(".", os.O_WRONLY | os.O_TMPFILE | os.O_CLOEXEC, 0o666, dir_fd=folder)
-    with os.fdopen(unnamed, "wb") as handle:
-        handle.write(data)
-        handle.flush()
-        os.fsync(handle.fileno())
-        source = f"/proc/self/fd/{handle.fileno()}"
-        os.link(source, name, dst_dir_fd=folder, follow_symlinks=True)
-    os.fsync(folder)
-
-
 def store_document(folder: Path, name: str, data: bytes) -> None:
-    """Store a document under a new name, whole or not at all.
-
-    The bytes are written and synchronised in a file that has no name yet. A link then gives it the
-    name, which fails when the name is taken. Whatever stops the program before leaves nothing.
-    """
+    """Store a document under a new name, whole or not at all."""
     try:
-        descriptor = os.open(folder, _FOLDER)
-        try:
-            _link_new_file(descriptor, name, data)
-        finally:
-            os.close(descriptor)
+        store_new_file(folder, name, data)
     except FileExistsError:
         raise RunError("already_recorded", f"the run already has {name}") from None
     except OSError:

@@ -40,7 +40,10 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["repository"] == "PROBANTIA"
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
+        "act-programs",
         "child-process-meter",
+        "cycle-folder",
+        "cycle-roster",
         "discovery-cycle",
         "installed-experiments",
         "installed-harnesses",
@@ -53,9 +56,11 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "spend-accounting",
         "spend-collectors",
         "spend-record",
+        "unattended-steps",
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
         "probantia.run_order.v1",
         "probantia.run_record.v1",
@@ -73,6 +78,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia.replication_bundle.v1",
         "probantia.replay_capsule.v1",
         "probantia.model_update.v1",
+        "probantia.cycle_roster.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
     assert "does not check who wrote an event, and makes no claim" in str(report["statement"])

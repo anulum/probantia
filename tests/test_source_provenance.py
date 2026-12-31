@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 
 from check_repository_metadata import SCOPE
-from check_source_provenance import main, validate_source_provenance
+from check_source_provenance import MAX_TREE_ENTRIES, main, validate_source_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools/check_source_provenance.py"
@@ -313,7 +313,7 @@ def test_oversized_real_source_and_finite_tree_budget_refuse(candidate: Path) ->
     path.write_bytes(original)
     directory = candidate / "source_population"
     directory.mkdir()
-    for number in range(513):
+    for number in range(MAX_TREE_ENTRIES + 1):
         (directory / f"source_{number}.py").write_bytes(b"unqualified")
     assert {"path": "source_tree", "code": "tree_limit_exceeded"} in _api(candidate, 2)
 

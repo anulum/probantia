@@ -34,6 +34,16 @@ Foundation qualification is in progress.
 
 **Digests are opaque.** An event cites its records by digest. Nothing here opens a record or verifies who wrote an event. That is the work of the package that owns the record and of whoever keeps the history.
 
+## The folder of a cycle and its unattended steps
+
+**One recorder.** Events come from many parties, and one program writes them down. It gives each its number and its time and asks the function whether the event may follow. The function stays free of files and clocks.
+
+**A loop without a plan.** The loop takes what the table offers next, as long as the roster covers it, and records each act as an event. It keeps no state of its own: whoever ends it loses nothing, and the next call reads where the cycle stands.
+
+**Programs in their own processes.** A program is found by its entry point and never imported by the loop. It gets the history and the records, works in an empty folder and answers once. Everything that it leaves is an input that the table judges.
+
+**The freeze decides who may decide.** For the four deciding acts the loop compares the installed release with the one in the freeze. What the answer is worth then follows from the table.
+
 ## The record of a run
 
 **Two witnesses and a manifest.** One document is stored before a program starts and one after its end. The manifest names both, and the spend entry, by their digests. The [cycle](cycle-steps.md) cites them when it records the start and the end of an execution.
@@ -123,6 +133,6 @@ The command stands above its groups `cycle`, `describe`, `experiment`, `proposal
 - `probantia.replay_capsule.v1`
 - `probantia.model_update.v1`
 
-`probantia.stage_transition.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1`, `probantia.run_order.v1` and `probantia.model_update.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, the fourth is the order from which one is started, and the fifth covers the draft of a proposed change of a model and the answer to it. The other five are planned identifiers. None of the ten is registered.
+`probantia.stage_transition.v1`, `probantia.cycle_roster.v1`, `probantia.spend_entry.v1`, `probantia.run_record.v1`, `probantia.run_order.v1` and `probantia.model_update.v1` are implemented as prototypes, hosted in `schemas/` and shipped in the package. The first is the form of one event. The second covers the entry of one attempt and the ledger that holds entries. The third covers the three documents of a run, the fourth is the order from which one is started, and the fifth covers the draft of a proposed change of a model and the answer to it. The other five are planned identifiers. None of the eleven is registered.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# PROBANTIA — cycles that need nobody, for the tests
+"""Install programs that take acts, and lead a cycle in a folder to the point where they begin."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+import plain_programs
+from cycle_documents import ENGINE, FRAME, KEEPER, RUNNER, WHOLE, WRITER, Document, digest, party
+from launches import Launch, install, launch, measure_children
+from probantia.cycle_folder import Recorded, add_event, open_cycle
+from probantia.roster import ROSTER_SCHEMA_ID
+from probantia.steps import PROGRAM_ACTS
+from real_runs import child_environment
+
+#: What the package of the tests offers, by the name of the entry point.
+OFFERED = (
+    "take",
+    "refuse",
+    "lose",
+    "die",
+    "stay",
+    "other_word",
+    "other_kind",
+    "no_file",
+    "outside",
+    "number",
+    "no_record",
+    "more_terms",
+    "long",
+    "forge",
+    "absent",
+)
+#: The digest of the archive from which the package was installed, as its installer says.
+RELEASE = digest("the wheel of plain programs")
+#: Who takes which act in the hand-written cycle, but for the launcher.
+PARTIES = {
+    "propose_hypothesis": party("helper"),
+    "draft_frame": WRITER,
+    "open_outcomes": KEEPER,
+    "check_custody": KEEPER,
+    "replay_run": party("repeater"),
+    "compare_replay": ENGINE,
+    "decide_admission": ENGINE,
+    "assemble_report": party("helper"),
+    "decide_report": ENGINE,
+}
+
+
+def install_programs(
+    monkeypatch: pytest.MonkeyPatch,
+    site: Path,
+    *,
+    package: str = "plain-programs",
+    offered: tuple[str, ...] = OFFERED,
+    release: str | None = RELEASE,
+) -> Path:
+    """Put a package that offers programs where this process and its children find it.
+
+    The metadata are those that an installer writes for an archive: the digest of the archive and
+    that of every file. The path of the module is returned.
+    """
+    module = package.replace("-", "_")
+    site.mkdir(parents=True, exist_ok=True)
+    source = Path(plain_programs.__file__).read_bytes()
+    (site / f"{module}.py").write_bytes(source)
+    metadata = site / f"{module}-1.0.dist-info"
+    metadata.mkdir()
+    rows = "".join(f"{name.replace('_', '-')} = {module}:{name}\n" for name in offered)
+    files = {
+        "METADATA": f"Metadata-Version: 2.4\nName: {package}\nVersion: 1.0\n",
+        "entry_points.txt": f"[probantia.acts]\n{rows}",
+    }
+    if release is not None:
+        origin = {"url": "file:///a.whl", "archive_info": {"hashes": {"sha256": release}}}
+        files["direct_url.json"] = json.dumps(origin)
+    listed = {f"{module}.py": source}
+    for name, text in files.items():
+        (metadata / name).write_text(text, encoding="utf-8")
+        listed[f"{metadata.name}/{name}"] = text.encode()
+    record = "".join(f"{name},sha256={_short(data)},{len(data)}\n" for name, data in listed.items())
+    (metadata / "RECORD").write_text(f"{record}{metadata.name}/RECORD,,\n", encoding="utf-8")
+    monkeypatch.syspath_prepend(site)
+    before = os.environ.get("PYTHONPATH", child_environment()["PYTHONPATH"])
+    monkeypatch.setenv("PYTHONPATH", f"{site}{os.pathsep}{before}")
+    return site / f"{module}.py"
+
+
+def _short(data: bytes) -> str:
+    return base64.urlsafe_b64encode(hashlib.sha256(data).digest()).rstrip(b"=").decode()
+
+
+class Laboratory:
+    """A cycle in a folder, with the order of a real run and with the installed programs."""
+
+    def __init__(self, place: Path, monkeypatch: pytest.MonkeyPatch, **changes: Any) -> None:
+        self.place = place
+        self.launch: Launch = launch(place / "run-files", **changes)
+        install(monkeypatch, place / "harnesses")
+        self.module = install_programs(monkeypatch, place / "programs")
+        self.order = place / "order.json"
+        self.order.write_text(json.dumps(self.launch.document), encoding="utf-8")
+        measure_children(monkeypatch, place)
+        self.folder = place / "cycle"
+        open_cycle(self.folder, "example-cycle")
+
+    def said(self, act: str, *, release: str = RELEASE, vouched: bool = True) -> Document:
+        """Return the hand-written event of an act for this frame and this package."""
+        [found] = [one for one in WHOLE if one["act"] == act]
+        event: Document = json.loads(json.dumps(found).replace(FRAME, self.launch.frame_sha256))
+        for one in event["terms"]["programs"] if act == "freeze_protocol" else ():
+            one["distribution_sha256"] = release
+            one["challenge"]["subject_sha256"] = release
+            if not vouched:
+                one["challenge"] = None
+        return {
+            name: value
+            for name, value in event.items()
+            if name not in ("cycle", "sequence", "recorded_utc")
+        }
+
+    def give(self, act: str, now: str, **changes: Any) -> None:
+        """Record the event of somebody else, which must be allowed."""
+        answer = add_event(self.folder, self.said(act, **changes), {}, now)
+        assert isinstance(answer, Recorded), answer
+
+    def allow_run(self, now: str, **changes: Any) -> None:
+        """Record every event before the start of the run."""
+        for one in WHOLE:
+            if one["act"] == "start_run":
+                return
+            more = changes if one["act"] == "freeze_protocol" else {}
+            self.give(one["act"], now, **more)
+
+    def roster(self, programs: Mapping[str, str] | None = None, *, run: bool = True) -> Document:
+        """Return a roster; without a choice the same program takes every act."""
+        chosen = dict.fromkeys(PARTIES, "take") if programs is None else programs
+        return {
+            "schema_id": ROSTER_SCHEMA_ID,
+            "programs": [
+                {"act": act, "program": name, "party": PARTIES[act], "seconds": 600}
+                for act, name in chosen.items()
+            ],
+            "run": {"order": str(self.order), "executor": RUNNER} if run else None,
+        }
+
+
+assert set(PROGRAM_ACTS) < set(PARTIES)

@@ -575,11 +575,16 @@
       ]
     },
     {
-      "decisions": 8,
+      "decisions": 18,
       "guards": [
         {
           "count": 1,
           "function": "_state",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_record",
           "kind": "return"
         }
       ],
@@ -1180,6 +1185,171 @@
       "path": "src/probantia/update_json.py",
       "tests": [
         "tests/test_update_json.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [],
+      "path": "src/probantia/_act_process.py",
+      "tests": [
+        "tests/test_advance.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 2,
+          "function": "find_program",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_is_as_installed",
+          "kind": "continue"
+        },
+        {
+          "count": 1,
+          "function": "_is_as_installed",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "distribution_sha256",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/act_programs.py",
+      "tests": [
+        "tests/test_advance.py"
+      ]
+    },
+    {
+      "decisions": 26,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_start",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_started_run",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_answer",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_performed",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_taken",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_step",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_step",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "advance",
+          "kind": "continue"
+        }
+      ],
+      "path": "src/probantia/advance.py",
+      "tests": [
+        "tests/test_advance.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_names",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_cycle_name",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_stored_events",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "read_cycle",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_drafted",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_referred",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_referred",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "keep_file",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "add_event",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_read",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/cycle_folder.py",
+      "tests": [
+        "tests/test_cycle_folder.py"
+      ]
+    },
+    {
+      "decisions": 12,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_path",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "parse_roster",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/roster.py",
+      "tests": [
+        "tests/test_roster_form.py",
+        "tests/test_advance.py"
       ]
     }
   ]

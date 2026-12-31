@@ -374,6 +374,24 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "src/probantia/synthetic.py",
         "docs/api/run.md",
         "docs/tutorials/start-a-run.md",
+        "docs/api/unattended-steps.md",
+        "docs/tutorials/keep-a-cycle.md",
+        "schemas/probantia.cycle_roster.v1.schema.json",
+        "schemas/probantia.cycle_roster.v1.schema.json.license",
+        "src/probantia/_act_process.py",
+        "src/probantia/_child_call.py",
+        "src/probantia/_new_files.py",
+        "src/probantia/act_programs.py",
+        "src/probantia/advance.py",
+        "src/probantia/cycle_folder.py",
+        "src/probantia/roster.py",
+        "src/probantia/schemas/cycle_roster.v1.schema.json",
+        "src/probantia/schemas/cycle_roster.v1.schema.json.license",
+        "tests/plain_programs.py",
+        "tests/test_advance.py",
+        "tests/test_cycle_folder.py",
+        "tests/test_roster_form.py",
+        "tests/unattended_cycles.py",
         "schemas/probantia.run_order.v1.schema.json",
         "schemas/probantia.run_order.v1.schema.json.license",
         "src/probantia/_entry_points.py",
@@ -485,7 +503,8 @@ FORBIDDEN_NAMES = frozenset(
     }
 )
 MAX_FILE_BYTES = 4_194_304
-MAX_ENTRIES = 512
+#: The bound on the files and folders that a check visits. Each of them must be a known one besides.
+MAX_ENTRIES = 1024
 
 
 @dataclass(frozen=True)

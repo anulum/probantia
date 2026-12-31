@@ -8,7 +8,7 @@
 """Hold the readers of documents to their promises for one arbitrary document.
 
 The fuzzing engine calls the checks with bytes of its own making; the tests call them with the documents worth keeping.
-The engine starts from the files of the wheel check, which hold sound ledgers, histories, runs and orders.
+The engine starts from the files of the wheel check, which hold sound ledgers, histories, rosters, runs and orders.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ from probantia.cycle import cycle_state
 from probantia.event_json import read_events, write_events
 from probantia.events import Event, EventError
 from probantia.model_update import Draft, expected_effect
+from probantia.roster import Roster, covered_acts, parse_roster
 from probantia.run_error import RunError
 from probantia.run_json import parse_after, parse_before, parse_manifest, record_bytes
 from probantia.run_order import RunOrder, parse_order
@@ -290,6 +291,48 @@ def check_order(data: bytes) -> None:
     require_files_in_read_folders(order)
     again = parse_order(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
     require_same(again, order, "an order is read differently in another layout")
+
+
+def require_unattended(roster: Roster) -> None:
+    """Require a roster to name one program for an act, and none for the act of a person.
+
+    Parameters
+    ----------
+    roster : Roster
+        A roster that was read.
+
+    Raises
+    ------
+    AssertionError
+        When a program would act for the owner or a named peer, or two would take one act.
+    """
+    named = [one.act for one in roster.performers]
+    if len(set(named)) != len(named) or not set(named) <= set(covered_acts()):
+        raise AssertionError("a roster names a program that must not act")
+
+
+def check_roster(data: bytes) -> None:
+    """Require a document to be refused by name, or to be one roster in every layout.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+
+    Raises
+    ------
+    AssertionError
+        When the canonical bytes of the document are read as another roster.
+    """
+    try:
+        roster = parse_roster(data)
+    except EventError:
+        return
+    require_unattended(roster)
+    again = parse_roster(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
+    require_same(again, roster, "a roster is read differently in another layout")
 
 
 def require_plain_text(draft: Draft) -> None:

@@ -30,6 +30,7 @@ nav:
   - Command reference: api/command.md
   - Cycle reference: api/cycle.md
   - Event reference: api/events.md
+  - Unattended steps reference: api/unattended-steps.md
   - Dry cycle reference: api/dry-cycle.md
   - Experiments reference: api/experiments.md
   - Proposal reference: api/proposal.md
@@ -40,6 +41,7 @@ nav:
   - What is proved: proofs.md
   - Tutorial: tutorials/first-report.md
   - Cycle tutorial: tutorials/follow-a-cycle.md
+  - Folder tutorial: tutorials/keep-a-cycle.md
   - Run tutorial: tutorials/record-a-run.md
   - Start-a-run tutorial: tutorials/start-a-run.md
   - Experiment tutorial: tutorials/ask-an-experiment.md

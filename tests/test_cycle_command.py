@@ -112,12 +112,14 @@ def test_only_a_regular_file_is_read(tmp_path: Path) -> None:
     try:  # the path of a socket may have no more than about a hundred characters
         with socket.socket(socket.AF_UNIX) as server:
             server.bind(f"/proc/self/fd/{folder}/socket")
-            for path in (link, tmp_path, pipe, address, Path("/dev/null")):
+            for path in (link, pipe, address, Path("/dev/null")):
                 code, report = _run("state", str(path), NOW)
                 assert (code, report["code"]) == (2, "not_regular_file"), path
     finally:
         os.close(folder)
     assert _run("state", target, NOW)[0] == 0
+    code, report = _run("state", str(tmp_path), NOW)
+    assert (code, report["status"], report["code"]) == (2, "unreadable", "not_a_cycle")
 
 
 def test_a_missing_file_is_unavailable(tmp_path: Path) -> None:
@@ -156,11 +158,13 @@ def test_other_arguments_are_an_invalid_invocation(arguments: list[str]) -> None
 
 @pytest.mark.parametrize("flag", ["--help", "-h"])
 def test_help_names_the_uses_and_the_scenarios(flag: str) -> None:
-    """Print the usage with both uses, every scenario and the exit codes."""
+    """Print the usage with every use, every scenario and the exit codes."""
     stream = io.StringIO()
     assert main(["cycle", flag], output=stream) == 0
     usage = stream.getvalue()
-    assert usage.startswith("usage: probantia cycle state EVENTS NOW\n")
+    assert usage.startswith("usage: probantia cycle open FOLDER CYCLE\n")
+    for use in ("record FOLDER EVENT", "advance FOLDER ROSTER", "state EVENTS NOW"):
+        assert f"       probantia cycle {use}\n" in usage
     assert "probantia cycle dry [SCENARIO ...]" in usage
     assert all(name in usage for name in DRY_SCENARIOS)
 

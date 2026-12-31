@@ -27,7 +27,10 @@ from probantia.command import main
     [
         ["--help"],
         ["cycle", "--help"],
+        ["cycle", "advance", "no-such-folder", "no-such-roster.json"],
         ["cycle", "dry", "early opening"],
+        ["cycle", "open", "a-cycle"],
+        ["cycle", "record", "no-such-folder", "no-such-event.json"],
         ["cycle", "state", "no-such-file.json", "2026-12-27T09:00:00Z"],
         ["cycle", "state", "no-such-file.json", "now"],
         ["describe"],

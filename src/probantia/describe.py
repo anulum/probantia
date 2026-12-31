@@ -37,7 +37,10 @@ DISTRIBUTION = "probantia"
 CONCEPT_DOI = "10.5281/zenodo.24905877"
 #: The implemented capabilities and the schemas they own; a descriptor that names others is refused.
 CAPABILITIES = (
+    "act-programs",
     "child-process-meter",
+    "cycle-folder",
+    "cycle-roster",
     "discovery-cycle",
     "installed-experiments",
     "installed-harnesses",
@@ -50,8 +53,10 @@ CAPABILITIES = (
     "spend-accounting",
     "spend-collectors",
     "spend-record",
+    "unattended-steps",
 )
 QUALIFIED_SCHEMA_IDS = (
+    "probantia.cycle_roster.v1",
     "probantia.model_update.v1",
     "probantia.run_order.v1",
     "probantia.run_record.v1",
@@ -61,8 +66,9 @@ QUALIFIED_SCHEMA_IDS = (
 MATURITY = "computational_prototype"
 MAX_DESCRIPTOR_BYTES = 65_536
 STATEMENT = (
-    "Prototype: this package says from recorded events in which step a discovery cycle is and who "
-    "may act next, starts a run that these events allow through an installed harness, writes down "
+    "Prototype: this package keeps the events of a discovery cycle, says from them in which step it "
+    "is and who may act next, takes the steps that need no person with the programs that a roster "
+    "names, starts a run that these events allow through an installed harness, writes down "
     "and checks runs, asks an installed experiment about folders of files, adds up what attempts used, "
     "measures finished child processes, and holds a proposed change of a model against the receipts of "
     "its evidence. It does not check who wrote an event, and makes no claim."
