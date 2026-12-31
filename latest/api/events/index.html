@@ -513,6 +513,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.events.Challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.events.ChallengeTerms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChallengeTerms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.events.Citation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -614,6 +636,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.events.Program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Program
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Program">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.events.Program.vouched_for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vouched_for
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1559,6 +1609,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#probantia.events.Challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Challenge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.events.ChallengeTerms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ChallengeTerms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#probantia.events.Citation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1660,6 +1732,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.events.Program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Program
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Program">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#probantia.events.Program.vouched_for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vouched_for
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1820,7 +1920,7 @@ PROBANTIA — event reference
 </tr>
 <tr>
 <td><code>terms</code></td>
-<td>What some outcomes state besides: the freeze its roles and windows, a request its place, the admission its ceiling, a report the ceiling that it carries, a blocker its act and stop.</td>
+<td>What some outcomes state besides: the freeze its roles, its windows and the programs that decide four of the acts, each with the score of its challenge or null, a request its place, the admission its ceiling, a report the ceiling that it carries, a blocker its act and stop, a failed challenge the program that it tested.</td>
 </tr>
 </tbody>
 </table>
@@ -1898,6 +1998,10 @@ PROBANTIA — event reference
 <tr>
 <td><code>not_regular_file</code></td>
 <td>The path leads to a link, a folder, a pipe, a socket or a device.</td>
+</tr>
+<tr>
+<td><code>program_not_named</code></td>
+<td>The freeze does not name a program for every act that a program decides.</td>
 </tr>
 <tr>
 <td><code>terms_do_not_apply</code></td>
@@ -2140,6 +2244,108 @@ events is the caller's order. A time that an author wrote into a record is never
 
 
         <p>The strongest claim that an admission allows, and what it refers to.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.events.Challenge" class="doc doc-heading">
+            <code>Challenge</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>What the score of a planted challenge says about a program.</p>
+<p><code>subject_sha256</code> is the digest of the distribution that was tested, and <code>separate_runner</code>
+says that neither the planter nor the realiser of the defects ran the program.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.events.ChallengeTerms" class="doc doc-heading">
+            <code>ChallengeTerms</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Which program missed planted defects, by the digest of its distribution.</p>
 
 
 
@@ -2652,8 +2858,9 @@ events is the caller's order. A time that an author wrote into a record is never
 
 
 
-        <p>What a freeze fixes: the software, the five roles and the declared windows.</p>
-<p>The window of the execution has no default, so <code>windows</code> always holds one for step 8.</p>
+        <p>What a freeze fixes: the software, the five roles, the declared windows and the programs.</p>
+<p>The window of the execution has no default, so <code>windows</code> always holds one for step 8.
+<code>programs</code> names one for each act that a program decides, in the order of the steps.</p>
 
 
 
@@ -2774,6 +2981,78 @@ events is the caller's order. A time that an author wrote into a record is never
 
 
 
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.events.Program" class="doc doc-heading">
+            <code>Program</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>The program that decides one act, by the digest of its distribution, and its challenge.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="probantia.events.Program.vouched_for" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">vouched_for</span><span class="p">:</span> <span class="nb">bool</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether a challenge of exactly this program held that somebody else ran.</p>
+
+    </div>
+
+</div>
 
 
 

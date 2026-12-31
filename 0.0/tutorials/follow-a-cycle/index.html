@@ -1525,11 +1525,11 @@ True
 <pre><code class="language-text">probantia cycle state events.json 2026-03-05T09:00:00Z
 </code></pre>
 <h2 id="go-through-every-state">Go through every state</h2>
-<p>The dry cycle goes through 13 invented cycles and reports whether every step, failure state, refusal and repair was reached.</p>
+<p>The dry cycle goes through 17 invented cycles and reports whether every step, failure state, refusal and repair was reached.</p>
 <pre><code class="language-pycon">&gt;&gt;&gt; from probantia.dry_cycle import dry_cycle
 &gt;&gt;&gt; result = dry_cycle()
 &gt;&gt;&gt; result.complete, result.missing, result.cycles
-(True, (), 13)
+(True, (), 17)
 
 </code></pre>
 <h2 id="what-the-function-does-not-know">What the function does not know</h2>

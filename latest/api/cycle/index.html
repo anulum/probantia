@@ -1747,6 +1747,7 @@ probantia cycle dry [SCENARIO ...]
 </table>
 <p>When the report itself cannot be written, the exit code is 3 at least.</p>
 <p>The file is read only when it is a regular file; a symbolic link, a pipe or a device is refused. A history has at most 16 MiB.</p>
+<p><code>vouched</code> in a state names the acts whose program is believed without a confirmation, because the freeze cites <a href="../../cycle-steps/#when-a-program-decides">a planted challenge</a> that it held.</p>
 <p>A legal history is one whose events respect the table. Whether the named parties wrote them, and whether the cited records exist and say what they should, is not checked.</p>
 
 
@@ -1943,7 +1944,7 @@ from the events and from the time that the caller named.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">REASONS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">REASONS</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-<span class="go">('other_cycle', 'blocker_off_route')</span>
+<span class="go">('other_cycle', 'program_not_relied_on')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">BOUNDS</span>
 <span class="go">('chronology_capped', 'retrospective_only', 'development_comparison_at_most')</span>
 </code></pre></div>
@@ -2240,6 +2241,18 @@ event that belongs to one.</p>
             <td>
               <div class="doc-md-description">
                 <p>What the cycle can no longer claim.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.state.CycleState.vouched">vouched</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="probantia.steps.ActName">ActName</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The acts whose program the freeze vouches for and that has not failed a challenge since.
+What another program decides is provisional until a named peer confirms it.</p>
               </div>
             </td>
           </tr>
@@ -2820,8 +2833,11 @@ stand, and for each of its outcomes which records the event cites, what stands a
 no longer does. :mod:<code>probantia.cycle</code> decides by this table alone.</p>
 <p>The page <code>docs/cycle-steps.md</code> states the same table for people. A test compares the two row by
 row, so neither can change without the other.</p>
-<p>Two further acts, :data:<code>STALL_ACTS</code>, belong to no step. They tell the parties on a fixed route that
-the window of a step has passed.</p>
+<p>Four acts are decided by a program. What they leave counts at once when the freeze vouches for the
+program: a planted challenge of exactly this program held, and somebody else ran it. Otherwise it is
+provisional until a named peer confirms it.</p>
+<p>Three further acts belong to no step. :data:<code>STALL_ACTS</code> tell the parties on a fixed route that the
+window of a step has passed, and :data:<code>CHALLENGE_ACT</code> tells that a program missed planted defects.</p>
 
 
 <p><span class="doc-section-title">Examples:</span></p>
@@ -3038,6 +3054,30 @@ be known.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.steps.Act.unconfirmed">unconfirmed</span></code></td>
+            <td>
+                  <code><span title="probantia.steps.Fact">Fact</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For an act that a program decides: what stands in place of its result while the freeze
+vouches for no program that has shown what it notices. A confirmation puts the result in
+force.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.steps.Act.hours">hours</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How long the act may wait when the window of its step does not hold for it.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -3221,6 +3261,18 @@ the same, but the cycle neither waits for the act nor offers it before that.</p>
             <td>
               <div class="doc-md-description">
                 <p>What the event states besides, if anything.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.steps.Outcome.releases">releases</span></code></td>
+            <td>
+                  <code><span title="probantia.steps.ActName">ActName</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The act whose provisional answer comes into force with it: what that act left, and what it
+stated.</p>
               </div>
             </td>
           </tr>

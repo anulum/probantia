@@ -567,6 +567,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#probantia.synthetic.synthetic_programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        synthetic_programs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1432,6 +1443,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#probantia.synthetic.synthetic_programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        synthetic_programs
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1947,7 +1969,7 @@ have the outcome.</p>
 
 
 <h2 id="probantia.synthetic.synthetic_freeze" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">synthetic_freeze</span><span class="p">(</span><span class="n">custodian</span><span class="p">:</span> <span class="n">Role</span> <span class="o">=</span> <span class="s1">'custodian'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FreezeTerms</span></code>
+            <code class="highlight language-python"><span class="n">synthetic_freeze</span><span class="p">(</span><span class="n">custodian</span><span class="p">:</span> <span class="n">Role</span> <span class="o">=</span> <span class="s1">'custodian'</span><span class="p">,</span> <span class="n">programs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Program</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FreezeTerms</span></code>
 
 </h2>
 
@@ -1984,6 +2006,27 @@ have the outcome.</p>
                   <code>&#39;custodian&#39;</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>programs</code>
+            </td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Program
+
+
+  
+      dataclass
+   (probantia.events.Program)" href="../events/#probantia.events.Program">Program</a>, ...] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The programs; those of :func:<code>synthetic_programs</code> when omitted, each with a held challenge.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -2008,7 +2051,7 @@ have the outcome.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>One software digest, the five roles and a window of 24 hours for the execution.</p>
+                <p>One software digest, the five roles, a window of 24 hours for the execution and the programs.</p>
               </div>
             </td>
           </tr>
@@ -2087,6 +2130,99 @@ have the outcome.</p>
               <div class="doc-md-description">
                 <p>A party of its own for every role. The reviewer of the second vendor has another vendor
 than all others.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="probantia.synthetic.synthetic_programs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">synthetic_programs</span><span class="p">(</span><span class="n">vouched</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="n">ActName</span><span class="p">]</span> <span class="o">=</span> <span class="n">PROGRAM_ACTS</span><span class="p">,</span> <span class="n">outcome</span><span class="p">:</span> <span class="n">ChallengeOutcome</span> <span class="o">=</span> <span class="s1">'held'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Program</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a made-up program for each act that a program decides.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>vouched</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Collection">Collection</span>[<span title="probantia.steps.ActName">ActName</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The acts whose program has a challenge. The others have none.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="probantia.steps.PROGRAM_ACTS">PROGRAM_ACTS</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>outcome</code>
+            </td>
+            <td>
+                  <code><span title="probantia.events.ChallengeOutcome">ChallengeOutcome</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What these challenges showed. Only <code>held</code> vouches for a program.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;held&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="Program
+
+
+  
+      dataclass
+   (probantia.events.Program)" href="../events/#probantia.events.Program">Program</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One program for each act, all of them different.</p>
               </div>
             </td>
           </tr>

@@ -1644,12 +1644,13 @@ PROBANTIA — repository foundation
 <p><strong>Test surface:</strong> each repository control exposes a public entry point tested on both success and refusal paths.</p>
 <h2 id="discovery-cycle">Discovery cycle</h2>
 <p>The cycle of steps is <code>probantia.cycle.cycle_state</code>, run as <code>probantia cycle state</code> and <code>probantia cycle dry</code> through the command module <code>probantia.command</code>.</p>
-<p><strong>What its tests establish</strong> (<code>tests/test_steps.py</code>, <code>tests/test_event_json.py</code>, <code>tests/test_cycle.py</code>, <code>tests/test_cycle_rules.py</code>, <code>tests/test_cycle_properties.py</code>, <code>tests/test_dry_cycle.py</code>, <code>tests/test_cycle_command.py</code>):</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_steps.py</code>, <code>tests/test_event_json.py</code>, <code>tests/test_cycle.py</code>, <code>tests/test_cycle_rules.py</code>, <code>tests/test_program_trust.py</code>, <code>tests/test_cycle_properties.py</code>, <code>tests/test_dry_cycle.py</code>, <code>tests/test_cycle_command.py</code>):</p>
 <ul>
 <li>the table of the package and the published steps in <code>docs/cycle-steps.md</code> are equal row by row, so neither changes alone;</li>
 <li>the reader of events and the hosted JSON Schema give one answer for every kind of event with a member removed, added or given another type;</li>
 <li>one whole cycle, written by hand with four parties, is legal, and each of its windows, blockers, repairs and refusals gives the state that the tests write out;</li>
-<li>each of the eight rules refuses or records what breaks it, and each refusal has a legal neighbour that differs in the one fact;</li>
+<li>each of the first eight rules refuses or records what breaks it, and each refusal has a legal neighbour that differs in the one fact;</li>
+<li>what a program decided is provisional until a named peer confirms it, unless the freeze vouches for the program by a challenge that held, that tested exactly this program and that neither the planter nor the realiser ran; every other challenge gives the same states as none; a program that fails a challenge during a cycle is believed no longer, and after an admission only the party with the rights answers;</li>
 <li>for random walks, every act that the state offers is accepted and no other, a further event changes no earlier meaning, and an independent statement of the rules finds nothing in an accepted history;</li>
 <li>the dry cycle reaches everything that the published steps list, and misses something as soon as one of its scenarios is left out;</li>
 <li>the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.</li>

@@ -367,6 +367,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-a-program-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a program decides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-a-window-passes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -378,10 +389,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-eight-rules" class="md-nav__link">
+  <a href="#the-eleven-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The eight rules
+        The eleven rules
       
     </span>
   </a>
@@ -1421,6 +1432,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-a-program-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a program decides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-a-window-passes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1432,10 +1454,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-eight-rules" class="md-nav__link">
+  <a href="#the-eleven-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The eight rules
+        The eleven rules
       
     </span>
   </a>
@@ -1632,14 +1654,14 @@ PROBANTIA — the steps of a discovery cycle
 <td>Check the custody and replay the run</td>
 <td>48 h, can be declared</td>
 <td><code>comparison</code></td>
-<td><code>replay_not_reproduced</code></td>
+<td><code>replay_not_reproduced</code>, <code>custody_not_confirmed</code>, <code>comparison_not_confirmed</code></td>
 </tr>
 <tr>
 <td>12</td>
 <td>Admit or refuse</td>
 <td>0 h</td>
 <td><code>admission</code></td>
-<td>—</td>
+<td><code>admission_not_confirmed</code></td>
 </tr>
 <tr>
 <td>13</td>
@@ -1653,7 +1675,7 @@ PROBANTIA — the steps of a discovery cycle
 <td>Render the report</td>
 <td>24 h, can be declared</td>
 <td><code>admissible_report</code></td>
-<td><code>claim_overreach_refused</code>, <code>use_not_covered_by_rights</code>, <code>voided_by_upstream_retraction</code>, <code>report_overdue</code></td>
+<td><code>claim_overreach_refused</code>, <code>use_not_covered_by_rights</code>, <code>voided_by_upstream_retraction</code>, <code>report_overdue</code>, <code>report_not_confirmed</code></td>
 </tr>
 <tr>
 <td>15</td>
@@ -1825,6 +1847,13 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>verdict</code></td>
 </tr>
 <tr>
+<td><code>confirm_custody</code></td>
+<td>11</td>
+<td><code>confirmer</code></td>
+<td><code>named_peer</code></td>
+<td><code>unconfirmed_custody_check</code></td>
+</tr>
+<tr>
 <td><code>replay_run</code></td>
 <td>11</td>
 <td><code>replayer</code></td>
@@ -1839,6 +1868,13 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>replay</code></td>
 </tr>
 <tr>
+<td><code>confirm_comparison</code></td>
+<td>11</td>
+<td><code>confirmer</code></td>
+<td><code>named_peer</code></td>
+<td><code>unconfirmed_comparison</code></td>
+</tr>
+<tr>
 <td><code>decide_admission</code></td>
 <td>12</td>
 <td><code>admission_engine</code></td>
@@ -1846,6 +1882,13 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>comparison</code></td>
 </tr>
 <tr>
+<td><code>confirm_admission</code></td>
+<td>12</td>
+<td><code>second_vendor_reviewer</code></td>
+<td><code>named_peer</code></td>
+<td><code>unconfirmed_admission</code></td>
+</tr>
+<tr>
 <td><code>withdraw_record</code></td>
 <td>13</td>
 <td><code>domain_owner</code></td>
@@ -1900,6 +1943,34 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>owner</code></td>
 <td><code>owner</code></td>
 <td><code>withdrawal</code></td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td>13</td>
+<td><code>domain_owner</code></td>
+<td><code>named_peer</code></td>
+<td><code>doubt</code></td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td>13</td>
+<td><code>producer</code></td>
+<td><code>named_peer</code></td>
+<td><code>doubt</code></td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td>13</td>
+<td><code>custodian</code></td>
+<td><code>named_peer</code></td>
+<td><code>doubt</code></td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td>13</td>
+<td><code>owner</code></td>
+<td><code>owner</code></td>
+<td><code>doubt</code></td>
 </tr>
 <tr>
 <td><code>assemble_report</code></td>
@@ -1914,6 +1985,13 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>report_gate</code></td>
 <td><code>machine</code></td>
 <td><code>report</code></td>
+</tr>
+<tr>
+<td><code>confirm_report</code></td>
+<td>14</td>
+<td><code>second_vendor_reviewer</code></td>
+<td><code>named_peer</code></td>
+<td><code>unconfirmed_report</code></td>
 </tr>
 <tr>
 <td><code>propose_model_update</code></td>
@@ -1957,6 +2035,13 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>machine</code></td>
 <td>—</td>
 </tr>
+<tr>
+<td><code>report_failed_challenge</code></td>
+<td>—</td>
+<td><code>cycle_runner</code></td>
+<td><code>machine</code></td>
+<td><code>freeze</code></td>
+</tr>
 </tbody>
 </table>
 <p>The first event of an author, a domain owner or the owner fixes who holds that role. The freeze repeats the author and the domain owner, and it names the executor, the custodian and the evaluator. They change only through another freeze.</p>
@@ -1971,8 +2056,10 @@ PROBANTIA — the steps of a discovery cycle
 <th>Waited for</th>
 <th>Overdue as</th>
 <th>Window goes on</th>
+<th>Own window</th>
 <th>Owner's word names</th>
 <th>Kept apart from</th>
+<th>Provisional as</th>
 </tr>
 </thead>
 <tbody>
@@ -1985,6 +2072,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>draft_frame</code></td>
@@ -1993,6 +2082,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>until <code>frame</code></td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2004,7 +2095,9 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>frame_review_overdue</code></td>
 <td>no</td>
 <td>—</td>
+<td>—</td>
 <td><code>author</code>, <code>second_vendor_reviewer</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>second_vendor_review</code></td>
@@ -2014,7 +2107,9 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>frame_review_overdue</code></td>
 <td>no</td>
 <td>—</td>
+<td>—</td>
 <td><code>author</code>, <code>domain_owner</code>; another vendor than <code>author</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>freeze_protocol</code></td>
@@ -2023,7 +2118,9 @@ PROBANTIA — the steps of a discovery cycle
 <td>until <code>freeze</code></td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the frame</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2033,6 +2130,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td><code>registration_late</code></td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2045,6 +2144,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>decide_request</code></td>
@@ -2053,6 +2154,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td><code>domain_disposition_overdue</code></td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2065,6 +2168,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>grant_compute</code></td>
@@ -2073,7 +2178,9 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the frame</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2083,7 +2190,9 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the frame</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2093,6 +2202,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td>—</td>
 <td>yes</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2105,6 +2216,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>open_outcomes</code></td>
@@ -2113,6 +2226,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td><code>opening_overdue</code></td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2125,15 +2240,31 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>check_custody</code></td>
-<td><code>custody_check</code></td>
+<td><code>custody_check</code>, <code>unconfirmed_custody_check</code></td>
 <td><code>frozen</code></td>
 <td>yes</td>
 <td>—</td>
 <td>yes</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>unconfirmed_custody_check</code></td>
+</tr>
+<tr>
+<td><code>confirm_custody</code></td>
+<td>—</td>
+<td><code>frozen</code></td>
+<td>yes</td>
+<td>—</td>
+<td>no</td>
+<td>48 h</td>
+<td>—</td>
+<td><code>author</code>, <code>executor</code>, <code>custodian</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2144,26 +2275,56 @@ PROBANTIA — the steps of a discovery cycle
 <td>—</td>
 <td>yes</td>
 <td>—</td>
+<td>—</td>
 <td><code>author</code>, <code>domain_owner</code>, <code>executor</code>, <code>custodian</code>, <code>evaluator</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>compare_replay</code></td>
-<td><code>comparison</code></td>
+<td><code>comparison</code>, <code>unconfirmed_comparison</code></td>
 <td><code>frozen</code></td>
 <td>yes</td>
 <td>—</td>
 <td>no</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>unconfirmed_comparison</code></td>
+</tr>
+<tr>
+<td><code>confirm_comparison</code></td>
+<td>—</td>
+<td><code>frozen</code></td>
+<td>yes</td>
+<td>—</td>
+<td>no</td>
+<td>48 h</td>
+<td>—</td>
+<td><code>author</code>, <code>executor</code>, <code>replayer</code>, <code>comparator</code></td>
 <td>—</td>
 </tr>
 <tr>
 <td><code>decide_admission</code></td>
-<td><code>admission</code>, <code>withdrawal</code></td>
+<td><code>admission</code>, <code>withdrawal</code>, <code>unconfirmed_custody_check</code>, <code>unconfirmed_comparison</code>, <code>unconfirmed_admission</code></td>
 <td><code>frozen</code></td>
 <td>yes</td>
 <td>—</td>
 <td>no</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>unconfirmed_admission</code></td>
+</tr>
+<tr>
+<td><code>confirm_admission</code></td>
+<td><code>unconfirmed_custody_check</code>, <code>unconfirmed_comparison</code></td>
+<td><code>frozen</code></td>
+<td>yes</td>
+<td>—</td>
+<td>no</td>
+<td>48 h</td>
+<td>—</td>
+<td><code>author</code>, <code>domain_owner</code>, <code>admission_engine</code>; another vendor than <code>author</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2173,7 +2334,9 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the receipt</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2183,7 +2346,21 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the receipt</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td>—</td>
+<td><code>frozen</code></td>
+<td>yes</td>
+<td>—</td>
+<td>no</td>
+<td>48 h</td>
+<td>the receipt</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2195,15 +2372,31 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>decide_report</code></td>
-<td><code>admissible_report</code></td>
+<td><code>admissible_report</code>, <code>unconfirmed_report</code></td>
 <td><code>frozen</code></td>
 <td>yes</td>
 <td><code>report_overdue</code></td>
 <td>no</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+<td><code>unconfirmed_report</code></td>
+</tr>
+<tr>
+<td><code>confirm_report</code></td>
+<td>—</td>
+<td><code>frozen</code></td>
+<td>yes</td>
+<td>—</td>
+<td>no</td>
+<td>48 h</td>
+<td>—</td>
+<td><code>author</code>, <code>domain_owner</code>, <code>report_gate</code>; another vendor than <code>author</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2213,6 +2406,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2225,6 +2420,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>decide_release</code></td>
@@ -2235,6 +2432,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>publish</code></td>
@@ -2243,7 +2442,9 @@ PROBANTIA — the steps of a discovery cycle
 <td>yes</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
 <td>the report</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2253,6 +2454,8 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>no</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 <td>—</td>
 </tr>
@@ -2265,10 +2468,24 @@ PROBANTIA — the steps of a discovery cycle
 <td>no</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>report_failed_challenge</code></td>
+<td>—</td>
+<td><code>frozen</code></td>
+<td>no</td>
+<td>—</td>
+<td>no</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>"Window goes on" means that the next act of the same step shares the window instead of getting its own. The cycle waits for nobody after a refusal for good, although the act that repairs it stays possible. After a deferral it waits for the next request.</p>
+<p>"Window goes on" means that the next act of the same step shares the window instead of getting its own. An act with an own window has that one, whatever its step has, and a freeze cannot declare another. "Provisional as" says what stands in place of the result of an act that a program decides, <a href="#when-a-program-decides">until it is confirmed</a>. The cycle waits for nobody after a refusal for good, although the act that repairs it stays possible. After a deferral it waits for the next request.</p>
 <h2 id="how-an-act-can-end">How an act can end</h2>
 <p>An event cites exactly the kinds of records in the fourth column, one of each. Forecasts and spend entries can be several.</p>
 <table>
@@ -2593,10 +2810,34 @@ PROBANTIA — the steps of a discovery cycle
 <td>—</td>
 <td><code>custody_check</code></td>
 <td><code>custody_check</code></td>
-<td><code>comparison</code>, <code>reproduction</code></td>
+<td><code>comparison</code>, <code>reproduction</code>, <code>unconfirmed_comparison</code></td>
 <td>taken</td>
 <td>—</td>
 <td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_custody</code></td>
+<td><code>confirmed</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>what <code>check_custody</code> decided</td>
+<td><code>unconfirmed_custody_check</code></td>
+<td>taken</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_custody</code></td>
+<td><code>refused</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>—</td>
+<td><code>unconfirmed_custody_check</code>, <code>replay</code>, <code>comparison</code>, <code>reproduction</code>, <code>unconfirmed_comparison</code>, <code>unconfirmed_admission</code></td>
+<td>failed</td>
+<td><code>custody_not_confirmed</code></td>
+<td><code>check_custody</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2636,6 +2877,30 @@ PROBANTIA — the steps of a discovery cycle
 <td>—</td>
 </tr>
 <tr>
+<td><code>confirm_comparison</code></td>
+<td><code>confirmed</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>what <code>compare_replay</code> decided</td>
+<td><code>unconfirmed_comparison</code></td>
+<td>taken</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_comparison</code></td>
+<td><code>refused</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>—</td>
+<td><code>unconfirmed_comparison</code>, <code>unconfirmed_admission</code></td>
+<td>failed</td>
+<td><code>comparison_not_confirmed</code></td>
+<td><code>compare_replay</code></td>
+<td>—</td>
+</tr>
+<tr>
 <td><code>decide_admission</code></td>
 <td><code>admitted</code></td>
 <td><code>reproduction</code></td>
@@ -2660,12 +2925,36 @@ PROBANTIA — the steps of a discovery cycle
 <td>—</td>
 </tr>
 <tr>
+<td><code>confirm_admission</code></td>
+<td><code>confirmed</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>what <code>decide_admission</code> decided</td>
+<td><code>unconfirmed_admission</code></td>
+<td>taken</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_admission</code></td>
+<td><code>refused</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>—</td>
+<td><code>unconfirmed_admission</code></td>
+<td>failed</td>
+<td><code>admission_not_confirmed</code></td>
+<td><code>decide_admission</code></td>
+<td>—</td>
+</tr>
+<tr>
 <td><code>withdraw_record</code></td>
 <td><code>recorded</code></td>
 <td>—</td>
 <td><code>disposition</code></td>
 <td><code>withdrawal</code></td>
-<td><code>admission</code>, <code>report</code>, <code>admissible_report</code>, <code>model_update_proposal</code>, <code>model_decision</code>, <code>release</code>, <code>publication</code></td>
+<td><code>admission</code>, <code>doubt</code>, <code>report</code>, <code>admissible_report</code>, <code>unconfirmed_report</code>, <code>model_update_proposal</code>, <code>model_decision</code>, <code>release</code>, <code>publication</code></td>
 <td>taken</td>
 <td>—</td>
 <td>—</td>
@@ -2693,6 +2982,18 @@ PROBANTIA — the steps of a discovery cycle
 <td>failed</td>
 <td><code>restore_without_current_rights</code></td>
 <td><code>restore_record</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>keep_record</code></td>
+<td><code>recorded</code></td>
+<td>—</td>
+<td><code>disposition</code></td>
+<td>—</td>
+<td><code>doubt</code></td>
+<td>taken</td>
+<td>—</td>
+<td>—</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2765,6 +3066,30 @@ PROBANTIA — the steps of a discovery cycle
 <td>failed</td>
 <td><code>voided_by_upstream_retraction</code></td>
 <td><code>assemble_report</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_report</code></td>
+<td><code>confirmed</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>what <code>decide_report</code> decided</td>
+<td><code>unconfirmed_report</code></td>
+<td>taken</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>confirm_report</code></td>
+<td><code>refused</code></td>
+<td>—</td>
+<td><code>confirmation</code></td>
+<td>—</td>
+<td><code>unconfirmed_report</code></td>
+<td>failed</td>
+<td><code>report_not_confirmed</code></td>
+<td><code>decide_report</code></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2887,9 +3212,33 @@ PROBANTIA — the steps of a discovery cycle
 <td>—</td>
 <td>blocker</td>
 </tr>
+<tr>
+<td><code>report_failed_challenge</code></td>
+<td><code>recorded</code></td>
+<td>—</td>
+<td><code>challenge_score</code></td>
+<td>—</td>
+<td>—</td>
+<td>told</td>
+<td>—</td>
+<td>—</td>
+<td>challenge</td>
+</tr>
 </tbody>
 </table>
 <p>An act that repairs a refusal has to name every open refusal that it repairs. A refusal or failure that nobody repaired stays open.</p>
+<h2 id="when-a-program-decides">When a program decides</h2>
+<p>Four acts are decided by a program: the check of the custody, the comparison of the replay, the admission and the report gate. Everything after them rests on the answer, and a program that lets everything pass would walk through the whole cycle without a failure state. So what such a program decides counts at once only when it has shown that it notices defects.</p>
+<p><strong>What vouches for a program.</strong> The freeze names the program of each of the four acts by the digest of its distribution, and the score of a planted challenge where there is one. The score vouches for the program when all of this holds:</p>
+<ul>
+<li>the challenge <code>held</code>; one that <code>failed</code> or stayed <code>undecided</code> counts as none;</li>
+<li>it tested exactly this distribution;</li>
+<li>neither the planter nor the realiser of the defects ran the program.</li>
+</ul>
+<p><strong>Without that the answer is provisional.</strong> In place of the result stands an <code>unconfirmed</code> fact, and a named peer reads the answer: <code>confirm_custody</code>, <code>confirm_comparison</code>, <code>confirm_admission</code> or <code>confirm_report</code>. Confirmed, it comes into force with everything that it states. Refused, it is gone, and the act is taken again. A refusal by the program itself needs no confirmation, because nothing rests on it.</p>
+<p><strong>When a program misses planted defects during a cycle,</strong> the cycle runner records <code>report_failed_challenge</code>. From then on nothing vouches for this program in this cycle. As long as nothing is admitted, what it decided becomes provisional again; what a peer had confirmed stays. After the admission no program takes anything back: a <code>doubt</code> stands on record, and the party that holds the rights either withdraws the record or keeps it with <code>keep_record</code>. When a withdrawn record is restored, what the program had decided is provisional too, and is confirmed before the next admission.</p>
+<p>No event makes a program trusted. Only a freeze names one, and the freeze is the owner's word.</p>
+<p>An event does not show which program took the act; the freeze says which one has to. Whoever keeps the history vouches for the rest.</p>
 <h2 id="when-a-window-passes">When a window passes</h2>
 <p>Silence is never a state. When the window of an awaited act has passed, the cycle runner raises a blocker: a message with a receipt, and a record. It goes to these stops, in this order and one at a time:</p>
 <table>
@@ -2919,7 +3268,7 @@ PROBANTIA — the steps of a discovery cycle
 </tbody>
 </table>
 <p>A blocker is open until its act is taken or no longer awaited. An act that comes after its window is still accepted, and the failure state stays on record.</p>
-<h2 id="the-eight-rules">The eight rules</h2>
+<h2 id="the-eleven-rules">The eleven rules</h2>
 <ol>
 <li>An execution starts only with the freeze, the acceptance of the domain and, on the cycle's own compute, the owner's word for it, all on the same frame.</li>
 <li>Outcomes are opened after the forecasts are registered. An earlier opening is recorded as <code>opened_before_registration</code>.</li>
@@ -2929,6 +3278,9 @@ PROBANTIA — the steps of a discovery cycle
 <li>A restored record goes back to the admission with current usage rights. Its ceiling is computed anew, and no report, decision or release comes back by itself.</li>
 <li>No agent runs a domain's own system or has a part in a physical run.</li>
 <li>The evaluator and the custodian change only by a new freeze.</li>
+<li>What a program decided stands only when the freeze vouches for this program or when a named peer confirmed this very answer.</li>
+<li>A challenge that failed, that decided nothing, that tested another program, or that the planter or the realiser ran, changes nothing.</li>
+<li>No event of a running cycle makes a confirmation unnecessary that was necessary before.</li>
 </ol>
 <h2 id="why-an-event-is-refused">Why an event is refused</h2>
 <p>An event that breaks a rule is not part of the cycle. The answer names every reason that applies, in this order:</p>
@@ -3024,6 +3376,10 @@ PROBANTIA — the steps of a discovery cycle
 <td><code>blocker_off_route</code></td>
 <td>The message does not go to the next stop of the route.</td>
 </tr>
+<tr>
+<td><code>program_not_relied_on</code></td>
+<td>Nothing vouches for the program that failed the challenge, so nothing can be taken from it.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="what-a-cycle-can-no-longer-claim">What a cycle can no longer claim</h2>
@@ -3065,6 +3421,7 @@ PROBANTIA — the steps of a discovery cycle
 <li>Whoever has acted as an agent in a cycle cannot act in a physical run of that cycle as the facility owner.</li>
 <li>A withdrawal by a party without the right to it is recorded and ignored. A role that can never hold that right is refused.</li>
 <li>A release waits for an open proposal of a model update, and a new proposal waits for the publication.</li>
+<li>A failed challenge of a program that nothing vouched for is refused, because it changes nothing.</li>
 <li>An answer that only puts off a model update is not in the table. The proposal then stays undecided, and its window goes on.</li>
 <li>The rules give no time between two stops of a blocker, so none is checked.</li>
 </ul>
