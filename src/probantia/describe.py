@@ -133,8 +133,8 @@ def describe(data: bytes) -> dict[str, object]:
     --------
     >>> from importlib import resources
     >>> packaged = resources.files("probantia").joinpath("descriptor.json").read_bytes()
-    >>> describe(packaged)["capabilities"][:2]
-    ['child-process-meter', 'discovery-cycle']
+    >>> "discovery-cycle" in describe(packaged)["capabilities"]
+    True
     >>> describe(b"[]")
     Traceback (most recent call last):
     ...

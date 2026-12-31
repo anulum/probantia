@@ -45,8 +45,8 @@ The report states what the package holds: eighteen capabilities, as a prototype,
 ```pycon
 >>> report["evidence_maturity"], report["claims"]
 ('computational_prototype', [])
->>> report["capabilities"]
-['child-process-meter', 'discovery-cycle', 'installed-experiments', 'installed-harnesses', 'model-update-proposals', 'run-check', 'run-launch', 'run-order', 'run-record', 'run-witnesses', 'spend-accounting', 'spend-collectors', 'spend-record']
+>>> len(report["capabilities"]), report["capabilities"][:2]
+(18, ['act-programs', 'blocker-messages'])
 
 ```
 
