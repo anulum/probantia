@@ -909,7 +909,7 @@
       ]
     },
     {
-      "decisions": 8,
+      "decisions": 9,
       "guards": [
         {
           "count": 1,
@@ -938,7 +938,12 @@
         },
         {
           "count": 1,
-          "function": "start_ordered_run",
+          "function": "_started",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "repeat_ordered_run",
           "kind": "raise"
         }
       ],
@@ -1225,17 +1230,12 @@
       ]
     },
     {
-      "decisions": 26,
+      "decisions": 24,
       "guards": [
         {
           "count": 1,
           "function": "_start",
           "kind": "raise"
-        },
-        {
-          "count": 1,
-          "function": "_started_run",
-          "kind": "return"
         },
         {
           "count": 1,
@@ -1271,6 +1271,11 @@
           "count": 3,
           "function": "_next",
           "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_started_run",
+          "kind": "raise"
         }
       ],
       "path": "src/probantia/advance.py",
@@ -1377,6 +1382,146 @@
       "path": "src/probantia/blockers.py",
       "tests": [
         "tests/test_blockers.py"
+      ]
+    },
+    {
+      "decisions": 8,
+      "guards": [
+        {
+          "count": 1,
+          "function": "started_run",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "CycleView.cited",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "CycleView.kept",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "CycleView.sound_run",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "CycleView.order",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "sound",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/_cycle_view.py",
+      "tests": [
+        "tests/test_cycle_programs.py"
+      ]
+    },
+    {
+      "decisions": 4,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_opened_sha256",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "check_run_custody",
+          "kind": "raise"
+        },
+        {
+          "count": 3,
+          "function": "_replayed",
+          "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "compare_with_experiment",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/run_programs.py",
+      "tests": [
+        "tests/test_cycle_programs.py"
+      ]
+    },
+    {
+      "decisions": 5,
+      "guards": [
+        {
+          "count": 3,
+          "function": "examined_results",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "_gate",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "decide_by_gates",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "decide_by_gates",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/admission_program.py",
+      "tests": [
+        "tests/test_cycle_programs.py"
+      ]
+    },
+    {
+      "decisions": 11,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_admission",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_overreach",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "hold_report_to_receipt",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/report_programs.py",
+      "tests": [
+        "tests/test_cycle_programs.py"
+      ]
+    },
+    {
+      "decisions": 0,
+      "guards": [
+        {
+          "count": 1,
+          "function": "_folder",
+          "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "parse_study_terms",
+          "kind": "raise"
+        }
+      ],
+      "path": "src/probantia/study_terms.py",
+      "tests": [
+        "tests/test_study_terms.py"
       ]
     }
   ]

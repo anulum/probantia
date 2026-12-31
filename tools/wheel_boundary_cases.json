@@ -11,6 +11,7 @@
       "report": {
         "capabilities": [
           "act-programs",
+          "admission-program",
           "blocker-messages",
           "child-process-meter",
           "cycle-folder",
@@ -19,14 +20,17 @@
           "installed-experiments",
           "installed-harnesses",
           "model-update-proposals",
+          "report-programs",
           "run-check",
           "run-launch",
           "run-order",
+          "run-programs",
           "run-record",
           "run-witnesses",
           "spend-accounting",
           "spend-collectors",
           "spend-record",
+          "study-terms",
           "unattended-steps"
         ],
         "claims": [],
@@ -105,6 +109,46 @@
       "report": {
         "code": "not_a_cycle",
         "detail": "the folder has no cycle.json",
+        "status": "unreadable"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "record",
+        "cycle",
+        "event.json"
+      ],
+      "exit": 2,
+      "files": {
+        "event.json": "{\"schema_id\": \"probantia.stage_transition.v1\", \"act\": \"freeze_protocol\", \"outcome\": \"given\", \"actor\": {\"party\": {\"name\": \"the-owner\", \"vendor\": null}, \"role\": \"owner\", \"authority\": \"owner\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"freeze_record\", \"sha256\": {\"$file\": \"terms.json\"}}], \"repairs\": [], \"word\": {\"act\": \"freeze_protocol\", \"subject_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"record_sha256\": \"1ab27a634680b84334ccd78e474f1f5ebc6d3a0b520c82fa7cd46e04b7493fbc\"}, \"terms\": {\"software_sha256s\": [\"35390f5453e810b6248028c63e5860ce4b2ec6401d3849a7f4f871c0d183c22b\"], \"author\": {\"name\": \"writer\", \"vendor\": \"vendor-one\"}, \"domain_owner\": {\"name\": \"domain-desk\", \"vendor\": \"vendor-one\"}, \"executor\": {\"name\": \"runner\", \"vendor\": \"vendor-one\"}, \"custodian\": {\"name\": \"keeper\", \"vendor\": \"vendor-two\"}, \"evaluator\": {\"name\": \"scorer\", \"vendor\": null}, \"windows\": [{\"step\": 8, \"hours\": 12}], \"programs\": [{\"act\": \"check_custody\", \"distribution_sha256\": \"d9810839ea43cfc26d345a306ae5fced32d822ad2315e2f5ba97e7f4a1df858f\", \"challenge\": {\"score_sha256\": \"47eb5b79e97efdab2fcfc17be3f420277effdf8fc974420627590fbcb8ab7391\", \"subject_sha256\": \"d9810839ea43cfc26d345a306ae5fced32d822ad2315e2f5ba97e7f4a1df858f\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"compare_replay\", \"distribution_sha256\": \"c6721bb9595fbcecf73389b6afa80d2a491e303ca02aeeedacf4da3a79703b41\", \"challenge\": {\"score_sha256\": \"ea3555fee48b1b767ddcb60b884883fbf1ce7557c6aeb32b6c5897ad0cf0417a\", \"subject_sha256\": \"c6721bb9595fbcecf73389b6afa80d2a491e303ca02aeeedacf4da3a79703b41\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"decide_admission\", \"distribution_sha256\": \"a2a9ec3b4bcd279928635ef976f849a133dee0f9bfab4b741cc47628f97e9590\", \"challenge\": {\"score_sha256\": \"61b5489d51c0093ebea096b255ef24764151aac25333d919e94b548546517948\", \"subject_sha256\": \"a2a9ec3b4bcd279928635ef976f849a133dee0f9bfab4b741cc47628f97e9590\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"decide_report\", \"distribution_sha256\": \"f77094a5fbaed4a8b75ca6fefd4da69fe4d67fe5860efb8811dee370f536a2cf\", \"challenge\": {\"score_sha256\": \"62db83a9cfbb740d0b8a0abf92fb4ae744da6d1f823897157fb8a49869ae2f44\", \"subject_sha256\": \"f77094a5fbaed4a8b75ca6fefd4da69fe4d67fe5860efb8811dee370f536a2cf\", \"outcome\": \"held\", \"separate_runner\": true}}]}}",
+        "terms.json": "{\n \"schema_id\": \"probantia.study_terms.v1\",\n \"experiment\": \"weighings\",\n \"plan_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n \"results\": \"results\",\n \"metric\": \"error of the forecast in grams\",\n \"reference\": \"physical\",\n \"use\": {\n  \"derivative_scope\": \"none\",\n  \"permitted_use\": \"evaluation\",\n  \"audience\": \"internal\",\n  \"purpose\": \"check of a scale\"\n },\n \"producer\": {\n  \"distribution\": \"scale\",\n  \"version\": \"1.0\",\n  \"commit_sha\": \"0000000000000000000000000000000000000000\"\n },\n \"gate\": {\n  \"distribution\": \"probantia\",\n  \"version\": \"0.0.2\",\n  \"commit_sha\": \"0000000000000000000000000000000000000000\"\n }\n}"
+      },
+      "name": "cycle-record-no-cycle",
+      "report": {
+        "code": "not_a_cycle",
+        "detail": "the path is no folder",
+        "status": "unreadable"
+      }
+    },
+    {
+      "argv": [
+        "probantia",
+        "cycle",
+        "record",
+        "cycle",
+        "event.json"
+      ],
+      "exit": 2,
+      "files": {
+        "event.json": "{\"schema_id\": \"probantia.stage_transition.v1\", \"act\": \"freeze_protocol\", \"outcome\": \"given\", \"actor\": {\"party\": {\"name\": \"the-owner\", \"vendor\": null}, \"role\": \"owner\", \"authority\": \"owner\"}, \"frame_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"records\": [{\"kind\": \"freeze_record\", \"sha256\": {\"$file\": \"terms.json\"}}], \"repairs\": [], \"word\": {\"act\": \"freeze_protocol\", \"subject_sha256\": \"4c03f8b5bf0550cceb13ac10401188882d13c5dbd3081ebc37de522f75b20af9\", \"record_sha256\": \"1ab27a634680b84334ccd78e474f1f5ebc6d3a0b520c82fa7cd46e04b7493fbc\"}, \"terms\": {\"software_sha256s\": [\"35390f5453e810b6248028c63e5860ce4b2ec6401d3849a7f4f871c0d183c22b\"], \"author\": {\"name\": \"writer\", \"vendor\": \"vendor-one\"}, \"domain_owner\": {\"name\": \"domain-desk\", \"vendor\": \"vendor-one\"}, \"executor\": {\"name\": \"runner\", \"vendor\": \"vendor-one\"}, \"custodian\": {\"name\": \"keeper\", \"vendor\": \"vendor-two\"}, \"evaluator\": {\"name\": \"scorer\", \"vendor\": null}, \"windows\": [{\"step\": 8, \"hours\": 12}], \"programs\": [{\"act\": \"check_custody\", \"distribution_sha256\": \"d9810839ea43cfc26d345a306ae5fced32d822ad2315e2f5ba97e7f4a1df858f\", \"challenge\": {\"score_sha256\": \"47eb5b79e97efdab2fcfc17be3f420277effdf8fc974420627590fbcb8ab7391\", \"subject_sha256\": \"d9810839ea43cfc26d345a306ae5fced32d822ad2315e2f5ba97e7f4a1df858f\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"compare_replay\", \"distribution_sha256\": \"c6721bb9595fbcecf73389b6afa80d2a491e303ca02aeeedacf4da3a79703b41\", \"challenge\": {\"score_sha256\": \"ea3555fee48b1b767ddcb60b884883fbf1ce7557c6aeb32b6c5897ad0cf0417a\", \"subject_sha256\": \"c6721bb9595fbcecf73389b6afa80d2a491e303ca02aeeedacf4da3a79703b41\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"decide_admission\", \"distribution_sha256\": \"a2a9ec3b4bcd279928635ef976f849a133dee0f9bfab4b741cc47628f97e9590\", \"challenge\": {\"score_sha256\": \"61b5489d51c0093ebea096b255ef24764151aac25333d919e94b548546517948\", \"subject_sha256\": \"a2a9ec3b4bcd279928635ef976f849a133dee0f9bfab4b741cc47628f97e9590\", \"outcome\": \"held\", \"separate_runner\": true}}, {\"act\": \"decide_report\", \"distribution_sha256\": \"f77094a5fbaed4a8b75ca6fefd4da69fe4d67fe5860efb8811dee370f536a2cf\", \"challenge\": {\"score_sha256\": \"62db83a9cfbb740d0b8a0abf92fb4ae744da6d1f823897157fb8a49869ae2f44\", \"subject_sha256\": \"f77094a5fbaed4a8b75ca6fefd4da69fe4d67fe5860efb8811dee370f536a2cf\", \"outcome\": \"held\", \"separate_runner\": true}}]}}",
+        "terms.json": "{\n \"schema_id\": \"probantia.study_terms.v1\",\n \"experiment\": \"other\",\n \"plan_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n \"results\": \"results\",\n \"metric\": \"error of the forecast in grams\",\n \"reference\": \"simulator\",\n \"use\": {\n  \"derivative_scope\": \"none\",\n  \"permitted_use\": \"evaluation\",\n  \"audience\": \"internal\",\n  \"purpose\": \"check of a scale\"\n },\n \"producer\": {\n  \"distribution\": \"scale\",\n  \"version\": \"1.0\",\n  \"commit_sha\": \"0000000000000000000000000000000000000000\"\n },\n \"gate\": {\n  \"distribution\": \"probantia\",\n  \"version\": \"0.0.2\",\n  \"commit_sha\": \"0000000000000000000000000000000000000000\"\n }\n}"
+      },
+      "name": "cycle-record-other-terms",
+      "report": {
+        "code": "not_a_cycle",
+        "detail": "the path is no folder",
         "status": "unreadable"
       }
     },

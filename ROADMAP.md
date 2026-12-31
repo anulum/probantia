@@ -23,7 +23,7 @@ PROBANTIA — repository foundation
 
 ## Capability milestones
 
-1. **The cycle state machine and autonomy ladder,** with a dry cycle that reaches every step and failure state. The function, the dry cycle, the folder that keeps the events, the launcher and the record of a run, and the loop that takes the steps which need no person are implemented. So are the messages about a window that has passed; a messenger for a real network is still open.
+1. **The cycle state machine and autonomy ladder,** with a dry cycle that reaches every step and failure state. The function, the dry cycle, the folder that keeps the events, the launcher and the record of a run, and the loop that takes the steps which need no person are implemented. So are the messages about a window that has passed, and programs for the acts after a run that work for any study; a messenger for a real network and planted challenges for the deciding programs are still open.
 2. **Experiment requests** to a domain, with the run-journal client.
 3. **Spend accounting, replication bundles and replay capsules.** The bundles and capsules are still open, as are meters for energy and accelerators.
 

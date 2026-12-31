@@ -36,6 +36,15 @@ Changelog = "https://github.com/anulum/probantia/blob/main/CHANGELOG.md"
 [project.scripts]
 probantia = "probantia.command:run"
 
+[project.entry-points."probantia.acts"]
+check-run-custody = "probantia.run_programs:check_run_custody"
+compare-with-experiment = "probantia.run_programs:compare_with_experiment"
+decide-by-gates = "probantia.admission_program:decide_by_gates"
+hold-report-to-receipt = "probantia.report_programs:hold_report_to_receipt"
+open-run-output = "probantia.run_programs:open_run_output"
+replay-run = "probantia.run_programs:replay_run"
+report-within-ceiling = "probantia.report_programs:report_within_ceiling"
+
 [dependency-groups]
 dev = [
     "bandit==1.9.4",
@@ -136,13 +145,15 @@ layers = [
     "command",
     "cycle_command | describe | experiment_command | run_command | spend_command | update_command",
     "update_json",
-    "advance | model_update",
+    "advance | model_update | report_programs",
+    "admission_program | run_programs",
+    "_cycle_view",
     "run_launch",
     "_act_process | _harness_call | _harness_process | _tell_process | run_check | run_folder",
     "_child_call",
     "_command_report | _run_store | dry_cycle | experiments | spend | spend_meter | spend_record | spend_sources",
     "_scenarios | _source_lines | _spend_form",
-    "_run_grant | _spend_files | blockers | cycle_folder | roster | spend_ledger | synthetic",
+    "_run_grant | _spend_files | blockers | cycle_folder | roster | spend_ledger | study_terms | synthetic",
     "cycle | run_host | run_json | run_order | spend_entry",
     "_run_form | act_programs | harnesses",
     "_control_group | _entry_points | _recording | _spend_rules | run_record",

@@ -41,6 +41,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
     assert report["evidence_maturity"] == "computational_prototype"
     assert report["capabilities"] == [
         "act-programs",
+        "admission-program",
         "blocker-messages",
         "child-process-meter",
         "cycle-folder",
@@ -49,18 +50,22 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "installed-experiments",
         "installed-harnesses",
         "model-update-proposals",
+        "report-programs",
         "run-check",
         "run-launch",
         "run-order",
+        "run-programs",
         "run-record",
         "run-witnesses",
         "spend-accounting",
         "spend-collectors",
         "spend-record",
+        "study-terms",
         "unattended-steps",
     ]
     assert report["claims"] == []
     assert report["qualified_owned_schema_ids"] == [
+        "probantia.act_record.v1",
         "probantia.blocker.v1",
         "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
@@ -68,6 +73,7 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia.run_record.v1",
         "probantia.spend_entry.v1",
         "probantia.stage_transition.v1",
+        "probantia.study_terms.v1",
     ]
     assert report["planned_owned_schema_ids"] == [
         "probantia.cycle_state.v1",
@@ -81,6 +87,8 @@ def test_the_description_names_the_capabilities_and_claims_nothing() -> None:
         "probantia.replay_capsule.v1",
         "probantia.model_update.v1",
         "probantia.cycle_roster.v1",
+        "probantia.study_terms.v1",
+        "probantia.act_record.v1",
     ]
     assert report["concept_doi"] == CONCEPT_DOI
     assert "does not check who wrote an event, and makes no claim" in str(report["statement"])

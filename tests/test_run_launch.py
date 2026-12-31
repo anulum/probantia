@@ -43,8 +43,10 @@ from probantia.run_launch import (
     close_ordered_run,
     finish_records,
     open_ordered_run,
+    repeat_ordered_run,
     start_ordered_run,
 )
+from probantia.run_order import parse_order
 from probantia.run_record import Harness, Manifest
 from probantia.spend_entry import Entry
 from probantia.spend_record import parse_entry
@@ -687,3 +689,35 @@ def test_a_harness_without_a_process_starts_nothing(tmp_path: Path) -> None:
     assert found.returncode == 3, found.stderr
     assert json.loads(found.stdout) == {"status": "unavailable", "code": "unavailable"}
     assert _close(one).state == "incomplete"
+
+
+def test_a_run_is_repeated_after_its_order(tmp_path: Path) -> None:
+    """Start the same program once more, in a folder of its own and under a name of its own."""
+    one = launch(tmp_path / "place").opened()
+    first = _start(one)
+    before = parse_before((one.run / "before.json").read_bytes())
+    place = tmp_path / "replay"
+    again = repeat_ordered_run(place, one.order, before, REQUEST)
+    assert (first.state, again.state) == ("complete", "complete")
+    assert check_run(place, record_sha256(again)).status == "sound"
+    repeated = parse_before((place / "before.json").read_bytes())
+    assert repeated.reads == before.reads
+    assert repeated.plan == replace(before.plan, attempt_id="add-1.replay")
+    entry = parse_entry((place / "spend.json").read_bytes())
+    assert (entry.attempt_id, entry.request_sha256) == ("add-1.replay", REQUEST)
+    results = [folder / "output/files/sum.txt" for folder in (one.run, place)]
+    assert results[0].read_bytes() == results[1].read_bytes()
+    _refused("already_recorded", lambda: repeat_ordered_run(place, one.order, before, REQUEST))
+
+
+def test_a_run_is_repeated_only_on_the_same_inputs(tmp_path: Path) -> None:
+    """Refuse another order before anything is made, and a changed folder before the start."""
+    one = launch(tmp_path / "place").opened()
+    before = parse_before((one.run / "before.json").read_bytes())
+    place = tmp_path / "replay"
+    other = parse_order(json.dumps({**one.document, "attempt_id": "add-2"}).encode())
+    _refused("order_disagrees", lambda: repeat_ordered_run(place, other, before, REQUEST))
+    assert not place.exists()
+    (tmp_path / "place" / "data" / "numbers").write_text("1\n", encoding="utf-8")
+    _refused("reads_disagree", lambda: repeat_ordered_run(place, one.order, before, REQUEST))
+    assert sorted(path.name for path in place.iterdir()) == OPENED

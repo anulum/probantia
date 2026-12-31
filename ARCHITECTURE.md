@@ -20,7 +20,7 @@ The checkout contains:
 - workflow definitions;
 - native documentation.
 
-Seven domain components are implemented: the discovery cycle as a function of its events, the folder of a cycle with the steps that need no person, the caller that asks an installed experiment about files, the proposal of a changed model with its answer, the launcher of a run, the record of a run with its check, and the accounting of spend. The metadata records their eighteen capabilities and seven schemas, and no claim. The requests, the bundles and the capsules are planned.
+Seven domain components are implemented: the discovery cycle as a function of its events, the folder of a cycle with the steps that need no person and programs for those after a run, the caller that asks an installed experiment about files, the proposal of a changed model with its answer, the launcher of a run, the record of a run with its check, and the accounting of spend. The metadata records their twenty-two capabilities and nine schemas, and no claim. The requests, the bundles and the capsules are planned.
 
 ## Intended data flow
 

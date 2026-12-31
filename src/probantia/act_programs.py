@@ -45,6 +45,7 @@ from probantia._entry_points import offered
 __all__ = [
     "ActAnswer",
     "ActProgram",
+    "NoAnswerError",
     "ProgramError",
     "TakeAct",
     "distribution_sha256",
@@ -77,6 +78,14 @@ class ProgramError(ValueError):
     def __str__(self) -> str:
         """Return the code and the detail in one line."""
         return f"{self.code}: {self.detail}"
+
+
+class NoAnswerError(Exception):
+    """A program of this package lacks something or found it changed, so it takes no act.
+
+    The message says what it is. The process of the program ends with it, the loop records nothing
+    and stops at the act.
+    """
 
 
 @dataclass(frozen=True, slots=True)

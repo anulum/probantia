@@ -43,7 +43,7 @@ def _as_list(value: object) -> list[object]:
     return value if isinstance(value, list) else []
 
 
-#: The record schemas this repository plans to own and byte-host: nine in contract order, then the draft of a proposal.
+#: The record schemas this repository plans to own and byte-host: nine in contract order, then those that the parts of the package need besides.
 PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.cycle_state.v1",
     "probantia.experiment_request.v1",
@@ -56,6 +56,8 @@ PLANNED_OWNED_SCHEMA_IDS = (
     "probantia.replay_capsule.v1",
     "probantia.model_update.v1",
     "probantia.cycle_roster.v1",
+    "probantia.study_terms.v1",
+    "probantia.act_record.v1",
 )
 #: The closed maturity order of design D3; nothing above ``computational_prototype`` exists yet.
 MATURITY_ORDER = ("architecture_only", "computational_prototype")
@@ -75,12 +77,25 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "public_entry_points": [
             "ActAnswer",
             "ActProgram",
+            "NoAnswerError",
             "ProgramError",
             "TakeAct",
             "distribution_sha256",
             "find_program",
             "installed_programs",
         ],
+        "schema_ids_qualified": [],
+    },
+    {
+        "capability_id": "admission-program",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_cycle_programs.py", "tests/test_run_programs.py"],
+            "validation_anchor": "admission-program",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.admission_program",
+        "public_entry_points": ["decide_by_gates"],
         "schema_ids_qualified": [],
     },
     {
@@ -242,6 +257,18 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "schema_ids_qualified": ["probantia.model_update.v1"],
     },
     {
+        "capability_id": "report-programs",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_cycle_programs.py", "tests/test_run_programs.py"],
+            "validation_anchor": "report-programs",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.report_programs",
+        "public_entry_points": ["hold_report_to_receipt", "report_within_ceiling"],
+        "schema_ids_qualified": [],
+    },
+    {
         "capability_id": "run-check",
         "evidence": {
             "coverage_scope": "src/probantia",
@@ -268,7 +295,9 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "public_entry_points": [
             "close_ordered_run",
             "finish_records",
+            "is_order_of",
             "open_ordered_run",
+            "repeat_ordered_run",
             "start_ordered_run",
         ],
         "schema_ids_qualified": [],
@@ -291,6 +320,23 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "parse_order",
         ],
         "schema_ids_qualified": ["probantia.run_order.v1"],
+    },
+    {
+        "capability_id": "run-programs",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_cycle_programs.py", "tests/test_run_programs.py"],
+            "validation_anchor": "run-programs",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.run_programs",
+        "public_entry_points": [
+            "check_run_custody",
+            "compare_with_experiment",
+            "open_run_output",
+            "replay_run",
+        ],
+        "schema_ids_qualified": ["probantia.act_record.v1"],
     },
     {
         "capability_id": "run-record",
@@ -385,6 +431,18 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
             "read_ledger_file",
         ],
         "schema_ids_qualified": ["probantia.spend_entry.v1"],
+    },
+    {
+        "capability_id": "study-terms",
+        "evidence": {
+            "coverage_scope": "src/probantia",
+            "test_modules": ["tests/test_study_terms.py"],
+            "validation_anchor": "study-terms",
+        },
+        "maturity": "computational_prototype",
+        "module": "probantia.study_terms",
+        "public_entry_points": ["Producer", "StudyTerms", "Use", "parse_study_terms"],
+        "schema_ids_qualified": ["probantia.study_terms.v1"],
     },
     {
         "capability_id": "unattended-steps",

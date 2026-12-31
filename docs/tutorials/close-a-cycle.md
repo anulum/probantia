@@ -65,7 +65,7 @@ The simulation keeps to whole micrometres, so it gives the same bytes wherever i
 
 ## The programs
 
-Besides the start and the end of the run, seven acts of this cycle belong to a program or an agent. Each function takes one of them. It reads the cycle, writes its files into the folder that it was given, and names them.
+Besides the start and the end of the run, seven acts of this cycle belong to a program or an agent. Each function takes one of them. It reads the cycle, writes its files into the folder that it was given, and names them. The package has [such programs for any study](../api/cycle-programs.md); here they are written by hand, to show what they do.
 
 ```pycon
 >>> source = '''

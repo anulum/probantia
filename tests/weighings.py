@@ -17,7 +17,9 @@ that a program which looks along its path finds it there.
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 
 from probantia_admission.adapter import (
@@ -44,6 +46,7 @@ DECLARATION = Declaration(
     scorer_sha256="2" * 64,
 )
 WEIGHTS, FORECASTS = "weights.csv", "forecasts.csv"
+SCORER = b"A forecast is good when it misses by at most one gram.\n"
 
 
 def grams(bundle: Bundle, name: str) -> dict[str, int]:
@@ -94,6 +97,12 @@ class Weighings:
         return Comparison("differs" if deciding else "agrees", deciding, reported)
 
 
+class Scored(Weighings):
+    """The same experiment, frozen with a scorer that somebody can read."""
+
+    declaration = replace(DECLARATION, scorer_sha256=hashlib.sha256(SCORER).hexdigest())
+
+
 class Talks(Weighings):
     """It prints while it works, as a script does."""
 
@@ -117,7 +126,7 @@ def installed(
     """Put a package into a folder: a module with the experiments of this file, and its metadata."""
     site.mkdir(exist_ok=True)
     (site / f"{module}.py").write_text(
-        "from weighings import NeedsWeights, Talks, Weighings, bundle\n", encoding="utf-8"
+        "from weighings import NeedsWeights, Scored, Talks, Weighings, bundle\n", encoding="utf-8"
     )
     metadata = site / f"{package.replace('-', '_')}-{version}.dist-info"
     metadata.mkdir()

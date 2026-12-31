@@ -36,9 +36,11 @@ from fuzz_checks import (
     check_roster,
     check_run,
     check_strict_json,
+    check_terms,
     require_agreeing_answer,
     require_canonical_form,
     require_files_in_read_folders,
+    require_folder_in_the_output,
     require_one_reading,
     require_plain_text,
     require_same,
@@ -54,6 +56,7 @@ from probantia.run_order import parse_order
 from probantia.spend_ledger import Component
 from probantia.spend_record import parse_ledger
 from probantia.state import CycleState, Refusal
+from probantia.study_terms import parse_study_terms
 from probantia.update_error import UpdateError
 from probantia.update_json import parse_answer, parse_draft
 from run_documents import AFTER, BEFORE, MANIFEST
@@ -61,6 +64,7 @@ from run_documents import SOUND as RUN_DOCUMENTS
 from run_documents import encode as encode_run
 from scheduled_workflow_rules import FUZZ_IMAGES
 from spend_documents import FULL, SOUND, encode, ledger
+from unattended_cycles import terms
 from update_documents import DOCUMENTS, DRAFT
 from workflow_rules import SETUP_UV_INPUTS
 
@@ -294,6 +298,21 @@ def test_a_program_that_would_act_for_a_person_is_a_finding() -> None:
             require_unattended(replace(roster, performers=(*roster.performers, more)))
 
 
+def test_the_terms_of_a_study_are_read_in_any_layout() -> None:
+    """Accept the terms as they are written by hand, and pass over what is refused by name."""
+    for data in (terms(), terms(results="."), terms(results="../a"), b"", b"[]", b"{"):
+        check_terms(data)
+
+
+def test_results_outside_of_the_output_are_a_finding() -> None:
+    """Report terms whose folder leads somewhere else."""
+    stated = parse_study_terms(terms())
+    require_folder_in_the_output(stated)
+    for path in ("../a", "/a", "a/../../b"):
+        with pytest.raises(AssertionError, match="outside of the output"):
+            require_folder_in_the_output(replace(stated, results=path))
+
+
 def test_a_draft_and_an_answer_are_read_in_any_layout() -> None:
     """Accept both documents as they are written by hand, and pass over what is refused by name."""
     broken = [changed(document, ("record",), "other") for document in DOCUMENTS.values()]
@@ -332,6 +351,7 @@ def seeds(tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
         (check_ledger, require_same_account),
         (check_history, require_agreeing_answer),
         (check_roster, require_unattended),
+        (check_terms, require_folder_in_the_output),
     ],
 )
 def test_the_engine_starts_from_sound_documents(
@@ -374,12 +394,12 @@ def test_an_archive_is_not_replaced(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "check", ["strict_json", "ledger", "history", "roster", "run", "order", "proposal"]
+    "check", ["strict_json", "ledger", "history", "roster", "terms", "run", "order", "proposal"]
 )
 def test_the_launchers_hand_over_the_tested_checks(check: str) -> None:
     """Let the image's launchers name the checks the tests run, and hold no other statement of the package."""
     loop, _, rest = BUILD.partition("<<LAUNCHER\n")
-    assert "\nfor check in strict_json ledger history roster run order proposal; do\n" in loop
+    assert "\nfor check in strict_json ledger history roster terms run order proposal; do\n" in loop
     launcher = rest.partition("LAUNCHER\n")[0].replace("$check", check)
     assert f"from fuzz_checks import check_{check}\n" in launcher
     assert launcher.endswith(f"atheris.Setup(sys.argv, check_{check})\natheris.Fuzz()\n")
@@ -394,6 +414,6 @@ def test_the_image_writes_the_starting_documents(tmp_path: Path) -> None:
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     subprocess.run(["/bin/bash", "-euc", command], cwd=ROOT, env=environment, check=True)
-    for check in ("ledger", "history", "roster"):
+    for check in ("ledger", "history", "roster", "terms"):
         with zipfile.ZipFile(tmp_path / f"fuzz_{check}_seed_corpus.zip") as stored:
             assert "0.json" in stored.namelist()

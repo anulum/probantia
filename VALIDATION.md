@@ -114,7 +114,54 @@ The loop is `probantia.advance`, run as `probantia cycle advance`.
 
 - the tutorial of a whole cycle, `docs/tutorials/close-a-cycle.md`, is run as a test: a small simulated study goes from the hypothesis to the decision about its report, through a real run, a real replay and the gates of Probantia Admission.
 
-**Limits.** The programs are small ones made for the tests and the tutorial.
+**Limits.** The programs are small ones made for the tests and the tutorial. Those of the package have the sections below.
+
+## Study terms
+
+What a study freezes for the programs of its cycle is read by `probantia.study_terms`.
+
+**What its tests establish** (`tests/test_study_terms.py`):
+
+- each member is read as it stands, and each listed fault has its own code; the hosted JSON Schema refuses the same documents but for a path that is no plain one;
+- every record that the programs write in a whole cycle has the form of the hosted schema, and none lacks a member or has one more.
+
+## Run programs
+
+The opening, the custody, the replay and its comparison are `probantia.run_programs`.
+
+**What its tests establish** (`tests/test_run_programs.py`, `tests/test_cycle_programs.py`), with real runs, a real harness and an installed experiment:
+
+- the loop leads a study of which the programs know nothing but its terms from its run to the decision about its report;
+- a replay whose numbers waver is not reproduced, and the record names what differs;
+- each program gives the same answer when it is called once more on the same cycle;
+- a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason.
+
+**Limits.** The experiment of the tests compares a few weights. No cycle with real evidence was run.
+
+## Admission program
+
+The submission of a cycle is written and decided by `probantia.admission_program`.
+
+**What its tests establish** (the same files):
+
+- a sound cycle is admitted with the ceiling that follows from the recorder's clock, and the domain owner is the authority for a withdrawal;
+- a comparison that differs is refused by the gates, and the receipt names the ground;
+- without a registration before the run the labels count as open;
+- another release, a scorer that the freeze does not name, refused results and a missing verdict end the program.
+
+**Limits.** No envelope and no stronger anchor is known to this program.
+
+## Report programs
+
+The report and the decision about it are `probantia.report_programs`.
+
+**What its tests establish** (the same files):
+
+- a report that claims another reference, another strength or another use than was admitted is refused with the outcome of the table;
+- a report with another count, or with more in it, ends the program;
+- no report follows from evidence that was refused.
+
+**Limits.** A withdrawal elsewhere is not known to the program.
 
 ## Run order
 

@@ -34,6 +34,7 @@ from typing import cast
 
 from probantia._child_call import call_child
 from probantia._closed_object import plain
+from probantia._cycle_view import RUNS, started_run
 from probantia._run_store import AFTER, BEFORE, MANIFEST, OUTPUT, SPEND, read_document
 from probantia._strict_json import JsonValue, StrictJsonError, parse_strict
 from probantia.act_programs import ProgramError, distribution_sha256, find_program
@@ -58,13 +59,12 @@ from probantia.run_launch import (
     open_ordered_run,
     start_ordered_run,
 )
-from probantia.run_order import RunOrder, parse_order
+from probantia.run_order import parse_order
 from probantia.state import CycleState, Effect, Refusal
 from probantia.steps import ACTS, PROGRAM_ACTS, ActName, Authority, OutcomeName, Role
 
 __all__ = ["Advance", "Stopped", "Taken", "advance"]
 
-_RUNS = "runs"
 _WORK = "work"
 _MAX_ANSWER_BYTES = 65_536
 
@@ -129,14 +129,18 @@ def _free_folder(parent: Path, sequence: int) -> Path:
     return parent / next(name for name in names if name not in taken)
 
 
-def _order(ordered: OrderedRun) -> RunOrder:
-    return parse_order(read_whole_file(ordered.order, "the order of the run"))
+def _ordering(ordered: OrderedRun) -> bytes:
+    return read_whole_file(ordered.order, "the order of the run")
 
 
 def _start(folder: Path, stored: StoredCycle, ordered: OrderedRun) -> _Done:
-    """Open the run, so that the event of its start can cite the witness."""
-    history, order = write_events(stored.events), _order(ordered)
-    runs = folder / _RUNS
+    """Open the run, so that the event of its start can cite the witness.
+
+    The cycle keeps the order as well, because a replay starts the same program after it.
+    """
+    history, ordering = write_events(stored.events), _ordering(ordered)
+    order = parse_order(ordering)
+    runs = folder / RUNS
     runs.mkdir(exist_ok=True)
     run = _free_folder(runs, len(stored.events) + 1)
     before = open_ordered_run(run, order, history)
@@ -148,7 +152,7 @@ def _start(folder: Path, stored: StoredCycle, ordered: OrderedRun) -> _Done:
     return _Done(
         "recorded",
         [("pre_execution_witness", sha256)],
-        {sha256: data},
+        {sha256: data, hashlib.sha256(ordering).hexdigest(): ordering},
         None,
         ordered.executor,
         None,
@@ -157,18 +161,16 @@ def _start(folder: Path, stored: StoredCycle, ordered: OrderedRun) -> _Done:
 
 def _started_run(folder: Path, events: Sequence[Event]) -> Path:
     """Return the folder of the run whose witness the newest start cites."""
-    [cited] = next(event.records for event in reversed(events) if event.act == "start_run")
-    for witness in sorted((folder / _RUNS).glob(f"*/{BEFORE}")):
-        run = witness.parent
-        if hashlib.sha256(read_document(run, BEFORE)).hexdigest() == cited.sha256:
-            return run
-    raise _StopError("no_run", "no run in the folder has the witness that the start cites")
+    run = started_run(folder, events)
+    if run is None:
+        raise _StopError("no_run", "no run in the folder has the witness that the start cites")
+    return run
 
 
 def _finish(folder: Path, stored: StoredCycle, ordered: OrderedRun) -> _Done:
     """Start the program of the opened run and close the run, or close what an earlier try left."""
     run = _started_run(folder, stored.events)
-    history, order = write_events(stored.events), _order(ordered)
+    history, order = write_events(stored.events), parse_order(_ordering(ordered))
     if (run / MANIFEST).exists():
         manifest = parse_manifest(read_document(run, MANIFEST))
     elif any((run / OUTPUT).iterdir()):

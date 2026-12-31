@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "digest": {
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_sha": {
+          "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?(?![\\s\\S])",
+          "type": "string"
+        },
+        "distribution": {
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?(?![\\s\\S])",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9][0-9a-z.!+-]{0,63}(?![\\s\\S])",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit_sha",
+        "distribution",
+        "version"
+      ],
+      "type": "object"
+    },
+    "text": {
+      "pattern": "^(?=[^ ])[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\ud800-\\udfff]{1,200}(?<=[^ ])(?![\\s\\S])",
+      "type": "string"
+    },
+    "use": {
+      "additionalProperties": false,
+      "description": "In the words of a rights grant.",
+      "properties": {
+        "audience": {
+          "$ref": "#/$defs/text"
+        },
+        "derivative_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "permitted_use": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "audience",
+        "derivative_scope",
+        "permitted_use",
+        "purpose"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.study_terms.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What a study freezes for the programs that take the acts of its cycle. Left to the reader: the strict form of JSON, and that the folder of the results is a plain path that stays in the output.",
+  "properties": {
+    "experiment": {
+      "$ref": "#/$defs/name",
+      "description": "The name of the installed experiment that answers for the results."
+    },
+    "gate": {
+      "$ref": "#/$defs/producer",
+      "description": "The release whose programs decide about the evidence."
+    },
+    "metric": {
+      "$ref": "#/$defs/text",
+      "description": "What the verdict of the domain measures."
+    },
+    "plan_sha256": {
+      "$ref": "#/$defs/digest",
+      "description": "The last freeze that the experiment declares, which is its plan."
+    },
+    "producer": {
+      "$ref": "#/$defs/producer",
+      "description": "Who produced the software of the study."
+    },
+    "reference": {
+      "description": "What a claim may be about: a named simulator or a measured system.",
+      "enum": [
+        "simulator",
+        "physical"
+      ]
+    },
+    "results": {
+      "$ref": "#/$defs/text",
+      "description": "The folder of the results in the working folder of the run; a single dot stands for all of it."
+    },
+    "schema_id": {
+      "const": "probantia.study_terms.v1"
+    },
+    "use": {
+      "$ref": "#/$defs/use"
+    }
+  },
+  "required": [
+    "experiment",
+    "gate",
+    "metric",
+    "plan_sha256",
+    "producer",
+    "reference",
+    "results",
+    "schema_id",
+    "use"
+  ],
+  "title": "Terms of a study",
+  "type": "object"
+}

@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 from collections.abc import Mapping
+from datetime import UTC, datetime
 from itertools import takewhile
 from pathlib import Path
 from typing import Any
@@ -22,10 +23,14 @@ import pytest
 
 from cycle_documents import ENGINE, FRAME, KEEPER, RUNNER, WHOLE, WRITER, Document, digest, party
 from launches import Launch, install, launch, measure_children
+from probantia import __version__
+from probantia.advance import Advance, advance
 from probantia.cycle_folder import Recorded, add_event, open_cycle
-from probantia.roster import ROSTER_SCHEMA_ID
+from probantia.roster import ROSTER_SCHEMA_ID, parse_roster
 from probantia.steps import PROGRAM_ACTS
 from real_runs import child_environment
+from weighings import DECLARATION, SCORER
+from weighings import installed as install_experiment
 
 #: What the package of the tests offers, by the name of the entry point.
 OFFERED = (
@@ -52,6 +57,22 @@ OFFERED = (
 SOURCE = b"from plain_programs import *\n"
 #: The messengers of the same package.
 MESSENGERS = ("tell", "tell_with_one_receipt", "tell_nobody", "tell_a_number", "tell_nowhere")
+#: The programs of the package under test, by the names of its entry points.
+OWN = {
+    "open-run-output": "open_run_output",
+    "check-run-custody": "check_run_custody",
+    "replay-run": "replay_run",
+    "compare-with-experiment": "compare_with_experiment",
+    "decide-by-gates": "decide_by_gates",
+    "report-within-ceiling": "report_within_ceiling",
+    "hold-report-to-receipt": "hold_report_to_receipt",
+}
+OWN_SOURCE = """from probantia.admission_program import decide_by_gates
+from probantia.report_programs import hold_report_to_receipt, report_within_ceiling
+from probantia.run_programs import (
+    check_run_custody, compare_with_experiment, open_run_output, replay_run
+)
+"""
 #: The digest of the archive from which the package was installed, as its installer says.
 RELEASE = digest("the wheel of plain programs")
 #: Who takes which act in the hand-written cycle, but for the launcher.
@@ -76,20 +97,25 @@ def install_programs(
     package: str = "plain-programs",
     offered: tuple[str, ...] = OFFERED,
     release: str | None = RELEASE,
+    own: bool = False,
 ) -> Path:
     """Put a package that offers programs where this process and its children find it.
 
     The metadata are those that an installer writes for an archive: the digest of the archive and
-    that of every file. The path of the module is returned.
+    that of every file. The path of the module is returned. A package with the ``own`` programs
+    has nothing else in it, and passes on what the metadata of the tested package offer.
     """
     module = f"installed_{package.replace('-', '_')}"
     site.mkdir(parents=True, exist_ok=True)
-    (site / f"{module}.py").write_bytes(SOURCE)
+    source = OWN_SOURCE.encode() if own else SOURCE
+    (site / f"{module}.py").write_bytes(source)
     metadata = site / f"{package.replace('-', '_')}-1.0.dist-info"
     metadata.mkdir()
+    acts = OWN if own else {name.replace("_", "-"): name for name in offered}
+    messengers = {} if own else {name.replace("_", "-"): name for name in MESSENGERS}
     rows, told = (
-        "".join(f"{name.replace('_', '-')} = {module}:{name}\n" for name in names)
-        for names in (offered, MESSENGERS)
+        "".join(f"{name} = {module}:{target}\n" for name, target in named.items())
+        for named in (acts, messengers)
     )
     files = {
         "METADATA": f"Metadata-Version: 2.4\nName: {package}\nVersion: 1.0\n",
@@ -98,7 +124,7 @@ def install_programs(
     if release is not None:
         origin = {"url": "file:///a.whl", "archive_info": {"hashes": {"sha256": release}}}
         files["direct_url.json"] = json.dumps(origin)
-    listed = {f"{module}.py": SOURCE}
+    listed = {f"{module}.py": source}
     for name, text in files.items():
         (metadata / name).write_text(text, encoding="utf-8")
         listed[f"{metadata.name}/{name}"] = text.encode()
@@ -125,6 +151,9 @@ class Laboratory:
         self.order = place / "order.json"
         self.order.write_text(json.dumps(self.launch.document), encoding="utf-8")
         measure_children(monkeypatch, place)
+        #: What the freeze cites and the cycle keeps: the terms of the study and its scorer.
+        self.terms: bytes | None = None
+        self.scorer: bytes | None = None
         self.folder = place / "cycle"
         open_cycle(self.folder, "example-cycle")
 
@@ -147,9 +176,18 @@ class Laboratory:
             if name not in ("cycle", "sequence", "recorded_utc")
         }
 
-    def give(self, act: str, now: str, **changes: Any) -> None:
-        """Record the event of somebody else, which must be allowed."""
-        answer = add_event(self.folder, self.said(act, **changes), {}, now)
+    def give(self, act: str, now: str, *, kept: bytes | None = None, **changes: Any) -> None:
+        """Record the event of somebody else, which must be allowed, and keep its first record."""
+        event, files = self.said(act, **changes), dict[str, bytes]()
+        frozen = act == "freeze_protocol"
+        if frozen and self.scorer is not None:
+            files[hashlib.sha256(self.scorer).hexdigest()] = self.scorer
+            event["terms"]["software_sha256s"] = [*files]
+        for data in (self.terms if frozen else kept,):
+            if data is not None:
+                event["records"][0]["sha256"] = sha256 = hashlib.sha256(data).hexdigest()
+                files[sha256] = data
+        answer = add_event(self.folder, event, files, now)
         assert isinstance(answer, Recorded), answer
 
     def allow_run(self, now: str, **changes: Any) -> None:
@@ -184,3 +222,72 @@ class Laboratory:
 
 
 assert set(PROGRAM_ACTS) < set(PARTIES)
+#: A roster that leaves the acts after the run to the programs of the tested package.
+OWN_ROSTER = dict.fromkeys(PARTIES, "take") | {
+    "open_outcomes": "open-run-output",
+    "check_custody": "check-run-custody",
+    "replay_run": "replay-run",
+    "compare_replay": "compare-with-experiment",
+    "decide_admission": "decide-by-gates",
+    "assemble_report": "report-within-ceiling",
+    "decide_report": "hold-report-to-receipt",
+}
+#: A program that weighs: it always gives the same table, and another one its own number.
+WEIGHS = """#!/bin/sh
+mkdir results
+printf 'empty pan,1\nsample 1,5\nsample 2,8\n' > results/weights.csv
+printf 'sample 1,5\nsample 2,9\n' > results/forecasts.csv
+echo 42 > sum.txt
+"""
+
+
+def terms(**changes: Any) -> bytes:
+    """Return the terms of the study of the weighings."""
+    document = {
+        "schema_id": "probantia.study_terms.v1",
+        "experiment": "weighings",
+        "plan_sha256": DECLARATION.freeze_sha256s[-1],
+        "results": "results",
+        "metric": "error of the forecast in grams",
+        "reference": "physical",
+        "use": {
+            "derivative_scope": "none",
+            "permitted_use": "evaluation",
+            "audience": "internal",
+            "purpose": "check of a scale",
+        },
+        "producer": {"distribution": "scale", "version": "1.0", "commit_sha": "0" * 40},
+        "gate": {"distribution": "probantia", "version": __version__, "commit_sha": "0" * 40},
+        **changes,
+    }
+    return json.dumps(document, indent=1).encode()
+
+
+def now() -> str:
+    """Return the time of the clock."""
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def go_on(made: Laboratory) -> Advance:
+    """Let the loop take what it can."""
+    who = parse_roster(json.dumps(made.roster(OWN_ROSTER)).encode())
+    return advance(made.folder, who, now)
+
+
+def lead_whole_cycle(place: Path, monkeypatch: pytest.MonkeyPatch) -> Laboratory:
+    """Lead a cycle whose run weighs to the decision about its report, with the own programs.
+
+    The run fails in a folder whose path has a part ``breaks``.
+    """
+    made = Laboratory(place, monkeypatch)
+    script = WEIGHS + "case $PWD in */breaks/*) exit 3;; esac\n"
+    (place / "run-files/tools/add").write_text(script, encoding="utf-8")
+    install_programs(monkeypatch, place / "programs", package="own-programs", own=True)
+    experiments = {"weighings": "Scored", "broken": "NeedsWeights"}
+    install_experiment(place / "programs", "scale", "1.0", experiments, "scale_of_the_led")
+    made.terms, made.scorer = terms(), SCORER
+    made.allow_run(now())
+    go_on(made)
+    made.give("give_verdict", now(), kept=b"The scale is good.\n")
+    assert go_on(made).stopped is None
+    return made

@@ -326,4 +326,4 @@ The rules do not settle every case. Here the stricter reading holds:
 
 The table says who has to act and in which order. The function that applies it starts nothing, writes to no registry, sends no message, checks no signature and opens no cited record: a digest is an opaque value, and whoever keeps the history vouches for it. The [launcher](api/run.md) starts a program when the events allow it, and writes none of them.
 
-The [loop](api/unattended-steps.md) takes the steps of this table that need no person, and has a messenger tell whoever let a window pass. When it is finished, it will also send the request to the domain and hand the cited records to the packages that check them.
+The [loop](api/unattended-steps.md) takes the steps of this table that need no person, and has a messenger tell whoever let a window pass. The package has [programs](api/cycle-programs.md) for the acts after a run. When the loop is finished, it will also send the request to the domain.

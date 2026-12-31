@@ -46,6 +46,16 @@ Foundation qualification is in progress.
 
 **The freeze decides who may decide.** For the four deciding acts the loop compares the installed release with the one in the freeze. What the answer is worth then follows from the table.
 
+## The programs for any study
+
+**One document for what does not follow.** A study freezes its terms: the experiment, its plan, the use of the results and what a claim may be about. Everything else that an admission has to state is derived from the cycle, so nobody can state it otherwise.
+
+**The experiment stays outside.** Whether two results agree, and how many units were scored, is asked of the installed experiment through the adapter protocol. The programs hold its plan against the frozen one and import no study.
+
+**The weakest true statement.** The recorder's clock is the only one here, and there is no custody envelope. The submission says so, and the gates compute the ceiling from that.
+
+**No answer instead of a guess.** A program that finds something changed or missing ends with the reason. Its act then stays open, and a person looks.
+
 ## The record of a run
 
 **Two witnesses and a manifest.** One document is stored before a program starts and one after its end. The manifest names both, and the spend entry, by their digests. The [cycle](cycle-steps.md) cites them when it records the start and the end of an execution.

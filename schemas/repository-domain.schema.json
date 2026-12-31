@@ -83,7 +83,9 @@
                 "probantia.replication_bundle.v1",
                 "probantia.replay_capsule.v1",
                 "probantia.model_update.v1",
-                "probantia.cycle_roster.v1"
+                "probantia.cycle_roster.v1",
+                "probantia.study_terms.v1",
+                "probantia.act_record.v1"
               ]
             },
             "type": "array",
@@ -139,7 +141,9 @@
         "probantia.replication_bundle.v1",
         "probantia.replay_capsule.v1",
         "probantia.model_update.v1",
-        "probantia.cycle_roster.v1"
+        "probantia.cycle_roster.v1",
+        "probantia.study_terms.v1",
+        "probantia.act_record.v1"
       ]
     },
     "public_remote": {
@@ -147,13 +151,15 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
+        "probantia.act_record.v1",
         "probantia.blocker.v1",
         "probantia.cycle_roster.v1",
         "probantia.model_update.v1",
         "probantia.run_order.v1",
         "probantia.run_record.v1",
         "probantia.spend_entry.v1",
-        "probantia.stage_transition.v1"
+        "probantia.stage_transition.v1",
+        "probantia.study_terms.v1"
       ]
     },
     "repository_name": {

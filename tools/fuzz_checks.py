@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import zipfile
 from collections.abc import Sequence
 from dataclasses import replace
@@ -35,6 +36,7 @@ from probantia.spend_error import SpendError
 from probantia.spend_ledger import Ledger
 from probantia.spend_record import ledger_bytes, parse_ledger
 from probantia.state import CycleState, Refusal
+from probantia.study_terms import StudyTerms, parse_study_terms
 from probantia.update_error import UpdateError
 from probantia.update_json import parse_answer, parse_draft
 
@@ -333,6 +335,48 @@ def check_roster(data: bytes) -> None:
     require_unattended(roster)
     again = parse_roster(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
     require_same(again, roster, "a roster is read differently in another layout")
+
+
+def require_folder_in_the_output(terms: StudyTerms) -> None:
+    """Require the folder of the results to lie in the output of a run.
+
+    Parameters
+    ----------
+    terms : StudyTerms
+        Terms that were read.
+
+    Raises
+    ------
+    AssertionError
+        When the path leads out of the folder in which it begins.
+    """
+    begin = Path("/output")
+    if not Path(os.path.normpath(begin / terms.results)).is_relative_to(begin):
+        raise AssertionError("the results of a study lie outside of the output")
+
+
+def check_terms(data: bytes) -> None:
+    """Require a document to be refused by name, or to be the same terms in every layout.
+
+    Any other exception passes through, so the engine reports it as a finding.
+
+    Parameters
+    ----------
+    data : bytes
+        One document, of any content.
+
+    Raises
+    ------
+    AssertionError
+        When the canonical bytes of the document are read as other terms.
+    """
+    try:
+        terms = parse_study_terms(data)
+    except EventError:
+        return
+    require_folder_in_the_output(terms)
+    again = parse_study_terms(canonical_bytes(parse_strict(data, max_bytes=MAX_DOCUMENT_BYTES)))
+    require_same(again, terms, "the terms of a study are read differently in another layout")
 
 
 def require_plain_text(draft: Draft) -> None:

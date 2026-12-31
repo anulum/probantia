@@ -42,7 +42,7 @@ The package says in which step a cycle is, who may act next and why an event is 
 
 - the sending of experiment requests to a domain;
 - a replication bundle or replay capsule;
-- the other four planned schemas, and a registration of any of the eleven;
+- the other four planned schemas, and a registration of any of the thirteen;
 - any discovery cycle that was run.
 
 ## Following a cycle
@@ -71,7 +71,7 @@ Some steps belong to a program or an agent. The package can take these by itself
 probantia cycle advance cycle roster.json
 ```
 
-The roster names an installed program for each act that an agent or a program may take, and the order of the run. The command takes one awaited step after the other, records each, and stops as soon as the cycle waits for a named peer or the owner, or something is not as it should be. A program that decides must be exactly the release that the freeze names. See the [tutorial](docs/tutorials/keep-a-cycle.md) and the [reference of the unattended steps](docs/api/unattended-steps.md). [Close a cycle](docs/tutorials/close-a-cycle.md) takes a small simulated study from the hypothesis to the decision about its report. When a window has passed, an installed messenger can tell the party, then its group manager and the recorder, each with a receipt.
+The roster names an installed program for each act that an agent or a program may take, and the order of the run. The command takes one awaited step after the other, records each, and stops as soon as the cycle waits for a named peer or the owner, or something is not as it should be. A program that decides must be exactly the release that the freeze names. The package has [programs of its own](docs/api/cycle-programs.md) for the acts after a run, from the opening of the outcomes to the decision about the report. They work for any study that freezes its terms and has an installed experiment. See the [tutorial](docs/tutorials/keep-a-cycle.md) and the [reference of the unattended steps](docs/api/unattended-steps.md). [Close a cycle](docs/tutorials/close-a-cycle.md) takes a small simulated study from the hypothesis to the decision about its report. When a window has passed, an installed messenger can tell the party, then its group manager and the recorder, each with a receipt.
 
 ## Starting a run
 
@@ -176,7 +176,7 @@ Repository controls inspect:
 - native documentation and repository inventory;
 - preflight orchestration.
 
-Metadata declares computational-prototype maturity with eighteen implemented capabilities, six of the discovery cycle and its unattended steps, three of starting a run, three of its record, one of the installed experiments, one of the proposals of a changed model and four of the spend accounting, and an empty claim inventory.
+Metadata declares computational-prototype maturity with twenty-two implemented capabilities, ten of the discovery cycle, its unattended steps and their programs, three of starting a run, three of its record, one of the installed experiments, one of the proposals of a changed model and four of the spend accounting, and an empty claim inventory.
 
 ## Checks
 
@@ -188,7 +188,7 @@ Metadata declares computational-prototype maturity with eighteen implemented cap
 
 Every cycle will leave one event per step in the run journal, bound to the frame digest, and every failure state will leave a record that its denominators count.
 
-Seven of the eleven planned schemas are implemented as prototypes: `probantia.blocker.v1`, `probantia.cycle_roster.v1`, `probantia.stage_transition.v1`, `probantia.run_order.v1`, `probantia.run_record.v1`, `probantia.spend_entry.v1` and `probantia.model_update.v1`. None of the eleven is registered.
+Nine of the thirteen planned schemas are implemented as prototypes: `probantia.act_record.v1`, `probantia.study_terms.v1`, `probantia.blocker.v1`, `probantia.cycle_roster.v1`, `probantia.stage_transition.v1`, `probantia.run_order.v1`, `probantia.run_record.v1`, `probantia.spend_entry.v1` and `probantia.model_update.v1`. None of the thirteen is registered.
 
 ## Documentation and support
 

@@ -1,0 +1,527 @@
+{
+  "$defs": {
+    "ceiling": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "enum": [
+            "simulator",
+            "physical"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "feasibility",
+            "internal_development",
+            "development_comparison",
+            "prospective_single_vendor",
+            "prospective_confirmed"
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "strength"
+      ],
+      "type": "object"
+    },
+    "digest": {
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}(?![\\s\\S])",
+      "type": "string"
+    },
+    "party": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "vendor"
+      ],
+      "type": "object"
+    },
+    "relation": {
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "$ref": "#/$defs/party"
+        },
+        "relation_to_author": {
+          "enum": [
+            "same_party",
+            "distinct_party_same_vendor",
+            "distinct_vendor"
+          ]
+        }
+      },
+      "required": [
+        "party",
+        "relation_to_author"
+      ],
+      "type": "object"
+    },
+    "text": {
+      "pattern": "^(?=[^ ])[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\ud800-\\udfff]{1,200}(?<=[^ ])(?![\\s\\S])",
+      "type": "string"
+    },
+    "use": {
+      "additionalProperties": false,
+      "description": "In the words of a rights grant.",
+      "properties": {
+        "audience": {
+          "$ref": "#/$defs/text"
+        },
+        "derivative_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "permitted_use": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "audience",
+        "derivative_scope",
+        "permitted_use",
+        "purpose"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "probantia.act_record.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a program of this package writes down about the act that it took.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "The output of a run was opened.",
+      "properties": {
+        "act": {
+          "const": "open_outcomes"
+        },
+        "files": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "sha256": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "name",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "The identity of the image of the output."
+        },
+        "run_manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        }
+      },
+      "required": [
+        "act",
+        "files",
+        "output_sha256",
+        "run_manifest_sha256",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Everything was as it was recorded.",
+      "properties": {
+        "act": {
+          "const": "check_custody"
+        },
+        "elsewhere": {
+          "description": "The records that only a domain keeps.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "pattern": "^[a-z_]+(?![\\s\\S])",
+                "type": "string"
+              },
+              "sequence": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sha256": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "kind",
+              "sequence",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "kept": {
+          "description": "The records whose bytes were read.",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "run_manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        }
+      },
+      "required": [
+        "act",
+        "elsewhere",
+        "kept",
+        "output_sha256",
+        "run_manifest_sha256",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A run was repeated.",
+      "properties": {
+        "act": {
+          "const": "replay_run"
+        },
+        "replay_folder": {
+          "description": "Where the replay lies in the folder of the cycle.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "replay_manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "replay_output_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "run_manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        }
+      },
+      "required": [
+        "act",
+        "replay_folder",
+        "replay_manifest_sha256",
+        "replay_output_sha256",
+        "run_manifest_sha256",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "The experiment compared the results of a run with those of its replay.",
+      "properties": {
+        "act": {
+          "const": "compare_replay"
+        },
+        "deciding": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "experiment": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "package": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "target": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "version": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "package",
+            "target",
+            "version"
+          ],
+          "type": "object"
+        },
+        "first_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "reported": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "result": {
+          "enum": [
+            "agrees",
+            "differs",
+            "undecided"
+          ]
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        },
+        "second_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "act",
+        "deciding",
+        "experiment",
+        "first_sha256",
+        "plan_sha256",
+        "reported",
+        "result",
+        "schema_id",
+        "second_sha256"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "What a cycle has shown, within the ceiling of its receipt.",
+      "properties": {
+        "act": {
+          "const": "assemble_report"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/ceiling"
+        },
+        "counts": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate_abstained": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "enrolled": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "excluded_by_protocol": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "missing_acquisition": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "observed": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paired": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "scored_zero": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "without_reason": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "candidate_abstained",
+            "enrolled",
+            "excluded_by_protocol",
+            "missing_acquisition",
+            "observed",
+            "paired",
+            "scored_zero",
+            "without_reason"
+          ],
+          "type": "object"
+        },
+        "experiment": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/name"
+            },
+            "plan_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "scorer_sha256": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "name",
+            "plan_sha256",
+            "scorer_sha256"
+          ],
+          "type": "object"
+        },
+        "frame_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "metric": {
+          "$ref": "#/$defs/text"
+        },
+        "outcome": {
+          "additionalProperties": false,
+          "properties": {
+            "decided_by": {
+              "enum": [
+                "experiment",
+                "domain"
+              ]
+            },
+            "word": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "decided_by",
+            "word"
+          ],
+          "type": "object"
+        },
+        "parties": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "$ref": "#/$defs/relation"
+            },
+            "custodian": {
+              "$ref": "#/$defs/relation"
+            },
+            "domain_owner": {
+              "$ref": "#/$defs/relation"
+            },
+            "evaluator": {
+              "$ref": "#/$defs/relation"
+            },
+            "executor": {
+              "$ref": "#/$defs/relation"
+            }
+          },
+          "required": [
+            "author",
+            "custodian",
+            "domain_owner",
+            "evaluator",
+            "executor"
+          ],
+          "type": "object"
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        },
+        "use": {
+          "$ref": "#/$defs/use"
+        },
+        "verdict_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "act",
+        "ceiling",
+        "counts",
+        "experiment",
+        "frame_sha256",
+        "metric",
+        "outcome",
+        "parties",
+        "receipt_sha256",
+        "schema_id",
+        "use",
+        "verdict_sha256"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "A report was held to its receipt.",
+      "properties": {
+        "act": {
+          "const": "decide_report"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/ceiling"
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "report_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "schema_id": {
+          "const": "probantia.act_record.v1"
+        }
+      },
+      "required": [
+        "act",
+        "ceiling",
+        "receipt_sha256",
+        "report_sha256",
+        "schema_id"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Record of an act"
+}

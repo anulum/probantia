@@ -36,6 +36,7 @@ NUMBERS = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen twenty"
 ).split()
+NUMBERS += [f"twenty-{unit}" for unit in NUMBERS[1:10]]
 MODULE = '''"""A module."""
 
 __all__ = ["Alpha", "beta"]
@@ -245,9 +246,9 @@ def test_git_that_cannot_start_is_unavailable(tree: Path) -> None:
 @pytest.mark.parametrize(
     ("page", "sentence"),
     [
-        ("README.md", r"with (\w+) implemented capabilities"),
-        ("ARCHITECTURE.md", r"records their (\w+) capabilities"),
-        ("docs/tutorials/first-report.md", r"holds: (\w+) capabilities"),
+        ("README.md", r"with ([\w-]+) implemented capabilities"),
+        ("ARCHITECTURE.md", r"records their ([\w-]+) capabilities"),
+        ("docs/tutorials/first-report.md", r"holds: ([\w-]+) capabilities"),
     ],
 )
 def test_a_page_counts_the_capabilities(page: str, sentence: str) -> None:

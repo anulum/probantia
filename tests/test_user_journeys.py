@@ -298,6 +298,29 @@ def test_an_agent_installs_a_program_and_the_cycle_goes_on(
     assert [one["act"] for one in report["waits_for"]] == ["replay_run"]
 
 
+#: What a user runs to see the programs of the installed package, each loaded once.
+OWN_PROGRAMS = """
+from importlib.metadata import EntryPoint
+from probantia.act_programs import ACTS_GROUP, installed_programs
+for one in installed_programs():
+    entry = EntryPoint(one.name, one.target, ACTS_GROUP)
+    print(one.package, one.name, callable(entry.load()))
+"""
+
+
+def test_the_installed_package_brings_its_programs(
+    installed: tuple[Path, dict[str, str], str], tmp_path: Path
+) -> None:
+    """Find every program of the reference page by its name, and load it."""
+    checkout, variables, _ = installed
+    page = (checkout / "docs/api/cycle-programs.md").read_text(encoding="utf-8")
+    named = re.findall(r"^\| `([a-z-]+)` \| `[a-z_]+` \|", page, re.MULTILINE)
+    printed = _run(["python", "-I", "-c", OWN_PROGRAMS], tmp_path, variables).stdout
+    found = [line for line in printed.splitlines() if line.startswith("probantia ")]
+    assert len(named) == 7
+    assert found == [f"probantia {name} True" for name in sorted(named)]
+
+
 def test_an_accountant_finds_two_exchanged_amounts_in_a_ledger(
     installed: tuple[Path, dict[str, str], str], tmp_path: Path
 ) -> None:

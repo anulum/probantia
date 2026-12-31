@@ -55,7 +55,7 @@ A history can be kept by anybody as one JSON array. The folder does it with less
 | --- | --- |
 | `cycle.json` | The name of the cycle. |
 | `events/00000001.json` and so on | One event each, in canonical JSON, named by its place in the history. |
-| `records/` | The files of cited records, each named by its SHA-256, as far as they were given. |
+| `records/` | The files of cited records, each named by its SHA-256, as far as they were given, and the order of each run that the loop has started. |
 | `runs/`, `work/` | What the [unattended steps](unattended-steps.md) leave. |
 
 `record` takes an event as one JSON object in any layout, without `cycle`, `sequence` and `recorded_utc`. The recorder states these three: the time is that of its own clock, so nobody states a time about himself. Wherever the event holds a digest, it can say `{"$file": "plan.md"}` instead. The path leads to a file below the folder of the event. The recorder computes the digest and keeps the bytes in `records`. A digest that is written out is taken as it is, because a domain keeps its own records.

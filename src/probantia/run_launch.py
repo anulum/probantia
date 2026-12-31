@@ -30,6 +30,7 @@ import hashlib
 import os
 from collections.abc import Generator, Mapping
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 from probantia._harness_call import HarnessCall, call_harness
@@ -58,10 +59,17 @@ from probantia.spend_entry import Entry, Missing, Reading, TerminalState
 from probantia.spend_record import parse_entry
 from probantia.steps import ACTS, Evidence
 
-__all__ = ["close_ordered_run", "finish_records", "open_ordered_run", "start_ordered_run"]
+__all__ = [
+    "close_ordered_run",
+    "finish_records",
+    "is_order_of",
+    "open_ordered_run",
+    "repeat_ordered_run",
+    "start_ordered_run",
+]
 
 #: The working folder of the program in the output of the run.
-_FILES = "files"
+FILES = "files"
 _PATIENCE = 60
 _ENDS: dict[RunState, TerminalState] = {
     "complete": "completed",
@@ -79,7 +87,7 @@ def _planned(order: RunOrder, frame_sha256: str, harness: Harness | None) -> Pla
         command=order.command,
         environment=order.environment,
         bounds=order.bounds,
-        expected_files=tuple(f"{_FILES}/{path}" for path in order.expected_files),
+        expected_files=tuple(f"{FILES}/{path}" for path in order.expected_files),
         need=order.need,
         harness=harness,
     )
@@ -176,11 +184,11 @@ def _still_as_opened(folder: Path, before: Before, reads: Mapping[str, Path]) ->
             raise RunError("reads_disagree", f"{read.name} has changed since the opening")
 
 
-def _closed(folder: Path, before: Before, after: After, grant: Grant, reading: Reading) -> Manifest:
+def _closed(
+    folder: Path, before: Before, after: After, request_sha256: str, reading: Reading
+) -> Manifest:
     state = _ENDS[run_state(before, after)]
-    spent = Entry(
-        before.plan.attempt_id, state, grant.request_sha256, reading.measured, reading.missing
-    )
+    spent = Entry(before.plan.attempt_id, state, request_sha256, reading.measured, reading.missing)
     return close_run(folder, spent)
 
 
@@ -188,6 +196,14 @@ def start_ordered_run(
     folder: Path, order: RunOrder, history: bytes, *, patience: int = _PATIENCE
 ) -> Manifest:
     """Start the program of an opened run, wait for its end and close the run.
+
+    :class:`~probantia.run_error.RunError` refuses before anything is started: ``not_a_folder``
+    or ``no_witness`` when there is no opened run, ``still_running`` when another process has
+    it, the refusals of the events, ``start_not_recorded``, ``order_disagrees``,
+    ``harness_disagrees``, ``host_disagrees``, ``not_admitted`` and ``reads_disagree`` when
+    something is not as it was at the opening, and ``already_started``. Afterwards
+    ``unavailable`` when the harness cannot be started or awaited or a document cannot be
+    stored. :func:`close_ordered_run` can then close the run.
 
     Parameters
     ----------
@@ -206,37 +222,97 @@ def start_ordered_run(
     -------
     Manifest
         The document that closes the run.
+    """
+    with _held(folder) as held:
+        before, grant = _opened(folder, order, history)
+        return _started(folder, order, before, grant.request_sha256, held, patience)
+
+
+def _started(
+    folder: Path, order: RunOrder, before: Before, request_sha256: str, held: int, patience: int
+) -> Manifest:
+    """Start the program of a held run that is as its witness says, and close the run."""
+    harness = find_harness(order.harness)
+    if harness != before.plan.harness:
+        raise RunError("harness_disagrees", "the installed harness is not that of the opening")
+    reads, output = order.folders(), folder.absolute() / OUTPUT
+    _still_as_opened(folder, before, reads)
+    try:
+        (output / FILES).mkdir()
+    except FileExistsError:
+        raise RunError("already_started", "the run was started before") from None
+    except OSError:
+        raise RunError("unavailable", "the working folder cannot be made") from None
+    release = None if order.release is None else order.place(order.release)
+    call = HarnessCall(
+        harness, before.plan, order.place(order.frame), release, output, output / FILES
+    )
+    ending, code, reading = call_harness(call, patience=patience, held=held, host=order.host)
+    after = end_run(folder, reads, ending, code)
+    return _closed(folder, before, after, request_sha256, reading)
+
+
+def is_order_of(order: RunOrder, plan: Plan) -> bool:
+    """Say whether an order is the one after which a run was planned.
+
+    Parameters
+    ----------
+    order : RunOrder
+        The order in question.
+    plan : Plan
+        The plan of a stored run.
+
+    Returns
+    -------
+    bool
+        Whether the plan follows from the order, the frame and the harness of that run.
+    """
+    return _planned(order, plan.frame_sha256, plan.harness) == plan
+
+
+def repeat_ordered_run(
+    folder: Path, order: RunOrder, first: Before, request_sha256: str, *, patience: int = _PATIENCE
+) -> Manifest:
+    """Run the program of a stored run once more, in a folder of its own.
+
+    The plan is that of the first run but for the name of the attempt, which ends with ``.replay``.
+    The harness and every folder that the program reads have to be as they were. The cycle is not
+    asked whether it waits for a run: a replay is an act of its own, and whoever takes it asks.
+
+    Parameters
+    ----------
+    folder : Path
+        The folder of the replay. It must not exist, and the one above it must.
+    order : RunOrder
+        The order of the first run.
+    first : Before
+        The witness of the first run.
+    request_sha256 : str
+        The digest of the request under which the first run was started; what the replay used is
+        accounted under it as well.
+    patience : int
+        How many seconds the harness may go on after the bound of the program.
+
+    Returns
+    -------
+    Manifest
+        The document that closes the replay.
 
     Raises
     ------
     RunError
-        Before anything is started: ``not_a_folder`` or ``no_witness`` when there is no opened run,
-        ``still_running`` when another process has it, the refusals of the events,
-        ``start_not_recorded``, ``order_disagrees``, ``harness_disagrees``, ``host_disagrees``,
-        ``not_admitted`` and ``reads_disagree`` when something is not as it was at the opening, and
-        ``already_started``. Afterwards ``unavailable`` when the harness cannot be started or
-        awaited or a document cannot be stored. :func:`close_ordered_run` can then close the run.
+        ``order_disagrees`` when the order is not that of the first run, ``reads_disagree`` when a
+        folder that the program reads is not as it was, and the refusals of
+        :func:`start_ordered_run` that concern the harness, the machine and the folder.
     """
+    if not is_order_of(order, first.plan):
+        raise RunError("order_disagrees", "the order is not that of the first run")
+    plan = replace(first.plan, attempt_id=f"{first.plan.attempt_id}.replay")
+    before = open_run(folder, plan, order.folders())
+    if before.reads != first.reads:
+        raise RunError("reads_disagree", "a folder that the program reads has changed")
     with _held(folder) as held:
-        before, grant = _opened(folder, order, history)
-        harness = find_harness(order.harness)
-        if harness != before.plan.harness:
-            raise RunError("harness_disagrees", "the installed harness is not that of the opening")
-        reads, output = order.folders(), folder.absolute() / OUTPUT
-        _still_as_opened(folder, before, reads)
-        try:
-            (output / _FILES).mkdir()
-        except FileExistsError:
-            raise RunError("already_started", "the run was started before") from None
-        except OSError:
-            raise RunError("unavailable", "the working folder cannot be made") from None
-        release = None if order.release is None else order.place(order.release)
-        call = HarnessCall(
-            harness, before.plan, order.place(order.frame), release, output, output / _FILES
-        )
-        ending, code, reading = call_harness(call, patience=patience, held=held, host=order.host)
-        after = end_run(folder, reads, ending, code)
-        return _closed(folder, before, after, grant, reading)
+        return _started(folder, order, before, request_sha256, held, patience)
 
 
 def close_ordered_run(folder: Path, order: RunOrder, history: bytes) -> Manifest:
@@ -270,12 +346,12 @@ def close_ordered_run(folder: Path, order: RunOrder, history: bytes) -> Manifest
         if (folder / AFTER).exists():
             after = parse_after(read_document(folder, AFTER))
         else:
-            begun = (folder / OUTPUT / _FILES).exists()
+            begun = (folder / OUTPUT / FILES).exists()
             after = end_run(folder, order.folders(), "unobserved" if begun else "not_started")
         if (folder / SPEND).exists():
             return close_run(folder, parse_entry(read_document(folder, SPEND)))
         unknown = tuple(Missing(name, order.host, "not_collected") for name in _COMPONENTS)
-        return _closed(folder, before, after, grant, Reading((), unknown))
+        return _closed(folder, before, after, grant.request_sha256, Reading((), unknown))
 
 
 def finish_records(manifest: Manifest) -> tuple[Citation, ...]:

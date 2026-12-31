@@ -14,11 +14,29 @@
       "public_entry_points": [
         "ActAnswer",
         "ActProgram",
+        "NoAnswerError",
         "ProgramError",
         "TakeAct",
         "distribution_sha256",
         "find_program",
         "installed_programs"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
+      "capability_id": "admission-program",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_cycle_programs.py",
+          "tests/test_run_programs.py"
+        ],
+        "validation_anchor": "admission-program"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.admission_program",
+      "public_entry_points": [
+        "decide_by_gates"
       ],
       "schema_ids_qualified": []
     },
@@ -206,6 +224,24 @@
       ]
     },
     {
+      "capability_id": "report-programs",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_cycle_programs.py",
+          "tests/test_run_programs.py"
+        ],
+        "validation_anchor": "report-programs"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.report_programs",
+      "public_entry_points": [
+        "hold_report_to_receipt",
+        "report_within_ceiling"
+      ],
+      "schema_ids_qualified": []
+    },
+    {
       "capability_id": "run-check",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -239,7 +275,9 @@
       "public_entry_points": [
         "close_ordered_run",
         "finish_records",
+        "is_order_of",
         "open_ordered_run",
+        "repeat_ordered_run",
         "start_ordered_run"
       ],
       "schema_ids_qualified": []
@@ -263,6 +301,28 @@
       ],
       "schema_ids_qualified": [
         "probantia.run_order.v1"
+      ]
+    },
+    {
+      "capability_id": "run-programs",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_cycle_programs.py",
+          "tests/test_run_programs.py"
+        ],
+        "validation_anchor": "run-programs"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.run_programs",
+      "public_entry_points": [
+        "check_run_custody",
+        "compare_with_experiment",
+        "open_run_output",
+        "replay_run"
+      ],
+      "schema_ids_qualified": [
+        "probantia.act_record.v1"
       ]
     },
     {
@@ -376,6 +436,27 @@
       ]
     },
     {
+      "capability_id": "study-terms",
+      "evidence": {
+        "coverage_scope": "src/probantia",
+        "test_modules": [
+          "tests/test_study_terms.py"
+        ],
+        "validation_anchor": "study-terms"
+      },
+      "maturity": "computational_prototype",
+      "module": "probantia.study_terms",
+      "public_entry_points": [
+        "Producer",
+        "StudyTerms",
+        "Use",
+        "parse_study_terms"
+      ],
+      "schema_ids_qualified": [
+        "probantia.study_terms.v1"
+      ]
+    },
+    {
       "capability_id": "unattended-steps",
       "evidence": {
         "coverage_scope": "src/probantia",
@@ -399,17 +480,19 @@
   "evidence_maturity": "computational_prototype",
   "lifecycle": "release_or_deployment",
   "qualified_owned_schema_ids": [
+    "probantia.act_record.v1",
     "probantia.blocker.v1",
     "probantia.cycle_roster.v1",
     "probantia.model_update.v1",
     "probantia.run_order.v1",
     "probantia.run_record.v1",
     "probantia.spend_entry.v1",
-    "probantia.stage_transition.v1"
+    "probantia.stage_transition.v1",
+    "probantia.study_terms.v1"
   ],
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "83f2f017434f68718c2dafeb88e8c87c818d4447e7c6a4a3fa21eb581e12cdb6"
+    "sha256": "9a41fee1e4300b2d15efc42c80a92c3ae8fc24c28323cd5075aa388e7c1cb71d"
   }
 }
