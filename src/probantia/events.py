@@ -34,6 +34,7 @@ from probantia._strict_json import StrictJsonCode
 from probantia.steps import ActName, Authority, Evidence, OutcomeName, Place, Role, Stop
 
 __all__ = [
+    "CHALLENGE_OUTCOMES",
     "CLAIM_REFERENCES",
     "EVENT_SCHEMA_ID",
     "STRENGTHS",
@@ -41,6 +42,8 @@ __all__ = [
     "AdmissionTerms",
     "BlockerTerms",
     "Ceiling",
+    "Challenge",
+    "ChallengeTerms",
     "Citation",
     "DeclaredWindow",
     "Event",
@@ -49,11 +52,13 @@ __all__ = [
     "FreezeTerms",
     "OwnerWord",
     "Party",
+    "Program",
     "ReportTerms",
     "RightsAuthority",
 ]
 
 type ClaimReference = Literal["simulator", "physical"]
+type ChallengeOutcome = Literal["held", "failed", "undecided"]
 type Strength = Literal[
     "feasibility",
     "internal_development",
@@ -69,6 +74,7 @@ type EventErrorCode = (
         "invalid_value",
         "missing_field",
         "not_regular_file",
+        "program_not_named",
         "terms_do_not_apply",
         "time_before_last_event",
         "unexpected_field",
@@ -82,6 +88,8 @@ type EventErrorCode = (
 EVENT_SCHEMA_ID = "probantia.stage_transition.v1"
 #: What a claim may be about.
 CLAIM_REFERENCES: tuple[ClaimReference, ...] = ("simulator", "physical")
+#: What a planted challenge can have shown about a program.
+CHALLENGE_OUTCOMES: tuple[ChallengeOutcome, ...] = ("held", "failed", "undecided")
 #: The strengths of a claim, from the weakest to the strongest.
 STRENGTHS: tuple[Strength, ...] = (
     "feasibility",
@@ -162,10 +170,45 @@ class DeclaredWindow:
 
 
 @dataclass(frozen=True, slots=True)
+class Challenge:
+    """What the score of a planted challenge says about a program.
+
+    ``subject_sha256`` is the digest of the distribution that was tested, and ``separate_runner``
+    says that neither the planter nor the realiser of the defects ran the program.
+    """
+
+    score_sha256: str
+    subject_sha256: str
+    outcome: ChallengeOutcome
+    separate_runner: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Program:
+    """The program that decides one act, by the digest of its distribution, and its challenge."""
+
+    act: ActName
+    distribution_sha256: str
+    challenge: Challenge | None
+
+    @property
+    def vouched_for(self) -> bool:
+        """Whether a challenge of exactly this program held that somebody else ran."""
+        shown = self.challenge
+        return (
+            shown is not None
+            and shown.outcome == "held"
+            and shown.separate_runner
+            and shown.subject_sha256 == self.distribution_sha256
+        )
+
+
+@dataclass(frozen=True, slots=True)
 class FreezeTerms:
-    """What a freeze fixes: the software, the five roles and the declared windows.
+    """What a freeze fixes: the software, the five roles, the declared windows and the programs.
 
     The window of the execution has no default, so ``windows`` always holds one for step 8.
+    ``programs`` names one for each act that a program decides, in the order of the steps.
     """
 
     software_sha256s: tuple[str, ...]
@@ -175,6 +218,14 @@ class FreezeTerms:
     custodian: Party
     evaluator: Party
     windows: tuple[DeclaredWindow, ...]
+    programs: tuple[Program, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ChallengeTerms:
+    """Which program missed planted defects, by the digest of its distribution."""
+
+    subject_sha256: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -223,7 +274,9 @@ class BlockerTerms:
     to: Stop
 
 
-type EventTerms = FreezeTerms | ExecutionTerms | AdmissionTerms | ReportTerms | BlockerTerms
+type EventTerms = (
+    FreezeTerms | ExecutionTerms | AdmissionTerms | ReportTerms | BlockerTerms | ChallengeTerms
+)
 
 
 @dataclass(frozen=True, slots=True)

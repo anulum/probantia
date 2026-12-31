@@ -30,9 +30,9 @@ from collections.abc import Iterable, Iterator, Mapping
 from datetime import datetime
 
 from probantia._closed_object import utc_second
-from probantia._judgement import RETROSPECTIVE, RIGHTS_STEP, judge, look_up
+from probantia._judgement import RETROSPECTIVE, judge, look_up
 from probantia._recording import lapsed, overdue_states, record
-from probantia._standing import Standing, moment, relation
+from probantia._standing import RIGHTS_STEP, Standing, moment, relation
 from probantia.event_json import history_sha256, read_events, write_events
 from probantia.events import Event, EventError, Party
 from probantia.state import (
@@ -46,7 +46,16 @@ from probantia.state import (
     Refusal,
     Relation,
 )
-from probantia.steps import ACTS, FIXED_ROLES, STEPS, Act, FailureState, Role, Way
+from probantia.steps import (
+    ACTS,
+    FIXED_ROLES,
+    PROGRAM_ACTS,
+    STEPS,
+    Act,
+    FailureState,
+    Role,
+    Way,
+)
 
 __all__ = ["cycle_state"]
 
@@ -124,6 +133,7 @@ def _view(standing: Standing, now: str, digest: str) -> CycleState:
         refusals=tuple(standing.refusals.values()),
         failures=failures,
         bounds=_bounds(failures, custodian),
+        vouched=tuple(name for name in PROGRAM_ACTS if name in standing.programs),
         ceiling=standing.ceiling if "admission" in standing.facts else None,
         frame_sha256=standing.frame,
         frozen_sha256=standing.frozen,

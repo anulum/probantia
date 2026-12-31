@@ -57,6 +57,12 @@ BLOCKER: Document = {
     "outcome": "recorded",
     "terms": {"awaited": "register_forecasts", "to": "awaited_party"},
 }
+FAILED_CHALLENGE: Document = {
+    **BLOCKER,
+    "act": "report_failed_challenge",
+    "terms": {"subject_sha256": digest("program of check_custody")},
+}
+PROGRAMS = FREEZE["terms"]["programs"]
 #: One event with each kind of terms, whose members together are all that a form can have.
 FORMS = {
     "freeze": FREEZE,
@@ -64,6 +70,7 @@ FORMS = {
     "admission": ADMISSION,
     "report": REPORT,
     "blocker": BLOCKER,
+    "challenge": FAILED_CHALLENGE,
 }
 
 type Place = tuple[str | int, ...]
@@ -187,6 +194,41 @@ BROKEN: dict[str, tuple[str, Place, Any, str, bool]] = {
         "invalid_value",
         True,
     ),
+    "three programs": (
+        "freeze",
+        ("terms", "programs"),
+        PROGRAMS[:3],
+        "program_not_named",
+        True,
+    ),
+    "an act with two programs": (
+        "freeze",
+        ("terms", "programs"),
+        [*PROGRAMS, {**PROGRAMS[0], "distribution_sha256": digest("another program")}],
+        "duplicate_member",
+        True,
+    ),
+    "a second program in place of another": (
+        "freeze",
+        ("terms", "programs", 1, "act"),
+        "check_custody",
+        "duplicate_member",
+        True,
+    ),
+    "a program of an act that a person decides": (
+        "freeze",
+        ("terms", "programs", 0, "act"),
+        "give_verdict",
+        "invalid_value",
+        True,
+    ),
+    "an unknown end of a challenge": (
+        "freeze",
+        ("terms", "programs", 0, "challenge", "outcome"),
+        "passed",
+        "invalid_value",
+        True,
+    ),
     "an unknown place": ("execution", ("terms", "place"), "a friend", "invalid_value", True),
     "terms of another outcome": (
         "admission",
@@ -268,7 +310,9 @@ def test_the_schema_is_valid_and_shipped() -> None:
     assert shipped.read_bytes() == REVIEWED.read_bytes()
 
 
-@pytest.mark.parametrize("document", [*WHOLE, BLOCKER], ids=lambda document: str(document["act"]))
+@pytest.mark.parametrize(
+    "document", [*WHOLE, BLOCKER, FAILED_CHALLENGE], ids=lambda document: str(document["act"])
+)
 def test_both_accept_every_kind_of_event(document: Document) -> None:
     """Read each event as the schema describes it, and write back the same members."""
     assert VALIDATOR.is_valid(document)
@@ -360,7 +404,8 @@ def test_the_order_inside_a_set_does_not_matter() -> None:
     other = copy.deepcopy([finish, freeze])
     for name in ("records", "repairs"):
         other[0][name].reverse()
-    other[1]["terms"]["windows"].reverse()
+    for name in ("windows", "programs"):
+        other[1]["terms"][name].reverse()
     first = events([finish, freeze])
     assert events(other) == first
     assert history_sha256(events(other)) == history_sha256(first)

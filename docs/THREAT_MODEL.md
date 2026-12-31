@@ -98,10 +98,12 @@ They grant no authority to:
 | An execution without the domain's acceptance or the owner's word | Entry into execution requires the freeze record, the domain's acceptance and, for own compute, the owner's word, all naming the same frame digest |
 | Outcomes opened before forecasts were anchored | An opening before the anchor is recorded as such and caps the chronology |
 | A restored record rendered without fresh admission | A restore re-enters admission with current rights; nothing derived while withdrawn is restored automatically |
+| A gate that lets everything pass | What a program decides is provisional until a named peer confirms it, unless a planted challenge of exactly this program held that somebody else ran |
 | A stalled step that nobody notices | Every step has a window; a missed window raises a routed blocker |
 
 ## Residuals named, not removed
 
+- **Which program ran.** The freeze names the program of each act. That this program took the act is not visible in an event.
 - **Agent judgment.** The ladder bounds what an agent may do, not whether its proposal is good science.
 - **The history itself.** The cycle function applies the first three rules to the events that it is given, and reports a missed window. It does not check who wrote an event or whether a cited record exists, so whoever keeps the history vouches for it.
 

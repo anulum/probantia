@@ -56,6 +56,8 @@ probantia cycle state events.json 2026-12-27T09:00:00Z
 
 It exits with 0 when every event was allowed, with 5 when one is refused and with 2 when the file holds no valid events. The report names the current step, what is overdue and who may act next, or the refused event with every reason.
 
+Four acts of a cycle are decided by programs: the check of the custody, the comparison of the replay, the admission and the report gate. Such an answer is provisional until a named peer confirms it, unless the freeze cites a planted challenge which shows that this very program notices defects.
+
 `probantia cycle dry` goes through invented cycles until every step, failure state, refusal and repair has been reached, and exits with 5 when one is missing. See the [steps and their rules](docs/cycle-steps.md), the [cycle tutorial](docs/tutorials/follow-a-cycle.md), the [cycle reference](docs/api/cycle.md) and [Validation](VALIDATION.md#discovery-cycle).
 
 When the loop is finished, it will take the steps that need no person by itself, ask the named peers and the owner for the others, and hand the cited records to the packages that check them.

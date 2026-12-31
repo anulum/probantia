@@ -15,3 +15,10 @@ event is refused. `probantia cycle state` answers for a file of events, and `pro
 cycles until every state, refusal and repair has been reached. The function starts nothing and opens no cited record.
 The JSON Schema `probantia.stage_transition.v1` is hosted in the repository and shipped in the package. `describe` now
 reports this capability, its schema and the maturity of a prototype. A fuzzer reads events.
+
+What a program decides in a cycle is provisional until a named peer confirms it, unless the freeze vouches for this
+program: by the score of a planted challenge that held, that tested exactly this distribution and that neither the
+planter nor the realiser ran. The freeze names the programs in `programs`. The acts `confirm_custody`,
+`confirm_comparison`, `confirm_admission` and `confirm_report` put an answer in force or refuse it,
+`report_failed_challenge` takes the trust from a program during a cycle, and `keep_record` answers the doubt that this
+leaves beside an admitted record. The state lists the acts whose program is believed in `vouched`.

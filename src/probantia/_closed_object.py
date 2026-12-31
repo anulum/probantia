@@ -62,6 +62,13 @@ def utc_second(value: JsonValue, where: str) -> str:
     return text
 
 
+def flag(value: JsonValue, where: str) -> bool:
+    """Return a boolean."""
+    if not isinstance(value, bool):
+        raise EventError("wrong_type", f"{where} must be a boolean")
+    return value
+
+
 def digest(value: JsonValue, where: str) -> str:
     """Return a SHA-256 in lowercase hexadecimal."""
     return matching(value, where, _HEX64)

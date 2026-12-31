@@ -30,6 +30,8 @@ Foundation qualification is in progress.
 
 **The past is fixed.** What an event did follows from the events before it. A later event adds to the history and changes no earlier meaning, and a repair names the refusal that it answers.
 
+**A program is not believed because it is a program.** Four acts are decided by one. The freeze names it by its digest and may cite a planted challenge that it held. Without such a challenge a named peer confirms each answer before anything rests on it, and a program that misses planted defects during a cycle loses the trust for the rest of it.
+
 **Digests are opaque.** An event cites its records by digest. Nothing here opens a record or verifies who wrote an event. That is the work of the package that owns the record and of whoever keeps the history.
 
 ## The record of a run

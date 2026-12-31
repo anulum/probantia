@@ -23,6 +23,7 @@
             "evaluator",
             "domain_owner",
             "second_vendor_reviewer",
+            "confirmer",
             "manager",
             "owner",
             "facility_owner",
@@ -97,13 +98,18 @@
             "open_outcomes",
             "give_verdict",
             "check_custody",
+            "confirm_custody",
             "replay_run",
             "compare_replay",
+            "confirm_comparison",
             "decide_admission",
+            "confirm_admission",
             "withdraw_record",
             "restore_record",
+            "keep_record",
             "assemble_report",
             "decide_report",
+            "confirm_report",
             "propose_model_update",
             "decide_model_update",
             "decide_release",
@@ -150,6 +156,34 @@
       ],
       "type": "object"
     },
+    "challenge": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "held",
+            "failed",
+            "undecided"
+          ]
+        },
+        "score_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "separate_runner": {
+          "type": "boolean"
+        },
+        "subject_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "outcome",
+        "score_sha256",
+        "separate_runner",
+        "subject_sha256"
+      ],
+      "type": "object"
+    },
     "citation": {
       "additionalProperties": false,
       "properties": {
@@ -157,7 +191,9 @@
           "enum": [
             "admission_receipt",
             "blocker_record",
+            "challenge_score",
             "compute_request",
+            "confirmation",
             "custody_check",
             "deadlock_record",
             "delivery_receipt",
@@ -221,6 +257,18 @@
       ],
       "type": "object"
     },
+    "failed_challenge": {
+      "additionalProperties": false,
+      "properties": {
+        "subject_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "subject_sha256"
+      ],
+      "type": "object"
+    },
     "freeze": {
       "additionalProperties": false,
       "properties": {
@@ -238,6 +286,59 @@
         },
         "executor": {
           "$ref": "#/$defs/party"
+        },
+        "programs": {
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "act": {
+                    "const": "check_custody"
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "act": {
+                    "const": "compare_replay"
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "act": {
+                    "const": "decide_admission"
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "act": {
+                    "const": "decide_report"
+                  }
+                }
+              },
+              "maxContains": 1,
+              "minContains": 1
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/program"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
         "software_sha256s": {
           "items": {
@@ -373,6 +474,7 @@
         "domain_owner",
         "evaluator",
         "executor",
+        "programs",
         "software_sha256s",
         "windows"
       ],
@@ -412,6 +514,38 @@
       "maximum": 9007199254740991,
       "minimum": 1,
       "type": "integer"
+    },
+    "program": {
+      "additionalProperties": false,
+      "properties": {
+        "act": {
+          "enum": [
+            "check_custody",
+            "compare_replay",
+            "decide_admission",
+            "decide_report"
+          ]
+        },
+        "challenge": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/challenge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "act",
+        "challenge",
+        "distribution_sha256"
+      ],
+      "type": "object"
     },
     "report": {
       "additionalProperties": false,
@@ -475,19 +609,25 @@
             "open_outcomes",
             "give_verdict",
             "check_custody",
+            "confirm_custody",
             "replay_run",
             "compare_replay",
+            "confirm_comparison",
             "decide_admission",
+            "confirm_admission",
             "withdraw_record",
             "restore_record",
+            "keep_record",
             "assemble_report",
             "decide_report",
+            "confirm_report",
             "propose_model_update",
             "decide_model_update",
             "decide_release",
             "publish",
             "raise_blocker",
-            "hand_on_blocker"
+            "hand_on_blocker",
+            "report_failed_challenge"
           ]
         },
         "record_sha256": {
@@ -777,6 +917,22 @@
     {
       "properties": {
         "act": {
+          "const": "confirm_custody"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
           "const": "replay_run"
         },
         "outcome": {
@@ -808,6 +964,22 @@
     {
       "properties": {
         "act": {
+          "const": "confirm_comparison"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
           "const": "decide_admission"
         },
         "outcome": {
@@ -827,6 +999,22 @@
         },
         "outcome": {
           "enum": [
+            "refused"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "confirm_admission"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
             "refused"
           ]
         },
@@ -869,6 +1057,21 @@
     {
       "properties": {
         "act": {
+          "const": "keep_record"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
           "const": "assemble_report"
         },
         "outcome": {
@@ -893,6 +1096,22 @@
             "strength_overreach",
             "use_not_covered_by_rights",
             "voided_by_upstream_retraction"
+          ]
+        },
+        "terms": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "confirm_report"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "refused"
           ]
         },
         "terms": {
@@ -993,6 +1212,21 @@
           "$ref": "#/$defs/blocker"
         }
       }
+    },
+    {
+      "properties": {
+        "act": {
+          "const": "report_failed_challenge"
+        },
+        "outcome": {
+          "enum": [
+            "recorded"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/failed_challenge"
+        }
+      }
     }
   ],
   "properties": {
@@ -1014,19 +1248,25 @@
         "open_outcomes",
         "give_verdict",
         "check_custody",
+        "confirm_custody",
         "replay_run",
         "compare_replay",
+        "confirm_comparison",
         "decide_admission",
+        "confirm_admission",
         "withdraw_record",
         "restore_record",
+        "keep_record",
         "assemble_report",
         "decide_report",
+        "confirm_report",
         "propose_model_update",
         "decide_model_update",
         "decide_release",
         "publish",
         "raise_blocker",
-        "hand_on_blocker"
+        "hand_on_blocker",
+        "report_failed_challenge"
       ]
     },
     "actor": {

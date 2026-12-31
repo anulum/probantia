@@ -26,7 +26,7 @@ True
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from datetime import datetime
 
 from probantia.cycle import cycle_state
@@ -35,6 +35,9 @@ from probantia.events import (
     AdmissionTerms,
     BlockerTerms,
     Ceiling,
+    Challenge,
+    ChallengeOutcome,
+    ChallengeTerms,
     Citation,
     DeclaredWindow,
     Event,
@@ -43,13 +46,23 @@ from probantia.events import (
     FreezeTerms,
     OwnerWord,
     Party,
+    Program,
     ReportTerms,
     RightsAuthority,
 )
 from probantia.state import CycleState, NextAct, Refusal
-from probantia.steps import ACTS, ActName, Evidence, FrameBinding, OutcomeName, Role, Terms
+from probantia.steps import (
+    ACTS,
+    PROGRAM_ACTS,
+    ActName,
+    Evidence,
+    FrameBinding,
+    OutcomeName,
+    Role,
+    Terms,
+)
 
-__all__ = ["synthetic_event", "synthetic_freeze", "synthetic_party"]
+__all__ = ["synthetic_event", "synthetic_freeze", "synthetic_party", "synthetic_programs"]
 
 _CYCLE = "synthetic-cycle"
 _CEILING = Ceiling(reference="simulator", strength="development_comparison")
@@ -74,18 +87,51 @@ def synthetic_party(role: Role) -> Party:
     return Party(name=role.replace("_", "-"), vendor=vendor)
 
 
-def synthetic_freeze(custodian: Role = "custodian") -> FreezeTerms:
+def synthetic_programs(
+    vouched: Collection[ActName] = PROGRAM_ACTS, outcome: ChallengeOutcome = "held"
+) -> tuple[Program, ...]:
+    """Return a made-up program for each act that a program decides.
+
+    Parameters
+    ----------
+    vouched : Collection[ActName]
+        The acts whose program has a challenge. The others have none.
+    outcome : ChallengeOutcome
+        What these challenges showed. Only ``held`` vouches for a program.
+
+    Returns
+    -------
+    tuple[Program, ...]
+        One program for each act, all of them different.
+    """
+    return tuple(
+        Program(
+            act,
+            distribution_sha256=_digest(0, act),
+            challenge=Challenge(_digest(0, f"score of {act}"), _digest(0, act), outcome, True)
+            if act in vouched
+            else None,
+        )
+        for act in PROGRAM_ACTS
+    )
+
+
+def synthetic_freeze(
+    custodian: Role = "custodian", programs: tuple[Program, ...] | None = None
+) -> FreezeTerms:
     """Return what a made-up freeze fixes.
 
     Parameters
     ----------
     custodian : Role
         The role whose party keeps the outcomes. ``author`` makes the author the custodian.
+    programs : tuple[Program, ...] | None
+        The programs; those of :func:`synthetic_programs` when omitted, each with a held challenge.
 
     Returns
     -------
     FreezeTerms
-        One software digest, the five roles and a window of 24 hours for the execution.
+        One software digest, the five roles, a window of 24 hours for the execution and the programs.
     """
     return FreezeTerms(
         software_sha256s=(_digest(0, "software"),),
@@ -95,6 +141,7 @@ def synthetic_freeze(custodian: Role = "custodian") -> FreezeTerms:
         custodian=synthetic_party(custodian),
         evaluator=synthetic_party("evaluator"),
         windows=(DeclaredWindow(step=8, hours=_RUN_HOURS),),
+        programs=synthetic_programs() if programs is None else programs,
     )
 
 
@@ -206,6 +253,8 @@ def _terms(kind: Terms, state: CycleState) -> EventTerms:
             )
         case "report":
             return ReportTerms(ceiling=state.ceiling or _CEILING)
+        case "challenge":
+            return ChallengeTerms(subject_sha256=_digest(0, next(iter(state.vouched), "nothing")))
         case _:  # a blocker
             return _next_message(state)
 

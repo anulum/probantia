@@ -17,11 +17,12 @@ from collections import Counter
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 
-from probantia._standing import Standing, moment, relation
+from probantia._standing import RIGHTS_STEP, Standing, moment, relation
 from probantia.events import (
     STRENGTHS,
     AdmissionTerms,
     BlockerTerms,
+    ChallengeTerms,
     Event,
     FreezeTerms,
     Party,
@@ -40,7 +41,6 @@ from probantia.steps import (
     Way,
 )
 
-RIGHTS_STEP = 13
 #: After one of these failure states a cycle has foretold nothing.
 RETROSPECTIVE: frozenset[FailureState] = frozenset(
     {"opening_missing", "opened_before_registration"}
@@ -291,6 +291,13 @@ def _blocker_off_route(case: Case) -> bool:
     return wrong_act or wrong_outcome or terms.to != case.standing.next_stop(terms.awaited)
 
 
+def _program_not_relied_on(case: Case) -> bool:
+    """Report a failed challenge of a program that is not vouched for in this cycle."""
+    terms = case.event.terms
+    programs = case.standing.programs.values()
+    return isinstance(terms, ChallengeTerms) and terms.subject_sha256 not in programs
+
+
 _CHECKS: Mapping[Reason, Callable[[Case], bool]] = {
     "other_cycle": _other_cycle,
     "out_of_order": _out_of_order,
@@ -313,4 +320,5 @@ _CHECKS: Mapping[Reason, Callable[[Case], bool]] = {
     "wrong_repair_link": _wrong_repair_link,
     "window_still_open": _window_still_open,
     "blocker_off_route": _blocker_off_route,
+    "program_not_relied_on": _program_not_relied_on,
 }

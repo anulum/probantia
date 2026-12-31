@@ -26,7 +26,7 @@ Every member is always there. A member that does not apply is null, and no other
 | `records` | The cited records, each with its kind and digest. |
 | `repairs` | The places of the earlier refusals and failures that the event repairs. |
 | `word` | The owner's word: its act, the digest that it is about and the digest of the record that holds it. |
-| `terms` | What some outcomes state besides: the freeze its roles and windows, a request its place, the admission its ceiling, a report the ceiling that it carries, a blocker its act and stop. |
+| `terms` | What some outcomes state besides: the freeze its roles, its windows and the programs that decide four of the acts, each with the score of its challenge or null, a request its place, the admission its ceiling, a report the ceiling that it carries, a blocker its act and stop, a failed challenge the program that it tested. |
 
 The order of an event comes from its place and from the time at which the caller recorded it. An author's own time has no member, because nothing is derived from it.
 
@@ -52,6 +52,7 @@ A document that does not have this form is refused with one of these codes and t
 | `invalid_value` | A value is outside its closed list or its pattern. |
 | `missing_field` | A member is missing. |
 | `not_regular_file` | The path leads to a link, a folder, a pipe, a socket or a device. |
+| `program_not_named` | The freeze does not name a program for every act that a program decides. |
 | `terms_do_not_apply` | The event lacks the terms that its outcome states besides, or has terms although the outcome states none. |
 | `time_before_last_event` | The time of the question lies before the last event. |
 | `unexpected_field` | An object has a member that the form does not know. |

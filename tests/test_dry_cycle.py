@@ -65,6 +65,10 @@ def _expected() -> set[str]:
         for repair in row[8].split(", ")
         if repair != "—"
     }
+    possible = _listed("When an act is possible")
+    expected |= {
+        f"report_failed_challenge: program of {row[0]}" for row in possible if row[9] != "—"
+    }
     expected |= {f"refusal {row[0]}" for row in _listed("Why an event is refused")}
     expected |= {f"bound {row[0]}" for row in _listed("What a cycle can no longer claim")}
     expected |= {f"blocker at {row[0]}" for row in _listed("When a window passes")}
@@ -85,12 +89,21 @@ def test_the_dry_cycle_reaches_everything_on_the_page() -> None:
     assert nothing == DryCycle(0, 0, 0, 0, nothing.missing)
 
 
-@pytest.mark.parametrize("name", DRY_SCENARIOS)
-def test_no_scenario_can_be_left_out(name: str) -> None:
-    """Miss something as soon as one scenario does not run."""
-    result = dry_cycle([other for other in DRY_SCENARIOS if other != name])
-    assert not result.complete
-    assert set(result.missing) < _expected()
+def test_no_scenario_can_be_left_out() -> None:
+    """Reach something in each scenario that no other one reaches.
+
+    What all others miss is what each of them misses alone, so every scenario runs alone once. One
+    run of all but one says the same.
+    """
+    alone = {name: {*dry_cycle([name]).missing} for name in DRY_SCENARIOS}
+    without = {
+        name: set.intersection(*(missed for other, missed in alone.items() if other != name))
+        for name in DRY_SCENARIOS
+    }
+    assert [name for name, missed in without.items() if not missed] == []
+    assert set.union(*without.values()) < _expected()
+    first, *others = DRY_SCENARIOS
+    assert {*dry_cycle(others).missing} == without[first]
 
 
 def test_an_unknown_scenario_is_refused() -> None:

@@ -15,8 +15,12 @@ no longer does. :mod:`probantia.cycle` decides by this table alone.
 The page ``docs/cycle-steps.md`` states the same table for people. A test compares the two row by
 row, so neither can change without the other.
 
-Two further acts, :data:`STALL_ACTS`, belong to no step. They tell the parties on a fixed route that
-the window of a step has passed.
+Four acts are decided by a program. What they leave counts at once when the freeze vouches for the
+program: a planted challenge of exactly this program held, and somebody else ran it. Otherwise it is
+provisional until a named peer confirms it.
+
+Three further acts belong to no step. :data:`STALL_ACTS` tell the parties on a fixed route that the
+window of a step has passed, and :data:`CHALLENGE_ACT` tells that a program missed planted defects.
 
 Examples
 --------
@@ -37,10 +41,13 @@ from typing import Literal
 __all__ = [
     "ACTS",
     "AUTHORITIES",
+    "CHALLENGE_ACT",
     "EVIDENCE",
     "FAILURE_STATES",
     "FIXED_ROLES",
     "PLACES",
+    "PROGRAM_ACTS",
+    "PROVISIONAL",
     "REPEATED_EVIDENCE",
     "ROLES",
     "ROUTE",
@@ -62,6 +69,7 @@ type Role = Literal[
     "evaluator",
     "domain_owner",
     "second_vendor_reviewer",
+    "confirmer",
     "manager",
     "owner",
     "facility_owner",
@@ -77,7 +85,9 @@ type Stop = Literal["awaited_party", "group_manager", "recorder", "owner"]
 type Evidence = Literal[
     "admission_receipt",
     "blocker_record",
+    "challenge_score",
     "compute_request",
+    "confirmation",
     "custody_check",
     "deadlock_record",
     "delivery_receipt",
@@ -129,14 +139,19 @@ type Fact = Literal[
     "opening",
     "verdict",
     "custody_check",
+    "unconfirmed_custody_check",
     "replay",
     "comparison",
     "reproduction",
+    "unconfirmed_comparison",
     "admission",
     "rights_authority",
+    "unconfirmed_admission",
+    "doubt",
     "withdrawal",
     "report",
     "admissible_report",
+    "unconfirmed_report",
     "model_update_proposal",
     "model_decision",
     "release",
@@ -155,12 +170,16 @@ type FailureState = Literal[
     "opened_before_registration",
     "verdict_overdue",
     "replay_not_reproduced",
+    "custody_not_confirmed",
+    "comparison_not_confirmed",
+    "admission_not_confirmed",
     "foreign_authority_ignored",
     "restore_without_current_rights",
     "claim_overreach_refused",
     "use_not_covered_by_rights",
     "voided_by_upstream_retraction",
     "report_overdue",
+    "report_not_confirmed",
     "decision_overdue",
 ]
 type ActName = Literal[
@@ -180,19 +199,25 @@ type ActName = Literal[
     "open_outcomes",
     "give_verdict",
     "check_custody",
+    "confirm_custody",
     "replay_run",
     "compare_replay",
+    "confirm_comparison",
     "decide_admission",
+    "confirm_admission",
     "withdraw_record",
     "restore_record",
+    "keep_record",
     "assemble_report",
     "decide_report",
+    "confirm_report",
     "propose_model_update",
     "decide_model_update",
     "decide_release",
     "publish",
     "raise_blocker",
     "hand_on_blocker",
+    "report_failed_challenge",
 ]
 type OutcomeName = Literal[
     "recorded",
@@ -210,6 +235,7 @@ type OutcomeName = Literal[
     "missing",
     "reproduced",
     "not_reproduced",
+    "confirmed",
     "admitted",
     "restored",
     "rights_missing",
@@ -224,7 +250,7 @@ type OutcomeName = Literal[
     "deadlock",
 ]
 type Effect = Literal["taken", "refused", "failed", "told"]
-type Terms = Literal["admission", "blocker", "execution", "freeze", "report"]
+type Terms = Literal["admission", "blocker", "challenge", "execution", "freeze", "report"]
 type FrameBinding = Literal["none", "new", "drafted", "frozen", "awaited"]
 type WordSubject = Literal["frame", "receipt", "report"]
 
@@ -239,6 +265,7 @@ ROLES: tuple[Role, ...] = (
     "evaluator",
     "domain_owner",
     "second_vendor_reviewer",
+    "confirmer",
     "manager",
     "owner",
     "facility_owner",
@@ -263,7 +290,9 @@ ROUTE: tuple[Stop, ...] = ("awaited_party", "group_manager", "recorder", "owner"
 EVIDENCE: tuple[Evidence, ...] = (
     "admission_receipt",
     "blocker_record",
+    "challenge_score",
     "compute_request",
+    "confirmation",
     "custody_check",
     "deadlock_record",
     "delivery_receipt",
@@ -364,6 +393,9 @@ class Outcome:
         Whether the matter was only put off, so that the cycle still waits for the next attempt.
     terms : Terms | None
         What the event states besides, if anything.
+    releases : ActName | None
+        The act whose provisional answer comes into force with it: what that act left, and what it
+        stated.
     """
 
     name: OutcomeName
@@ -377,6 +409,7 @@ class Outcome:
     repaired_by: tuple[ActName, ...] = ()
     put_off: bool = False
     terms: Terms | None = None
+    releases: ActName | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -413,6 +446,12 @@ class Act:
     other_vendor_than : Role | None
         The role from whose holder the acting party must have another vendor. Both vendors have to
         be known.
+    unconfirmed : Fact | None
+        For an act that a program decides: what stands in place of its result while the freeze
+        vouches for no program that has shown what it notices. A confirmation puts the result in
+        force.
+    hours : int | None
+        How long the act may wait when the window of its step does not hold for it.
     """
 
     name: ActName
@@ -428,6 +467,8 @@ class Act:
     word: WordSubject | None = None
     apart_from: tuple[Role, ...] = ()
     other_vendor_than: Role | None = None
+    unconfirmed: Fact | None = None
+    hours: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -477,6 +518,30 @@ def _gate_refuses(name: OutcomeName, failure: FailureState) -> Outcome:
         effect="failed",
         failure=failure,
         repaired_by=("assemble_report",),
+    )
+
+
+#: How long the cycle waits for a confirmation, and for the answer to a doubt.
+_ANSWER_HOURS = 48
+
+
+def _confirmation(
+    confirmed: ActName,
+    provisional: Fact,
+    failure: FailureState,
+    also_ends: tuple[Fact, ...] = (),
+) -> tuple[Outcome, ...]:
+    """Return the two ends of a confirmation: the answer of a program comes into force or is gone."""
+    return (
+        Outcome("confirmed", ("confirmation",), ends=(provisional,), releases=confirmed),
+        Outcome(
+            "refused",
+            ("confirmation",),
+            ends=(provisional, *also_ends),
+            effect="failed",
+            failure=failure,
+            repaired_by=(confirmed,),
+        ),
     )
 
 
@@ -847,22 +912,43 @@ STEPS: tuple[Step, ...] = (
         "Check the custody and replay the run",
         Window(48),
         ("comparison",),
-        ("replay_not_reproduced",),
+        ("replay_not_reproduced", "custody_not_confirmed", "comparison_not_confirmed"),
         (
             Act(
                 "check_custody",
                 11,
                 (Way("custodian", "agent", ("verdict",)),),
-                ("custody_check",),
+                ("custody_check", "unconfirmed_custody_check"),
                 (
                     Outcome(
                         "recorded",
                         ("custody_check",),
                         leaves=("custody_check",),
-                        ends=("comparison", "reproduction"),
+                        ends=("comparison", "reproduction", "unconfirmed_comparison"),
                     ),
                 ),
                 clock_runs_on=True,
+                unconfirmed="unconfirmed_custody_check",
+            ),
+            Act(
+                "confirm_custody",
+                11,
+                (Way("confirmer", "named_peer", ("unconfirmed_custody_check",)),),
+                (),
+                _confirmation(
+                    "check_custody",
+                    "unconfirmed_custody_check",
+                    "custody_not_confirmed",
+                    (
+                        "replay",
+                        "comparison",
+                        "reproduction",
+                        "unconfirmed_comparison",
+                        "unconfirmed_admission",
+                    ),
+                ),
+                apart_from=("author", "executor", "custodian"),
+                hours=_ANSWER_HOURS,
             ),
             Act(
                 "replay_run",
@@ -877,7 +963,7 @@ STEPS: tuple[Step, ...] = (
                 "compare_replay",
                 11,
                 (Way("comparator", "machine", ("replay",)),),
-                ("comparison",),
+                ("comparison", "unconfirmed_comparison"),
                 (
                     Outcome(
                         "reproduced", ("replay_record",), leaves=("comparison", "reproduction")
@@ -890,6 +976,21 @@ STEPS: tuple[Step, ...] = (
                         failure="replay_not_reproduced",
                     ),
                 ),
+                unconfirmed="unconfirmed_comparison",
+            ),
+            Act(
+                "confirm_comparison",
+                11,
+                (Way("confirmer", "named_peer", ("unconfirmed_comparison",)),),
+                (),
+                _confirmation(
+                    "compare_replay",
+                    "unconfirmed_comparison",
+                    "comparison_not_confirmed",
+                    ("unconfirmed_admission",),
+                ),
+                apart_from=("author", "executor", "replayer", "comparator"),
+                hours=_ANSWER_HOURS,
             ),
         ),
     ),
@@ -898,13 +999,19 @@ STEPS: tuple[Step, ...] = (
         "Admit or refuse",
         Window(0, declarable=False),
         ("admission",),
-        (),
+        ("admission_not_confirmed",),
         (
             Act(
                 "decide_admission",
                 12,
                 (Way("admission_engine", "machine", ("comparison",)),),
-                ("admission", "withdrawal"),
+                (
+                    "admission",
+                    "withdrawal",
+                    "unconfirmed_custody_check",
+                    "unconfirmed_comparison",
+                    "unconfirmed_admission",
+                ),
                 (
                     Outcome(
                         "admitted",
@@ -921,6 +1028,19 @@ STEPS: tuple[Step, ...] = (
                         repaired_by=("decide_admission", "check_custody"),
                     ),
                 ),
+                unconfirmed="unconfirmed_admission",
+            ),
+            Act(
+                "confirm_admission",
+                12,
+                (Way("second_vendor_reviewer", "named_peer", ("unconfirmed_admission",)),),
+                ("unconfirmed_custody_check", "unconfirmed_comparison"),
+                _confirmation(
+                    "decide_admission", "unconfirmed_admission", "admission_not_confirmed"
+                ),
+                apart_from=("author", "domain_owner", "admission_engine"),
+                other_vendor_than="author",
+                hours=_ANSWER_HOURS,
             ),
         ),
     ),
@@ -943,8 +1063,10 @@ STEPS: tuple[Step, ...] = (
                         leaves=("withdrawal",),
                         ends=(
                             "admission",
+                            "doubt",
                             "report",
                             "admissible_report",
+                            "unconfirmed_report",
                             "model_update_proposal",
                             "model_decision",
                             "release",
@@ -973,6 +1095,15 @@ STEPS: tuple[Step, ...] = (
                 awaited=False,
                 word="receipt",
             ),
+            Act(
+                "keep_record",
+                13,
+                tuple(Way(role, level, ("doubt",)) for role, level in _BY_RIGHTS),
+                (),
+                (Outcome("recorded", ("disposition",), ends=("doubt",)),),
+                word="receipt",
+                hours=_ANSWER_HOURS,
+            ),
         ),
     ),
     Step(
@@ -985,6 +1116,7 @@ STEPS: tuple[Step, ...] = (
             "use_not_covered_by_rights",
             "voided_by_upstream_retraction",
             "report_overdue",
+            "report_not_confirmed",
         ),
         (
             Act(
@@ -1000,7 +1132,7 @@ STEPS: tuple[Step, ...] = (
                 "decide_report",
                 14,
                 (Way("report_gate", "machine", ("report",)),),
-                ("admissible_report",),
+                ("admissible_report", "unconfirmed_report"),
                 (
                     Outcome("admissible", ("report_decision",), leaves=("admissible_report",)),
                     _gate_refuses("reference_overreach", "claim_overreach_refused"),
@@ -1009,6 +1141,17 @@ STEPS: tuple[Step, ...] = (
                     _gate_refuses("voided_by_upstream_retraction", "voided_by_upstream_retraction"),
                 ),
                 overdue="report_overdue",
+                unconfirmed="unconfirmed_report",
+            ),
+            Act(
+                "confirm_report",
+                14,
+                (Way("second_vendor_reviewer", "named_peer", ("unconfirmed_report",)),),
+                (),
+                _confirmation("decide_report", "unconfirmed_report", "report_not_confirmed"),
+                apart_from=("author", "domain_owner", "report_gate"),
+                other_vendor_than="author",
+                hours=_ANSWER_HOURS,
             ),
         ),
     ),
@@ -1141,10 +1284,29 @@ STALL_ACTS: tuple[Act, ...] = (
     ),
 )
 
+#: What tells the cycle, whatever its step is, that a program which it relies on missed defects.
+CHALLENGE_ACT = Act(
+    "report_failed_challenge",
+    0,
+    (Way("cycle_runner", "machine", ("freeze",)),),
+    (),
+    (Outcome("recorded", ("challenge_score",), effect="told", terms="challenge"),),
+    awaited=False,
+)
+
 #: Every act by its name, first those of the steps in their order.
 ACTS: Mapping[ActName, Act] = MappingProxyType(
-    {act.name: act for act in (*(act for step in STEPS for act in step.acts), *STALL_ACTS)}
+    {
+        act.name: act
+        for act in (*(act for step in STEPS for act in step.acts), *STALL_ACTS, CHALLENGE_ACT)
+    }
 )
+#: What stands in place of the result of each act that a program decides, until it is confirmed.
+PROVISIONAL: Mapping[ActName, Fact] = MappingProxyType(
+    {act.name: act.unconfirmed for act in ACTS.values() if act.unconfirmed is not None}
+)
+#: The acts that a program decides. A freeze names the program of each.
+PROGRAM_ACTS: tuple[ActName, ...] = tuple(PROVISIONAL)
 #: Every failure state, in the order of the steps.
 FAILURE_STATES: tuple[FailureState, ...] = tuple(
     failure for step in STEPS for failure in step.failures

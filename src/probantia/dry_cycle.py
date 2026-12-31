@@ -35,7 +35,16 @@ from probantia._scenarios import SCENARIOS, Move
 from probantia.cycle import cycle_state
 from probantia.events import BlockerTerms, Event, ExecutionTerms
 from probantia.state import BOUNDS, REASONS, CycleState, Refusal
-from probantia.steps import ACTS, FAILURE_STATES, PLACES, ROUTE, STEPS
+from probantia.steps import (
+    ACTS,
+    CHALLENGE_ACT,
+    FAILURE_STATES,
+    PLACES,
+    PROGRAM_ACTS,
+    ROUTE,
+    STEPS,
+    ActName,
+)
 from probantia.synthetic import synthetic_event
 
 __all__ = ["DRY_SCENARIOS", "DryCycle", "dry_cycle"]
@@ -109,6 +118,7 @@ def _run(moves: tuple[Move, ...], seen: set[str]) -> tuple[int, int]:
     refused = 0
     at = _START
     seen.update(_told(cycle_state(history, _text(at))))
+    vouched: tuple[ActName, ...] = ()
     for move in moves:
         at += timedelta(hours=move.hours)
         event = synthetic_event(history, move.act, move.outcome, at)
@@ -121,6 +131,9 @@ def _run(moves: tuple[Move, ...], seen: set[str]) -> tuple[int, int]:
         else:
             history.append(event)
             seen.update(_done(answer, event))
+            distrusted = {*vouched} - {*answer.vouched}
+            seen.update(f"{event.act}: program of {act}" for act in distrusted)
+            vouched = answer.vouched
     return len(history), refused
 
 
@@ -161,6 +174,7 @@ def _expected() -> Iterator[str]:
             yield f"{act.name}: {outcome.name}"
             for repair in outcome.repaired_by:
                 yield f"{act.name}: {outcome.name} repaired by {repair}"
+    yield from (f"{CHALLENGE_ACT.name}: program of {act}" for act in PROGRAM_ACTS)
     yield from (f"failure {state}" for state in FAILURE_STATES)
     yield from (f"refusal {reason}" for reason in REASONS)
     yield from (f"bound {bound}" for bound in BOUNDS)

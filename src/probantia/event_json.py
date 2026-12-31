@@ -35,6 +35,7 @@ from probantia._closed_object import (
     Members,
     array,
     digest,
+    flag,
     matching,
     number,
     plain,
@@ -48,6 +49,7 @@ from probantia._strict_json import (
     parse_strict,
 )
 from probantia.events import (
+    CHALLENGE_OUTCOMES,
     CLAIM_REFERENCES,
     EVENT_SCHEMA_ID,
     STRENGTHS,
@@ -55,6 +57,8 @@ from probantia.events import (
     AdmissionTerms,
     BlockerTerms,
     Ceiling,
+    Challenge,
+    ChallengeTerms,
     Citation,
     DeclaredWindow,
     Event,
@@ -64,6 +68,7 @@ from probantia.events import (
     FreezeTerms,
     OwnerWord,
     Party,
+    Program,
     ReportTerms,
     RightsAuthority,
 )
@@ -72,6 +77,7 @@ from probantia.steps import (
     AUTHORITIES,
     EVIDENCE,
     PLACES,
+    PROGRAM_ACTS,
     ROLES,
     ROUTE,
     STEPS,
@@ -284,6 +290,47 @@ def _windows(entry: Members, where: str) -> tuple[DeclaredWindow, ...]:
     return tuple(sorted(windows, key=lambda window: window.step))
 
 
+def _challenge(value: JsonValue, where: str) -> Challenge:
+    entry = Members(value, where)
+    challenge = Challenge(
+        score_sha256=entry.part("score_sha256", digest),
+        subject_sha256=entry.part("subject_sha256", digest),
+        outcome=entry.choice("outcome", CHALLENGE_OUTCOMES),
+        separate_runner=entry.part("separate_runner", flag),
+    )
+    entry.close()
+    return challenge
+
+
+def _program(value: JsonValue, where: str) -> Program:
+    entry = Members(value, where)
+    program = Program(
+        act=entry.choice("act", PROGRAM_ACTS),
+        distribution_sha256=entry.part("distribution_sha256", digest),
+        challenge=entry.maybe("challenge", _challenge),
+    )
+    entry.close()
+    return program
+
+
+def _programs(entry: Members, where: str) -> tuple[Program, ...]:
+    """Read one program for each act that a program decides."""
+    programs = entry.set_of("programs", _program)
+    named = [program.act for program in programs]
+    if len(set(named)) != len(named):
+        raise EventError("duplicate_member", f"{where}.programs names an act twice")
+    if set(named) != set(PROGRAM_ACTS):
+        raise EventError("program_not_named", f"{where}.programs lacks an act")
+    return tuple(sorted(programs, key=lambda program: PROGRAM_ACTS.index(program.act)))
+
+
+def _failed_challenge(value: JsonValue, where: str) -> ChallengeTerms:
+    entry = Members(value, where)
+    terms = ChallengeTerms(subject_sha256=entry.part("subject_sha256", digest))
+    entry.close()
+    return terms
+
+
 def _freeze(value: JsonValue, where: str) -> FreezeTerms:
     entry = Members(value, where)
     terms = FreezeTerms(
@@ -294,6 +341,7 @@ def _freeze(value: JsonValue, where: str) -> FreezeTerms:
         custodian=entry.part("custodian", _party),
         evaluator=entry.part("evaluator", _party),
         windows=_windows(entry, where),
+        programs=_programs(entry, where),
     )
     entry.close()
     return terms
@@ -352,6 +400,7 @@ def _blocker(value: JsonValue, where: str) -> BlockerTerms:
 _READERS: Mapping[Terms, Callable[[JsonValue, str], EventTerms]] = {
     "admission": _admission,
     "blocker": _blocker,
+    "challenge": _failed_challenge,
     "execution": _execution,
     "freeze": _freeze,
     "report": _report,

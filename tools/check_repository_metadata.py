@@ -91,6 +91,7 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
                 "tests/test_cycle_rules.py",
                 "tests/test_dry_cycle.py",
                 "tests/test_event_json.py",
+                "tests/test_program_trust.py",
                 "tests/test_steps.py",
             ],
             "validation_anchor": "discovery-cycle",

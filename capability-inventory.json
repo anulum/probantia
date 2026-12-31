@@ -31,6 +31,7 @@
           "tests/test_cycle_rules.py",
           "tests/test_dry_cycle.py",
           "tests/test_event_json.py",
+          "tests/test_program_trust.py",
           "tests/test_steps.py"
         ],
         "validation_anchor": "discovery-cycle"
@@ -297,6 +298,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "3f8a2d70fdb1cf84421350996f4661abf937fc5e7cdeaf7d7df3784a3a9db19d"
+    "sha256": "63bf68d73f8c2f07815c8faf8c3de4f6179cdca053f1c85b95fa8754a33c4296"
   }
 }

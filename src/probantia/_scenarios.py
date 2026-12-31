@@ -21,15 +21,17 @@ from probantia.events import (
     AdmissionTerms,
     BlockerTerms,
     Ceiling,
+    ChallengeTerms,
     Citation,
     Event,
     ExecutionTerms,
     OwnerWord,
+    Program,
     ReportTerms,
     RightsAuthority,
 )
 from probantia.steps import ActName, OutcomeName, Place, Role
-from probantia.synthetic import synthetic_freeze, synthetic_party
+from probantia.synthetic import synthetic_freeze, synthetic_party, synthetic_programs
 
 type Change = Callable[[Event, Sequence[Event]], Event]
 
@@ -94,6 +96,22 @@ def _on_used_word(event: Event, history: Sequence[Event]) -> Event:
     return replace(event, word=word)
 
 
+def _freeze_with(programs: tuple[Program, ...]) -> Move:
+    """Freeze with other programs than those that every made-up freeze vouches for."""
+    terms = synthetic_freeze(programs=programs)
+    return _spoil("freeze_protocol", "given", lambda event: replace(event, terms=terms))
+
+
+def _failed_program_of(act: ActName) -> Move:
+    """Report that the program of one act missed planted defects."""
+
+    def of_this_one(event: Event) -> Event:
+        subject = next(program for program in synthetic_programs() if program.act == act)
+        return replace(event, terms=ChallengeTerms(subject.distribution_sha256))
+
+    return _spoil("report_failed_challenge", "recorded", of_this_one)
+
+
 _TOO_STRONG = Ceiling(reference="simulator", strength="prospective_confirmed")
 _UNEARNED = AdmissionTerms(
     ceiling=_TOO_STRONG,
@@ -120,6 +138,19 @@ _REPLAYED = (Move("check_custody"), Move("replay_run"), Move("compare_replay", "
 _COMPARED = (*_REGISTERED, *_RUN, *_JUDGED, *_REPLAYED)
 _ADMITTED = (*_COMPARED, Move("decide_admission", "admitted"))
 _REPORTED = (*_ADMITTED, Move("assemble_report"), Move("decide_report", "admissible"))
+_RUN_UNDER_UNPROVEN = (
+    *_REVIEWED,
+    _freeze_with(synthetic_programs(vouched=())),
+    Move("register_forecasts"),
+    *_RUN,
+    *_JUDGED,
+)
+_CONFIRMED_UP_TO_THE_REPLAY = (
+    Move("check_custody"),
+    Move("confirm_custody", "confirmed"),
+    Move("replay_run"),
+    Move("compare_replay", "reproduced"),
+)
 _HANDED_ON = (
     Move("raise_blocker"),
     Move("hand_on_blocker"),
@@ -274,6 +305,60 @@ SCENARIOS: Mapping[str, tuple[Move, ...]] = MappingProxyType(
                 "recorded",
                 lambda event: replace(event, terms=ReportTerms(_TOO_STRONG)),
             ),
+        ),
+        "programs that nobody has tested": (
+            *_RUN_UNDER_UNPROVEN,
+            Move("check_custody"),
+            Move("replay_run"),
+            Move("confirm_custody", "refused"),
+            *_CONFIRMED_UP_TO_THE_REPLAY,
+            Move("decide_admission", "admitted"),
+            Move("confirm_comparison", "refused"),
+            Move("compare_replay", "reproduced"),
+            Move("confirm_comparison", "confirmed"),
+            Move("decide_admission", "admitted"),
+            Move("assemble_report"),
+            Move("confirm_admission", "refused"),
+            Move("decide_admission", "admitted"),
+            Move("confirm_admission", "confirmed"),
+            Move("assemble_report"),
+            Move("decide_report", "admissible"),
+            Move("propose_model_update"),
+            Move("confirm_report", "refused"),
+            Move("decide_report", "admissible"),
+            _LATE,
+            Move("confirm_report", "confirmed"),
+            Move("propose_model_update"),
+        ),
+        "a challenge that shows nothing": (
+            *_REVIEWED,
+            _freeze_with(synthetic_programs(outcome="undecided")),
+            Move("register_forecasts"),
+            *_RUN,
+            *_JUDGED,
+            Move("check_custody"),
+            _failed_program_of("check_custody"),
+            Move("replay_run"),
+        ),
+        "a program that fails before the admission": (
+            *_COMPARED,
+            _failed_program_of("check_custody"),
+            Move("decide_admission", "admitted"),
+            _failed_program_of("compare_replay"),
+            Move("confirm_custody", "confirmed"),
+            Move("confirm_comparison", "confirmed"),
+            _failed_program_of("decide_admission"),
+            Move("decide_admission", "admitted"),
+            Move("confirm_admission", "confirmed"),
+        ),
+        "a program that fails after the admission": (
+            *_REPORTED,
+            _failed_program_of("decide_admission"),
+            Move("raise_blocker", hours=49),
+            Move("keep_record"),
+            _failed_program_of("decide_report"),
+            _spoil("keep_record", "recorded", _by_someone_else),
+            Move("withdraw_record"),
         ),
         "refusals": (
             Move("draft_frame"),

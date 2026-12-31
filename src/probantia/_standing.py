@@ -16,7 +16,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from probantia.events import Ceiling, Party, RightsAuthority
+from probantia.events import Ceiling, Event, Party, RightsAuthority
 from probantia.state import Meaning, OpenRefusal, Relation
 from probantia.steps import (
     ACTS,
@@ -31,6 +31,9 @@ from probantia.steps import (
     Stop,
     Way,
 )
+
+#: The step in which only the party that holds the rights can act.
+RIGHTS_STEP = 13
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +60,14 @@ class Raised:
     reached: tuple[Stop, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class Answer:
+    """What a program decided: the facts that its act leaves, and the event that states the rest."""
+
+    facts: tuple[Fact, ...]
+    event: Event
+
+
 def default_windows() -> dict[int, int | None]:
     """Return the hours of every step that hold as long as a freeze declares no others."""
     return {step.number: step.window.hours for step in STEPS}
@@ -64,7 +75,11 @@ def default_windows() -> dict[int, int | None]:
 
 @dataclass(slots=True)
 class Standing:
-    """What stands on record after the events read so far."""
+    """What stands on record after the events read so far.
+
+    ``programs`` holds the acts whose program is vouched for, with the digest of the program.
+    ``answers`` holds what a program decided and no peer has confirmed, whether it is in force or not.
+    """
 
     cycle: str | None = None
     last_utc: str = ""
@@ -81,6 +96,8 @@ class Standing:
     report: str | None = None
     waits: dict[ActName, Wait] = field(default_factory=dict[ActName, Wait])
     raised: dict[ActName, Raised] = field(default_factory=dict[ActName, Raised])
+    programs: dict[ActName, str] = field(default_factory=dict[ActName, str])
+    answers: dict[ActName, Answer] = field(default_factory=dict[ActName, Answer])
     refusals: dict[int, OpenRefusal] = field(default_factory=dict[int, OpenRefusal])
     meanings: list[Meaning] = field(default_factory=list[Meaning])
 
@@ -121,9 +138,9 @@ class Standing:
             if not any(found.put_off for found in outcomes if found.name == refusal.outcome):
                 yield refusal
 
-    def due(self, step: int, since: datetime) -> datetime | None:
-        """Return when the window of a step ends that began at the given time."""
-        hours = self.windows[step]
+    def due(self, act: Act, since: datetime) -> datetime | None:
+        """Return when the window of an act ends that began at the given time."""
+        hours = self.windows[act.step] if act.hours is None else act.hours
         return None if hours is None else since + timedelta(hours=hours)
 
     def next_stop(self, name: ActName) -> Stop | None:
@@ -132,7 +149,13 @@ class Standing:
         The owner is on the route of a step that is the owner's, and there alone, and at the end
         of the route of a named peer's step.
         """
-        authority = self.open_ways(ACTS[name])[0].authority
+        act = ACTS[name]
+        rights = self.rights
+        authority = next(
+            way.authority
+            for way in self.open_ways(act)
+            if act.step != RIGHTS_STEP or (rights is not None and way.role == rights.role)
+        )
         first, last = {"owner": (3, 4), "named_peer": (0, 4)}.get(authority, (0, 3))
         raised = self.raised.get(name)
         at = first if raised is None else first + len(raised.reached)

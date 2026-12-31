@@ -13,7 +13,7 @@ from the events and from the time that the caller named.
 Examples
 --------
 >>> REASONS[0], REASONS[-1]
-('other_cycle', 'blocker_off_route')
+('other_cycle', 'program_not_relied_on')
 >>> BOUNDS
 ('chronology_capped', 'retrospective_only', 'development_comparison_at_most')
 """
@@ -61,6 +61,7 @@ type Reason = Literal[
     "wrong_repair_link",
     "window_still_open",
     "blocker_off_route",
+    "program_not_relied_on",
 ]
 type Bound = Literal["chronology_capped", "retrospective_only", "development_comparison_at_most"]
 type Relation = Literal["same_party", "distinct_party_same_vendor", "distinct_vendor"]
@@ -89,6 +90,7 @@ REASONS: tuple[Reason, ...] = (
     "wrong_repair_link",
     "window_still_open",
     "blocker_off_route",
+    "program_not_relied_on",
 )
 #: What a cycle can no longer claim.
 BOUNDS: tuple[Bound, ...] = (
@@ -225,6 +227,9 @@ class CycleState:
         Every failure state that was reached, repaired or not.
     bounds : tuple[Bound, ...]
         What the cycle can no longer claim.
+    vouched : tuple[ActName, ...]
+        The acts whose program the freeze vouches for and that has not failed a challenge since.
+        What another program decides is provisional until a named peer confirms it.
     ceiling : Ceiling | None
         The ceiling of the admission that stands; ``None`` without one.
     frame_sha256 : str | None
@@ -252,6 +257,7 @@ class CycleState:
     refusals: tuple[OpenRefusal, ...]
     failures: tuple[Failure, ...]
     bounds: tuple[Bound, ...]
+    vouched: tuple[ActName, ...]
     ceiling: Ceiling | None
     frame_sha256: str | None
     frozen_sha256: str | None

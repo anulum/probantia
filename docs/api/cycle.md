@@ -36,6 +36,8 @@ When the report itself cannot be written, the exit code is 3 at least.
 
 The file is read only when it is a regular file; a symbolic link, a pipe or a device is refused. A history has at most 16 MiB.
 
+`vouched` in a state names the acts whose program is believed without a confirmation, because the freeze cites [a planted challenge](../cycle-steps.md#when-a-program-decides) that it held.
+
 A legal history is one whose events respect the table. Whether the named parties wrote them, and whether the cited records exist and say what they should, is not checked.
 
 ::: probantia.cycle

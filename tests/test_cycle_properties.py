@@ -35,7 +35,10 @@ from cycle_documents import (
     ADMITTED,
     ALLOWED,
     COMPARED,
+    CONFIRMED_ADMITTED,
+    CONFIRMED_COMPARED,
     FROZEN,
+    OPENED,
     REGISTERED,
     REPORTED,
     REVIEWED,
@@ -47,10 +50,17 @@ from cycle_documents import (
 )
 from probantia.cycle import cycle_state
 from probantia.event_json import history_sha256, read_events, write_events
-from probantia.events import AdmissionTerms, Event, ExecutionTerms, FreezeTerms, ReportTerms
+from probantia.events import (
+    AdmissionTerms,
+    ChallengeTerms,
+    Event,
+    ExecutionTerms,
+    FreezeTerms,
+    ReportTerms,
+)
 from probantia.state import REASONS, CycleState, Refusal
-from probantia.steps import ACTS, PLACES, ActName
-from probantia.synthetic import synthetic_event, synthetic_party
+from probantia.steps import ACTS, PLACES, PROGRAM_ACTS, ActName
+from probantia.synthetic import synthetic_event, synthetic_party, synthetic_programs
 
 set_hypothesis_home_dir(Path(__file__).resolve().parents[1] / ".tool-cache/hypothesis")
 #: No example database: a failure prints the example, and nothing depends on an earlier run. The
@@ -59,24 +69,29 @@ PROFILE = settings(database=None, deadline=timedelta(minutes=2), max_examples=40
 
 
 @cache
-def _grown(moves: tuple[Move, ...]) -> tuple[Event, ...]:
+def _grown(start: tuple[tuple[Move, ...], tuple[ActName, ...]]) -> tuple[Event, ...]:
     """Grow a starting history when it is first drawn, once for all examples."""
-    return grow((), *moves)
+    moves, vouched = start
+    return grow((), *moves, programs=synthetic_programs(vouched))
 
 
 #: Histories from which a random walk can start, so that it also reaches the late steps. They grow
 #: when an example is drawn, so that a fault of the package fails a test and not its collection.
 STARTS: st.SearchStrategy[tuple[Event, ...]] = st.sampled_from(
     (
-        (),
-        REVIEWED,
-        FROZEN,
-        REGISTERED,
-        (*REGISTERED, *ALLOWED),
-        (*REGISTERED, *RUN),
-        COMPARED,
-        ADMITTED,
-        REPORTED,
+        ((), PROGRAM_ACTS),
+        (REVIEWED, PROGRAM_ACTS),
+        (FROZEN, PROGRAM_ACTS),
+        (REGISTERED, PROGRAM_ACTS),
+        ((*REGISTERED, *ALLOWED), PROGRAM_ACTS),
+        ((*REGISTERED, *RUN), PROGRAM_ACTS),
+        (COMPARED, PROGRAM_ACTS),
+        (ADMITTED, PROGRAM_ACTS),
+        (REPORTED, PROGRAM_ACTS),
+        ((*REGISTERED, *RUN, *OPENED), ()),
+        ((*REGISTERED, *RUN, *OPENED), ("compare_replay", "decide_report")),
+        (CONFIRMED_COMPARED, ()),
+        (CONFIRMED_ADMITTED, ()),
     )
 ).map(_grown)
 MOVES: tuple[Move, ...] = tuple(
@@ -157,7 +172,78 @@ def _broken_rules(history: tuple[Event, ...], state: CycleState) -> list[str]:
         withdrawn = _has(_after_last(before, "decide_admission"), "withdraw_record", "recorded")
         late = event.act in ("assemble_report", "decide_release", "publish")
         judged.append(("a step after a withdrawal without an admission", withdrawn and late))
+        relied_on = RESTS_ON.get(event.act, ())
+        judged.append(
+            (
+                "an answer that nobody vouches for",
+                not all(_stands(before, act, event.act in BELOW_ADMISSION) for act in relied_on),
+            )
+        )
     return [rule for rule, broken in judged if broken]
+
+
+#: Acts below an admission; a program that fails after it leaves a doubt and stops none of them.
+BELOW_ADMISSION: tuple[ActName, ...] = (
+    "assemble_report",
+    "propose_model_update",
+    "decide_release",
+)
+#: The answers of programs on which an act rests, and the act that confirms each of them.
+RESTS_ON: Mapping[ActName, tuple[ActName, ...]] = {
+    "replay_run": ("check_custody",),
+    "decide_admission": ("check_custody", "compare_replay"),
+    "confirm_admission": ("check_custody", "compare_replay"),
+    "assemble_report": ("decide_admission",),
+    "propose_model_update": ("decide_report",),
+    "decide_release": ("decide_report",),
+}
+CONFIRMING: Mapping[ActName, ActName] = {
+    "check_custody": "confirm_custody",
+    "compare_replay": "confirm_comparison",
+    "decide_admission": "confirm_admission",
+    "decide_report": "confirm_report",
+}
+
+
+def _stands(history: tuple[Event, ...], act: ActName, admitted: bool) -> bool:
+    """Say from the events alone whether the last answer of a program counts.
+
+    It counts when a peer confirmed it. It also counts when the freeze vouched for the program and
+    the program failed no challenge since. For an act below an admission it counts too when a record
+    was admitted at the time of each such failure.
+    """
+    taken = max(
+        at for at, event in enumerate(history) if event.act == act and event.outcome != "refused"
+    )
+    if _has(history[taken:], CONFIRMING[act], "confirmed"):
+        return True
+    frozen, terms = [
+        (at, event.terms)
+        for at, event in enumerate(history[:taken])
+        if isinstance(event.terms, FreezeTerms)
+    ][-1]
+    [program] = [found for found in terms.programs if found.act == act]
+    shown = program.challenge
+    subject = program.distribution_sha256
+    failed = [
+        at
+        for at, event in enumerate(history)
+        if at > frozen and event.terms == ChallengeTerms(subject)
+    ]
+    counts = shown is not None and (shown.outcome, shown.separate_runner) == ("held", True)
+    return (
+        counts
+        and all(at > taken for at in failed)
+        and (not failed or (admitted and all(_admitted(history[:at]) for at in failed)))
+    )
+
+
+def _admitted(history: tuple[Event, ...]) -> bool:
+    """Say whether a record was admitted in force and not withdrawn since."""
+    since = _after_last(history, "decide_admission")
+    admitted = _has(history, "decide_admission", "admitted")
+    withdrawn = _has(since, "withdraw_record", "recorded")
+    return admitted and not withdrawn and _stands(history, "decide_admission", True)
 
 
 def _judged_start(event: Event, before: tuple[Event, ...]) -> list[tuple[str, bool]]:
@@ -219,6 +305,8 @@ def _walk(draw: st.DrawFn, history: tuple[Event, ...], steps: int) -> tuple[Even
         offered = {act.act for act in state.next_acts}
         if state.overdue:
             offered.add("raise_blocker")
+        if state.vouched:
+            offered.add("report_failed_challenge")
         act = draw(st.sampled_from(sorted(offered)))
         possible = dict(_results(act, history, at))
         event = possible[draw(st.sampled_from(sorted(possible)))]
@@ -249,7 +337,7 @@ def walks(draw: st.DrawFn) -> tuple[Event, ...]:
 @PROFILE
 @given(walks())
 def test_what_the_state_offers_is_legal(history: tuple[Event, ...]) -> None:
-    """Accept every act that the state offered, with each outcome, and keep the eight rules."""
+    """Accept every act that the state offered, with each outcome, and keep the rules."""
     state = _answer(history)
     assert isinstance(state, CycleState), state
     _check(history, state)
@@ -269,6 +357,8 @@ def test_a_further_event_changes_no_earlier_meaning(
     told = tuple(failure for failure in part.failures if failure.sequence is not None)
     assert whole.failures[: len(told)] == told
     assert set(part.bounds) - {"development_comparison_at_most"} <= set(whole.bounds)
+    frozen_anew = _has(history[cut:], "freeze_protocol", "given")
+    assert frozen_anew or {*whole.vouched} <= {*part.vouched}
 
 
 @PROFILE
@@ -342,7 +432,7 @@ class Cycles(RuleBasedStateMachine):
 
     @rule(move=st.sampled_from(MOVES), place=st.integers(0, 2))
     def try_any_act(self, move: Move, place: int) -> None:
-        """Accept an act exactly when the state offers it; two acts are recorded without an offer."""
+        """Accept an act exactly when the state offers it; three acts are recorded without an offer."""
         state = cycle_state(self.history, text(self.at))
         assert isinstance(state, CycleState)
         act, outcome = move
@@ -351,6 +441,8 @@ class Cycles(RuleBasedStateMachine):
         offered = act in {found.act for found in state.next_acts}
         if act == "raise_blocker":
             offered = bool(state.overdue)
+        if act == "report_failed_challenge":  # the made-up one names a program that is believed
+            offered = bool(state.vouched)
         if act == "hand_on_blocker":
             stop = None if state.overdue else _next_stop(state)
             offered = stop is not None and (outcome == "deadlock") == (stop == "owner")
@@ -377,7 +469,7 @@ class Cycles(RuleBasedStateMachine):
 
     @invariant()
     def the_rules_hold(self) -> None:
-        """Keep the eight rules after every event."""
+        """Keep the rules after every event."""
         state = cycle_state(self.history, text(self.at))
         assert isinstance(state, CycleState)
         _check(self.history, state)
@@ -411,6 +503,15 @@ def test_cycles_in_any_order() -> None:
     for member in ("word", "cycle"):
         known.tamper(member, ("assemble_report", "recorded"))
         known.the_rules_hold()
+    known.begin(grow((), *ADMITTED))
+    for _ in range(len(PROGRAM_ACTS) + 1):  # the last one finds no program that is believed
+        known.try_any_act(("report_failed_challenge", "recorded"), 0)
+        known.the_rules_hold()
+    known.try_any_act(("assemble_report", "recorded"), 0)
+    known.the_rules_hold()
+    known.begin(grow((), *CONFIRMED_ADMITTED, programs=synthetic_programs(())))
+    known.try_any_act(("assemble_report", "recorded"), 0)
+    known.the_rules_hold()
     # The class that the library makes for this names the library's file as the place of the test.
     drawn = settings(PROFILE, max_examples=30, stateful_step_count=15)
     run_state_machine_as_test(Cycles, settings=drawn)

@@ -36,12 +36,13 @@ The Python repository controls and their dedicated tests are enrolled in:
 
 The cycle of steps is `probantia.cycle.cycle_state`, run as `probantia cycle state` and `probantia cycle dry` through the command module `probantia.command`.
 
-**What its tests establish** (`tests/test_steps.py`, `tests/test_event_json.py`, `tests/test_cycle.py`, `tests/test_cycle_rules.py`, `tests/test_cycle_properties.py`, `tests/test_dry_cycle.py`, `tests/test_cycle_command.py`):
+**What its tests establish** (`tests/test_steps.py`, `tests/test_event_json.py`, `tests/test_cycle.py`, `tests/test_cycle_rules.py`, `tests/test_program_trust.py`, `tests/test_cycle_properties.py`, `tests/test_dry_cycle.py`, `tests/test_cycle_command.py`):
 
 - the table of the package and the published steps in `docs/cycle-steps.md` are equal row by row, so neither changes alone;
 - the reader of events and the hosted JSON Schema give one answer for every kind of event with a member removed, added or given another type;
 - one whole cycle, written by hand with four parties, is legal, and each of its windows, blockers, repairs and refusals gives the state that the tests write out;
-- each of the eight rules refuses or records what breaks it, and each refusal has a legal neighbour that differs in the one fact;
+- each of the first eight rules refuses or records what breaks it, and each refusal has a legal neighbour that differs in the one fact;
+- what a program decided is provisional until a named peer confirms it, unless the freeze vouches for the program by a challenge that held, that tested exactly this program and that neither the planter nor the realiser ran; every other challenge gives the same states as none; a program that fails a challenge during a cycle is believed no longer, and after an admission only the party with the rights answers;
 - for random walks, every act that the state offers is accepted and no other, a further event changes no earlier meaning, and an independent statement of the rules finds nothing in an accepted history;
 - the dry cycle reaches everything that the published steps list, and misses something as soon as one of its scenarios is left out;
 - the command ends with its own exit code for a legal, a refused, an unreadable and an unavailable file, in real processes.

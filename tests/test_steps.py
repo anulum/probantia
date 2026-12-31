@@ -22,10 +22,13 @@ from probantia.events import EventErrorCode
 from probantia.steps import (
     ACTS,
     AUTHORITIES,
+    CHALLENGE_ACT,
     EVIDENCE,
     FAILURE_STATES,
     FIXED_ROLES,
     PLACES,
+    PROGRAM_ACTS,
+    PROVISIONAL,
     REPEATED_EVIDENCE,
     ROLES,
     ROUTE,
@@ -75,8 +78,10 @@ def _condition(act: Act) -> tuple[str, ...]:
         waited if act.awaited else "no",
         f"`{act.overdue}`" if act.overdue else "—",
         "yes" if act.clock_runs_on else "no",
+        f"{act.hours} h" if act.hours else "—",
         f"the {act.word}" if act.word else "—",
         _words(act.apart_from) + vendor,
+        f"`{act.unconfirmed}`" if act.unconfirmed else "—",
     )
 
 
@@ -89,7 +94,7 @@ def _end(act: Act, outcome: Outcome) -> tuple[str, ...]:
         f"`{outcome.name}`",
         _words(outcome.needs),
         _words(outcome.cites),
-        _words(outcome.leaves),
+        f"what `{outcome.releases}` decided" if outcome.releases else _words(outcome.leaves),
         _words(outcome.ends),
         f"{outcome.effect}, put off" if outcome.put_off else outcome.effect,
         "; ".join(failures) or "—",
@@ -177,6 +182,10 @@ def test_the_table_uses_every_word_and_no_other() -> None:
     """Leave no fact without an act that leaves it, and no failure state without its cause."""
     outcomes = [outcome for act in ACTS.values() for outcome in act.outcomes]
     left = {fact for outcome in outcomes for fact in outcome.leaves} | set(PLACES)
+    left |= {
+        *PROVISIONAL.values(),
+        "doubt",
+    }  # what a program decides, and what remains when it fails
     asked = {need for act in ACTS.values() for way in act.ways for need in way.needs}
     asked |= {bar for act in ACTS.values() for bar in act.bars}
     asked |= {fact for step in STEPS for fact in step.done}
@@ -205,7 +214,32 @@ def test_each_step_owns_its_acts_and_failure_states() -> None:
             reached.add("foreign_authority_ignored")
         assert reached - {None} == stated
         assert {act.step for act in step.acts} == {step.number}
-    assert {act.step for act in STALL_ACTS} == {0}
+    assert {act.step for act in (*STALL_ACTS, CHALLENGE_ACT)} == {0}
+
+
+def test_every_answer_of_a_program_has_its_confirmation() -> None:
+    """Pair each act that a program decides with one act that puts its answer in force or ends it."""
+    confirming = {
+        outcome.releases: act
+        for act in ACTS.values()
+        for outcome in act.outcomes
+        if outcome.releases is not None
+    }
+    assert tuple(confirming) == PROGRAM_ACTS
+    for name, act in confirming.items():
+        provisional = PROVISIONAL[name]
+        assert (act.step, act.hours) == (ACTS[name].step, 48)
+        assert [way.needs for way in act.ways] == [(provisional,)]
+        assert [way.authority for way in act.ways] == ["named_peer"]
+        assert provisional in ACTS[name].bars
+        confirmed, turned_down = act.outcomes
+        assert confirmed.ends == (provisional,) and provisional in turned_down.ends
+        assert turned_down.repaired_by == (name,)
+        assert {"author"} < {*act.apart_from}
+    assert {way.role for act in confirming.values() for way in act.ways} == {
+        "confirmer",
+        "second_vendor_reviewer",
+    }
 
 
 def test_only_the_owner_gives_words() -> None:

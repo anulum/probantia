@@ -23,7 +23,7 @@ from typing import Any
 
 from probantia.cycle import cycle_state
 from probantia.event_json import read_events
-from probantia.events import Event, ExecutionTerms
+from probantia.events import Event, ExecutionTerms, FreezeTerms, Program
 from probantia.state import CycleState, Refusal
 from probantia.steps import ActName, OutcomeName, Place
 from probantia.synthetic import synthetic_event
@@ -89,6 +89,19 @@ _FREEZE = {
     "custodian": KEEPER,
     "evaluator": SCORER,
     "windows": [{"step": 8, "hours": 12}],
+    "programs": [
+        {
+            "act": act,
+            "distribution_sha256": digest(f"program of {act}"),
+            "challenge": {
+                "score_sha256": digest(f"score of {act}"),
+                "subject_sha256": digest(f"program of {act}"),
+                "outcome": "held",
+                "separate_runner": True,
+            },
+        }
+        for act in ("check_custody", "compare_replay", "decide_admission", "decide_report")
+    ],
 }
 _PEER = (SPHERE, "domain_owner", "named_peer")
 _WORD = (OWNER, "owner", "owner")
@@ -250,6 +263,24 @@ REPORTED: tuple[Move, ...] = (
 )
 
 
+#: The same moves when nothing vouches for the programs, so that a peer confirms every answer.
+CONFIRMED_COMPARED: tuple[Move, ...] = (
+    *REGISTERED,
+    *RUN,
+    *OPENED,
+    ("check_custody", "recorded"),
+    ("confirm_custody", "confirmed"),
+    ("replay_run", "recorded"),
+    ("compare_replay", "reproduced"),
+    ("confirm_comparison", "confirmed"),
+)
+CONFIRMED_ADMITTED: tuple[Move, ...] = (
+    *CONFIRMED_COMPARED,
+    ("decide_admission", "admitted"),
+    ("confirm_admission", "confirmed"),
+)
+
+
 def attempt(
     history: tuple[Event, ...],
     act: ActName,
@@ -261,12 +292,23 @@ def attempt(
     return (*history, change(synthetic_event(history, act, outcome, at)))
 
 
-def grow(history: tuple[Event, ...], *moves: Move) -> tuple[Event, ...]:
-    """Add made-up events, one each hour, every one of which must be legal."""
+def grow(
+    history: tuple[Event, ...], *moves: Move, programs: tuple[Program, ...] | None = None
+) -> tuple[Event, ...]:
+    """Add made-up events, one each hour, every one of which must be legal.
+
+    A freeze among them names the given programs, or without any those that are all vouched for.
+    """
     for act, outcome in moves:
-        history = attempt(history, act, outcome)
+        history = attempt(history, act, outcome, lambda event: _naming(event, programs))
         legal(history)
     return history
+
+
+def _naming(event: Event, programs: tuple[Program, ...] | None) -> Event:
+    if programs is None or not isinstance(event.terms, FreezeTerms):
+        return event
+    return replace(event, terms=replace(event.terms, programs=programs))
 
 
 def request_at(history: tuple[Event, ...], place: Place) -> tuple[Event, ...]:

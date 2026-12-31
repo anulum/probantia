@@ -150,13 +150,13 @@ probantia cycle state events.json 2026-03-05T09:00:00Z
 
 ## Go through every state
 
-The dry cycle goes through 13 invented cycles and reports whether every step, failure state, refusal and repair was reached.
+The dry cycle goes through 17 invented cycles and reports whether every step, failure state, refusal and repair was reached.
 
 ```pycon
 >>> from probantia.dry_cycle import dry_cycle
 >>> result = dry_cycle()
 >>> result.complete, result.missing, result.cycles
-(True, (), 13)
+(True, (), 17)
 
 ```
 

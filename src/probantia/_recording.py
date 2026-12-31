@@ -18,17 +18,18 @@ from dataclasses import replace
 from datetime import datetime
 
 from probantia._judgement import Case, expected_repairs
-from probantia._standing import Raised, Standing, Wait, default_windows, moment
+from probantia._standing import Answer, Raised, Standing, Wait, default_windows, moment
 from probantia.events import (
     AdmissionTerms,
     BlockerTerms,
+    ChallengeTerms,
     Event,
     ExecutionTerms,
     FreezeTerms,
     ReportTerms,
 )
 from probantia.state import Meaning, OpenRefusal
-from probantia.steps import ACTS, Act, ActName, Fact, FailureState
+from probantia.steps import ACTS, PROVISIONAL, Act, ActName, Fact, FailureState
 
 
 def lapsed(standing: Standing, at: datetime) -> tuple[ActName, ...]:
@@ -99,11 +100,20 @@ def _take_effect(case: Case, place: int, repairs: tuple[int, ...]) -> None:
     standing, event, outcome = case.standing, case.event, case.outcome
     for ended in outcome.ends:
         standing.facts.pop(ended, None)
-    standing.facts.update(dict.fromkeys(outcome.leaves, place))
     standing.holders[event.actor.role] = event.actor.party
     if event.actor.authority == "agent":
         standing.agents.add(event.actor.party.name)
-    _fix_terms(standing, event, place)
+    if event.act in PROVISIONAL and outcome.leaves:
+        standing.answers[event.act] = answer = Answer(outcome.leaves, event)
+        if event.act in standing.programs:
+            _put_in_force(standing, answer, place)
+        else:
+            standing.facts[PROVISIONAL[event.act]] = place
+    else:
+        _put_in_force(standing, Answer(outcome.leaves, event), place)
+    if outcome.releases is not None:
+        _put_in_force(standing, standing.answers.pop(outcome.releases), place)
+    _hold_back(standing, place)
     if case.act.frame == "new":
         standing.frame = event.frame_sha256
     for repaired in repairs:
@@ -117,6 +127,46 @@ def _take_effect(case: Case, place: int, repairs: tuple[int, ...]) -> None:
             repaired_by=outcome.repaired_by,
         )
     _renew_waits(standing, case.act, place, moment(event.recorded_utc))
+
+
+def _put_in_force(standing: Standing, answer: Answer, place: int) -> None:
+    """Let the facts of an answer stand, and what its event states besides."""
+    standing.facts.update(dict.fromkeys(answer.facts, place))
+    _fix_terms(standing, answer.event, place)
+
+
+def _distrust(standing: Standing, subject: str, place: int) -> None:
+    """Take back the trust in a program that missed planted defects.
+
+    Only the party which holds the rights can take an admitted record back, so beside one that rests
+    on this program a doubt remains.
+    """
+    standing.programs = {
+        name: program for name, program in standing.programs.items() if program != subject
+    }
+    if "admission" in standing.facts and _unsupported(standing):
+        standing.facts["doubt"] = place
+
+
+def _unsupported(standing: Standing) -> list[ActName]:
+    """Return the acts whose answer is in force although nothing vouches for it any more."""
+    return [
+        name
+        for name, answer in standing.answers.items()
+        if name not in standing.programs and answer.facts[0] in standing.facts
+    ]
+
+
+def _hold_back(standing: Standing, place: int) -> None:
+    """Make every unsupported answer provisional, unless a record was admitted on it.
+
+    The answers below a withdrawn record wait for its restoration, because nothing else can follow.
+    """
+    if not standing.facts.keys() & {"admission", "withdrawal"}:
+        for name in _unsupported(standing):
+            for fact in standing.answers[name].facts:
+                del standing.facts[fact]
+            standing.facts[PROVISIONAL[name]] = place
 
 
 def _fix_terms(standing: Standing, event: Event, place: int) -> None:
@@ -133,6 +183,11 @@ def _fix_terms(standing: Standing, event: Event, place: int) -> None:
             )
             standing.windows = default_windows()  # nothing holds on from an earlier freeze
             standing.windows.update({window.step: window.hours for window in terms.windows})
+            standing.programs = {
+                program.act: program.distribution_sha256
+                for program in terms.programs
+                if program.vouched_for
+            }
         case ExecutionTerms() as terms:
             standing.facts[terms.place] = place
         case AdmissionTerms() as terms:
@@ -143,6 +198,8 @@ def _fix_terms(standing: Standing, event: Event, place: int) -> None:
             standing.report = event.records[0].sha256
         case BlockerTerms() as terms:
             _reach(standing, terms, place)
+        case ChallengeTerms() as terms:
+            _distrust(standing, terms.subject_sha256, place)
         case _:  # an outcome that states nothing besides
             pass
 
@@ -178,11 +235,13 @@ def _wait(
     """Return the waiting for one act after an event.
 
     It goes on as it was when the event left nothing anew that the act needs. Within a step whose
-    window covers several acts, the next one takes over the window. Otherwise a new one begins.
+    window covers several acts, the next one takes over the window. Otherwise a new one begins, and
+    always for an act that has a window of its own.
     """
     needs: set[Fact] = {need for way in standing.open_ways(act) for need in way.needs}
     if act.name in before and all(standing.facts[need] != place for need in needs):
         return before[act.name]
-    if taken.clock_runs_on and taken.step == act.step and taken.name in before:
+    goes_on = taken.clock_runs_on and taken.step == act.step and act.hours is None
+    if goes_on and taken.name in before:
         return replace(before[taken.name], begun=place)
-    return Wait(begun=place, since=at, due=standing.due(act.step, at))
+    return Wait(begun=place, since=at, due=standing.due(act, at))

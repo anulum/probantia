@@ -53,6 +53,11 @@
           "count": 2,
           "function": "Members.set_of",
           "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "flag",
+          "kind": "raise"
         }
       ],
       "path": "src/probantia/_closed_object.py",
@@ -119,7 +124,7 @@
       ]
     },
     {
-      "decisions": 84,
+      "decisions": 86,
       "guards": [
         {
           "count": 1,
@@ -170,11 +175,12 @@
       "path": "src/probantia/_judgement.py",
       "tests": [
         "tests/test_cycle.py",
-        "tests/test_cycle_rules.py"
+        "tests/test_cycle_rules.py",
+        "tests/test_program_trust.py"
       ]
     },
     {
-      "decisions": 27,
+      "decisions": 49,
       "guards": [
         {
           "count": 1,
@@ -190,7 +196,8 @@
       "path": "src/probantia/_recording.py",
       "tests": [
         "tests/test_cycle.py",
-        "tests/test_cycle_rules.py"
+        "tests/test_cycle_rules.py",
+        "tests/test_program_trust.py"
       ]
     },
     {
@@ -268,7 +275,7 @@
       ]
     },
     {
-      "decisions": 3,
+      "decisions": 5,
       "guards": [],
       "path": "src/probantia/_scenarios.py",
       "tests": [
@@ -452,7 +459,7 @@
       ]
     },
     {
-      "decisions": 23,
+      "decisions": 31,
       "guards": [
         {
           "count": 1,
@@ -468,7 +475,8 @@
       "path": "src/probantia/_standing.py",
       "tests": [
         "tests/test_cycle.py",
-        "tests/test_cycle_rules.py"
+        "tests/test_cycle_rules.py",
+        "tests/test_program_trust.py"
       ]
     },
     {
@@ -541,7 +549,7 @@
       ]
     },
     {
-      "decisions": 37,
+      "decisions": 39,
       "guards": [
         {
           "count": 1,
@@ -562,7 +570,8 @@
       "path": "src/probantia/cycle.py",
       "tests": [
         "tests/test_cycle.py",
-        "tests/test_cycle_rules.py"
+        "tests/test_cycle_rules.py",
+        "tests/test_program_trust.py"
       ]
     },
     {
@@ -634,11 +643,24 @@
           "count": 2,
           "function": "_windows",
           "kind": "raise"
+        },
+        {
+          "count": 2,
+          "function": "_programs",
+          "kind": "raise"
         }
       ],
       "path": "src/probantia/event_json.py",
       "tests": [
         "tests/test_event_json.py"
+      ]
+    },
+    {
+      "decisions": 4,
+      "guards": [],
+      "path": "src/probantia/events.py",
+      "tests": [
+        "tests/test_program_trust.py"
       ]
     },
     {
@@ -1089,7 +1111,15 @@
       ]
     },
     {
-      "decisions": 25,
+      "decisions": 2,
+      "guards": [],
+      "path": "src/probantia/steps.py",
+      "tests": [
+        "tests/test_steps.py"
+      ]
+    },
+    {
+      "decisions": 29,
       "guards": [
         {
           "count": 2,
@@ -1115,7 +1145,8 @@
       "path": "src/probantia/synthetic.py",
       "tests": [
         "tests/test_dry_cycle.py",
-        "tests/test_cycle_properties.py"
+        "tests/test_cycle_properties.py",
+        "tests/test_program_trust.py"
       ]
     },
     {
