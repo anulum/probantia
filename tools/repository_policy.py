@@ -333,6 +333,7 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         ".github/workflows/proofs.yml",
         "docs/proofs.md",
         "proofs/Cases.lean",
+        "proofs/FalseTable.lean",
         "proofs/lakefile.toml",
         "proofs/lean-toolchain",
         "proofs/Proofs/Audit.lean",
