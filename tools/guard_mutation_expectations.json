@@ -591,11 +591,17 @@
           "count": 1,
           "function": "_answer",
           "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_stamped",
+          "kind": "return"
         }
       ],
       "path": "src/probantia/cycle_command.py",
       "tests": [
         "tests/test_cycle_command.py",
+        "tests/test_history_stamp.py",
         "tests/test_planted_cycles.py"
       ]
     },
@@ -1606,6 +1612,20 @@
       "path": "src/probantia/_time_stamp.py",
       "tests": [
         "tests/test_time_stamp.py"
+      ]
+    },
+    {
+      "decisions": 1,
+      "guards": [
+        {
+          "count": 2,
+          "function": "stamped_history",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_history_stamp.py",
+      "tests": [
+        "tests/test_history_stamp.py"
       ]
     }
   ]

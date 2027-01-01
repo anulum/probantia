@@ -34,7 +34,7 @@ Foundation qualification is in progress.
 
 ## The folder of a cycle
 
-**The recorder believes its caller.** It checks what an event says and not who hands it over. Whoever may write into the folder can add an event in any name, and can replace the whole history by another legal one. Nothing is signed. Keep the digest of the history elsewhere. The one order that can be shown without the recorder is that of the forecasts and the run, by a [time stamp](api/cycle-programs.md#when-the-forecasts-were-registered).
+**The recorder believes its caller.** It checks what an event says and not who hands it over. Whoever may write into the folder can add an event in any name, and can replace the whole history by another legal one. Nothing is signed. A time stamp of an outside authority over the digest of the history shows [which events stood there, and by when](api/cycle.md#what-somebody-outside-has-seen), so a history that is written anew later no longer fits it. It does not show who wrote an event. A stamp over the [forecasts](api/cycle-programs.md#when-the-forecasts-were-registered) shows their order with the run.
 
 **A time stamp is as good as its authority.** Whoever owns a key that leads to a frozen root can give any time. The freeze names the root, so the owner decides whom the study trusts, and the program checks nothing about the authority but the signature. It calls `/usr/bin/openssl` with fixed arguments in an environment of its own; a machine where somebody else can write to that file shows nothing.
 

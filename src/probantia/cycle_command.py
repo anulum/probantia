@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — the cycle command
@@ -14,6 +14,7 @@
     probantia cycle advance FOLDER ROSTER
     probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
     probantia cycle state EVENTS NOW
+    probantia cycle stamped EVENTS STAMP CERTIFICATES
     probantia cycle dry [SCENARIO ...]
 
 ``EVENTS`` is a file with one JSON array of events, or the folder of a cycle, and ``NOW`` a time in
@@ -41,6 +42,7 @@ from typing import TextIO
 from probantia._closed_object import plain, utc_second
 from probantia._command_report import emit, invalid_invocation, report
 from probantia._history_file import read_history_file
+from probantia._history_stamp import stamped_history
 from probantia._new_files import store_new_file
 from probantia._strict_json import JsonValue
 from probantia.act_programs import ProgramError
@@ -55,7 +57,7 @@ from probantia.cycle_folder import (
 )
 from probantia.dry_cycle import DRY_SCENARIOS, dry_cycle
 from probantia.event_json import event_value, read_events
-from probantia.events import EventError
+from probantia.events import Event, EventError
 from probantia.planted_cycles import PASSING, answer_challenge
 from probantia.roster import parse_roster
 from probantia.state import Refusal
@@ -72,17 +74,19 @@ _USAGE = (
     "       probantia cycle advance FOLDER ROSTER\n"
     "       probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE\n"
     "       probantia cycle state EVENTS NOW\n"
+    "       probantia cycle stamped EVENTS STAMP CERTIFICATES\n"
     "       probantia cycle dry [SCENARIO ...]\n"
     "open     make a folder that keeps the events of a new cycle\n"
     "record   add an event to the cycle in a folder when the table allows it\n"
     "advance  take the steps that need nobody, with the programs and the order of a roster\n"
     "answer   give a program that decides an act the cases of a planted challenge\n"
     "state    print where the cycle of a folder or of a file of events stands at the time NOW\n"
+    "stamped  say which events a time stamp of somebody outside covers, and by when they stood there\n"
     "dry      go through synthetic cycles until every step, failure and refusal was reached\n"
     f"scenarios: {', '.join(DRY_SCENARIOS)}\n"
-    "Exit 0 opened, recorded, answered, legal or complete, 2 no valid events or set,\n"
-    "3 unavailable file, 4 invalid invocation, 5 an event or a program is refused, a step stopped\n"
-    "or the dry cycle is incomplete.\n"
+    "Exit 0 opened, recorded, answered, legal, covered or complete, 2 no valid events or set,\n"
+    "3 unavailable file, 4 invalid invocation, 5 an event or a program is refused, a step stopped,\n"
+    "a stamp covers nothing or names an earlier time, or the dry cycle is incomplete.\n"
 )
 
 
@@ -118,6 +122,8 @@ def main(argv: Sequence[str] | None = None, *, output: TextIO | None = None) -> 
             return _answer(stream, Path(bundle), _DECIDED[act], program, runner, Path(file))
         case ["state", events, now]:
             return _state(stream, Path(events), now)
+        case ["stamped", events, stamp, certificates]:
+            return _stamped(stream, Path(events), Path(stamp), Path(certificates))
         case ["dry", *names] if set(names) <= set(DRY_SCENARIOS):
             return _dry(stream, names or DRY_SCENARIOS)
         case _:
@@ -202,14 +208,35 @@ def _record(output: TextIO, folder: Path, event: Path) -> int:
     return report(output, {"status": "recorded", **said}, 0)
 
 
+def _events(path: Path) -> tuple[Event, ...]:
+    """Read the events of a folder of a cycle or of a file."""
+    in_folder = path.is_dir() and not path.is_symlink()
+    return read_cycle(path).events if in_folder else read_events(read_history_file(path))
+
+
+def _stamped(output: TextIO, path: Path, stamp: Path, certificates: Path) -> int:
+    try:
+        events = _events(path)
+        found = stamped_history(events, stamp, certificates)
+    except (CycleFolderError, EventError) as error:
+        return _unreadable(output, error)
+    except OSError:
+        return report(output, {"status": "unavailable", "code": "file_unavailable"}, 3)
+    if found is None:
+        return report(output, {"status": "not_covered", "events": len(events)}, 5)
+    said = {"stamped": plain(found), "later_events": len(events) - found.events}
+    if not found.clocks_agree:
+        return report(output, {"status": "clocks_disagree", **said}, 5)
+    return report(output, {"status": "covered", **said}, 0)
+
+
 def _state(output: TextIO, path: Path, now: str) -> int:
     try:
         utc_second(now, "now")
     except EventError:
         return invalid_invocation(output)
     try:
-        in_folder = path.is_dir() and not path.is_symlink()
-        events = read_cycle(path).events if in_folder else read_events(read_history_file(path))
+        events = _events(path)
     except (CycleFolderError, EventError) as error:
         return _unreadable(output, error)
     except OSError:

@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — cycle reference
@@ -18,12 +18,14 @@ probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
 probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
+probantia cycle stamped EVENTS STAMP CERTIFICATES
 probantia cycle dry [SCENARIO ...]
 ```
 
 - `open` makes a folder that [keeps a new cycle](#keeping-a-cycle-in-a-folder), and `record` adds an event to it.
 - `advance` takes [the steps that need nobody](unattended-steps.md).
 - `state` reads `EVENTS`, the folder of a cycle or a file with one JSON array of [events](events.md), and answers for the time `NOW`, in whole seconds of UTC such as `2026-12-27T09:00:00Z`. It reads no clock.
+- `stamped` says which events [somebody outside has seen](#what-somebody-outside-has-seen), and by when.
 - `dry` goes through [invented cycles](dry-cycle.md) until everything that the table knows has been reached. With names of scenarios it goes through these only.
 
 Each prints one JSON report. Its `status` and the exit code say how it ended:
@@ -34,11 +36,14 @@ Each prints one JSON report. Its `status` and the exit code say how it ended:
 | `recorded` | 0 | The event has joined the history. `event` holds it as it was stored, and `state` the state with it. |
 | `answered` | 0 | Every case of a [planted challenge](planted-cycles.md) was given to the program. |
 | `legal` | 0 | Every event was allowed. `state` holds the state of the cycle. |
+| `covered` | 0 | A time stamp covers the history or its beginning. `stamped` says how much, and `later_events` how many have come since. |
 | `complete` | 0 | The dry cycle has reached everything. |
 | `unreadable` | 2 | The file or the folder holds no events in the strict form. `code` and `detail` name the fault and its place. |
 | `unavailable` | 3 | Something cannot be opened, read or stored, or another recorder holds the folder. |
 | `invalid_invocation` | 4 | The arguments are not those of the usage, or `NOW` is no time or lies before the last event. |
 | `refused` | 5 | An event may not follow the ones before it; `refusal` names it with every reason. Or the program for a challenge is unknown, altered or another release; `code` says which. |
+| `not_covered` | 5 | The time stamp is about something else, is broken or leads to none of the certificates. |
+| `clocks_disagree` | 5 | The stamp covers events, but the recorder dated the last of them after the moment at which the authority had seen it. |
 | `incomplete` | 5 | The dry cycle has missed something. `missing` lists it. |
 
 When the report itself cannot be written, the exit code is 3 at least.
@@ -48,6 +53,20 @@ The file is read only when it is a regular file; a symbolic link, a pipe or a de
 `vouched` in a state names the acts whose program is believed without a confirmation, because the freeze cites [a planted challenge](../cycle-steps.md#when-a-program-decides) that it held.
 
 A legal history is one whose events respect the table. Whether the named parties wrote them, and whether the cited records exist and say what they should, is not checked.
+
+## What somebody outside has seen
+
+A history dates its own events, and whoever may write into the folder can replace it by another legal one. The state prints `history_sha256`, which names every event with its time. A [time stamp](cycle-programs.md#when-the-forecasts-were-registered) over this digest shows that the history stood there, event by event, when the authority answered:
+
+```sh
+openssl ts -query -digest HISTORY_SHA256 -sha256 -cert -out head.tsq
+curl -sS -H "Content-Type: application/timestamp-query" --data-binary @head.tsq ADDRESS > head.tsr
+probantia cycle stamped cycle head.tsr certificates.pem
+```
+
+The authority sees the digest and nothing of the cycle. Later events do not harm a stamp: it covers the beginning that it was made for, and the answer says how many events came after. When one of the covered events was changed, left out or added later, the stamp covers nothing any more, and the answer is `not_covered`.
+
+Keep the answers outside the folder of the cycle, where somebody else holds them too. A missing stamp proves nothing, so agree beforehand after which acts one is made. A stamp says nothing about the truth of an event, only that it was there, and the package asks no authority itself.
 
 ## Keeping a cycle in a folder
 

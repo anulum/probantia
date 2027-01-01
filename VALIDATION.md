@@ -159,6 +159,19 @@ The submission of a cycle is written and decided by `probantia.admission_program
 
 **Limits.** No envelope is known to this program.
 
+## A history that somebody outside has seen
+
+How much of a history a time stamp covers is said by `probantia cycle stamped`.
+
+**What its tests establish** (`tests/test_history_stamp.py`), with an authority that the tests run themselves:
+
+- a stamp covers the events that stood there, whatever came after, and the answer names the last of them and the moment;
+- when a covered event is changed or left out, the stamp covers nothing; neither does one of a stranger or a file that only carries the digest;
+- a recorder that dates an event after the authority has seen it is named;
+- what cannot be read is told from a stamp that covers nothing.
+
+**Limits.** A stamp shows that events stood there, not who wrote them or whether they are true.
+
 ## Planted cycles
 
 A program that decides gets the cases of a planted challenge from `probantia.planted_cycles`.
