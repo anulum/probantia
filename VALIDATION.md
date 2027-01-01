@@ -179,7 +179,7 @@ A program that decides gets the cases of a planted challenge from `probantia.pla
 **What its tests establish** (`tests/test_planted_cycles.py`), with archives of a real cycle and the installed programs of this package:
 
 - for each of the four acts a sound cycle is accepted and a planted one refused, whether the program gives its refusal or ends;
-- an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, and a folder that is no cycle stay unanswered with the reason;
+- an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, one that is a long chain of headers, and a folder that is no cycle stay unanswered with the reason;
 - a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;
 - nothing is started when the set tests another release or a case has other bytes than its name.
 

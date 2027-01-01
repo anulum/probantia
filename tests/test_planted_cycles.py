@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — tests of a planted challenge for a program that decides
@@ -159,10 +159,20 @@ def _compressed(data: bytes) -> bytes:
     return packed_again.getvalue()
 
 
+def _only_headers(count: int) -> bytes:
+    """Return an archive of extended headers, each of which speaks about the next one."""
+    kinds = (tarfile.XHDTYPE, tarfile.GNUTYPE_LONGNAME)
+    members = [tarfile.TarInfo("header") for _ in range(count)]
+    for at, member in enumerate(members):
+        member.type = kinds[at % 2]
+    return b"".join(member.tobuf(tarfile.USTAR_FORMAT) for member in members)
+
+
 UNSEEN: dict[str, tuple[bytes, str]] = {
     "no archive": (b"a cycle" * 100, "no_archive"),
     "a compressed one": (_compressed(b""), "no_archive"),
     "a cut one": (_archive(("cycle.json", tarfile.REGTYPE, b"x" * 2000))[:1024], "no_archive"),
+    "a chain of headers": (_only_headers(3000), "no_archive"),
     "a file without its folder": (
         _archive(("events/one", tarfile.REGTYPE, b"{}")),
         "no_archive",

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — the cycles of a planted challenge given to a program that decides
@@ -134,7 +134,8 @@ def unpack_cycle(data: bytes, folder: Path) -> None:
                 _lay(archive, member, folder)
     except CycleFolderError:
         raise
-    except (tarfile.TarError, OSError, ValueError):
+    except (tarfile.TarError, OSError, ValueError, RecursionError):
+        # The library reads a chain of extended headers by recursion, one level for each.
         raise CycleFolderError("no_archive", "the file is no whole archive of a folder") from None
 
 
