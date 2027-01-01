@@ -1942,7 +1942,7 @@ PROBANTIA — programs reference
 <tr>
 <td><code>compare-with-experiment</code></td>
 <td><code>compare_replay</code></td>
-<td>Asks the installed experiment of the study whether both results agree.</td>
+<td>Makes sure that the run was repeated, and asks the installed experiment of the study whether both results agree.</td>
 </tr>
 <tr>
 <td><code>decide-by-gates</code></td>
@@ -1957,7 +1957,7 @@ PROBANTIA — programs reference
 <tr>
 <td><code>hold-report-to-receipt</code></td>
 <td><code>decide_report</code></td>
-<td>Derives the report once more and refuses one that says more.</td>
+<td>Reads the receipt itself, derives the report once more and refuses one that says more.</td>
 </tr>
 </tbody>
 </table>
@@ -2046,9 +2046,12 @@ curl -sS -H &quot;Content-Type: application/timestamp-query&quot; --data-binary 
 <li>the run is not complete, or its folder is not as its documents say;</li>
 <li>the opened output is another one, or a kept record has other bytes;</li>
 <li>the cycle does not keep the order of the run, the scorer or the verdict;</li>
+<li>what stands for the replay is the run itself, a copy of it or the replay of another run;</li>
+<li>the comparison is one of other results or under another plan;</li>
+<li>the receipt is about other evidence or other terms, or the history states another ceiling than the receipt;</li>
 <li>the installed experiment is broken, refuses the results or has another plan than the frozen one;</li>
 <li>the terms name another release for the gates;</li>
-<li>a report has another content than the cycle gives.</li>
+<li>a report has another content than the cycle gives, to the byte of each member.</li>
 </ul>
 <p>Two answers are refusals and are recorded: <code>not_reproduced</code>, also when the experiment cannot tell, and a report that claims another reference, another strength or another use than was admitted.</p>
 <h2 id="what-is-not-shown">What is not shown</h2>
@@ -2056,6 +2059,7 @@ curl -sS -H &quot;Content-Type: application/timestamp-query&quot; --data-binary 
 <li>These programs are trusted no more than any other. Until somebody else has tried to fool them with a <a href="../planted-cycles/">planted challenge</a>, a peer confirms what they decide.</li>
 <li>The programs that decide run on the machine of the loop, with its rights.</li>
 <li>A withdrawal that happened elsewhere is not known to them.</li>
+<li>Somebody who may write into the folder can still forge a replay with documents of its own, because nothing is signed. Leave the replay to another party, on another machine where that is possible.</li>
 </ul>
 
 

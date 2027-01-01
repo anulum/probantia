@@ -2081,7 +2081,8 @@ PROBANTIA — repository foundation
 <li>the loop leads a study of which the programs know nothing but its terms from its run to the decision about its report;</li>
 <li>a replay whose numbers waver is not reproduced, and the record names what differs;</li>
 <li>each program gives the same answer when it is called once more on the same cycle;</li>
-<li>a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason.</li>
+<li>a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason;</li>
+<li>the run itself, a copy of it and the replay of another run are no replay.</li>
 </ul>
 <p><strong>Limits.</strong> The experiment of the tests compares a few weights. No cycle with real evidence was run.</p>
 <h2 id="admission-program">Admission program</h2>
@@ -2092,7 +2093,7 @@ PROBANTIA — repository foundation
 <li>a stamp of the frozen authority that is older than the run raises the ceiling; a later one, a foreign one and a sentence in its place do not;</li>
 <li>a comparison that differs is refused by the gates, and the receipt names the ground;</li>
 <li>without a registration before the run the labels count as open;</li>
-<li>another release, a scorer that the freeze does not name, refused results, a missing verdict and missing certificates end the program.</li>
+<li>another release, a scorer that the freeze does not name, refused results, a comparison of other results, a missing verdict and missing certificates end the program.</li>
 </ul>
 <p><strong>What is established about a time stamp</strong> (<code>tests/test_time_stamp.py</code>), with an authority that the tests run themselves:</p>
 <ul>
@@ -2100,7 +2101,7 @@ PROBANTIA — repository foundation
 <li>a stamp over another digest, one that leads to another root, a changed one, a refusal and a file that is none show nothing;</li>
 <li>language, zone and settings of the caller change nothing.</li>
 </ul>
-<p><strong>Limits.</strong> No envelope and no stronger anchor is known to this program.</p>
+<p><strong>Limits.</strong> No envelope is known to this program.</p>
 <h2 id="planted-cycles">Planted cycles</h2>
 <p>A program that decides gets the cases of a planted challenge from <code>probantia.planted_cycles</code>.</p>
 <p><strong>What its tests establish</strong> (<code>tests/test_planted_cycles.py</code>), with archives of a real cycle and the installed programs of this package:</p>
@@ -2110,7 +2111,15 @@ PROBANTIA — repository foundation
 <li>a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;</li>
 <li>nothing is started when the set tests another release or a case has other bytes than its name.</li>
 </ul>
-<p><strong>Limits.</strong> The planted defects of the tests were chosen by the author of the programs. They show that the command works and nothing about what the programs notice.</p>
+<p><strong>What is established by cases that are made from numbers</strong> (<code>tests/test_planted_variants.py</code>): a number draws a kind, a place and a value, and the right answer follows from how the case was made. Every run takes 120 fixed numbers for each of the four acts and 40 that it draws anew. Half of the cases have one defect, which the program has to notice:</p>
+<ul>
+<li>of the run: a changed, longer, shorter, new, missing, moved or executable output, and a changed witness, record, opening or manifest;</li>
+<li>of the replay: another weight, the run itself or a copy of it in the place of a replay, and the replay of another run;</li>
+<li>of the evidence: a comparison that differs, one of other results, a missing record, and other terms, software or gates in the freeze;</li>
+<li>of the report: any member changed, missing or added at any depth, a claim above the receipt, also when the history states it too, and a receipt about other evidence or under other terms.</li>
+</ul>
+<p>The other half changes what must not matter: a record that nobody cites, another day, another verdict of the domain, another layout of the report and other forecasts of a replay. These pass.</p>
+<p><strong>Limits.</strong> The author of the programs chose the planted defects of both tests. They say nothing about a defect of another kind, and no program is trusted for them: that takes a challenge that somebody else has planted.</p>
 <h2 id="report-programs">Report programs</h2>
 <p>The report and the decision about it are <code>probantia.report_programs</code>.</p>
 <p><strong>What its tests establish</strong> (the same files):</p>
