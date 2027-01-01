@@ -23,17 +23,19 @@
          probantia cycle advance FOLDER ROSTER
          probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
          probantia cycle state EVENTS NOW
+         probantia cycle stamped EVENTS STAMP CERTIFICATES
          probantia cycle dry [SCENARIO ...]
   open     make a folder that keeps the events of a new cycle
   record   add an event to the cycle in a folder when the table allows it
   advance  take the steps that need nobody, with the programs and the order of a roster
   answer   give a program that decides an act the cases of a planted challenge
   state    print where the cycle of a folder or of a file of events stands at the time NOW
+  stamped  say which events a time stamp of somebody outside covers, and by when they stood there
   dry      go through synthetic cycles until every step, failure and refusal was reached
   scenarios: publication, review, request, execution, early opening, missing opening, replay, withdrawal, report, overdue before the run, overdue after the run, author as custodian, programs that nobody has tested, a challenge that shows nothing, a program that fails before the admission, a program that fails after the admission, refusals
-  Exit 0 opened, recorded, answered, legal or complete, 2 no valid events or set,
-  3 unavailable file, 4 invalid invocation, 5 an event or a program is refused, a step stopped
-  or the dry cycle is incomplete.
+  Exit 0 opened, recorded, answered, legal, covered or complete, 2 no valid events or set,
+  3 unavailable file, 4 invalid invocation, 5 an event or a program is refused, a step stopped,
+  a stamp covers nothing or names an earlier time, or the dry cycle is incomplete.
   
   '''
 # ---
