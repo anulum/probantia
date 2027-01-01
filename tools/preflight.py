@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — preflight orchestration
@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import TextIO
 
 from check_repository_metadata import SCOPE
-from preflight_checks import CHECKS, CheckResult, run_check
+from preflight_checks import CHECKS, SHARDED_CHECKS, CheckResult, run_check
 from process_exit import run_main
 
 #: The command profile for each set of requirements; the descriptor's maturity selects one.
@@ -32,13 +32,14 @@ class PreflightReport:
     ----------
     checks : tuple of CheckResult
         Source-ordered actual or not_run outcomes.
-    without_tests : bool
-        Whether the tests check was deferred to the CI test shards. Such a report
-        carries its own scope and never clears the full preflight on its own.
+    without_sharded : bool
+        Whether the tests and the weakened decisions were deferred to the CI jobs that
+        share them. Such a report carries its own scope and never clears the full
+        preflight on its own.
     """
 
     checks: tuple[CheckResult, ...]
-    without_tests: bool = False
+    without_sharded: bool = False
 
     @property
     def exit_code(self) -> int:
@@ -49,14 +50,14 @@ class PreflightReport:
         """Return the infrastructure scope with no domain or hosted acceptance."""
         return {
             "gate": "preflight",
-            "scope": "full_preflight_without_tests" if self.without_tests else SCOPE,
+            "scope": "full_preflight_without_sharded_checks" if self.without_sharded else SCOPE,
             "status": {0: "pass", 2: "refused", 3: "unavailable", 4: "invalid"}[self.exit_code],
             "checks": [x.as_dict() for x in self.checks],
         }
 
 
 def run_preflight(
-    root: Path, *, only: tuple[str, ...] | None = None, without_tests: bool = False
+    root: Path, *, only: tuple[str, ...] | None = None, without_sharded: bool = False
 ) -> PreflightReport:
     """Run the actual selected chain, retaining omitted or failed-check successors.
 
@@ -67,10 +68,10 @@ def run_preflight(
     only : tuple of str or None
         Optional named checks for focused diagnosis. Other required checks stay
         not_run and the overall preflight cannot pass. None selects all checks.
-    without_tests : bool
-        Defer the tests check to the CI test shards. The report then has the scope
-        full_preflight_without_tests; only the CI combine job, after verifying every
-        shard, states full acceptance.
+    without_sharded : bool
+        Defer the tests and the weakened decisions to the CI jobs that share them. The
+        report then has the scope full_preflight_without_sharded_checks; only the CI combine
+        job, after verifying every shard and every part, states full acceptance.
 
     Returns
     -------
@@ -92,8 +93,8 @@ def run_preflight(
     results: list[CheckResult] = []
     stopped = False
     for check in CHECKS:
-        if without_tests and check.name == "tests":
-            results.append(CheckResult(check.name, "deferred", 0, "deferred_to_test_shards"))
+        if without_sharded and check.name in SHARDED_CHECKS:
+            results.append(CheckResult(check.name, "deferred", 0, SHARDED_CHECKS[check.name]))
             continue
         if stopped or (only is not None and check.name not in only):
             results.append(CheckResult(check.name, "not_run", 2, "required_check_not_run"))
@@ -101,14 +102,14 @@ def run_preflight(
         result = run_check(root, check.name)
         results.append(result)
         stopped = result.exit_code != 0
-    return PreflightReport(tuple(results), without_tests)
+    return PreflightReport(tuple(results), without_sharded)
 
 
 class _Arguments(argparse.Namespace):
     root: str
     profile: str
     only: list[str] | None
-    without_tests: bool
+    without_sharded: bool
     json: bool
 
 
@@ -132,7 +133,7 @@ def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
     parser.add_argument("--root", default=".")
     parser.add_argument("--profile", choices=tuple(PROFILES.values()), default=PROFILES[SCOPE])
     parser.add_argument("--only", action="append")
-    parser.add_argument("--without-tests", action="store_true")
+    parser.add_argument("--without-sharded", action="store_true")
     parser.add_argument("--json", action="store_true")
     try:
         args, unknown = parser.parse_known_args(argv, namespace=_Arguments())
@@ -151,7 +152,7 @@ def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
             else run_preflight(
                 Path(args.root),
                 only=None if args.only is None else tuple(args.only),
-                without_tests=args.without_tests,
+                without_sharded=args.without_sharded,
             )
         )
     document = report.as_dict()

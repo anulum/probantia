@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — real workflow job contracts
@@ -371,11 +371,11 @@ def _ci_codes(jobs: dict[str, object]) -> set[str]:
 
 
 def test_actual_sharded_correctness_jobs_meet_their_exact_contract() -> None:
-    """Admit the real plan, checks, shard, combine, coverage, record and aggregate jobs."""
+    """Admit the real plan, checks, shard, mutation, combine, coverage, record and aggregate jobs."""
     assert _ci_codes(_ci_jobs()) == set()
     report = WorkflowReport(tuple(check_ci_jobs(".github/workflows/ci.yml", {})))
     assert report.exit_code == 2 and report.as_dict()["status"] == "refused"
-    assert len(report.reasons) == len(CI_JOBS) == 7
+    assert len(report.reasons) == len(CI_JOBS) == 8
     validation = _ci_jobs()["validation"]
     assert check_job_policy(".github/workflows/ci.yml", validation)[0].code == (
         "workflow_name_not_selected"
@@ -390,15 +390,23 @@ def test_actual_sharded_correctness_jobs_meet_their_exact_contract() -> None:
         ("validation", "continue-on-error", True),
         ("shard", "strategy", {"fail-fast": False, "matrix": {"shard": [0, 1, 2]}}),
         ("shard", "strategy", {"fail-fast": True, "matrix": {"shard": [0, 1, 2, 3]}}),
+        ("mutation", "strategy", {"fail-fast": False, "matrix": {"part": [0, 1, 2]}}),
+        ("mutation", "continue-on-error", True),
         ("combine", "needs", ["plan", "shard"]),
+        ("combine", "needs", ["plan", "validation", "shard"]),
         ("combine", "outputs", {}),
         ("coverage", "continue-on-error", True),
         ("coverage", "permissions", {"contents": "write", "id-token": "write"}),
         ("coverage", "if", "$" + "{{ always() }}"),
         ("record", "if", "$" + "{{ always() }}"),
         ("gate", "if", "$" + "{{ success() }}"),
-        ("gate", "needs", ["plan", "validation", "shard", "combine"]),
-        ("gate", "needs", ["plan", "validation", "shard", "combine", "record", "coverage"]),
+        ("gate", "needs", ["plan", "validation", "shard", "combine", "record"]),
+        ("gate", "needs", ["plan", "validation", "shard", "mutation", "combine"]),
+        (
+            "gate",
+            "needs",
+            ["plan", "validation", "shard", "mutation", "combine", "record", "coverage"],
+        ),
     ],
 )
 def test_sharded_job_field_mutations_are_refused(job_id: str, field: str, value: object) -> None:
@@ -418,7 +426,10 @@ def test_sharded_job_field_mutations_are_refused(job_id: str, field: str, value:
         ("validation", 8, "include-hidden-files", False),
         ("shard", 7, "digest-mismatch", "ignore"),
         ("shard", 9, "retention-days", 90),
+        ("mutation", 6, "if-no-files-found", "warn"),
         ("combine", 7, "pattern", "shard-report-*"),
+        ("combine", 8, "pattern", "mutation-report-*"),
+        ("combine", 8, "digest-mismatch", "ignore"),
         ("combine", 7, "pattern", "shard-report-" + "$" + "{{ github.run_attempt }}-*"),
         ("coverage", 3, "digest-mismatch", "ignore"),
         ("coverage", 5, "use_oidc", False),

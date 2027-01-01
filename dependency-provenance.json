@@ -5862,7 +5862,7 @@
     ],
     "file_sha256": {
       ".github/dependabot.yml": "792ff8fb07366a58bb6d2bc247ddbcf431a3d3c0cc20fb032c12aac68226f42e",
-      ".github/workflows/ci.yml": "520f12cef50ae2ef99894a839b8e32a54c3eebcc20288eddf7866daf5838e211",
+      ".github/workflows/ci.yml": "6ea0baaca1f89f7a87d982cc23296ab458ad90b4bb716a24990cd5a55f12a948",
       ".github/workflows/codeql.yml": "6c47b1a0f25cd7269a0ac797ba811aff56f2b4b8f17b25e10f798229888e319a",
       ".github/workflows/docs.yml": "5899a1b017c44fa4f988ef6c28e97df0f7bdbe9a9e63b296b68248f1cb5a3637",
       ".github/workflows/pre-commit.yml": "0721bb462582be75e89b931dbbb2dcd74b33b740e534fc792ee719ee8d0bf091",
@@ -5870,7 +5870,7 @@
       ".github/workflows/scorecard.yml": "098875728b97541a0eca26059587bff68095f387dcb9d76b67393e926a1df9ab",
       ".github/workflows/security-audit.yml": "367f00b99468a2bee4dc3edb6168688e0c51e98ffadebb1a62e8fe8f657fab6d",
       ".pre-commit-config.yaml": "20a0f2af77d012978a3535bcf0c711dcd6c344b81183a24ccd012d34b4b22548",
-      "Makefile": "e88bbe7358ba477ca3a8b86ad28efbff8e67e1c60371e341d64cc14d52895e8f",
+      "Makefile": "51fef38cf7f8430dda09d5ad56292b5de7f5579c45faf4ca50f75b29ce17d00c",
       "native-tool-provenance.json": "213106387565dc4bded2b21e5419da188407d14178b64f1a5825369a81aeb040",
       "pyproject.toml": "b9c460e60d97c3fb730e9e8932b18f54d866c20cff33db4dd68c412189dd7698",
       "requirements-dev.in": "8256588cae383bcc211a8ad3cca097d6eb0c8fa8961289ecf2c43dab9a4377a6",

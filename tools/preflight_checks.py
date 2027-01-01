@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — preflight orchestration
@@ -146,6 +146,12 @@ AUXILIARY_CHECKS = (Check("source-spdx", (".venv/bin/reuse", "spdx")),)
 #: directory, because the per-check directory lies inside the checkout's cache. The tests
 #: belong here because they exercise the same tools.
 OUTSIDE_CHECKOUT_CHECKS = frozenset({"tests", "wheel-boundary", "repro-build", "guard-mutation"})
+#: The checks that hosted jobs of their own run in parts, with the code that stands for each
+#: in the report of the sharded scope.
+SHARDED_CHECKS = {
+    "tests": "deferred_to_test_shards",
+    "guard-mutation": "deferred_to_mutation_parts",
+}
 
 
 def outside_temporary_directory(root: Path) -> str:

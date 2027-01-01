@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — real inventory behaviour
@@ -102,18 +102,21 @@ def test_actual_cli_scoped_json_text_help_and_invocation_errors(
     assert main(["--unknown"], output=closed) == 4
 
 
-def test_sharded_scope_defers_tests_and_never_clears_the_full_preflight(
+def test_sharded_scope_defers_what_other_jobs_run_and_never_clears_the_full_preflight(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Defer the tests check to the CI shards and report the separate sharded scope."""
-    report = run_preflight(ROOT, only=("repository-metadata",), without_tests=True)
+    """Defer the tests and the weakened decisions to their CI jobs and report the separate sharded scope."""
+    report = run_preflight(ROOT, only=("repository-metadata",), without_sharded=True)
     document = report.as_dict()
-    assert document["scope"] == "full_preflight_without_tests"
-    deferred = {x.name: x for x in report.checks}["tests"]
-    assert (deferred.status, deferred.exit_code) == ("deferred", 0)
+    assert document["scope"] == "full_preflight_without_sharded_checks"
+    deferred = {x.name: (x.exit_code, x.code) for x in report.checks if x.status == "deferred"}
+    assert deferred == {
+        "tests": (0, "deferred_to_test_shards"),
+        "guard-mutation": (0, "deferred_to_mutation_parts"),
+    }
     assert report.exit_code == 2 and document["status"] == "refused"
     stream = io.StringIO()
     monkeypatch.delenv(SETTING, raising=False)  # this checkout has its own default environment
-    assert main(["--root", str(tmp_path), "--without-tests", "--json"], output=stream) == 3
+    assert main(["--root", str(tmp_path), "--without-sharded", "--json"], output=stream) == 3
     checks = {x["name"]: x for x in json.loads(stream.getvalue())["checks"]}
-    assert checks["tests"]["status"] == "deferred"
+    assert {name for name, x in checks.items() if x["status"] == "deferred"} == set(deferred)

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — duration-balanced CI test shards
@@ -38,7 +38,7 @@ from ci_shards import (
     verify_shards,
 )
 from preflight import PreflightReport
-from preflight_checks import CHECKS, CheckResult
+from preflight_checks import CHECKS, SHARDED_CHECKS, CheckResult
 
 pytest_plugins = ["pytester"]
 
@@ -67,12 +67,12 @@ def _timings(path: Path, modules: dict[str, object]) -> Path:
 
 def _checks_report(path: Path, *, failed: str | None = None) -> Path:
     results = tuple(
-        CheckResult(check.name, "deferred", 0, "deferred_to_test_shards")
-        if check.name == "tests"
+        CheckResult(check.name, "deferred", 0, SHARDED_CHECKS[check.name])
+        if check.name in SHARDED_CHECKS
         else CheckResult(check.name, "pass", 0, "check_passed")
         for check in CHECKS
     )
-    document = PreflightReport(results, without_tests=True).as_dict()
+    document = PreflightReport(results, without_sharded=True).as_dict()
     checks = document["checks"]
     assert isinstance(checks, list)
     for item in checks:
@@ -484,10 +484,11 @@ def test_checks_report_must_be_the_sharded_scope_with_every_check_passed(tmp_pat
 
 
 def test_checks_report_refuses_a_result_that_contradicts_itself(tmp_path: Path) -> None:
-    """Refuse a pass with a failing exit code or code, and a deferral that is not the shards'."""
+    """Refuse a pass with a failing exit code or code, and a deferral to other jobs than the check's own."""
     full = json.loads(_checks_report(tmp_path / "pass.json").read_text())
     first = 0 if full["checks"][0]["name"] != "tests" else 1
-    tests = next(index for index, item in enumerate(full["checks"]) if item["name"] == "tests")
+    places = {item["name"]: index for index, item in enumerate(full["checks"])}
+    tests, weakened = places["tests"], places["guard-mutation"]
     changes: list[tuple[int, dict[str, object]]] = [
         (first, {"exit_code": 2}),
         (first, {"exit_code": False}),
@@ -495,6 +496,9 @@ def test_checks_report_refuses_a_result_that_contradicts_itself(tmp_path: Path) 
         (first, {"exit_code": None}),
         (tests, {"code": "check_passed"}),
         (tests, {"exit_code": 1}),
+        (tests, {"code": "deferred_to_mutation_parts"}),
+        (weakened, {"code": "deferred_to_test_shards"}),
+        (weakened, {"status": "pass", "code": "check_passed"}),
     ]
     for index, change in changes:
         document = json.loads(json.dumps(full))

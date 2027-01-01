@@ -215,6 +215,7 @@ UPLOAD_ARTIFACT = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646
 DOWNLOAD_ARTIFACT = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
 CODECOV = "codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32"
 SHARD_COUNT = 4
+MUTATION_PARTS = 4
 SETUP_UV_INPUTS: dict[str, object] = {
     "version": "0.14.0",
     "checksum": UV_CHECKSUM,
@@ -303,6 +304,15 @@ _DOWNLOAD_REPORTS: dict[str, object] = {
         "digest-mismatch": "error",
     },
 }
+_DOWNLOAD_PARTS: dict[str, object] = {
+    "name": "Receive every part of the weakened decisions of this attempt",
+    "uses": DOWNLOAD_ARTIFACT,
+    "with": {
+        "pattern": "mutation-report-" + _RUN + "-*",
+        "path": ".tool-cache/mutation-reports",
+        "digest-mismatch": "error",
+    },
+}
 _MAIN_PUSH = "github.event_name == 'push' && github.ref == 'refs/heads/main'"
 _RUN_ENVIRONMENT = {
     "RUN_ID": _expression("github.run_id"),
@@ -312,6 +322,7 @@ _GATE_COMMAND = (
     'test "$PLAN_RESULT" = success\n'
     'test "$VALIDATION_RESULT" = success\n'
     'test "$SHARD_RESULT" = success\n'
+    'test "$MUTATION_RESULT" = success\n'
     'test "$COMBINE_RESULT" = success\n'
     'if test "$RECORD_REQUIRED" = true; then test "$RECORD_RESULT" = success; '
     'else test "$RECORD_RESULT" = skipped; fi'
@@ -357,7 +368,7 @@ CI_JOBS: dict[str, dict[str, object]] = {
             *_SETUP_STEPS,
             *_RUNTIME_STEPS,
             {
-                "name": "Run every repository check except the sharded tests",
+                "name": "Run every repository check that no other job shares",
                 "run": "make ci-checks",
                 "env": _REJECTION_ENVIRONMENT,
             },
@@ -403,11 +414,32 @@ CI_JOBS: dict[str, dict[str, object]] = {
             ),
         ],
     },
+    "mutation": {
+        "name": "Weakened decisions " + _expression("matrix.part"),
+        "runs-on": "ubuntu-24.04",
+        "timeout-minutes": 90,
+        "strategy": {"fail-fast": False, "matrix": {"part": list(range(MUTATION_PARTS))}},
+        "env": _job_environment("mutation-part"),
+        "steps": [
+            HARDEN_STEPS["tooling"],
+            *_SETUP_STEPS,
+            {
+                "name": "Weaken exactly this part's decisions",
+                "run": "make mutation-part",
+                "env": {"PART": _expression("matrix.part")},
+            },
+            _upload(
+                "Hand the report of this part to the combine job",
+                "mutation-report-" + _RUN + "-" + _expression("matrix.part"),
+                ".tool-cache/mutation-report/",
+            ),
+        ],
+    },
     "combine": {
         "name": "Combined correctness",
         "runs-on": "ubuntu-24.04",
         "timeout-minutes": 60,
-        "needs": ["plan", "validation", "shard"],
+        "needs": ["plan", "validation", "shard", "mutation"],
         "outputs": {"coverage-id": _expression("steps.coverage-upload.outputs.artifact-id")},
         "env": _job_environment("combine"),
         "steps": [
@@ -425,8 +457,9 @@ CI_JOBS: dict[str, dict[str, object]] = {
                 },
             },
             _DOWNLOAD_REPORTS,
+            _DOWNLOAD_PARTS,
             {
-                "name": "Verify every shard and combine coverage once",
+                "name": "Verify every shard and part and combine coverage once",
                 "run": "make shard-combine",
                 "env": _RUN_ENVIRONMENT,
             },
@@ -508,7 +541,7 @@ CI_JOBS: dict[str, dict[str, object]] = {
         "name": "Required correctness result",
         "runs-on": "ubuntu-24.04",
         "timeout-minutes": 60,
-        "needs": ["plan", "validation", "shard", "combine", "record"],
+        "needs": ["plan", "validation", "shard", "mutation", "combine", "record"],
         "if": _expression("always()"),
         "env": {
             "CI_JOB_CLASS": "aggregate",
@@ -516,6 +549,7 @@ CI_JOBS: dict[str, dict[str, object]] = {
             "PLAN_RESULT": _expression("needs.plan.result"),
             "VALIDATION_RESULT": _expression("needs.validation.result"),
             "SHARD_RESULT": _expression("needs.shard.result"),
+            "MUTATION_RESULT": _expression("needs.mutation.result"),
             "COMBINE_RESULT": _expression("needs.combine.result"),
             "RECORD_RESULT": _expression("needs.record.result"),
             "RECORD_REQUIRED": _expression(_MAIN_PUSH),

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — guard mutation
@@ -23,6 +23,12 @@ The outcome is fail-closed. Only a test failure kills a mutant. A surviving muta
 any error, timeout or collection problem, fails the gate, and so does a run with no
 mutants or with guards or a number of other decisions that differ from the hand-written
 expectations. A mutant counts as equivalent only through a reviewed allowlist entry.
+
+``--part K --parts N`` runs one of N parts, each Nth mutant from the Kth on, so that
+several machines share the work. Every part plans all mutants and states the digest of
+their names and of the tracked files. ``--combine`` accepts the reports of all N parts
+only when each has passed, all judged the files of this checkout, and together they hold
+every planned mutant once; the digest of the joined report is that of an undivided run.
 """
 
 from __future__ import annotations
@@ -54,7 +60,8 @@ from wheel_boundary import BoundaryIssue, outside_temporary
 GATE = "guard_mutation"
 EXPECTATIONS = "tools/guard_mutation_expectations.json"
 EQUIVALENTS = "tools/guard_mutation_equivalents.json"
-MUTANT_TIMEOUT = 300
+# Half an hour stops only a run that hangs; the unchanged tests alone take minutes on a busy machine.
+MUTANT_TIMEOUT = 1800
 _EXITS = {ast.Raise: "raise", ast.Return: "return", ast.Break: "break", ast.Continue: "continue"}
 _SWAPS: dict[type[ast.cmpop], type[ast.cmpop]] = {
     ast.Lt: ast.LtE,
@@ -68,6 +75,9 @@ _SWAPS: dict[type[ast.cmpop], type[ast.cmpop]] = {
 }
 _IDENTITY: dict[type[ast.cmpop], type[ast.cmpop]] = {ast.Is: ast.IsNot, ast.IsNot: ast.Is}
 _DECISIONS = (ast.Compare, ast.BoolOp, ast.IfExp, ast.If, ast.UnaryOp, ast.comprehension)
+
+#: What a mutant of a part that passed can have come to.
+_HELD = {"KILLED", "EQUIVALENT"}
 
 #: A change of one decision, by its name in the identifier of the mutant.
 type Change = tuple[str, Callable[[], None]]
@@ -485,10 +495,30 @@ def _plan(tree: Path) -> tuple[list[tuple[Mutant, list[str]]], set[str], list[Bo
     return planned, set(equivalents), issues
 
 
+def _digest(value: object) -> str:
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _outcomes(report: list[dict[str, object]]) -> dict[str, object]:
+    """Return what the gate states about its mutants, the same for one run and for joined parts."""
+    return {
+        "mutants": len(report),
+        "outcomes": dict(sorted(Counter(str(entry["outcome"]) for entry in report).items())),
+        "report_sha256": _digest(report),
+        "report": report,
+    }
+
+
 def run_mutation(
-    root: Path, *, python: Path | None = None, workers: int | None = None
+    root: Path,
+    *,
+    python: Path | None = None,
+    workers: int | None = None,
+    part: int = 0,
+    parts: int = 1,
 ) -> tuple[tuple[BoundaryIssue, ...], dict[str, object]]:
-    """Run every mutant of every expected module and classify the outcomes.
+    """Run every mutant of every expected module, or one part of them, and classify the outcomes.
 
     Parameters
     ----------
@@ -499,12 +529,18 @@ def run_mutation(
         by default.
     workers : int or None
         Concurrent mutants; at most eight by default.
+    part : int
+        Which part of the mutants to run, counted from zero.
+    parts : int
+        How many parts there are; one runs everything.
 
     Returns
     -------
     tuple
         Every diagnosis, and the per-mutant report with its digest.
     """
+    if not 0 <= part < parts:
+        return (BoundaryIssue("invocation", "part_not_planned", 4),), {}
     admitted = admit_root(root)
     if isinstance(admitted, InventoryIssue):
         return (BoundaryIssue("invocation", "invalid_root", 4),), {}
@@ -523,6 +559,10 @@ def run_mutation(
         if exported is not None:
             return (exported,), {}
         planned, equivalents, issues = _plan(pristine)
+        names = sorted(mutant.mutant_id for mutant, _ in planned)
+        planned = planned[part::parts]
+        if not issues and not planned:
+            issues.append(BoundaryIssue("mutants", "part_without_mutants"))
         if issues:
             return tuple(issues), {}
         baseline_tests = sorted({name for _, tests in planned for name in tests})
@@ -567,23 +607,95 @@ def run_mutation(
         elif outcome == "ERROR":
             issues.append(BoundaryIssue(mutant.mutant_id, "mutant_error"))
     report.sort(key=lambda entry: str(entry["mutant_id"]))
-    encoded = json.dumps(report, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    facts: dict[str, object] = {
-        "mutants": len(report),
-        "outcomes": dict(sorted(Counter(str(entry["outcome"]) for entry in report).items())),
-        "report_sha256": hashlib.sha256(encoded).hexdigest(),
-        "report": report,
-    }
-    return tuple(issues), facts
+    planning = {"part": part, "parts": parts, "planned_sha256": _digest(names)}
+    return tuple(issues), {**_outcomes(report), **planning, "tree_sha256": before}
+
+
+def _passed(document: object) -> dict[str, object] | None:
+    """Return the report of a part that passed, or nothing when it states anything else."""
+    if not isinstance(document, dict) or (document.get("gate"), document.get("status")) != (
+        GATE,
+        "pass",
+    ):
+        return None
+    report = document.get("report")
+    if not isinstance(report, list) or not all(
+        isinstance(entry, dict)
+        and set(entry) == {"mutant_id", "line", "outcome"}
+        and isinstance(entry["mutant_id"], str)
+        and entry["outcome"] in _HELD
+        for entry in report
+    ):
+        return None
+    return document
+
+
+def combine_parts(
+    root: Path, reports: Path, run_id: int, attempt: int, parts: int
+) -> tuple[tuple[BoundaryIssue, ...], dict[str, object]]:
+    """Join the reports of all parts and prove that together they are one undivided run.
+
+    Parameters
+    ----------
+    root : pathlib.Path
+        The checkout whose files every part must have judged.
+    reports : pathlib.Path
+        Directory with one ``mutation-report-<run_id>-<attempt>-<k>/mutation.json`` per part.
+    run_id : int
+        The workflow run whose reports are joined.
+    attempt : int
+        The run attempt whose reports are joined.
+    parts : int
+        How many parts there must be.
+
+    Returns
+    -------
+    tuple
+        Every diagnosis, and the joined per-mutant report with its digest.
+    """
+    tree = _tree_digest(root)
+    if isinstance(tree, BoundaryIssue):
+        return (tree,), {}
+    names = [f"mutation-report-{run_id}-{attempt}-{part}" for part in range(parts)]
+    try:
+        present = sorted(path.name for path in reports.iterdir())
+    except OSError:
+        return (BoundaryIssue("reports", "part_reports_unavailable", 3),), {}
+    if not names or present != sorted(names):
+        return (BoundaryIssue("reports", "part_report_set_not_planned"),), {}
+    joined: list[dict[str, object]] = []
+    planned: set[object] = set()
+    for part, name in enumerate(names):
+        document = _load(reports / name, "mutation.json")
+        if isinstance(document, BoundaryIssue):
+            return (BoundaryIssue(name, document.code, document.exit_code),), {}
+        passed = _passed(document)
+        if passed is None:
+            return (BoundaryIssue(name, "part_not_passed"),), {}
+        if (passed.get("part"), passed.get("parts")) != (part, parts):
+            return (BoundaryIssue(name, "part_not_planned"),), {}
+        if passed.get("tree_sha256") != tree:
+            return (BoundaryIssue(name, "part_of_other_files"),), {}
+        planned.add(passed.get("planned_sha256"))
+        joined.extend(cast(list[dict[str, object]], passed["report"]))
+    joined.sort(key=lambda entry: str(entry["mutant_id"]))
+    if planned != {_digest([entry["mutant_id"] for entry in joined])}:
+        return (BoundaryIssue("reports", "parts_do_not_cover_the_plan"),), {}
+    return (), {**_outcomes(joined), "parts": parts}
 
 
 class _Arguments(argparse.Namespace):
     root: str
     json: bool
+    part: int
+    parts: int
+    combine: str | None
+    run_id: int
+    attempt: int
 
 
 def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
-    """Run guard mutation and print one report.
+    """Run guard mutation, a part of it, or join its parts, and print one report.
 
     Parameters
     ----------
@@ -601,6 +713,11 @@ def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, exit_on_error=False)
     parser.add_argument("--root", default=".")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--part", type=int, default=0)
+    parser.add_argument("--parts", type=int, default=1)
+    parser.add_argument("--combine")
+    parser.add_argument("--run-id", type=int, default=0)
+    parser.add_argument("--attempt", type=int, default=0)
     try:
         args, unknown = parser.parse_known_args(argv, namespace=_Arguments())
     except argparse.ArgumentError:
@@ -609,8 +726,12 @@ def main(argv: list[str] | None = None, *, output: TextIO | None = None) -> int:
     else:
         if unknown:
             issues, facts = (BoundaryIssue("invocation", "unknown_arguments", 4),), {}
+        elif args.combine is not None:
+            issues, facts = combine_parts(
+                Path(args.root), Path(args.combine), args.run_id, args.attempt, args.parts
+            )
         else:
-            issues, facts = run_mutation(Path(args.root))
+            issues, facts = run_mutation(Path(args.root), part=args.part, parts=args.parts)
     exit_code = max((issue.exit_code for issue in issues), default=0)
     document = {
         "gate": GATE,

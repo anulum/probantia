@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — repository identity and validation foundation
@@ -304,13 +304,14 @@ test-ci: $(PROJECT_ENVIRONMENT)/bin/python runtime-wheels
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/ci-coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage report --fail-under=100
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/ci-coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage json -o .tool-cache/reports/coverage.json
 
-.PHONY: ci-checks shard-plan test-shard shard-combine shard-record
+.PHONY: ci-checks shard-plan test-shard mutation-part shard-combine shard-record
 
 SHARD_COUNT := 4
+MUTATION_PARTS := 4
 
 ci-checks: $(PROJECT_ENVIRONMENT)/bin/python runtime-wheels
 	mkdir -p .tool-cache/checks-report
-	$(PROJECT_ENVIRONMENT)/bin/python tools/preflight.py --root . --without-tests --json | tee .tool-cache/checks-report/preflight.json
+	$(PROJECT_ENVIRONMENT)/bin/python tools/preflight.py --root . --without-sharded --json | tee .tool-cache/checks-report/preflight.json
 
 shard-plan: $(PROJECT_ENVIRONMENT)/bin/python
 	$(PROJECT_ENVIRONMENT)/bin/python tools/ci_shards.py verify-matrix --root . --count $(SHARD_COUNT)
@@ -324,9 +325,15 @@ test-shard: $(PROJECT_ENVIRONMENT)/bin/python docs runtime-wheels
 	outside="$$($(PROJECT_ENVIRONMENT)/bin/python -c 'import pathlib, sys; sys.path.insert(0, "tools"); from preflight_checks import outside_temporary_directory; print(outside_temporary_directory(pathlib.Path(".")))')"; \
 	TMPDIR="$$outside" COVERAGE_FILE=$(CURDIR)/.tool-cache/shard-report/coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage run --branch --parallel-mode -m pytest -q -p shard_observations --shard-observations=.tool-cache/shard-report/observations.jsonl --basetemp=.tool-cache/ci-tests $$modules
 
+mutation-part: $(PROJECT_ENVIRONMENT)/bin/python
+	mkdir -p .tool-cache/mutation-report
+	outside="$$($(PROJECT_ENVIRONMENT)/bin/python -c 'import pathlib, sys; sys.path.insert(0, "tools"); from preflight_checks import outside_temporary_directory; print(outside_temporary_directory(pathlib.Path(".")))')"; \
+	TMPDIR="$$outside" $(PROJECT_ENVIRONMENT)/bin/python tools/guard_mutation.py --root . --json --part "$(PART)" --parts $(MUTATION_PARTS) | tee .tool-cache/mutation-report/mutation.json
+
 shard-combine: $(PROJECT_ENVIRONMENT)/bin/python
 	$(PROJECT_ENVIRONMENT)/bin/python tools/ci_shards.py combine --root . --plan .tool-cache/shard-plan --reports .tool-cache/shard-reports --checks .tool-cache/checks-report/preflight.json --run-id "$(RUN_ID)" --attempt "$(RUN_ATTEMPT)"
 	mkdir -p .tool-cache/ci-coverage .tool-cache/reports
+	$(PROJECT_ENVIRONMENT)/bin/python tools/guard_mutation.py --root . --json --combine .tool-cache/mutation-reports --parts $(MUTATION_PARTS) --run-id "$(RUN_ID)" --attempt "$(RUN_ATTEMPT)" > .tool-cache/reports/mutation.json
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/ci-coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage erase
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/ci-coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage combine .tool-cache/shard-reports/shard-report-$(RUN_ID)-$(RUN_ATTEMPT)-*/coverage
 	COVERAGE_FILE=$(CURDIR)/.tool-cache/ci-coverage/data $(PROJECT_ENVIRONMENT)/bin/python -m coverage report --fail-under=100

@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -279,6 +279,8 @@ Two exports of the files in the Git index, at different paths and with shifted m
 
 A guard is an `if` whose body leaves the normal path. Every guard of the package is removed, flipped at its comparison boundary, swapped between `and` and `or`, and moved by one in its integer literals. Every other decision is weakened as well: a comparison, an `and` or `or`, a `not`, both sides of a conditional expression, the filter of a comprehension and an `if` that does not leave. Each mutant runs the module's tests in its own copy outside the checkout; modules, tests and expectations all come from the Git index. A package module without expectations must have no decision. Only a test failure kills a mutant; a survivor, an error, a timeout, an empty run or guards or a number of other decisions that differ from the hand-written expectations fail the gate. An equivalent mutant needs a reviewed allowlist entry.
 
+On hosted machines four jobs share the mutants: every fourth one, from the first, second, third or fourth on. Each job plans all of them and states the digest of their names and of the files that it judged. The combine job accepts the four reports only when each has passed, all judged the files of the commit, and together they hold every planned mutant once. The joined report has the digest of an undivided run.
+
 ::: guard_mutation
 
 ## Preflight orchestration
@@ -323,8 +325,9 @@ of the sum:
 - the shard plan job lists every test module under tests and assigns each to exactly one of four shards, longest
   first, using the module durations recorded from the last successful run on main (a module without a record
   weighs the median, and without any record the plan is a deterministic round robin);
-- the repository checks job runs every preflight check except tests, in the full_preflight_without_tests scope,
-  which never clears the preflight on its own;
+- the repository checks job runs every preflight check except the tests and the weakened decisions, in the
+  full_preflight_without_sharded_checks scope, which never clears the preflight on its own;
+- four jobs share the [weakened decisions](#guard-mutation) and hand over one report each;
 - each test shard first builds the native documentation site that the documentation tests inspect, as the serial
   preflight's documentation check does before its tests, then runs exactly its planned modules under coverage and
   records every test phase with the file that defines the test; its observations open with the interpreter
@@ -333,8 +336,8 @@ of the sum:
   status; an optimised interpreter is refused before any test, because pytest turns its configuration warning
   into an error;
 - the combine job states full acceptance only after it verifies the evidence: the checks report passed in the
-  sharded scope, each check stating pass, check_passed and exit code zero and only tests deferred to the
-  shards; every shard finished with exit status zero, ran without a deselection, keyword, marker, last-failed,
+  sharded scope, each check stating pass, check_passed and exit code zero and only the tests and the weakened
+  decisions deferred to their jobs; the reports of the weakened decisions are together one whole run; every shard finished with exit status zero, ran without a deselection, keyword, marker, last-failed,
   failed-first or maximum-failure option, observed exactly its planned modules and collected no case outside its
   batch; every collected case has exactly one passed setup, call and teardown, in that order, and no phase is
   reported for a case that was not collected; every shard ran under the same normal profile (no optimisation,
@@ -342,8 +345,8 @@ of the sum:
 - on pushes to main a record job folds the verified durations into the timing record for the next plan;
 - on pushes to main a coverage job shows the combined coverage on Codecov.
 
-The combine job accepts the shard reports of one attempt only. When a shard fails for a reason outside the change,
-such as a server that does not answer, repeat the whole run: a repeated shard alone leaves the other reports in the
+The combine job accepts the reports of one attempt only. When a shard or a part fails for a reason outside the change,
+such as a server that does not answer, repeat the whole run: a job repeated alone leaves the other reports in the
 earlier attempt, and the combine job refuses the set.
 
 The coverage job decides nothing. The combine job measures the coverage and refuses less than 100 %; the coverage

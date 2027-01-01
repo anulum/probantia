@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — duration-balanced CI test shards
@@ -42,7 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO
 
-from preflight_checks import CHECKS
+from preflight_checks import CHECKS, SHARDED_CHECKS
 from process_exit import run_main
 from workflow_rules import WorkflowIssue
 from workflow_yaml import load_workflow_yaml
@@ -52,7 +52,7 @@ TIMINGS_SCHEMA = "ci_shards.timings.v1"
 LANE = "coverage"
 TARGET_SECONDS = 60.0
 MAX_INPUT_BYTES = 4_194_304
-CHECKS_SCOPE = "full_preflight_without_tests"
+CHECKS_SCOPE = "full_preflight_without_sharded_checks"
 PHASES = {"setup", "call", "teardown"}
 PROFILE_KEYS = {"python_optimize", "assert_mode", "python", "pytest", "plugins"}
 NORMAL_ASSERT_MODE = "rewrite"
@@ -597,9 +597,10 @@ def verify_shards(
 def verify_checks_report(path: Path) -> None:
     """Prove the repository checks ran in the sharded scope and every one passed.
 
-    Every check but ``tests`` must state ``pass`` with ``check_passed`` and the integer
-    exit code zero; ``tests`` must state ``deferred`` with ``deferred_to_test_shards``
-    and exit code zero. A result that contradicts itself is refused.
+    Every check must state ``pass`` with ``check_passed`` and the integer exit code zero,
+    but for those that other jobs share: ``tests`` and ``guard-mutation`` must state
+    ``deferred`` with the code that names these jobs, and exit code zero. A result that
+    contradicts itself is refused.
 
     Parameters
     ----------
@@ -619,10 +620,8 @@ def verify_checks_report(path: Path) -> None:
     ):
         raise ShardRefusal("checks", "checks_report_not_selected")
     for item in document["checks"]:
-        deferred = item["name"] == "tests"
-        status, code = (
-            ("deferred", "deferred_to_test_shards") if deferred else ("pass", "check_passed")
-        )
+        shared = SHARDED_CHECKS.get(item["name"])
+        status, code = ("pass", "check_passed") if shared is None else ("deferred", shared)
         exit_code = item.get("exit_code")
         if (
             item.get("status") != status

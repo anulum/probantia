@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -24,7 +24,7 @@ Run make native-tools before hooks and native-tool tests in a fresh checkout. Do
 
 ## Development environment
 
-The development container builds the same environment as CI. Open the repository in any tool that reads `.devcontainer/devcontainer.json`; the image is the Ubuntu 24.04 development-container base image, the release the CI runners use, pinned by digest, and `.devcontainer/setup.sh` installs the uv release CI uses, after checking its SHA-256, then runs CI's environment commands and installs the selected native tools. Inside it, `make ci-checks` runs every repository check. The full `make ci` also runs the test suite, whose accessibility tests need Google Chrome; the container has no browser, because the browser's sandbox needs privileges the container does not get. Without the container, install Google Chrome and prepare the same environment by hand:
+The development container builds the same environment as CI. Open the repository in any tool that reads `.devcontainer/devcontainer.json`; the image is the Ubuntu 24.04 development-container base image, the release the CI runners use, pinned by digest, and `.devcontainer/setup.sh` installs the uv release CI uses, after checking its SHA-256, then runs CI's environment commands and installs the selected native tools. Inside it, `make ci-checks` runs every repository check but the two that other hosted jobs share, the tests and the weakened decisions of the package. The full `make ci` runs these too; the accessibility tests among them need Google Chrome; the container has no browser, because the browser's sandbox needs privileges the container does not get. Without the container, install Google Chrome and prepare the same environment by hand:
 
 The selected tooling platform is Linux x86-64 with CPython 3.13.18. Begin with the verified uv 0.14.0 tool identified in workflow-provenance.json; these instructions do not install an arbitrary latest tool. Run from this checkout on the intended working filesystem:
 
@@ -54,4 +54,4 @@ The tests also need a real unsupported interpreter to verify refusal. Prepare it
 
 Describe each user-visible change in a changelog fragment, `changelog.d/<topic>.<type>.md`, whose type is added, changed, fixed, removed or security. Start the commit subject with a Conventional Commits type, for example `fix: refuse an empty lock`.
 
-Install the source and commit-message hooks with .venv/bin/pre-commit install. Use focused tests and named checks for the changed surface. The full make ci and make preflight include all infrastructure tests and online vulnerability checks; reserve them for CI or an explicitly reserved pre-push environment. Do not infer full acceptance from the successful focused preflight child. When a hosted test shard fails for a reason outside the change, repeat the whole run, not the failed job alone.
+Install the source and commit-message hooks with .venv/bin/pre-commit install. Use focused tests and named checks for the changed surface. The full make ci and make preflight include all infrastructure tests and online vulnerability checks; reserve them for CI or an explicitly reserved pre-push environment. Do not infer full acceptance from the successful focused preflight child. When a hosted test shard or a part of the weakened decisions fails for a reason outside the change, repeat the whole run, not the failed job alone.

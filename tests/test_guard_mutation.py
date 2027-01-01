@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — guard mutation behaviour
@@ -27,6 +27,7 @@ import pytest
 
 import guard_mutation
 from guard_mutation import (
+    combine_parts,
     count_decisions,
     enumerate_guards,
     generate_mutants,
@@ -35,6 +36,7 @@ from guard_mutation import (
 )
 from temporary_directory import use_temporary_directory
 from wheel_boundary import BoundaryIssue
+from workflow_rules import MUTATION_PARTS
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = Path(sys.executable)
@@ -561,6 +563,176 @@ def _report(arguments: list[str]) -> tuple[int, dict[str, Any]]:
     stream = io.StringIO()
     code = main(arguments, output=stream)
     return code, json.loads(stream.getvalue())
+
+
+RUN, ATTEMPT = 77, 2
+
+
+def _folder(reports: Path, part: int) -> Path:
+    return reports / f"mutation-report-{RUN}-{ATTEMPT}-{part}"
+
+
+def _hand_over(reports: Path, part: int, document: object) -> None:
+    _folder(reports, part).mkdir(parents=True, exist_ok=True)
+    (_folder(reports, part) / "mutation.json").write_text(json.dumps(document), encoding="utf-8")
+
+
+def _document(facts: dict[str, object]) -> dict[str, Any]:
+    return {"gate": "guard_mutation", "status": "pass", "reasons": [], **facts}
+
+
+def _parts(repository: Path, reports: Path, parts: int) -> None:
+    for part in range(parts):
+        issues, facts = run_mutation(repository, python=PYTHON, part=part, parts=parts)
+        assert issues == ()
+        _hand_over(reports, part, _document(facts))
+
+
+def test_the_parts_together_are_the_undivided_run(outside: Path, tmp_path: Path) -> None:
+    """Share the mutants among unequal parts and get the report of one run back, equivalents included."""
+    without_ten = STRONG.replace("(0, 9, 10, 11, 99)", "(0, 9, 11, 99)").replace(
+        '"ok", "ok", "ok", "big"', '"ok", "ok", "big"'
+    )
+    allow = [
+        {"mutant_id": f"src/pkg/mod.py::check#1::{name}", "justification": "j", "reviewer": "r"}
+        for name in ("compare0.0:Gt->GtE", "literal0.0:-1", "literal0.0:+1")
+    ]
+    repository = make_repository(outside, without_ten, equivalents=allow)
+    whole_issues, whole = run_mutation(repository, python=PYTHON)
+    assert (whole_issues, whole["mutants"]) == ((), 12)
+    _parts(repository, tmp_path / "reports", 5)
+    sizes = [
+        json.loads((_folder(tmp_path / "reports", part) / "mutation.json").read_text())["mutants"]
+        for part in range(5)
+    ]
+    assert sizes == [3, 3, 2, 2, 2]
+    issues, joined = combine_parts(repository, tmp_path / "reports", RUN, ATTEMPT, 5)
+    assert issues == () and joined["parts"] == 5
+    same = ("mutants", "outcomes", "report", "report_sha256")
+    assert {name: joined[name] for name in same} == {name: whole[name] for name in same}
+    assert "EQUIVALENT" in str(joined["outcomes"])
+
+
+@pytest.mark.parametrize(("part", "parts"), [(-1, 2), (2, 2), (0, 0), (1, 1)])
+def test_a_part_that_is_not_planned_is_an_invalid_invocation(part: int, parts: int) -> None:
+    """Start nothing for a part outside the number of parts."""
+    unplanned = BoundaryIssue("invocation", "part_not_planned", 4)
+    assert run_mutation(ROOT, python=PYTHON, part=part, parts=parts) == ((unplanned,), {})
+
+
+def test_a_part_that_would_judge_nothing_is_refused(outside: Path) -> None:
+    """Refuse the thirteenth part of twelve mutants."""
+    repository = make_repository(outside)
+    assert _codes(run_mutation(repository, python=PYTHON, part=12, parts=13)) == {
+        "part_without_mutants"
+    }
+
+
+@pytest.fixture(scope="module")
+def handed_over(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, list[dict[str, Any]]]:
+    """Return a repository with its two reports, both passed."""
+    base = tmp_path_factory.mktemp("parts")
+    (base / "temporary").mkdir()
+    with pytest.MonkeyPatch.context() as setting:
+        use_temporary_directory(setting, base / "temporary")
+        repository = make_repository(base / "repository")
+        _parts(repository, base / "reports", 2)
+    return repository, [
+        json.loads((_folder(base / "reports", part) / "mutation.json").read_text())
+        for part in range(2)
+    ]
+
+
+def _first(documents: list[Any]) -> dict[str, Any]:
+    entry: dict[str, Any] = documents[0]["report"][0]
+    return entry
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        (lambda one: one[0].update(status="refused"), "part_not_passed"),
+        (lambda one: one[0].update(gate="repro_build"), "part_not_passed"),
+        (lambda one: one[0].update(report={}), "part_not_passed"),
+        (lambda one: one[0].update(report=["check"]), "part_not_passed"),
+        (lambda one: one.__setitem__(0, []), "part_not_passed"),
+        (lambda one: _first(one).update(outcome="SURVIVED"), "part_not_passed"),
+        (lambda one: _first(one).update(mutant_id=7), "part_not_passed"),
+        (lambda one: _first(one).update(note="more"), "part_not_passed"),
+        (lambda one: one.reverse(), "part_not_planned"),
+        (lambda one: one[0].update(parts=3), "part_not_planned"),
+        (lambda one: one[0].update(tree_sha256="0" * 64), "part_of_other_files"),
+        (lambda one: one[0]["report"].pop(), "parts_do_not_cover_the_plan"),
+        (lambda one: one[0]["report"].append(one[1]["report"][0]), "parts_do_not_cover_the_plan"),
+        (lambda one: one[0].update(planned_sha256="0" * 64), "parts_do_not_cover_the_plan"),
+        (lambda one: one[0].pop("planned_sha256"), "parts_do_not_cover_the_plan"),
+    ],
+)
+def test_reports_that_are_not_one_whole_run_are_refused(
+    handed_over: tuple[Path, list[dict[str, Any]]], tmp_path: Path, change: Any, code: str
+) -> None:
+    """Refuse a part that did not pass, stands for another, judged other files or leaves a mutant out."""
+    repository, documents = handed_over
+    for part, document in enumerate(documents):
+        _hand_over(tmp_path, part, document)
+    assert combine_parts(repository, tmp_path, RUN, ATTEMPT, 2)[0] == ()
+    changed = json.loads(json.dumps(documents))
+    change(changed)
+    for part, document in enumerate(changed):
+        _hand_over(tmp_path, part, document)
+    issues, facts = combine_parts(repository, tmp_path, RUN, ATTEMPT, 2)
+    assert ({issue.code for issue in issues}, facts) == ({code}, {})
+
+
+def test_the_set_of_reports_must_be_the_planned_one(
+    handed_over: tuple[Path, list[dict[str, Any]]], tmp_path: Path
+) -> None:
+    """Refuse a missing, an additional and an empty set, and name what cannot be read."""
+    repository, documents = handed_over
+
+    def joined(reports: Path, parts: int, attempt: int = ATTEMPT) -> tuple[BoundaryIssue, ...]:
+        return combine_parts(repository, reports, RUN, attempt, parts)[0]
+
+    other_set = (BoundaryIssue("reports", "part_report_set_not_planned"),)
+    assert joined(tmp_path, 0) == other_set
+    for part, document in enumerate(documents):
+        _hand_over(tmp_path, part, document)
+    assert joined(tmp_path, 1) == joined(tmp_path, 3) == joined(tmp_path, 2, 1) == other_set
+    absent = BoundaryIssue("reports", "part_reports_unavailable", 3)
+    assert joined(tmp_path / "absent", 2) == (absent,)
+    (_folder(tmp_path, 1) / "mutation.json").write_text("{", encoding="utf-8")
+    unread = BoundaryIssue(_folder(tmp_path, 1).name, "mutation_inputs_unavailable", 3)
+    assert joined(tmp_path, 2) == (unread,)
+    damaged = make_repository(tmp_path / "damaged")
+    (damaged / ".git/index").write_bytes(b"not an index")
+    assert _codes(combine_parts(damaged, tmp_path, RUN, ATTEMPT, 2)) == {"git_query_unavailable"}
+
+
+def test_the_command_runs_a_part_and_joins_the_reports(
+    handed_over: tuple[Path, list[dict[str, Any]]], tmp_path: Path
+) -> None:
+    """Take the part and the folder of the reports from the command line."""
+    repository, documents = handed_over
+    assert _report(["--root", str(repository), "--part", "2", "--parts", "2"]) == (
+        4,
+        {
+            "gate": "guard_mutation",
+            "status": "invalid",
+            "reasons": [{"path": "invocation", "code": "part_not_planned"}],
+        },
+    )
+    for part, document in enumerate(documents):
+        _hand_over(tmp_path, part, document)
+    asked = ["--root", str(repository), "--json", "--combine", str(tmp_path), "--parts", "2"]
+    code, report = _report([*asked, "--run-id", str(RUN), "--attempt", str(ATTEMPT)])
+    assert (code, report["status"], report["mutants"], report["parts"]) == (0, "pass", 12, 2)
+    assert _report(asked)[0] == 2
+
+
+def test_the_recipes_and_the_workflow_mean_the_same_number_of_parts() -> None:
+    """Hold the number of the recipes to the number of the hosted jobs."""
+    lines = (ROOT / "Makefile").read_text(encoding="utf-8").splitlines()
+    assert lines.count(f"MUTATION_PARTS := {MUTATION_PARTS}") == 1
 
 
 @pytest.mark.parametrize(
