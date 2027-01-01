@@ -2318,6 +2318,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guard_mutation.combine_parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        combine_parts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#guard_mutation.count_decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7283,6 +7294,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guard_mutation.combine_parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        combine_parts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#guard_mutation.count_decisions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9301,8 +9323,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -19317,6 +19339,7 @@ and 4 for an invalid invocation.</p>
 
 </div><h2 id="guard-mutation">Guard mutation</h2>
 <p>A guard is an <code>if</code> whose body leaves the normal path. Every guard of the package is removed, flipped at its comparison boundary, swapped between <code>and</code> and <code>or</code>, and moved by one in its integer literals. Every other decision is weakened as well: a comparison, an <code>and</code> or <code>or</code>, a <code>not</code>, both sides of a conditional expression, the filter of a comprehension and an <code>if</code> that does not leave. Each mutant runs the module's tests in its own copy outside the checkout; modules, tests and expectations all come from the Git index. A package module without expectations must have no decision. Only a test failure kills a mutant; a survivor, an error, a timeout, an empty run or guards or a number of other decisions that differ from the hand-written expectations fail the gate. An equivalent mutant needs a reviewed allowlist entry.</p>
+<p>On hosted machines four jobs share the mutants: every fourth one, from the first, second, third or fourth on. Each job plans all of them and states the digest of their names and of the files that it judged. The combine job accepts the four reports only when each has passed, all judged the files of the commit, and together they hold every planned mutant once. The joined report has the digest of an undivided run.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -19341,6 +19364,11 @@ Git index, for the modules, the tests and the expectations alike.</p>
 any error, timeout or collection problem, fails the gate, and so does a run with no
 mutants or with guards or a number of other decisions that differ from the hand-written
 expectations. A mutant counts as equivalent only through a reviewed allowlist entry.</p>
+<p><code>--part K --parts N</code> runs one of N parts, each Nth mutant from the Kth on, so that
+several machines share the work. Every part plans all mutants and states the digest of
+their names and of the tracked files. <code>--combine</code> accepts the reports of all N parts
+only when each has passed, all judged the files of this checkout, and together they hold
+every planned mutant once; the digest of the joined report is that of an undivided run.</p>
 
 
 
@@ -19461,6 +19489,142 @@ expectations. A mutant counts as equivalent only through a reviewed allowlist en
 
 </div>
 
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="guard_mutation.combine_parts" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">combine_parts</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">reports</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">run_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">parts</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">BoundaryIssue</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Join the reports of all parts and prove that together they are one undivided run.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>root</code>
+            </td>
+            <td>
+                  <code>Path</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The checkout whose files every part must have judged.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reports</code>
+            </td>
+            <td>
+                  <code>Path</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Directory with one <code>mutation-report-&lt;run_id&gt;-&lt;attempt&gt;-&lt;k&gt;/mutation.json</code> per part.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>run_id</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The workflow run whose reports are joined.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>attempt</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The run attempt whose reports are joined.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parts</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many parts there must be.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every diagnosis, and the joined per-mutant report with its digest.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
@@ -19707,7 +19871,7 @@ with its mutated source.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Run guard mutation and print one report.</p>
+        <p>Run guard mutation, a part of it, or join its parts, and print one report.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -19789,14 +19953,14 @@ refusal, 3 for an unavailable input and 4 for an invalid invocation.</p>
 
 
 <h2 id="guard_mutation.run_mutation" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">run_mutation</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">python</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">BoundaryIssue</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span></code>
+            <code class="highlight language-python"><span class="n">run_mutation</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">python</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">part</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">parts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">BoundaryIssue</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span></code>
 
 </h2>
 
 
     <div class="doc doc-contents ">
 
-        <p>Run every mutant of every expected module and classify the outcomes.</p>
+        <p>Run every mutant of every expected module, or one part of them, and classify the outcomes.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -19857,6 +20021,38 @@ by default.</p>
             </td>
             <td>
                   <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>part</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Which part of the mutants to run, counted from zero.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>parts</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>How many parts there are; one runs everything.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
             </td>
           </tr>
       </tbody>
@@ -20373,15 +20569,16 @@ the text. Help and an argument the parser refuses end with the parser's code by 
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>without_tests</code>
+                <code>without_sharded</code>
             </td>
             <td>
                   <code><span title="bool">bool</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Whether the tests check was deferred to the CI test shards. Such a report
-carries its own scope and never clears the full preflight on its own.</p>
+                <p>Whether the tests and the weakened decisions were deferred to the CI jobs that
+share them. Such a report carries its own scope and never clears the full
+preflight on its own.</p>
               </div>
             </td>
             <td>
@@ -20554,7 +20751,7 @@ Help is informational and launches no checks.</p>
 
 
 <h2 id="preflight.run_preflight" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">run_preflight</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">only</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">without_tests</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PreflightReport</span></code>
+            <code class="highlight language-python"><span class="n">run_preflight</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">only</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">without_sharded</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PreflightReport</span></code>
 
 </h2>
 
@@ -20610,16 +20807,16 @@ not_run and the overall preflight cannot pass. None selects all checks.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>without_tests</code>
+                <code>without_sharded</code>
             </td>
             <td>
                   <code><span title="bool">bool</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Defer the tests check to the CI test shards. The report then has the scope
-full_preflight_without_tests; only the CI combine job, after verifying every
-shard, states full acceptance.</p>
+                <p>Defer the tests and the weakened decisions to the CI jobs that share them. The
+report then has the scope full_preflight_without_sharded_checks; only the CI combine
+job, after verifying every shard and every part, states full acceptance.</p>
               </div>
             </td>
             <td>
@@ -21281,8 +21478,9 @@ of the sum:</p>
 <li>the shard plan job lists every test module under tests and assigns each to exactly one of four shards, longest
   first, using the module durations recorded from the last successful run on main (a module without a record
   weighs the median, and without any record the plan is a deterministic round robin);</li>
-<li>the repository checks job runs every preflight check except tests, in the full_preflight_without_tests scope,
-  which never clears the preflight on its own;</li>
+<li>the repository checks job runs every preflight check except the tests and the weakened decisions, in the
+  full_preflight_without_sharded_checks scope, which never clears the preflight on its own;</li>
+<li>four jobs share the <a href="#guard-mutation">weakened decisions</a> and hand over one report each;</li>
 <li>each test shard first builds the native documentation site that the documentation tests inspect, as the serial
   preflight's documentation check does before its tests, then runs exactly its planned modules under coverage and
   records every test phase with the file that defines the test; its observations open with the interpreter
@@ -21291,8 +21489,8 @@ of the sum:</p>
   status; an optimised interpreter is refused before any test, because pytest turns its configuration warning
   into an error;</li>
 <li>the combine job states full acceptance only after it verifies the evidence: the checks report passed in the
-  sharded scope, each check stating pass, check_passed and exit code zero and only tests deferred to the
-  shards; every shard finished with exit status zero, ran without a deselection, keyword, marker, last-failed,
+  sharded scope, each check stating pass, check_passed and exit code zero and only the tests and the weakened
+  decisions deferred to their jobs; the reports of the weakened decisions are together one whole run; every shard finished with exit status zero, ran without a deselection, keyword, marker, last-failed,
   failed-first or maximum-failure option, observed exactly its planned modules and collected no case outside its
   batch; every collected case has exactly one passed setup, call and teardown, in that order, and no phase is
   reported for a case that was not collected; every shard ran under the same normal profile (no optimisation,
@@ -21300,8 +21498,8 @@ of the sum:</p>
 <li>on pushes to main a record job folds the verified durations into the timing record for the next plan;</li>
 <li>on pushes to main a coverage job shows the combined coverage on Codecov.</li>
 </ul>
-<p>The combine job accepts the shard reports of one attempt only. When a shard fails for a reason outside the change,
-such as a server that does not answer, repeat the whole run: a repeated shard alone leaves the other reports in the
+<p>The combine job accepts the reports of one attempt only. When a shard or a part fails for a reason outside the change,
+such as a server that does not answer, repeat the whole run: a job repeated alone leaves the other reports in the
 earlier attempt, and the combine job refuses the set.</p>
 <p>The coverage job decides nothing. The combine job measures the coverage and refuses less than 100 %; the coverage
 job sends the same report, as LCOV with paths from the repository root, to Codecov. The required result does not
@@ -22588,9 +22786,10 @@ invalid invocation. Help is informational.</p>
     <div class="doc doc-contents ">
 
         <p>Prove the repository checks ran in the sharded scope and every one passed.</p>
-<p>Every check but <code>tests</code> must state <code>pass</code> with <code>check_passed</code> and the integer
-exit code zero; <code>tests</code> must state <code>deferred</code> with <code>deferred_to_test_shards</code>
-and exit code zero. A result that contradicts itself is refused.</p>
+<p>Every check must state <code>pass</code> with <code>check_passed</code> and the integer exit code zero,
+but for those that other jobs share: <code>tests</code> and <code>guard-mutation</code> must state
+<code>deferred</code> with the code that names these jobs, and exit code zero. A result that
+contradicts itself is refused.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
