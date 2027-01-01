@@ -31,6 +31,7 @@ ROLES = {
     "compatibility.yml": "scheduled",
     "benchmarks.yml": "scheduled",
     "fuzzing.yml": "scheduled",
+    "planted-variants.yml": "scheduled",
     # Package publication exists only after the release transition; before it, both workflows refuse.
     **(
         {"publish.yml": "package-publication", "release-build.yml": "release-build"}

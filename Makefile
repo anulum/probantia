@@ -217,6 +217,15 @@ benchmarks: $(PROJECT_ENVIRONMENT)/bin/python
 	mkdir -p .tool-cache/reports
 	PYTHONPATH=src:tools $(PROJECT_ENVIRONMENT)/bin/python benchmarks/measure.py --output .tool-cache/reports/benchmarks.json
 
+# Cases for the deciding programs, made from numbers: PLANTED_ACT names the act, and each PLANTED_RUN takes other numbers.
+PLANTED_ACT := check_custody
+PLANTED_RUN := 0
+PLANTED_COUNT := 21000
+.PHONY: planted-variants
+planted-variants: $(PROJECT_ENVIRONMENT)/bin/python
+	mkdir -p .tool-cache/reports/planted
+	PROBANTIA_PLANTED_RUN=$(PLANTED_RUN) PROBANTIA_PLANTED_COUNT=$(PLANTED_COUNT) PROBANTIA_PLANTED_REPORTS=$(CURDIR)/.tool-cache/reports/planted PYTHONPATH=$(CURDIR)/src:$(CURDIR)/tests:$(CURDIR)/tools $(PROJECT_ENVIRONMENT)/bin/python -m pytest -q -p no:cacheprovider "tests/test_planted_variants.py::test_every_numbered_case_gets_the_right_answer[$(PLANTED_ACT)]"
+
 .PHONY: style shell-check semgrep proofs changelog
 
 # Spelling, YAML, Markdown, prose and TOML form of every tracked file, and the changelog fragments' names and types.

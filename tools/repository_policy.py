@@ -136,6 +136,7 @@ REQUIRED_PATHS = frozenset(
         "tests/test_site_workflow.py",
         "tools/site_workflow_rules.py",
         ".github/workflows/benchmarks.yml",
+        ".github/workflows/planted-variants.yml",
         ".github/workflows/compatibility.yml",
         "benchmarks/measure.py",
         "docs/tutorials/first-report.md",

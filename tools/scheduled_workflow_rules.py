@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — exact contracts of the compatibility, benchmark and fuzzing workflows
@@ -96,6 +96,8 @@ LANES: list[dict[str, str]] = [
 ]
 #: The next CPython, tested once a week while it is in pre-release and not supported before its release.
 PRERELEASE_PYTHON = "3.16.0a3"
+#: The acts that a program decides; each gets its own weekly job.
+PLANTED_ACTS = ["check_custody", "compare_replay", "decide_admission", "decide_report"]
 SCHEDULED_TRIGGERS: dict[str, dict[str, object]] = {
     "compatibility.yml": {
         "push": {"branches": ["main"]},
@@ -104,6 +106,7 @@ SCHEDULED_TRIGGERS: dict[str, dict[str, object]] = {
     },
     "benchmarks.yml": {"schedule": [{"cron": "13 5 * * 3"}], "workflow_dispatch": {}},
     "fuzzing.yml": {"schedule": [{"cron": "13 2 * * 6"}], "workflow_dispatch": {}},
+    "planted-variants.yml": {"schedule": [{"cron": "13 4 * * 0"}], "workflow_dispatch": {}},
 }
 SCHEDULED_JOBS: dict[str, dict[str, dict[str, object]]] = {
     "compatibility.yml": {
@@ -182,6 +185,40 @@ SCHEDULED_JOBS: dict[str, dict[str, dict[str, object]]] = {
                     "with": {
                         "name": "timing-report-" + _RUN,
                         "path": ".tool-cache/reports/benchmarks.json",
+                        "if-no-files-found": "error",
+                        "retention-days": 90,
+                        "include-hidden-files": True,
+                    },
+                },
+            ],
+        }
+    },
+    "planted-variants.yml": {
+        "validation": {
+            "name": "Made cases for " + expression("matrix.act"),
+            "runs-on": "ubuntu-24.04",
+            "timeout-minutes": 120,
+            "strategy": {"fail-fast": False, "matrix": {"act": PLANTED_ACTS}},
+            "env": {
+                "CI_JOB_CLASS": "planted-variants",
+                "CI_SOURCE_SCOPE": "deciding-programs",
+                "PLANTED_ACT": expression("matrix.act"),
+                "PLANTED_RUN": expression("github.run_number"),
+            },
+            "steps": [
+                HARDEN_STEPS["tooling"],
+                *build_steps(),
+                {
+                    "name": "Let the program answer 21,000 cases",
+                    "run": 'make planted-variants PLANTED_ACT="$PLANTED_ACT" PLANTED_RUN="$PLANTED_RUN"',
+                },
+                {
+                    "name": "Keep the report",
+                    "if": "always()",
+                    "uses": UPLOAD_ARTIFACT,
+                    "with": {
+                        "name": "planted-variants-" + expression("matrix.act") + "-" + _RUN,
+                        "path": ".tool-cache/reports/planted",
                         "if-no-files-found": "error",
                         "retention-days": 90,
                         "include-hidden-files": True,

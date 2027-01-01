@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — exact contracts of the compatibility and benchmark workflows
@@ -35,6 +35,7 @@ MAKEFILE = (ROOT / "Makefile").read_text(encoding="utf-8")
 COMPATIBILITY = ".github/workflows/compatibility.yml"
 BENCHMARKS = ".github/workflows/benchmarks.yml"
 FUZZING = ".github/workflows/fuzzing.yml"
+PLANTED = ".github/workflows/planted-variants.yml"
 
 
 def _document(name: str) -> dict[object, Any]:
@@ -42,7 +43,7 @@ def _document(name: str) -> dict[object, Any]:
     return document
 
 
-@pytest.mark.parametrize("name", [COMPATIBILITY, BENCHMARKS, FUZZING])
+@pytest.mark.parametrize("name", [COMPATIBILITY, BENCHMARKS, FUZZING, PLANTED])
 def test_the_actual_workflows_meet_their_exact_contracts(name: str) -> None:
     """Admit every real workflow with exactly the selected jobs."""
     document = _document(name)
@@ -51,7 +52,7 @@ def test_the_actual_workflows_meet_their_exact_contracts(name: str) -> None:
     assert set(document["jobs"]) == set(SCHEDULED_JOBS[Path(name).name])
 
 
-@pytest.mark.parametrize("name", [COMPATIBILITY, BENCHMARKS])
+@pytest.mark.parametrize("name", [COMPATIBILITY, BENCHMARKS, PLANTED])
 @pytest.mark.parametrize(
     ("field", "value"),
     [

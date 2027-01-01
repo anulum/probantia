@@ -10,7 +10,11 @@
 from __future__ import annotations
 
 import filecmp
-from collections.abc import Generator
+import json
+import os
+import shutil
+from collections import Counter
+from collections.abc import Generator, Iterable, Iterator
 from pathlib import Path
 from random import SystemRandom
 
@@ -25,8 +29,12 @@ from probantia.run_error import RunError
 from unattended_cycles import lead_whole_cycle
 from whole_cycles import Whole
 
-#: The numbers that every run takes, and how many it draws anew.
-FIXED, DRAWN = range(120), 40
+#: The numbers that every run takes, and how many it draws anew. ``make planted-variants`` takes many,
+#: and each of its runs others.
+COUNT = int(os.environ.get("PROBANTIA_PLANTED_COUNT", "120"))
+FIRST = COUNT * int(os.environ.get("PROBANTIA_PLANTED_RUN", "0"))
+FIXED = range(FIRST, FIRST + COUNT)
+DRAWN = 40
 #: How a program of this package ends without an answer.
 ENDINGS = (NoAnswerError, ExperimentError, RunError)
 
@@ -47,19 +55,45 @@ def answer(case: Variant, folder: Path) -> str:
     return "accepted" if outcome == PASSING[case.act] else "refused"
 
 
+def answers(
+    led: Path, place: Path, act: Act, numbers: Iterable[int]
+) -> Iterator[tuple[int, Variant, str]]:
+    """Make each case, let the program answer it, and leave nothing of it behind."""
+    for number in numbers:
+        case = make(led, place / "case", act, number)
+        yield number, case, answer(case, place / "answer")
+        shutil.rmtree(place / "case")
+        shutil.rmtree(place / "answer")
+
+
 @pytest.mark.parametrize("act", DEFECTS)
 def test_every_numbered_case_gets_the_right_answer(led: Path, tmp_path: Path, act: Act) -> None:
-    """Notice every defect and let every harmless change pass; name the number of a wrong answer."""
+    """Notice every defect and let every harmless change pass; name the number of a wrong answer.
+
+    The report counts the answers for each kind. Its bound holds with 95 % for this mixture of kinds:
+    with a greater rate of missed defects, so many right answers in a row come in one of 20 runs.
+    """
     drawn = [SystemRandom().randrange(1_000_000, 1_000_000_000) for _ in range(DRAWN)]
-    made = {n: make(led, tmp_path / f"{n}", act, n) for n in [*FIXED, *drawn]}
-    said = {n: answer(case, tmp_path / f"{n}-answer") for n, case in made.items()}
-    wrong = [
-        f"{act} {n}: {case.kind}, {case.what}, is {said[n]}"
-        for n, case in made.items()
-        if said[n] != case.right
+    said = [
+        (number, case.kind, case.right, answered, case.what)
+        for number, case, answered in answers(led, tmp_path, act, [*FIXED, *drawn])
     ]
+    wrong = [f"{act} {n}: {kind}, {what}, is {a}" for n, kind, right, a, what in said if a != right]
+    defects = sum(right == "refused" for _, _, right, _, _ in said)
+    report = {
+        "act": act,
+        "first": FIRST,
+        "count": COUNT,
+        "drawn": drawn,
+        "answers": dict(sorted(Counter(f"{kind} {a}" for _, kind, _, a, _ in said).items())),
+        "defects": defects,
+        "wrong": wrong,
+        "bound_without_a_wrong_answer": 1 - 0.05 ** (1 / defects),
+    }
+    folder = Path(os.environ.get("PROBANTIA_PLANTED_REPORTS", tmp_path))
+    (folder / f"{act}.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     assert wrong == []
-    seen = {made[n].kind for n in FIXED}
+    seen = {kind for number, kind, _, _, _ in said if number in FIXED}
     assert seen == {one.__name__ for one in (*DEFECTS[act], *HARMLESS[act])}
 
 

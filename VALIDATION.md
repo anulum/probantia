@@ -170,7 +170,7 @@ A program that decides gets the cases of a planted challenge from `probantia.pla
 - a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;
 - nothing is started when the set tests another release or a case has other bytes than its name.
 
-**What is established by cases that are made from numbers** (`tests/test_planted_variants.py`): a number draws a kind, a place and a value, and the right answer follows from how the case was made. Every run takes 120 fixed numbers for each of the four acts and 40 that it draws anew. Half of the cases have one defect, which the program has to notice:
+**What is established by cases that are made from numbers** (`tests/test_planted_variants.py`): a number draws a kind, a place and a value, and the right answer follows from how the case was made. Every run takes 120 fixed numbers for each of the four acts and 40 that it draws anew. A weekly run takes 21,000 numbers for each act and states the bound that follows. Half of the cases have one defect, which the program has to notice:
 
 - of the run: a changed, longer, shorter, new, missing, moved or executable output, and a changed witness, record, opening or manifest;
 - of the replay: another weight, the run itself or a copy of it in the place of a replay, and the replay of another run;
