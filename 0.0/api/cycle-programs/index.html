@@ -523,6 +523,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-the-forecasts-were-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the forecasts were registered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-records" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -560,6 +571,17 @@
     <span class="md-ellipsis">
       
         study_terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.study_terms.Anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor
       
     </span>
   </a>
@@ -1633,6 +1655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#when-the-forecasts-were-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the forecasts were registered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-records" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1670,6 +1703,17 @@
     <span class="md-ellipsis">
       
         study_terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#probantia.study_terms.Anchor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anchor
       
     </span>
   </a>
@@ -1861,8 +1905,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — programs reference
@@ -1963,6 +2007,10 @@ PROBANTIA — programs reference
 <td><code>gate</code></td>
 <td>The same three for the release of this package whose programs decide. The version has to be the installed one.</td>
 </tr>
+<tr>
+<td><code>anchor</code></td>
+<td>Whose <a href="#when-the-forecasts-were-registered">time stamp</a> shows when the forecasts were registered: its <code>tier</code>, <code>external_independent</code> or <code>isolated_internal_anchor</code>, and in <code>roots_sha256</code> the digest of the file with the certificates that are trusted for it. <code>null</code> when nobody stamps them.</td>
+</tr>
 </tbody>
 </table>
 <p>The freeze names the scorer of the experiment among its <code>software_sha256s</code>, and the cycle keeps its file. The verdict of the domain is kept as well, because the gates read it.</p>
@@ -1976,7 +2024,20 @@ PROBANTIA — programs reference
 <li><strong>the use</strong> from the terms, and nothing beyond it.</li>
 </ul>
 <p>The terms are also the trust policy that the receipt names by its digest: whoever holds the receipt can see under which terms it was given.</p>
-<p>The only clock of a cycle is that of its recorder, and there is no custody envelope. The program states both, so the <a href="https://anulum.github.io/probantia-admission/latest/api/ceiling/">ceiling</a> is <code>internal_development</code> at most. A stronger anchor needs a proof in time from outside, and no program here has one.</p>
+<p>There is no custody envelope, and the program says so. The <a href="https://anulum.github.io/probantia-admission/latest/api/ceiling/">ceiling</a> is therefore <code>development_comparison</code> at most, and <code>internal_development</code> when the clock of the recorder is all that shows an order in time.</p>
+<h2 id="when-the-forecasts-were-registered">When the forecasts were registered</h2>
+<p>The only clock of a cycle is that of its recorder, who could set it. An authority for time stamps signs a digest together with its own time, in the form of <a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161</a>. It sees the digest and nothing of the forecasts. The cycle then does not rest on the word of its recorder for the one order that matters most: that the forecasts are older than the run.</p>
+<ol>
+<li><strong>The freeze</strong> names the tier of the authority and the file of its root certificates in <code>anchor</code>. The file stands among the <code>software_sha256s</code>, so the cycle keeps it.</li>
+<li><strong>The stamp</strong> covers the digest of the forecast. When several are registered, it covers the digest of the text that has the digest of each forecast on a line of its own, in the order of the event.</li>
+<li><strong>The event</strong> <code>register_forecasts</code> cites the answer of the authority, a file in DER, as its <code>registration_anchor</code>.</li>
+</ol>
+<pre><code class="language-sh">openssl ts -query -data forecast.json -sha256 -cert -out forecast.tsq
+curl -sS -H &quot;Content-Type: application/timestamp-query&quot; --data-binary @forecast.tsq ADDRESS &gt; forecast.tsr
+</code></pre>
+<p>This package asks no authority and opens no connection; the two lines do, before the event is recorded.</p>
+<p>When the admission is decided, <code>/usr/bin/openssl</code> checks the answer against the frozen certificates at the time that the stamp states, so a stamp also holds after the certificate of its authority has ended. The stated time and the accuracy beside it give the last moment at which the forecasts can have been stamped, a minute later when no accuracy is stated. The tier of the freeze counts when this moment lies before the start of the run. Otherwise, and when the stamp is broken, is about something else or leads to none of the certificates, the tier is <code>author_clock</code>. <code>anchor.json</code> in the folder of the act says what was found.</p>
+<p>What a stamp does not show: that the outcomes did not exist before, and that the authority is independent of the author. The first follows from the custody, and the second is the word of the owner in the freeze.</p>
 <h2 id="the-records">The records</h2>
 <p>Each program but <code>decide-by-gates</code> writes one record of the schema <code>probantia.act_record.v1</code>. It names the act and, by their digests, everything that the answer rests on. A replay stays below <code>work</code> in the folder of the cycle with the documents of a <a href="../run/#what-stands-in-the-folder">run</a>. Its attempt has the name of the first one with <code>.replay</code> behind it, so what it used is accounted apart.</p>
 <h2 id="when-a-program-gives-no-answer">When a program gives no answer</h2>
@@ -2038,6 +2099,93 @@ claim may be about, who produced the software, and which release decides about t
 
 
 
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="probantia.study_terms.Anchor" class="doc doc-heading">
+            <code>Anchor</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Whose time stamp proves when the forecasts were registered.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.study_terms.Anchor.tier">tier</span></code></td>
+            <td>
+                  <code><span title="probantia.study_terms.Tier">Tier</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>external_independent</code> for an authority outside the organisation, and
+<code>isolated_internal_anchor</code> for one inside it on a host that the author cannot write to.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.study_terms.Anchor.roots_sha256">roots_sha256</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The digest of the file with the certificates that are trusted for it, in PEM.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-class">
 
@@ -2221,6 +2369,22 @@ claim may be about, who produced the software, and which release decides about t
             <td>
               <div class="doc-md-description">
                 <p>The release whose programs decide about the evidence of the study.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="probantia.study_terms.StudyTerms.anchor">anchor</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Anchor
+
+
+  
+      dataclass
+   (probantia.study_terms.Anchor)" href="#probantia.study_terms.Anchor">Anchor</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Who stamps the registered forecasts, or nothing when the clock of the recorder is all.</p>
               </div>
             </td>
           </tr>
@@ -3016,8 +3180,9 @@ of its output. A replay that does not end as a complete run ends the program.</p
 does not show, so this program derives every member: the counts from what the experiment says about
 the results, the parties and their relations from the freeze, the order in time from the events,
 the replay from its comparison, and the use from the terms that the study froze.</p>
-<p>The only clock of a cycle is that of its recorder. The program therefore states the weakest anchor
-and no custody envelope, whatever else is known, and the claim ceiling follows from that.</p>
+<p>The only clock of a cycle is that of its recorder. A stronger anchor is stated only when the study
+froze whose time stamp it trusts and such a stamp shows the forecasts before the run began. There is
+no custody envelope, whatever else is known, and the claim ceiling follows from both.</p>
 
 
 <p><span class="doc-section-title">Examples:</span></p>

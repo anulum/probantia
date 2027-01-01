@@ -1354,8 +1354,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — package description
@@ -1374,6 +1374,7 @@ PROBANTIA — package description
 <li>The command <code>probantia proposal check DRAFT RECORD...</code> says whether the receipts of admitted evidence carry a proposed change of a model, and names every fault. <code>probantia proposal write</code> stores the proposal and <code>probantia proposal answer</code> the answer of the model's owner. The module <code>probantia.model_update</code> offers the same to a program.</li>
 <li>The command <code>probantia spend check LEDGER</code> derives the account of a ledger from its entries, compares a stated account with it and lists everything that is missing. The modules <code>probantia.spend_record</code> and <code>probantia.spend</code> offer the same to a program.</li>
 <li><code>probantia.spend_sources</code> counts messages and sums token counts in files of other programs, and <code>probantia.spend_meter</code> measures a finished child process on Linux.</li>
+<li>A study can freeze whose time stamps it trusts. The admission then checks the stamp over the registered forecasts with the system's <code>/usr/bin/openssl</code>, which has to be installed for that, and a stamp that is older than the run raises the claim ceiling.</li>
 <li>The command <code>probantia describe</code> prints the declared state as one JSON report: the repository, the lifecycle, the prototype maturity, the implemented capabilities, no claim, the qualified and the planned record schemas, the public remote and the concept DOI.</li>
 <li>Each command prints one JSON report and exits 0 when done, 2 when an input is not valid, 3 when it is unavailable or the report cannot be written, 4 for an invalid invocation and 5 when the answer is no: an event or a folder is refused, two folders do not agree, the dry cycle misses something, a run was not admitted, not complete or is not sound, a proposal or its answer is refused, or a ledger has differences.</li>
 <li>The package ships the JSON Schemas <code>probantia.stage_transition.v1</code>, the form of one event, <code>probantia.cycle_roster.v1</code>, who acts in a cycle without a person, <code>probantia.blocker.v1</code>, the message about a window that has passed, <code>probantia.study_terms.v1</code>, what a study freezes for the programs of its cycle, <code>probantia.act_record.v1</code>, what these programs write down, <code>probantia.run_order.v1</code>, the order of a run, <code>probantia.run_record.v1</code>, its documents, <code>probantia.spend_entry.v1</code>, and <code>probantia.model_update.v1</code>, the draft of a proposal and the answer to one. The other four planned schemas are declarations, and none of the thirteen is registered.</li>
