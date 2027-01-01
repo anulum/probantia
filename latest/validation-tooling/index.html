@@ -3772,6 +3772,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cases-for-the-deciding-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cases for the deciding programs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fuzzing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8741,6 +8752,17 @@
     <span class="md-ellipsis">
       
         witness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cases-for-the-deciding-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cases for the deciding programs
       
     </span>
   </a>
@@ -29428,7 +29450,10 @@ spread of the round means as JCGM 100:2008 describes for a type A evaluation.</p
 
     </div>
 
-</div><h2 id="fuzzing">Fuzzing</h2>
+</div><h2 id="cases-for-the-deciding-programs">Cases for the deciding programs</h2>
+<p><code>make planted-variants</code> lets one of the four programs that decide answer 21,000 cases, half of them with one planted defect. <code>PLANTED_ACT</code> names the act, and each <code>PLANTED_RUN</code> takes other numbers; <code>PLANTED_COUNT</code> changes how many. A case is made from its number alone, so a wrong answer can be made again. The report in <code>.tool-cache/reports/planted</code> counts the answers for each kind, names every wrong one, and states the bound on the rate of missed defects that holds with 95 % when none is wrong. The workflow <code>planted-variants.yml</code> does this for all four every Sunday.</p>
+<p>The bound holds for the kinds in <code>tests/planted_variants.py</code> and for their mixture. It says nothing about a defect of another kind, and it opens no trust in a program: a <a href="../api/planted-cycles/">planted challenge</a> of somebody else does that.</p>
+<h2 id="fuzzing">Fuzzing</h2>
 <p>The workflow <code>fuzzing.yml</code> gives the readers of documents what the engine makes, for twenty minutes a week. One fuzzer holds the strict JSON reader: every document must be refused by name, or its value must have a canonical form that reads back as itself and, for ASCII text, equals the output of an independent encoder. The second holds the ledger: a document must be refused by name, or its canonical bytes must read back as a ledger with the same account, and the ledger must agree with that account. The third holds the events of a cycle: a document must be refused by name, or its canonical bytes must read back as the same history, and the cycle function must answer; every event before the one it refuses must be accepted on its own. The fourth holds the roster of a cycle: a document must be refused by name, or be the same roster in another layout, which names one program for an act and none for the act of a person. The fifth holds the terms of a study: a document must be refused by name, or be the same terms in another layout, whose folder lies in the output of a run. The sixth holds the documents of a run: the canonical bytes of a document must be refused by name by each of the three readers, or be read by one of them and written back unchanged. The seventh holds the order of a run: a document must be refused by name, or its canonical bytes must be read as the same order, whose files lie in the folders that it names. The eighth holds a proposed change of a model and its answer: a document must be refused by name by both readers, or be read as one draft or one answer, and as the same one in another layout. All but the first start from the files of the wheel check. Any other exception is a finding and fails the run. ClusterFuzzLite builds the fuzzers in the image of <code>.clusterfuzzlite/Dockerfile</code>, runs them and keeps the documents that reached new code for the next run. Its own actions name their images by a moving tag, so the workflow starts the same images by digest.</p>
 <p>The checks are <code>tools/fuzz_checks.py</code>. The tests run them on the documents worth keeping. The engine, Atheris, exists for x86-64 Linux only and is not part of the development environment: <code>requirements-fuzz.txt</code> is its own lock, which the dependency audits read as well and which also pins, as the development lock does, each package that this one needs at run time, and the launchers are written in <code>.clusterfuzzlite/build.sh</code>. <code>make container-recipe</code>, the second command of the Semgrep workflow, lints the Dockerfile with hadolint, which also runs in a container selected by digest. The image is never published.</p>
 
