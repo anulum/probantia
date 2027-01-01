@@ -458,7 +458,7 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         },
         "maturity": "computational_prototype",
         "module": "probantia.study_terms",
-        "public_entry_points": ["Producer", "StudyTerms", "Use", "parse_study_terms"],
+        "public_entry_points": ["Anchor", "Producer", "StudyTerms", "Use", "parse_study_terms"],
         "schema_ids_qualified": ["probantia.study_terms.v1"],
     },
     {

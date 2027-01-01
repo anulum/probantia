@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — the program that lets the ten gates decide about the evidence of a cycle
@@ -12,8 +12,9 @@ does not show, so this program derives every member: the counts from what the ex
 the results, the parties and their relations from the freeze, the order in time from the events,
 the replay from its comparison, and the use from the terms that the study froze.
 
-The only clock of a cycle is that of its recorder. The program therefore states the weakest anchor
-and no custody envelope, whatever else is known, and the claim ceiling follows from that.
+The only clock of a cycle is that of its recorder. A stronger anchor is stated only when the study
+froze whose time stamp it trusts and such a stamp shows the forecasts before the run began. There is
+no custody envelope, whatever else is known, and the claim ceiling follows from both.
 
 Examples
 --------
@@ -30,6 +31,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Sequence
+from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
 from typing import cast
@@ -58,6 +60,7 @@ from probantia._cycle_view import Answer, CycleView
 from probantia._run_store import OUTPUT
 from probantia._standing import relation
 from probantia._strict_json import JsonValue, canonical_bytes
+from probantia._time_stamp import latest_moment, stamped_digest
 from probantia.act_programs import NoAnswerError
 from probantia.experiments import examine_experiment, find_experiment
 from probantia.run_launch import FILES
@@ -147,6 +150,27 @@ def _registered_first(acts: Sequence[str]) -> bool:
     return "register_forecasts" in acts[:started]
 
 
+def _anchor(view: CycleView, terms: StudyTerms) -> JsonValue:
+    """Return the tier of the anchor of the registration, and what the check of its stamp found."""
+    weakest: JsonValue = {"tier": "author_clock", "stamped_sha256": None, "no_later_than": None}
+    newest = {one.act: one for one in view.events}
+    registration = newest.get("register_forecasts")
+    if terms.anchor is None or registration is None:
+        return weakest
+    forecasts = [one.sha256 for one in registration.records if one.kind == "forecast"]
+    stamp = view.cited("register_forecasts", "registration_anchor")
+    for kept in (stamp, terms.anchor.roots_sha256):
+        view.kept(kept)
+    digest = stamped_digest(forecasts)
+    latest = latest_moment(view.path(stamp), digest, view.path(terms.anchor.roots_sha256))
+    began = datetime.fromisoformat(newest["start_run"].recorded_utc)
+    return {
+        "tier": terms.anchor.tier if latest is not None and latest < began else "author_clock",
+        "stamped_sha256": digest,
+        "no_later_than": None if latest is None else latest.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def decide_by_gates(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer:
     """Submit the verdict of the domain with the results behind it, and keep the receipt.
 
@@ -197,6 +221,8 @@ def decide_by_gates(act: str, history: bytes, *, cycle: Path, folder: Path) -> A
     numbers = cohort(inspection, scored_zero=outcome.scored_zero, record_sha256=counts)
     openings = numbers.paired or numbers.enrolled
     first = _registered_first([one.act for one in view.events])
+    anchor = cast("dict[str, JsonValue]", _anchor(view, terms))
+    (folder / "anchor.json").write_bytes(canonical_bytes(anchor))
     submission: JsonValue = {
         "schema_id": "probantia_admission.submission.v1",
         "attempt_id": attempt,
@@ -235,7 +261,7 @@ def decide_by_gates(act: str, history: bytes, *, cycle: Path, folder: Path) -> A
                 "opened_before_registration": 0 if first else openings,
                 "missing": 0,
             },
-            "anchor_tier": "author_clock",
+            "anchor_tier": anchor["tier"],
             "chronology_order": "resolved",
             "evaluator": _EVALUATORS[relation(freeze.author, freeze.evaluator)],
             "custodian": _CUSTODIANS[relation(freeze.author, freeze.custodian)],

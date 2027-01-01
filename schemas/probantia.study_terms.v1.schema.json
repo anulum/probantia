@@ -1,5 +1,26 @@
 {
   "$defs": {
+    "anchor": {
+      "additionalProperties": false,
+      "description": "Whose time stamp proves when the forecasts were registered.",
+      "properties": {
+        "roots_sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "The file with the certificates that are trusted for it, in PEM."
+        },
+        "tier": {
+          "enum": [
+            "isolated_internal_anchor",
+            "external_independent"
+          ]
+        }
+      },
+      "required": [
+        "roots_sha256",
+        "tier"
+      ],
+      "type": "object"
+    },
     "digest": {
       "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
       "type": "string"
@@ -66,6 +87,17 @@
   "additionalProperties": false,
   "description": "What a study freezes for the programs that take the acts of its cycle. Left to the reader: the strict form of JSON, and that the folder of the results is a plain path that stays in the output.",
   "properties": {
+    "anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null when the clock of the recorder is all."
+    },
     "experiment": {
       "$ref": "#/$defs/name",
       "description": "The name of the installed experiment that answers for the results."
@@ -105,6 +137,7 @@
     }
   },
   "required": [
+    "anchor",
     "experiment",
     "gate",
     "metric",

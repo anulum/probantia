@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — programs reference
@@ -39,6 +39,7 @@ The record that `freeze_protocol` cites is one JSON object of the schema `proban
 | `use` | For what the results may be used, in the words of a rights grant: `derivative_scope`, `permitted_use`, `audience` and `purpose`. |
 | `producer` | The `distribution`, the `version` and the `commit_sha` of the software of the study. |
 | `gate` | The same three for the release of this package whose programs decide. The version has to be the installed one. |
+| `anchor` | Whose [time stamp](#when-the-forecasts-were-registered) shows when the forecasts were registered: its `tier`, `external_independent` or `isolated_internal_anchor`, and in `roots_sha256` the digest of the file with the certificates that are trusted for it. `null` when nobody stamps them. |
 
 The freeze names the scorer of the experiment among its `software_sha256s`, and the cycle keeps its file. The verdict of the domain is kept as well, because the gates read it.
 
@@ -54,7 +55,26 @@ A person who fills in a submission can state what the cycle does not show. This 
 
 The terms are also the trust policy that the receipt names by its digest: whoever holds the receipt can see under which terms it was given.
 
-The only clock of a cycle is that of its recorder, and there is no custody envelope. The program states both, so the [ceiling](https://anulum.github.io/probantia-admission/latest/api/ceiling/) is `internal_development` at most. A stronger anchor needs a proof in time from outside, and no program here has one.
+There is no custody envelope, and the program says so. The [ceiling](https://anulum.github.io/probantia-admission/latest/api/ceiling/) is therefore `development_comparison` at most, and `internal_development` when the clock of the recorder is all that shows an order in time.
+
+## When the forecasts were registered
+
+The only clock of a cycle is that of its recorder, who could set it. An authority for time stamps signs a digest together with its own time, in the form of [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161). It sees the digest and nothing of the forecasts. The cycle then does not rest on the word of its recorder for the one order that matters most: that the forecasts are older than the run.
+
+1. **The freeze** names the tier of the authority and the file of its root certificates in `anchor`. The file stands among the `software_sha256s`, so the cycle keeps it.
+2. **The stamp** covers the digest of the forecast. When several are registered, it covers the digest of the text that has the digest of each forecast on a line of its own, in the order of the event.
+3. **The event** `register_forecasts` cites the answer of the authority, a file in DER, as its `registration_anchor`.
+
+```sh
+openssl ts -query -data forecast.json -sha256 -cert -out forecast.tsq
+curl -sS -H "Content-Type: application/timestamp-query" --data-binary @forecast.tsq ADDRESS > forecast.tsr
+```
+
+This package asks no authority and opens no connection; the two lines do, before the event is recorded.
+
+When the admission is decided, `/usr/bin/openssl` checks the answer against the frozen certificates at the time that the stamp states, so a stamp also holds after the certificate of its authority has ended. The stated time and the accuracy beside it give the last moment at which the forecasts can have been stamped, a minute later when no accuracy is stated. The tier of the freeze counts when this moment lies before the start of the run. Otherwise, and when the stamp is broken, is about something else or leads to none of the certificates, the tier is `author_clock`. `anchor.json` in the folder of the act says what was found.
+
+What a stamp does not show: that the outcomes did not exist before, and that the authority is independent of the author. The first follows from the custody, and the second is the word of the owner in the freeze.
 
 ## The records
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — cycles that need nobody, for the tests
@@ -262,6 +262,7 @@ def terms(**changes: Any) -> bytes:
         },
         "producer": {"distribution": "scale", "version": "1.0", "commit_sha": "0" * 40},
         "gate": {"distribution": "probantia", "version": __version__, "commit_sha": "0" * 40},
+        "anchor": None,
         **changes,
     }
     return json.dumps(document, indent=1).encode()

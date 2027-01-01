@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — the terms of a study
@@ -33,13 +33,14 @@ from probantia._strict_json import JsonValue, StrictJsonError, parse_strict
 from probantia.event_json import OPAQUE_NAME
 from probantia.events import EventError
 
-__all__ = ["Producer", "StudyTerms", "Use", "parse_study_terms"]
+__all__ = ["Anchor", "Producer", "StudyTerms", "Use", "parse_study_terms"]
 
 #: The name of the form of the terms.
 STUDY_TERMS_SCHEMA_ID = "probantia.study_terms.v1"
 #: The most bytes that the terms may have.
 MAX_TERMS_BYTES = 65_536
 type Reference = Literal["simulator", "physical"]
+type Tier = Literal["isolated_internal_anchor", "external_independent"]
 
 #: One line of printable text: at most 200 characters, neither the first nor the last a space.
 _TEXT = re.compile(r"(?=[^ ])[^\x00-\x1f\x7f-\x9f\u2028\u2029\ud800-\udfff]{1,200}(?<=[^ ])")
@@ -68,6 +69,23 @@ class Producer:
 
 
 @dataclass(frozen=True, slots=True)
+class Anchor:
+    """Whose time stamp proves when the forecasts were registered.
+
+    Attributes
+    ----------
+    tier : Tier
+        ``external_independent`` for an authority outside the organisation, and
+        ``isolated_internal_anchor`` for one inside it on a host that the author cannot write to.
+    roots_sha256 : str
+        The digest of the file with the certificates that are trusted for it, in PEM.
+    """
+
+    tier: Tier
+    roots_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
 class StudyTerms:
     """What a study froze for the programs of its cycle.
 
@@ -89,6 +107,8 @@ class StudyTerms:
         Who produced the software of the study.
     gate : Producer
         The release whose programs decide about the evidence of the study.
+    anchor : Anchor | None
+        Who stamps the registered forecasts, or nothing when the clock of the recorder is all.
     """
 
     experiment: str
@@ -99,6 +119,7 @@ class StudyTerms:
     use: Use
     producer: Producer
     gate: Producer
+    anchor: Anchor | None
 
 
 def _text(value: JsonValue, where: str) -> str:
@@ -137,6 +158,16 @@ def _producer(value: JsonValue, where: str) -> Producer:
     return producer
 
 
+def _anchor(value: JsonValue, where: str) -> Anchor:
+    entry = Members(value, where)
+    anchor = Anchor(
+        tier=entry.choice("tier", ("isolated_internal_anchor", "external_independent")),
+        roots_sha256=entry.part("roots_sha256", digest),
+    )
+    entry.close()
+    return anchor
+
+
 def parse_study_terms(data: bytes) -> StudyTerms:
     """Read the terms of a study.
 
@@ -171,6 +202,7 @@ def parse_study_terms(data: bytes) -> StudyTerms:
         use=entry.part("use", _use),
         producer=entry.part("producer", _producer),
         gate=entry.part("gate", _producer),
+        anchor=entry.maybe("anchor", _anchor),
     )
     entry.close()
     return terms

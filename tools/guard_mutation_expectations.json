@@ -1459,7 +1459,7 @@
       ]
     },
     {
-      "decisions": 5,
+      "decisions": 13,
       "guards": [
         {
           "count": 3,
@@ -1479,6 +1479,11 @@
         {
           "count": 1,
           "function": "decide_by_gates",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "_anchor",
           "kind": "return"
         }
       ],
@@ -1572,6 +1577,30 @@
       "path": "src/probantia/planted_cycles.py",
       "tests": [
         "tests/test_planted_cycles.py"
+      ]
+    },
+    {
+      "decisions": 4,
+      "guards": [
+        {
+          "count": 1,
+          "function": "stamped_digest",
+          "kind": "return"
+        },
+        {
+          "count": 2,
+          "function": "_latest",
+          "kind": "return"
+        },
+        {
+          "count": 1,
+          "function": "latest_moment",
+          "kind": "return"
+        }
+      ],
+      "path": "src/probantia/_time_stamp.py",
+      "tests": [
+        "tests/test_time_stamp.py"
       ]
     }
   ]

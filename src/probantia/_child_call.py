@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — a call into a process of its own
@@ -15,9 +15,19 @@ import signal
 import subprocess  # nosec B404  # The one place of the package that starts a process.
 import sys
 import time
+from collections.abc import Mapping, Sequence
+from typing import BinaryIO
 
 from probantia.spend_entry import Reading
-from probantia.spend_meter import finish_child, host_moment
+from probantia.spend_meter import FinishedChild, finish_child, host_moment
+
+#: All that a tool of the system sees of the environment: no setting of the caller changes what it finds.
+_TOOL_ENVIRONMENT = {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "OPENSSL_CONF": "/dev/null",
+}
 
 
 def _await_end(process: int, seconds: int) -> None:
@@ -33,6 +43,54 @@ def _await_end(process: int, seconds: int) -> None:
     finally:
         os.close(ended)
         os.close(late)
+
+
+def _run(
+    command: Sequence[str],
+    given: BinaryIO | int,
+    printed: BinaryIO | int,
+    *,
+    seconds: int,
+    host: str,
+    passed: tuple[int, ...] = (),
+    environment: Mapping[str, str] | None = None,
+) -> FinishedChild:
+    """Run a program in a session of its own and end it after the given time with all that it started."""
+    started = host_moment()
+    process = subprocess.Popen(  # nosec B603  # A program that the package names; no shell.
+        command,
+        stdin=given,
+        stdout=printed,
+        pass_fds=passed,
+        start_new_session=True,
+        env=environment,
+    )
+    try:
+        _await_end(process.pid, seconds)
+    finally:
+        # The child is not collected yet, so the number still belongs to its group.
+        os.killpg(process.pid, signal.SIGKILL)
+        finished = finish_child(process, started, host)
+    return finished
+
+
+def call_tool(command: Sequence[str], *, seconds: int, limit: int) -> tuple[int, bytes]:
+    """Run a tool of the system and return its exit code and at most the given bytes of what it prints.
+
+    It reads nothing and gets an environment of its own. What it says on the standard error goes to
+    that of this process. A tool that cannot be started raises ``OSError``.
+    """
+    with os.fdopen(os.memfd_create("printed"), "w+b") as printed:
+        finished = _run(
+            command,
+            subprocess.DEVNULL,
+            printed,
+            seconds=seconds,
+            host="tool",
+            environment=_TOOL_ENVIRONMENT,
+        )
+        printed.seek(0)
+        return finished.exit_code, printed.read(limit)
 
 
 def call_child(
@@ -52,20 +110,14 @@ def call_child(
     ):
         given.write(document)
         given.seek(0)
-        started = host_moment()
         program = f"from probantia.{module} import main; main()"
-        process = subprocess.Popen(  # nosec B603  # The package's own program; no shell.
+        finished = _run(
             [sys.executable, "-P", "-c", program, str(answer.fileno())],
-            stdin=given,
-            stdout=2,
-            pass_fds=(answer.fileno(), *held),
-            start_new_session=True,
+            given,
+            2,
+            seconds=seconds,
+            host=host,
+            passed=(answer.fileno(), *held),
         )
-        try:
-            _await_end(process.pid, seconds)
-        finally:
-            # The child is not collected yet, so the number still belongs to its group.
-            os.killpg(process.pid, signal.SIGKILL)
-            finished = finish_child(process, started, host)
         answer.seek(0)
         return answer.read(limit + 1), finished.reading

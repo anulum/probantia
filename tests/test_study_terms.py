@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — tests of the terms of a study
@@ -19,7 +19,7 @@ from jsonschema import Draft202012Validator
 
 from cycle_documents import changed
 from probantia.events import EventError
-from probantia.study_terms import MAX_TERMS_BYTES, Producer, Use, parse_study_terms
+from probantia.study_terms import MAX_TERMS_BYTES, Anchor, Producer, Use, parse_study_terms
 from unattended_cycles import lead_whole_cycle, terms
 
 SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
@@ -34,7 +34,8 @@ def schema(stem: str) -> dict[str, Any]:
 
 
 HOSTED = Draft202012Validator(schema("study_terms"))
-SOUND: dict[str, Any] = json.loads(terms())
+ANCHOR = {"tier": "external_independent", "roots_sha256": "5" * 64}
+SOUND: dict[str, Any] = json.loads(terms(anchor=ANCHOR))
 
 
 @pytest.mark.parametrize("stem", FORMS)
@@ -48,7 +49,7 @@ def test_the_schemas_are_valid_and_shipped(stem: str) -> None:
 def test_the_terms_are_read_member_by_member() -> None:
     """Return every member as the document states it."""
     HOSTED.validate(SOUND)
-    found = parse_study_terms(terms())
+    found = parse_study_terms(terms(anchor=ANCHOR))
     assert (found.experiment, found.results, found.reference) == (
         "weighings",
         "results",
@@ -57,6 +58,9 @@ def test_the_terms_are_read_member_by_member() -> None:
     assert found.use == Use("none", "evaluation", "internal", "check of a scale")
     assert found.producer == Producer("scale", "1.0", "0" * 40)
     assert found.gate.distribution == "probantia"
+    assert found.anchor == Anchor("external_independent", "5" * 64)
+    HOSTED.validate(json.loads(terms()))
+    assert parse_study_terms(terms()).anchor is None
 
 
 #: A place in the terms, what stands there instead, the code, and whether the schema sees it.
@@ -77,6 +81,9 @@ WRONG: list[tuple[tuple[str | int, ...], Any, str, bool]] = [
     (("producer", "distribution"), "Scale", "invalid_value", True),
     (("producer", "version"), "v1", "invalid_value", True),
     (("gate", "commit_sha"), "0" * 41, "invalid_value", True),
+    (("anchor", "tier"), "author_clock", "invalid_value", True),
+    (("anchor", "roots_sha256"), "5" * 63, "invalid_value", True),
+    (("anchor",), "external_independent", "wrong_type", True),
 ]
 
 
@@ -92,11 +99,11 @@ def test_what_is_wrong_with_the_terms_has_a_code(
     assert HOSTED.is_valid(document) != by_schema
 
 
-@pytest.mark.parametrize("place", [(), ("use",), ("producer",), ("gate",)])
+@pytest.mark.parametrize("place", [(), ("use",), ("producer",), ("gate",), ("anchor",)])
 def test_both_require_every_member(place: tuple[str, ...]) -> None:
     """Take each member away and add one."""
     for name in (*(SOUND if not place else SOUND[place[0]]), "more"):
-        document = json.loads(terms())
+        document = json.loads(json.dumps(SOUND))
         inside = document if not place else document[place[0]]
         if name == "more":
             inside[name] = None

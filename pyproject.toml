@@ -149,7 +149,7 @@ layers = [
     "admission_program | run_programs",
     "_cycle_view",
     "run_launch",
-    "_act_process | _harness_call | _harness_process | _tell_process | run_check | run_folder",
+    "_act_process | _harness_call | _harness_process | _tell_process | _time_stamp | run_check | run_folder",
     "_child_call",
     "_command_report | _run_store | dry_cycle | experiments | spend | spend_meter | spend_record | spend_sources",
     "_scenarios | _source_lines | _spend_form",

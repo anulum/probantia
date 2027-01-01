@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — tutorial
@@ -545,7 +545,7 @@ The first three answers counted at once, because a challenge vouches for them. F
 
 ```
 
-The gates admitted the study with the weakest ceiling but one, `internal_development`, for a comparison inside a project. Nobody but the recorder can say when the forecast was registered. An anchor that the author cannot rewrite would allow a stronger claim about the same numbers.
+The gates admitted the study with the weakest ceiling but one, `internal_development`, for a comparison inside a project. Nobody but the recorder can say when the forecast was registered. A [time stamp](../api/cycle-programs.md#when-the-forecasts-were-registered) of an authority that the author cannot rewrite would allow a stronger claim about the same numbers.
 
 The cycle now waits for nobody. A change of a model can be proposed and the release decided, but no window runs for either.
 

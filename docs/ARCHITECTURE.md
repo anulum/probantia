@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -52,7 +52,7 @@ Foundation qualification is in progress.
 
 **The experiment stays outside.** Whether two results agree, and how many units were scored, is asked of the installed experiment through the adapter protocol. The programs hold its plan against the frozen one and import no study.
 
-**The weakest true statement.** The recorder's clock is the only one here, and there is no custody envelope. The submission says so, and the gates compute the ceiling from that.
+**The weakest true statement.** There is no custody envelope, and the recorder's clock is the only one unless the study froze whose time stamp it trusts. The submission says so, and the gates compute the ceiling from that. The signature of a stamp is checked by the system's `openssl`; the package computes none.
 
 **A challenge meets the same loop.** The cycles of a planted challenge are taken by the same code as every other cycle, so nothing about the call tells a program that it is tested.
 

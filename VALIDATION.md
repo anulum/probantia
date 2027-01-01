@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -145,9 +145,16 @@ The submission of a cycle is written and decided by `probantia.admission_program
 **What its tests establish** (the same files):
 
 - a sound cycle is admitted with the ceiling that follows from the recorder's clock, and the domain owner is the authority for a withdrawal;
+- a stamp of the frozen authority that is older than the run raises the ceiling; a later one, a foreign one and a sentence in its place do not;
 - a comparison that differs is refused by the gates, and the receipt names the ground;
 - without a registration before the run the labels count as open;
-- another release, a scorer that the freeze does not name, refused results and a missing verdict end the program.
+- another release, a scorer that the freeze does not name, refused results, a missing verdict and missing certificates end the program.
+
+**What is established about a time stamp** (`tests/test_time_stamp.py`), with an authority that the tests run themselves:
+
+- the last moment of a stamp is the stated time with the greatest stated error of the clock, and a minute later when none is stated;
+- a stamp over another digest, one that leads to another root, a changed one, a refusal and a file that is none show nothing;
+- language, zone and settings of the caller change nothing.
 
 **Limits.** No envelope and no stronger anchor is known to this program.
 

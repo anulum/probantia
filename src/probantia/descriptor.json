@@ -466,6 +466,7 @@
       "maturity": "computational_prototype",
       "module": "probantia.study_terms",
       "public_entry_points": [
+        "Anchor",
         "Producer",
         "StudyTerms",
         "Use",

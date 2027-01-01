@@ -1,8 +1,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — repository foundation
@@ -34,7 +34,9 @@ Foundation qualification is in progress.
 
 ## The folder of a cycle
 
-**The recorder believes its caller.** It checks what an event says and not who hands it over. Whoever may write into the folder can add an event in any name, and can replace the whole history by another legal one. Nothing is signed. Keep the digest of the history elsewhere.
+**The recorder believes its caller.** It checks what an event says and not who hands it over. Whoever may write into the folder can add an event in any name, and can replace the whole history by another legal one. Nothing is signed. Keep the digest of the history elsewhere. The one order that can be shown without the recorder is that of the forecasts and the run, by a [time stamp](api/cycle-programs.md#when-the-forecasts-were-registered).
+
+**A time stamp is as good as its authority.** Whoever owns a key that leads to a frozen root can give any time. The freeze names the root, so the owner decides whom the study trusts, and the program checks nothing about the authority but the signature. It calls `/usr/bin/openssl` with fixed arguments in an environment of its own; a machine where somebody else can write to that file shows nothing.
 
 **Files of an event are received data.** A path leads only below the folder of the event, and no link on it is followed. The bytes are kept and never executed.
 

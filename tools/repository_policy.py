@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — repository inventory
@@ -390,6 +390,7 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "src/probantia/schemas/study_terms.v1.schema.json",
         "src/probantia/schemas/study_terms.v1.schema.json.license",
         "src/probantia/_cycle_view.py",
+        "src/probantia/_time_stamp.py",
         "src/probantia/admission_program.py",
         "src/probantia/report_programs.py",
         "src/probantia/run_programs.py",
@@ -397,6 +398,8 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "tests/test_cycle_programs.py",
         "tests/test_run_programs.py",
         "tests/test_study_terms.py",
+        "tests/test_time_stamp.py",
+        "tests/time_stamps.py",
         "schemas/probantia.blocker.v1.schema.json",
         "schemas/probantia.blocker.v1.schema.json.license",
         "src/probantia/_tell_process.py",

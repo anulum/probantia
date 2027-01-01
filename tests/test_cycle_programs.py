@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — tests of what the programs of a cycle refuse
@@ -14,6 +14,7 @@ import json
 import shutil
 from collections.abc import Callable, Generator
 from dataclasses import replace
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,7 @@ from probantia.act_programs import NoAnswerError
 from probantia.cycle_folder import read_cycle
 from probantia.events import Citation, Event, FreezeTerms, Party
 from probantia.steps import ActName, Evidence
+from time_stamps import Authority
 from unattended_cycles import lead_whole_cycle, terms
 from weighings import SCORER
 from whole_cycles import PROGRAMS, Whole, copy_of
@@ -196,6 +198,11 @@ REFUSED: dict[str, tuple[ActName, Callable[[Whole], None], str]] = {
     "another scorer": ("decide_admission", _software("4" * 64), "does not name the scorer"),
     "no scorer": ("decide_admission", _no_scorer, "does not keep"),
     "no verdict": ("decide_admission", _gone("give_verdict", "domain_verdict"), "does not keep"),
+    "no certificates": (
+        "decide_admission",
+        _terms(anchor={"tier": "external_independent", "roots_sha256": "6" * 64}),
+        "does not keep",
+    ),
     "a changed comparison": (
         "decide_admission",
         _other_bytes("compare_replay", "replay_record"),
@@ -308,6 +315,84 @@ def test_the_submission_states_what_the_cycle_shows(whole: Whole, tmp_path: Path
         whole.events = tuple(other if one.act == other.act else one for one in whole.events)
         procedure = submitted(whole, tmp_path / f"more-{at}")["procedure"]
         assert (procedure["evaluator"], procedure["custodian"]) == words
+
+
+def _anchored(whole: Whole, authority: Authority, **anchor: str) -> None:
+    """Freeze the roots of an authority, and register the forecast with its stamp."""
+    roots = hashlib.sha256(authority.roots).hexdigest()
+    (whole.folder / "records" / roots).write_bytes(authority.roots)
+    stated = {"tier": "external_independent", "roots_sha256": roots, **anchor}
+    whole.cite("freeze_protocol", "freeze_record", terms(anchor=stated))
+    forecast = whole.cited("register_forecasts", "forecast").name
+    stamp = authority.stamp(forecast, "accuracy = secs:1")
+    whole.cite("register_forecasts", "registration_anchor", stamp)
+
+
+def _begun(whole: Whole, later: timedelta) -> None:
+    """Let the run begin at another time, and everything after it follow."""
+    at = [one.act for one in whole.events].index("start_run")
+    moved = (
+        (datetime.fromisoformat(one.recorded_utc) + later).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for one in whole.events[at:]
+    )
+    rest = (
+        replace(one, recorded_utc=time) for one, time in zip(whole.events[at:], moved, strict=True)
+    )
+    whole.events = (*whole.events[:at], *rest)
+
+
+@pytest.mark.parametrize("tier", ["external_independent", "isolated_internal_anchor"])
+def test_a_stamp_before_the_run_is_an_anchor(whole: Whole, tmp_path: Path, tier: str) -> None:
+    """Raise the ceiling when the frozen authority has seen the forecast before the run began."""
+    whole.before("decide_admission")
+    _anchored(whole, Authority(tmp_path / "authority"), tier=tier)
+    _begun(whole, timedelta(hours=1))
+    outcome, [receipt], stated = whole.take("decide_admission", tmp_path / "answer")
+    assert (outcome, stated["ceiling"]["strength"]) == ("admitted", "development_comparison")
+    submission = json.loads((tmp_path / "answer/submission.json").read_bytes())
+    assert submission["procedure"]["anchor_tier"] == tier
+    assert receipt["payload"]["ceiling"] == stated["ceiling"]
+    found = json.loads((tmp_path / "answer/anchor.json").read_bytes())
+    began = next(one.recorded_utc for one in whole.events if one.act == "start_run")
+    assert found["tier"] == tier and found["no_later_than"] < began
+    assert found["stamped_sha256"] == whole.cited("register_forecasts", "forecast").name
+
+
+def test_any_other_stamp_leaves_the_clock_of_the_recorder(whole: Whole, tmp_path: Path) -> None:
+    """State the weakest anchor for a stamp after the start, a foreign one and a sentence."""
+    whole.before("decide_admission")
+    found = {"tier": "author_clock", "stamped_sha256": None, "no_later_than": None}
+    assert submitted(whole, tmp_path / "none")["procedure"]["anchor_tier"] == "author_clock"
+    assert json.loads((tmp_path / "none/anchor.json").read_bytes()) == found
+    authority = Authority(tmp_path / "authority")
+    _anchored(whole, authority)
+    late = submitted(whole, tmp_path / "late")
+    assert late["procedure"]["anchor_tier"] == "author_clock"
+    latest = json.loads((tmp_path / "late/anchor.json").read_bytes())["no_later_than"]
+    for seconds, tier in ((0, "author_clock"), (1, "external_independent")):
+        begun = next(one.recorded_utc for one in whole.events if one.act == "start_run")
+        later = datetime.fromisoformat(latest) - datetime.fromisoformat(begun)
+        _begun(whole, later + timedelta(seconds=seconds))
+        stated = submitted(whole, tmp_path / f"edge-{seconds}")
+        assert stated["procedure"]["anchor_tier"] == tier
+    for name, anchor in (
+        ("foreign", authority.stamp("7" * 64, "accuracy = secs:1")),
+        ("sentence", b"Registered before the run.\n"),
+    ):
+        whole.cite("register_forecasts", "registration_anchor", anchor)
+        stated = submitted(whole, tmp_path / name)
+        assert stated["procedure"]["anchor_tier"] == "author_clock"
+        assert json.loads((tmp_path / name / "anchor.json").read_bytes())["no_later_than"] is None
+
+
+def test_without_a_registration_there_is_nothing_to_stamp(whole: Whole, tmp_path: Path) -> None:
+    """State the weakest anchor and open labels when nobody registered a forecast."""
+    whole.before("decide_admission")
+    _anchored(whole, Authority(tmp_path / "authority"))
+    whole.events = tuple(one for one in whole.events if one.act != "register_forecasts")
+    procedure = submitted(whole, tmp_path / "answer")["procedure"]
+    assert procedure["anchor_tier"] == "author_clock"
+    assert procedure["openings"]["sealed_until_after_registration"] == 0
 
 
 def test_only_the_newest_freeze_counts(whole: Whole, tmp_path: Path) -> None:

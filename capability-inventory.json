@@ -466,6 +466,7 @@
       "maturity": "computational_prototype",
       "module": "probantia.study_terms",
       "public_entry_points": [
+        "Anchor",
         "Producer",
         "StudyTerms",
         "Use",
@@ -512,6 +513,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "19b22bde75c842d89f23de69389f3d51d86a25c9ed7130b1edae07a2de5bc8b6"
+    "sha256": "2275aa5a250094a9dc6c795fdc9c5657abfb9e34fca6a6cbced61e79d4a90343"
   }
 }
