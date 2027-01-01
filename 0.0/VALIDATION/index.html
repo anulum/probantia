@@ -1448,6 +1448,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-history-that-somebody-outside-has-seen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A history that somebody outside has seen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#planted-cycles" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1769,6 +1780,17 @@
     <span class="md-ellipsis">
       
         Admission program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-history-that-somebody-outside-has-seen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A history that somebody outside has seen
       
     </span>
   </a>
@@ -2102,12 +2124,22 @@ PROBANTIA — repository foundation
 <li>language, zone and settings of the caller change nothing.</li>
 </ul>
 <p><strong>Limits.</strong> No envelope is known to this program.</p>
+<h2 id="a-history-that-somebody-outside-has-seen">A history that somebody outside has seen</h2>
+<p>How much of a history a time stamp covers is said by <code>probantia cycle stamped</code>.</p>
+<p><strong>What its tests establish</strong> (<code>tests/test_history_stamp.py</code>), with an authority that the tests run themselves:</p>
+<ul>
+<li>a stamp covers the events that stood there, whatever came after, and the answer names the last of them and the moment;</li>
+<li>when a covered event is changed or left out, the stamp covers nothing; neither does one of a stranger or a file that only carries the digest;</li>
+<li>a recorder that dates an event after the authority has seen it is named;</li>
+<li>what cannot be read is told from a stamp that covers nothing.</li>
+</ul>
+<p><strong>Limits.</strong> A stamp shows that events stood there, not who wrote them or whether they are true.</p>
 <h2 id="planted-cycles">Planted cycles</h2>
 <p>A program that decides gets the cases of a planted challenge from <code>probantia.planted_cycles</code>.</p>
 <p><strong>What its tests establish</strong> (<code>tests/test_planted_cycles.py</code>), with archives of a real cycle and the installed programs of this package:</p>
 <ul>
 <li>for each of the four acts a sound cycle is accepted and a planted one refused, whether the program gives its refusal or ends;</li>
-<li>an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, and a folder that is no cycle stay unanswered with the reason;</li>
+<li>an archive with a link, a pipe, a path that leads out of the folder or a missing folder, a compressed or a cut one, one that is a long chain of headers, and a folder that is no cycle stay unanswered with the reason;</li>
 <li>a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;</li>
 <li>nothing is started when the set tests another release or a case has other bytes than its name.</li>
 </ul>

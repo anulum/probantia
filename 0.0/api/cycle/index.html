@@ -420,6 +420,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-somebody-outside-has-seen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What somebody outside has seen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-a-cycle-in-a-folder" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1727,6 +1738,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-somebody-outside-has-seen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What somebody outside has seen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keeping-a-cycle-in-a-folder" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2093,8 +2115,8 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
 Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
+© Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+© Code 2020–2027 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
 PROBANTIA — cycle reference
@@ -2107,12 +2129,14 @@ probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
 probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
+probantia cycle stamped EVENTS STAMP CERTIFICATES
 probantia cycle dry [SCENARIO ...]
 </code></pre>
 <ul>
 <li><code>open</code> makes a folder that <a href="#keeping-a-cycle-in-a-folder">keeps a new cycle</a>, and <code>record</code> adds an event to it.</li>
 <li><code>advance</code> takes <a href="../unattended-steps/">the steps that need nobody</a>.</li>
 <li><code>state</code> reads <code>EVENTS</code>, the folder of a cycle or a file with one JSON array of <a href="../events/">events</a>, and answers for the time <code>NOW</code>, in whole seconds of UTC such as <code>2026-12-27T09:00:00Z</code>. It reads no clock.</li>
+<li><code>stamped</code> says which events <a href="#what-somebody-outside-has-seen">somebody outside has seen</a>, and by when.</li>
 <li><code>dry</code> goes through <a href="../dry-cycle/">invented cycles</a> until everything that the table knows has been reached. With names of scenarios it goes through these only.</li>
 </ul>
 <p>Each prints one JSON report. Its <code>status</code> and the exit code say how it ended:</p>
@@ -2146,6 +2170,11 @@ probantia cycle dry [SCENARIO ...]
 <td>Every event was allowed. <code>state</code> holds the state of the cycle.</td>
 </tr>
 <tr>
+<td><code>covered</code></td>
+<td>0</td>
+<td>A time stamp covers the history or its beginning. <code>stamped</code> says how much, and <code>later_events</code> how many have come since.</td>
+</tr>
+<tr>
 <td><code>complete</code></td>
 <td>0</td>
 <td>The dry cycle has reached everything.</td>
@@ -2171,6 +2200,16 @@ probantia cycle dry [SCENARIO ...]
 <td>An event may not follow the ones before it; <code>refusal</code> names it with every reason. Or the program for a challenge is unknown, altered or another release; <code>code</code> says which.</td>
 </tr>
 <tr>
+<td><code>not_covered</code></td>
+<td>5</td>
+<td>The time stamp is about something else, is broken or leads to none of the certificates.</td>
+</tr>
+<tr>
+<td><code>clocks_disagree</code></td>
+<td>5</td>
+<td>The stamp covers events, but the recorder dated the last of them after the moment at which the authority had seen it.</td>
+</tr>
+<tr>
 <td><code>incomplete</code></td>
 <td>5</td>
 <td>The dry cycle has missed something. <code>missing</code> lists it.</td>
@@ -2181,6 +2220,14 @@ probantia cycle dry [SCENARIO ...]
 <p>The file is read only when it is a regular file; a symbolic link, a pipe or a device is refused. A history has at most 16 MiB.</p>
 <p><code>vouched</code> in a state names the acts whose program is believed without a confirmation, because the freeze cites <a href="../../cycle-steps/#when-a-program-decides">a planted challenge</a> that it held.</p>
 <p>A legal history is one whose events respect the table. Whether the named parties wrote them, and whether the cited records exist and say what they should, is not checked.</p>
+<h2 id="what-somebody-outside-has-seen">What somebody outside has seen</h2>
+<p>A history dates its own events, and whoever may write into the folder can replace it by another legal one. The state prints <code>history_sha256</code>, which names every event with its time. A <a href="../cycle-programs/#when-the-forecasts-were-registered">time stamp</a> over this digest shows that the history stood there, event by event, when the authority answered:</p>
+<pre><code class="language-sh">openssl ts -query -digest HISTORY_SHA256 -sha256 -cert -out head.tsq
+curl -sS -H &quot;Content-Type: application/timestamp-query&quot; --data-binary @head.tsq ADDRESS &gt; head.tsr
+probantia cycle stamped cycle head.tsr certificates.pem
+</code></pre>
+<p>The authority sees the digest and nothing of the cycle. Later events do not harm a stamp: it covers the beginning that it was made for, and the answer says how many events came after. When one of the covered events was changed, left out or added later, the stamp covers nothing any more, and the answer is <code>not_covered</code>.</p>
+<p>Keep the answers outside the folder of the cycle, where somebody else holds them too. A missing stamp proves nothing, so agree beforehand after which acts one is made. A stamp says nothing about the truth of an event, only that it was there, and the package asks no authority itself.</p>
 <h2 id="keeping-a-cycle-in-a-folder">Keeping a cycle in a folder</h2>
 <p>A history can be kept by anybody as one JSON array. The folder does it with less to go wrong: each event is a file of its own, and nothing is ever replaced.</p>
 <table>
@@ -4979,6 +5026,7 @@ probantia cycle record FOLDER EVENT
 probantia cycle advance FOLDER ROSTER
 probantia cycle answer BUNDLE ACT PROGRAM RUNNER NEW_FILE
 probantia cycle state EVENTS NOW
+probantia cycle stamped EVENTS STAMP CERTIFICATES
 probantia cycle dry [SCENARIO ...]
 </code></pre>
 <p><code>EVENTS</code> is a file with one JSON array of events, or the folder of a cycle, and <code>NOW</code> a time in
