@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — the launcher of recorded runs
@@ -270,6 +270,11 @@ def is_order_of(order: RunOrder, plan: Plan) -> bool:
     return _planned(order, plan.frame_sha256, plan.harness) == plan
 
 
+def planned_replay(plan: Plan) -> Plan:
+    """Return the plan under which a run is repeated: the same but for the name of the attempt."""
+    return replace(plan, attempt_id=f"{plan.attempt_id}.replay")
+
+
 def repeat_ordered_run(
     folder: Path, order: RunOrder, first: Before, request_sha256: str, *, patience: int = _PATIENCE
 ) -> Manifest:
@@ -307,8 +312,7 @@ def repeat_ordered_run(
     """
     if not is_order_of(order, first.plan):
         raise RunError("order_disagrees", "the order is not that of the first run")
-    plan = replace(first.plan, attempt_id=f"{first.plan.attempt_id}.replay")
-    before = open_run(folder, plan, order.folders())
+    before = open_run(folder, planned_replay(first.plan), order.folders())
     if before.reads != first.reads:
         raise RunError("reads_disagree", "a folder that the program reads has changed")
     with _held(folder) as held:

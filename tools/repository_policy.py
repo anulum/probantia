@@ -380,6 +380,8 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "docs/api/planted-cycles.md",
         "src/probantia/planted_cycles.py",
         "tests/test_planted_cycles.py",
+        "tests/test_planted_variants.py",
+        "tests/planted_variants.py",
         "tests/whole_cycles.py",
         "schemas/probantia.act_record.v1.schema.json",
         "schemas/probantia.act_record.v1.schema.json.license",

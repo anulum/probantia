@@ -16,13 +16,23 @@ from collections.abc import Callable, Generator
 from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from probantia_admission.record import ArtifactIdentity, Edge, record_bytes
 
+from probantia._strict_json import canonical_bytes
 from probantia.act_programs import NoAnswerError
 from probantia.cycle_folder import read_cycle
-from probantia.events import Citation, Event, FreezeTerms, Party
+from probantia.events import (
+    AdmissionTerms,
+    Ceiling,
+    Citation,
+    Event,
+    FreezeTerms,
+    Party,
+    Strength,
+)
 from probantia.steps import ActName, Evidence
 from time_stamps import Authority
 from unattended_cycles import lead_whole_cycle, terms
@@ -74,7 +84,7 @@ def _record(act: ActName, kind: Evidence, data: bytes) -> Callable[[Whole], None
     return lambda whole: whole.cite(act, kind, data)
 
 
-def _member(act: ActName, kind: Evidence, **members: Any) -> Callable[[Whole], None]:
+def _member(act: ActName, kind: Evidence, /, **members: Any) -> Callable[[Whole], None]:
     return lambda whole: whole.change(act, kind, **members)
 
 
@@ -126,6 +136,67 @@ def _absent(whole: Whole) -> None:
     whole.events = (*whole.events[:at], changed, *whole.events[at + 1 :])
 
 
+def _named_as_replay(copy: bool) -> Callable[[Whole], None]:
+    """Let the record of the replay name the run itself, or a copy of it."""
+
+    def change(whole: Whole) -> None:
+        [run] = whole.folder.glob("runs/*")
+        place = whole.folder / "work/again" if copy else run
+        if copy:
+            shutil.copytree(run, place)
+        whole.change(
+            "replay_run",
+            "replay_output",
+            replay_folder=str(place.relative_to(whole.folder)),
+            replay_manifest_sha256=whole.cited("finish_run", "run_manifest").name,
+        )
+
+    return change
+
+
+def _claimed(strength: str) -> Callable[[Whole], None]:
+    """Let the history and the report claim a strength that the receipt does not state."""
+
+    def change(whole: Whole) -> None:
+        at = max(place for place, one in enumerate(whole.events) if one.act == "decide_admission")
+        stated = whole.events[at].terms
+        assert isinstance(stated, AdmissionTerms)
+        ceiling = Ceiling("physical", cast("Strength", strength))
+        admission = replace(whole.events[at], terms=replace(stated, ceiling=ceiling))
+        whole.events = (*whole.events[:at], admission, *whole.events[at + 1 :])
+        claim = {"reference": "physical", "strength": strength}
+        whole.change("assemble_report", "report", ceiling=claim)
+
+    return change
+
+
+def _refused(whole: Whole) -> None:
+    """Let the newest decision about the evidence be a refusal, which states no ceiling."""
+    whole.events = tuple(
+        replace(one, outcome="refused", terms=None) if one.act == "decide_admission" else one
+        for one in whole.events
+    )
+
+
+def _receipt(**members: Any) -> Callable[[Whole], None]:
+    """Let the admission cite the receipt with other members of its payload."""
+
+    def change(whole: Whole) -> None:
+        receipt = json.loads(whole.cited("decide_admission", "admission_receipt").read_bytes())
+        receipt["payload"].update(members)
+        whole.cite("decide_admission", "admission_receipt", canonical_bytes(receipt))
+
+    return change
+
+
+def _true_for_one(whole: Whole) -> None:
+    """Write ``true`` in the place of a count of one, which is equal for the interpreter."""
+    report = json.loads(whole.cited("assemble_report", "report").read_bytes())
+    counts = {name: True if count == 1 else count for name, count in report["counts"].items()}
+    assert counts == report["counts"]
+    whole.change("assemble_report", "report", counts=counts)
+
+
 def _software(*digests: str) -> Callable[[Whole], None]:
     def change(whole: Whole) -> None:
         whole.events = tuple(
@@ -143,6 +214,13 @@ def _no_scorer(whole: Whole) -> None:
 
 
 GATE = {"distribution": "probantia", "version": "0.0.0", "commit_sha": "0" * 40}
+EDGE = Edge(
+    ArtifactIdentity("probantia", "0.0.0", "0" * 40, "role-gate"),
+    "references",
+    "1" * 64,
+    "2" * 64,
+    None,
+)
 REFUSED: dict[str, tuple[ActName, Callable[[Whole], None], str]] = {
     "a changed output": ("open_outcomes", _output, "the run is altered"),
     "no run": ("open_outcomes", _no_run, "no run in the folder"),
@@ -185,9 +263,46 @@ REFUSED: dict[str, tuple[ActName, Callable[[Whole], None], str]] = {
         _member("replay_run", "replay_output", replay_folder="../../led"),
         "outside the cycle",
     ),
+    "the run as its own replay": ("compare_replay", _named_as_replay(copy=False), "no repetition"),
+    "a copy of the run as its replay": (
+        "compare_replay",
+        _named_as_replay(copy=True),
+        "no repetition",
+    ),
+    "a replay of another run": (
+        "compare_replay",
+        _member("replay_run", "replay_output", run_manifest_sha256="0" * 64),
+        "repeats another run",
+    ),
+    "the replay of another act": (
+        "compare_replay",
+        _member("replay_run", "replay_output", act="open_outcomes"),
+        "was not replayed by a program",
+    ),
+    "no results to compare": ("compare_replay", _terms(results="absent"), "no folder with"),
+    "no results at the gates": ("decide_admission", _terms(results="absent"), "no folder with"),
+    "a foreign comparison": (
+        "decide_admission",
+        _member("compare_replay", "replay_record", act="replay_run"),
+        "was not compared by a program",
+    ),
+    "a comparison of other results": (
+        "decide_admission",
+        _member("compare_replay", "replay_record", first_sha256="0" * 64),
+        "one of other results",
+    ),
+    "a comparison under another plan": (
+        "decide_admission",
+        _member("compare_replay", "replay_record", plan_sha256="0" * 64),
+        "of another plan",
+    ),
     "a broken experiment": ("compare_replay", _terms(experiment="broken", results="."), "a fault"),
-    "another plan": ("compare_replay", _terms(plan_sha256="3" * 64), "another plan"),
-    "another plan at the gates": ("decide_admission", _terms(plan_sha256="3" * 64), "another plan"),
+    "another plan": ("compare_replay", _terms(plan_sha256="3" * 64), "has another plan"),
+    "another plan at the gates": (
+        "decide_admission",
+        _terms(plan_sha256="3" * 64),
+        "has another plan",
+    ),
     "a broken experiment at the gates": (
         "decide_admission",
         _terms(experiment="broken", results="."),
@@ -213,6 +328,48 @@ REFUSED: dict[str, tuple[ActName, Callable[[Whole], None], str]] = {
         _record("assemble_report", "report", b"{}"),
         "not written in the form",
     ),
+    "a report of another act": (
+        "decide_report",
+        _member("assemble_report", "report", act="decide_report"),
+        "not written in the form",
+    ),
+    "true for a count of one": ("decide_report", _true_for_one, "something else: counts"),
+    "a claim above the receipt": (
+        "decide_report",
+        _claimed("prospective_confirmed"),
+        "another ceiling than the receipt",
+    ),
+    "a receipt about other evidence": (
+        "decide_report",
+        _receipt(verified_digests=["0" * 64]),
+        "one of other evidence",
+    ),
+    "a receipt under other terms": (
+        "decide_report",
+        _receipt(trust_policy_sha256="0" * 64),
+        "one of other evidence",
+    ),
+    "a receipt that is no record": (
+        "decide_report",
+        _record("decide_admission", "admission_receipt", b"{}"),
+        "is no record",
+    ),
+    "an edge for a receipt": (
+        "decide_report",
+        _record("decide_admission", "admission_receipt", record_bytes(EDGE)),
+        "no receipt of an admission",
+    ),
+    "a receipt of a refusal": (
+        "decide_report",
+        _receipt(
+            admission_status="refused",
+            ceiling=None,
+            ground="custody_digest_mismatch",
+            affected_sha256s=["0" * 64],
+        ),
+        "no receipt of an admission",
+    ),
+    "no admission": ("decide_report", _refused, "no evidence of the cycle"),
     "another count": (
         "decide_report",
         _member("assemble_report", "report", counts={}),

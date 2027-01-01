@@ -260,7 +260,7 @@ CAPABILITIES: tuple[dict[str, object], ...] = (
         "capability_id": "planted-cycles",
         "evidence": {
             "coverage_scope": "src/probantia",
-            "test_modules": ["tests/test_planted_cycles.py"],
+            "test_modules": ["tests/test_planted_cycles.py", "tests/test_planted_variants.py"],
             "validation_anchor": "planted-cycles",
         },
         "maturity": "computational_prototype",

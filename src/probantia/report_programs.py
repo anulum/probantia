@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — programs that write the report of a cycle and hold it to the receipt
@@ -30,26 +30,51 @@ from pathlib import Path
 from typing import cast
 
 from probantia_admission.adapter import cohort
+from probantia_admission.payload import AdmissionReceipt, Ceiling, RecordError
+from probantia_admission.record import Node, load_record
 
 from probantia._closed_object import plain
-from probantia._cycle_view import ACT_RECORD_SCHEMA_ID, Answer, CycleView, recorded
+from probantia._cycle_view import Answer, CycleView, recorded
 from probantia._standing import relation
-from probantia._strict_json import JsonValue, parse_strict
+from probantia._strict_json import JsonValue, canonical_bytes
 from probantia.act_programs import NoAnswerError
 from probantia.admission_program import examined_results
 from probantia.events import AdmissionTerms
 
 __all__ = ["hold_report_to_receipt", "report_within_ceiling"]
 
-_MAX_REPORT_BYTES = 16 * 1024 * 1024
 
+def _admitted(view: CycleView) -> Ceiling:
+    """Return the ceiling of the receipt, when the history states it and the evidence is its own.
 
-def _admission(view: CycleView) -> AdmissionTerms:
-    """Return the terms of the newest admission."""
-    for event in reversed(view.events):
-        if isinstance(event.terms, AdmissionTerms):
-            return event.terms
-    raise NoAnswerError("no evidence of the cycle was admitted")
+    The history says what was admitted, and anybody who writes into it can say more. The receipt
+    names what was decided about: the frozen terms, the verdict, the opening and the comparison.
+    """
+    stated = next(
+        (one.terms for one in reversed(view.events) if one.act == "decide_admission"), None
+    )
+    if not isinstance(stated, AdmissionTerms):
+        raise NoAnswerError("no evidence of the cycle was admitted")
+    sha256 = view.cited("decide_admission", "admission_receipt")
+    view.kept(sha256)
+    try:
+        record = load_record(view.path(sha256))
+    except RecordError:
+        raise NoAnswerError("the receipt of the admission is no record") from None
+    receipt = record.payload if isinstance(record, Node) else None
+    if not isinstance(receipt, AdmissionReceipt) or receipt.ceiling is None:
+        raise NoAnswerError("the cycle cites no receipt of an admission")
+    decided = {
+        view.cited("give_verdict", "domain_verdict"),
+        view.cited("open_outcomes", "opening_record"),
+        view.cited("compare_replay", "replay_record"),
+    }
+    policy = view.cited("freeze_protocol", "freeze_record")
+    if receipt.trust_policy_sha256 != policy or decided - {*receipt.verified_digests}:
+        raise NoAnswerError("the receipt is one of other evidence")
+    if plain(receipt.ceiling) != plain(stated.ceiling):
+        raise NoAnswerError("the history states another ceiling than the receipt")
+    return receipt.ceiling
 
 
 def _content(view: CycleView) -> dict[str, JsonValue]:
@@ -72,7 +97,7 @@ def _content(view: CycleView) -> dict[str, JsonValue]:
         "metric": terms.metric,
         "verdict_sha256": verdict,
         "receipt_sha256": view.cited("decide_admission", "admission_receipt"),
-        "ceiling": plain(_admission(view).ceiling),
+        "ceiling": plain(_admitted(view)),
         "use": plain(terms.use),
         "parties": {
             role: {"party": plain(party), "relation_to_author": relation(freeze.author, party)}
@@ -108,7 +133,7 @@ def report_within_ceiling(act: str, history: bytes, *, cycle: Path, folder: Path
     """
     view = CycleView(history, cycle)
     name = recorded(folder, "report.json", "assemble_report", _content(view))
-    return Answer("recorded", [("report", name)], {"ceiling": plain(_admission(view).ceiling)})
+    return Answer("recorded", [("report", name)], {"ceiling": plain(_admitted(view))})
 
 
 def _overreach(said: dict[str, JsonValue], derived: dict[str, JsonValue]) -> str | None:
@@ -152,12 +177,17 @@ def hold_report_to_receipt(act: str, history: bytes, *, cycle: Path, folder: Pat
     """
     view = CycleView(history, cycle)
     derived = _content(view)
-    said = parse_strict(view.record("assemble_report", "report"), max_bytes=_MAX_REPORT_BYTES)
-    if not isinstance(said, dict) or said.get("schema_id") != ACT_RECORD_SCHEMA_ID:
+    said = view.written("assemble_report", "report")
+    if said is None:
         raise NoAnswerError("the report was not written in the form of this package")
     refusal = _overreach(said, derived)
     if refusal is None:
-        other = sorted(name for name in derived if said.get(name) != derived[name])
+        # By their bytes: for the interpreter ``true`` is the number 1.
+        other = sorted(
+            name
+            for name in derived
+            if canonical_bytes(said.get(name)) != canonical_bytes(derived[name])
+        )
         if other or len(said) != len(derived) + 2:
             raise NoAnswerError(f"the report says something else: {', '.join(other) or 'more'}")
     content: dict[str, JsonValue] = {

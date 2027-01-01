@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — programs that open, check, replay and compare a run
@@ -44,26 +44,24 @@ from probantia_admission.adapter import Examination
 
 from probantia._closed_object import digest, plain
 from probantia._cycle_view import (
-    ACT_RECORD_SCHEMA_ID,
     Answer,
     CycleView,
     recorded,
     sound,
 )
 from probantia._run_store import OUTPUT
-from probantia._strict_json import JsonValue, parse_strict
+from probantia._strict_json import JsonValue
 from probantia.act_programs import NoAnswerError
 from probantia.experiments import examine_experiment, find_experiment
 from probantia.folder_image import FolderImage, folder_image, image_sha256
 from probantia.run_check import RunCheck
 from probantia.run_json import record_sha256
-from probantia.run_launch import FILES, repeat_ordered_run
+from probantia.run_launch import FILES, planned_replay, repeat_ordered_run
 from probantia.run_record import After, Before, Manifest
 
 __all__ = ["check_run_custody", "compare_with_experiment", "open_run_output", "replay_run"]
 
 _REPLAY = "replay"
-_MAX_RECORD_BYTES = 16 * 1024 * 1024
 
 
 def _output(found: RunCheck) -> FolderImage:
@@ -73,10 +71,8 @@ def _output(found: RunCheck) -> FolderImage:
 
 def _opened_sha256(view: CycleView) -> str:
     """Return the identity of the output that the record of the opening names."""
-    value = parse_strict(
-        view.record("open_outcomes", "opening_record"), max_bytes=_MAX_RECORD_BYTES
-    )
-    if not isinstance(value, dict) or value.get("schema_id") != ACT_RECORD_SCHEMA_ID:
+    value = view.written("open_outcomes", "opening_record")
+    if value is None:
         raise NoAnswerError("the outcomes were not opened by a program of this package")
     return digest(value.get("output_sha256"), "opening.output_sha256")
 
@@ -209,18 +205,24 @@ def replay_run(act: str, history: bytes, *, cycle: Path, folder: Path) -> Answer
     )
 
 
-def _replayed(view: CycleView) -> Path:
-    """Return the folder of the newest replay when it is as it was recorded."""
-    value = parse_strict(view.record("replay_run", "replay_output"), max_bytes=_MAX_RECORD_BYTES)
-    if not isinstance(value, dict) or value.get("schema_id") != ACT_RECORD_SCHEMA_ID:
+def _replayed(view: CycleView, first: Before) -> Path:
+    """Return the folder of the newest replay when it is as it was recorded and repeats the run."""
+    value = view.written("replay_run", "replay_output")
+    if value is None:
         raise NoAnswerError("the run was not replayed by a program of this package")
+    if value.get("run_manifest_sha256") != view.cited("finish_run", "run_manifest"):
+        raise NoAnswerError("the replay repeats another run")
     where, manifest = value.get("replay_folder"), value.get("replay_manifest_sha256")
     if not isinstance(where, str):
         raise NoAnswerError("the record of the replay names no folder")
     place = view.cycle / where
     if not place.resolve().is_relative_to(view.cycle.resolve()):
         raise NoAnswerError("the replay lies outside the cycle")
-    sound(place, digest(manifest, "replay.replay_manifest_sha256"))
+    found = sound(place, digest(manifest, "replay.replay_manifest_sha256"))
+    again = cast(Before, found.before)
+    # The run itself and a copy of it would agree with the run, and nothing would have been repeated.
+    if (again.plan, again.reads) != (planned_replay(first.plan), first.reads):
+        raise NoAnswerError("the folder holds no repetition of the run")
     return place
 
 
@@ -251,9 +253,12 @@ def compare_with_experiment(act: str, history: bytes, *, cycle: Path, folder: Pa
     """
     view = CycleView(history, cycle)
     terms = view.terms
-    run, _ = view.sound_run()
+    run, first = view.sound_run()
     experiment = find_experiment(terms.experiment)
-    folders = [place / OUTPUT / FILES / terms.results for place in (run, _replayed(view))]
+    again = _replayed(view, cast(Before, first.before))
+    folders = [place / OUTPUT / FILES / terms.results for place in (run, again)]
+    if not all(one.is_dir() for one in folders):
+        raise NoAnswerError("the run or its replay left no folder with the results")
     found = examine_experiment(experiment, folders)
     if not isinstance(found, Examination):
         said = ", ".join(f"{one.code} at {one.where}" for one in found)

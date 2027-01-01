@@ -29,7 +29,6 @@ probantia.act_programs.NoAnswerError: freeze_protocol cites no freeze_record
 
 from __future__ import annotations
 
-import json
 from collections.abc import Sequence
 from datetime import datetime
 from hashlib import sha256
@@ -63,6 +62,7 @@ from probantia._strict_json import JsonValue, canonical_bytes
 from probantia._time_stamp import latest_moment, stamped_digest
 from probantia.act_programs import NoAnswerError
 from probantia.experiments import examine_experiment, find_experiment
+from probantia.folder_image import folder_image, image_sha256
 from probantia.run_launch import FILES
 from probantia.run_record import Before
 from probantia.study_terms import Producer, StudyTerms
@@ -81,7 +81,10 @@ def examined_results(view: CycleView, terms: StudyTerms) -> tuple[Declaration, I
     """Return what the experiment of the study says about the results of the newest run."""
     run, _ = view.sound_run()
     experiment = find_experiment(terms.experiment)
-    found = examine_experiment(experiment, [run / OUTPUT / FILES / terms.results])
+    results = run / OUTPUT / FILES / terms.results
+    if not results.is_dir():
+        raise NoAnswerError("the run left no folder with the results")
+    found = examine_experiment(experiment, [results])
     if not isinstance(found, Examination):
         said = ", ".join(f"{one.code} at {one.where}" for one in found)
         raise NoAnswerError(f"the experiment has a fault: {said}")
@@ -199,13 +202,18 @@ def decide_by_gates(act: str, history: bytes, *, cycle: Path, folder: Path) -> A
     """
     view = CycleView(history, cycle)
     terms, freeze = view.terms, view.freeze
-    _, found = view.sound_run()
+    run, found = view.sound_run()
     attempt = cast(Before, found.before).plan.attempt_id
     declaration, inspection, outcome = examined_results(view, terms)
     scorer = declaration.scorer_sha256
     if scorer not in freeze.software_sha256s:
         raise NoAnswerError("the freeze does not name the scorer of the experiment")
-    compared = json.loads(view.record("compare_replay", "replay_record"))
+    compared = view.written("compare_replay", "replay_record")
+    if compared is None:
+        raise NoAnswerError("the replay was not compared by a program of this package")
+    results = image_sha256(folder_image(run / OUTPUT / FILES / terms.results))
+    if (compared.get("first_sha256"), compared.get("plan_sha256")) != (results, terms.plan_sha256):
+        raise NoAnswerError("the comparison is one of other results or of another plan")
     laid = _Submission(folder, terms, "role-domain")
     verdict = laid.file(
         "verdict", "evidence", view.record("give_verdict", "domain_verdict"), attempt
@@ -253,7 +261,7 @@ def decide_by_gates(act: str, history: bytes, *, cycle: Path, folder: Path) -> A
         "submitted_as": "original",
         "scorer_sha256": scorer,
         "frozen_scorer_sha256": scorer,
-        "replay": {"agreed": compared["result"] == "agrees", "record_sha256": replay},
+        "replay": {"agreed": compared.get("result") == "agrees", "record_sha256": replay},
         "procedure": {
             "reference": terms.reference,
             "openings": {

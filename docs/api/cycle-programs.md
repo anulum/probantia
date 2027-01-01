@@ -19,10 +19,10 @@ The [loop](unattended-steps.md) takes an act with a program that the roster name
 | `open-run-output` | `open_outcomes` | Holds the output of the newest run against its witness and lists every file with its digest. |
 | `check-run-custody` | `check_custody` | Reads all kept records again, checks the run against its documents, and compares the output with the opened one. It names the records that only a domain keeps. |
 | `replay-run` | `replay_run` | Starts the same program once more after the kept order, through the same harness and on the same inputs. |
-| `compare-with-experiment` | `compare_replay` | Asks the installed experiment of the study whether both results agree. |
+| `compare-with-experiment` | `compare_replay` | Makes sure that the run was repeated, and asks the installed experiment of the study whether both results agree. |
 | `decide-by-gates` | `decide_admission` | Writes the submission and lets the ten gates of [Probantia Admission](https://anulum.github.io/probantia-admission/latest/api/gates/) decide. The receipt is the record. |
 | `report-within-ceiling` | `assemble_report` | Puts together what the cycle has shown, with the claim ceiling of the receipt. |
-| `hold-report-to-receipt` | `decide_report` | Derives the report once more and refuses one that says more. |
+| `hold-report-to-receipt` | `decide_report` | Reads the receipt itself, derives the report once more and refuses one that says more. |
 
 ## The terms of a study
 
@@ -87,9 +87,12 @@ A program that lacks something, or finds something changed, ends without an answ
 - the run is not complete, or its folder is not as its documents say;
 - the opened output is another one, or a kept record has other bytes;
 - the cycle does not keep the order of the run, the scorer or the verdict;
+- what stands for the replay is the run itself, a copy of it or the replay of another run;
+- the comparison is one of other results or under another plan;
+- the receipt is about other evidence or other terms, or the history states another ceiling than the receipt;
 - the installed experiment is broken, refuses the results or has another plan than the frozen one;
 - the terms name another release for the gates;
-- a report has another content than the cycle gives.
+- a report has another content than the cycle gives, to the byte of each member.
 
 Two answers are refusals and are recorded: `not_reproduced`, also when the experiment cannot tell, and a report that claims another reference, another strength or another use than was admitted.
 
@@ -98,6 +101,7 @@ Two answers are refusals and are recorded: `not_reproduced`, also when the exper
 - These programs are trusted no more than any other. Until somebody else has tried to fool them with a [planted challenge](planted-cycles.md), a peer confirms what they decide.
 - The programs that decide run on the machine of the loop, with its rights.
 - A withdrawal that happened elsewhere is not known to them.
+- Somebody who may write into the folder can still forge a replay with documents of its own, because nothing is signed. Leave the replay to another party, on another machine where that is possible.
 
 ::: probantia.study_terms
 

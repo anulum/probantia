@@ -1391,7 +1391,7 @@
       ]
     },
     {
-      "decisions": 8,
+      "decisions": 10,
       "guards": [
         {
           "count": 1,
@@ -1422,6 +1422,11 @@
           "count": 1,
           "function": "sound",
           "kind": "raise"
+        },
+        {
+          "count": 1,
+          "function": "CycleView.written",
+          "kind": "return"
         }
       ],
       "path": "src/probantia/_cycle_view.py",
@@ -1443,12 +1448,12 @@
           "kind": "raise"
         },
         {
-          "count": 3,
+          "count": 5,
           "function": "_replayed",
           "kind": "raise"
         },
         {
-          "count": 2,
+          "count": 3,
           "function": "compare_with_experiment",
           "kind": "raise"
         }
@@ -1462,7 +1467,7 @@
       "decisions": 13,
       "guards": [
         {
-          "count": 3,
+          "count": 4,
           "function": "examined_results",
           "kind": "raise"
         },
@@ -1472,7 +1477,7 @@
           "kind": "raise"
         },
         {
-          "count": 1,
+          "count": 3,
           "function": "decide_by_gates",
           "kind": "raise"
         },
@@ -1493,13 +1498,8 @@
       ]
     },
     {
-      "decisions": 11,
+      "decisions": 14,
       "guards": [
-        {
-          "count": 1,
-          "function": "_admission",
-          "kind": "return"
-        },
         {
           "count": 1,
           "function": "_overreach",
@@ -1508,6 +1508,11 @@
         {
           "count": 2,
           "function": "hold_report_to_receipt",
+          "kind": "raise"
+        },
+        {
+          "count": 4,
+          "function": "_admitted",
           "kind": "raise"
         }
       ],

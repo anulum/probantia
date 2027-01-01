@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — a whole cycle that the tests can change
@@ -70,7 +70,7 @@ class Whole:
         [sha256] = [one.sha256 for one in event.records if one.kind == kind]
         return self.folder / "records" / sha256
 
-    def change(self, act: ActName, kind: Evidence, **members: Any) -> None:
+    def change(self, act: ActName, kind: Evidence, /, **members: Any) -> None:
         """Change members of a record that a program wrote, and cite the result."""
         document = json.loads(self.cited(act, kind).read_bytes())
         self.cite(act, kind, json.dumps({**document, **members}).encode())

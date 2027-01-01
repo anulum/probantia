@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # PROBANTIA — what a program sees of its cycle
@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from probantia._run_store import BEFORE, read_document
-from probantia._strict_json import JsonValue, canonical_bytes
+from probantia._strict_json import JsonValue, canonical_bytes, parse_strict
 from probantia.act_programs import NoAnswerError
 from probantia.event_json import read_events
 from probantia.events import Event, FreezeTerms
@@ -36,6 +36,7 @@ from probantia.study_terms import StudyTerms, parse_study_terms
 ACT_RECORD_SCHEMA_ID = "probantia.act_record.v1"
 RUNS = "runs"
 RECORDS = "records"
+_MAX_RECORD_BYTES = 16 * 1024 * 1024
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,6 +103,14 @@ class CycleView:
     def record(self, act: ActName, kind: Evidence) -> bytes:
         """Return the bytes of the record that the newest event with an act cites."""
         return self.kept(self.cited(act, kind))
+
+    def written(self, act: ActName, kind: Evidence) -> dict[str, JsonValue] | None:
+        """Return the record that a program of this package wrote about an act, or None for another."""
+        value = parse_strict(self.record(act, kind), max_bytes=_MAX_RECORD_BYTES)
+        if not isinstance(value, dict):
+            return None
+        named = (value.get("schema_id"), value.get("act"))
+        return value if named == (ACT_RECORD_SCHEMA_ID, act) else None
 
     @property
     def freeze(self) -> FreezeTerms:

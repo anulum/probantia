@@ -134,7 +134,8 @@ The opening, the custody, the replay and its comparison are `probantia.run_progr
 - the loop leads a study of which the programs know nothing but its terms from its run to the decision about its report;
 - a replay whose numbers waver is not reproduced, and the record names what differs;
 - each program gives the same answer when it is called once more on the same cycle;
-- a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason.
+- a changed output, a changed or missing record, a replay that lies elsewhere or breaks, a broken experiment and one with another plan end the program with the reason;
+- the run itself, a copy of it and the replay of another run are no replay.
 
 **Limits.** The experiment of the tests compares a few weights. No cycle with real evidence was run.
 
@@ -148,7 +149,7 @@ The submission of a cycle is written and decided by `probantia.admission_program
 - a stamp of the frozen authority that is older than the run raises the ceiling; a later one, a foreign one and a sentence in its place do not;
 - a comparison that differs is refused by the gates, and the receipt names the ground;
 - without a registration before the run the labels count as open;
-- another release, a scorer that the freeze does not name, refused results, a missing verdict and missing certificates end the program.
+- another release, a scorer that the freeze does not name, refused results, a comparison of other results, a missing verdict and missing certificates end the program.
 
 **What is established about a time stamp** (`tests/test_time_stamp.py`), with an authority that the tests run themselves:
 
@@ -156,7 +157,7 @@ The submission of a cycle is written and decided by `probantia.admission_program
 - a stamp over another digest, one that leads to another root, a changed one, a refusal and a file that is none show nothing;
 - language, zone and settings of the caller change nothing.
 
-**Limits.** No envelope and no stronger anchor is known to this program.
+**Limits.** No envelope is known to this program.
 
 ## Planted cycles
 
@@ -169,7 +170,16 @@ A program that decides gets the cases of a planted challenge from `probantia.pla
 - a cycle at another act, one out of order, one with a changed record and one whose freeze names another release stay unanswered as well;
 - nothing is started when the set tests another release or a case has other bytes than its name.
 
-**Limits.** The planted defects of the tests were chosen by the author of the programs. They show that the command works and nothing about what the programs notice.
+**What is established by cases that are made from numbers** (`tests/test_planted_variants.py`): a number draws a kind, a place and a value, and the right answer follows from how the case was made. Every run takes 120 fixed numbers for each of the four acts and 40 that it draws anew. Half of the cases have one defect, which the program has to notice:
+
+- of the run: a changed, longer, shorter, new, missing, moved or executable output, and a changed witness, record, opening or manifest;
+- of the replay: another weight, the run itself or a copy of it in the place of a replay, and the replay of another run;
+- of the evidence: a comparison that differs, one of other results, a missing record, and other terms, software or gates in the freeze;
+- of the report: any member changed, missing or added at any depth, a claim above the receipt, also when the history states it too, and a receipt about other evidence or under other terms.
+
+The other half changes what must not matter: a record that nobody cites, another day, another verdict of the domain, another layout of the report and other forecasts of a replay. These pass.
+
+**Limits.** The author of the programs chose the planted defects of both tests. They say nothing about a defect of another kind, and no program is trusted for them: that takes a challenge that somebody else has planted.
 
 ## Report programs
 

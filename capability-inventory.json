@@ -228,7 +228,8 @@
       "evidence": {
         "coverage_scope": "src/probantia",
         "test_modules": [
-          "tests/test_planted_cycles.py"
+          "tests/test_planted_cycles.py",
+          "tests/test_planted_variants.py"
         ],
         "validation_anchor": "planted-cycles"
       },
@@ -513,6 +514,6 @@
   "repository_name": "PROBANTIA",
   "source_metadata": {
     "path": "repository-domain.json",
-    "sha256": "2275aa5a250094a9dc6c795fdc9c5657abfb9e34fca6a6cbced61e79d4a90343"
+    "sha256": "7608a43628169f01d60f6dbfeb97c5663020beb42f1ce18b3c2a5ef7f3a19bd2"
   }
 }
